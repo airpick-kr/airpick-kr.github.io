@@ -1996,3 +1996,25 @@ html.xmas-season .page-hero .xmas-lights { margin-bottom: 2px; }
   .jumpbar a { font-size: 12.5px; padding: 6px 11px; }
   .cl__group { padding: 14px 13px 4px; }
 }
+
+@media (max-width: 559px) {
+  .abf__hint { display: none; }
+  .abf__table { min-width: 0; display: block; }
+  .abf__table thead { display: none; }
+  .abf__table tbody { display: block; }
+  .abf__table tbody tr {
+    display: block; margin-bottom: 10px; padding: 13px 14px;
+    background: #fff; border: 1px solid var(--line); border-radius: 13px;
+  }
+  .abf__table tbody th[scope="row"] {
+    position: static; display: flex; align-items: baseline; gap: 8px;
+    margin: 0 0 8px; padding: 0 0 9px; border: 0; border-bottom: 1px solid var(--line-2);
+  }
+  .abf__table tbody td { display: block; padding: 9px 0; border: 0; border-top: 1px solid var(--line-2); }
+  .abf__table tbody td:first-of-type { border-top: 0; padding-top: 2px; }
+  .abf__table tbody td::before {
+    content: attr(data-label); display: block; margin-bottom: 3px;
+    font-size: 11px; font-weight: 700; letter-spacing: .02em; color: var(--muted);
+  }
+  .abf__table tbody td[data-label="초과 요금"] .abf__sub { margin-top: 2px; }
+}

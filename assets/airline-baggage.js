@@ -205,24 +205,24 @@
           '<span class="abf__name">' + esc(airline.name) + '</span>' +
           '<span class="abf__meta">' + esc(airline.code) + ' · ' + esc(airline.typeLabel) + '</span>' +
         '</th>' +
-        '<td>' +
+        '<td data-label="기내 수하물">' +
           '<span class="abf__strong">' + esc(airline.cabin.weight) + '</span>' +
           '<span class="abf__sub">' + esc(airline.cabin.size) + '</span>' +
           '<span class="abf__sub">' + esc(airline.cabin.note) + '</span>' +
         '</td>' +
-        '<td>' +
+        '<td data-label="무료 위탁 · 국내선">' +
           '<span class="abf__strong">' + esc(airline.domestic.free) + '</span>' +
           '<span class="abf__sub">' + esc(airline.domestic.note) + '</span>' +
         '</td>' +
-        '<td>' +
+        '<td data-label="무료 위탁 · 국제선">' +
           '<span class="abf__strong">' + esc(airline.intl.free) + '</span>' +
           '<span class="abf__sub">' + esc(airline.intl.note) + '</span>' +
         '</td>' +
-        '<td>' +
+        '<td data-label="1개 한도">' +
           '<span class="abf__strong">' + esc(airline.piece.size) + '</span>' +
           '<span class="abf__sub">1개 최대 ' + esc(airline.piece.max) + '</span>' +
         '</td>' +
-        '<td>' +
+        '<td data-label="초과 요금">' +
           '<span class="abf__sub">국내 <strong>' + esc(airline.excess.domestic) + '</strong></span>' +
           '<span class="abf__sub">일본 <strong>' + esc(airline.excess.japan) + '</strong></span>' +
           '<span class="abf__sub abf__sub--note">' + esc(airline.excess.note) + '</span>' +
