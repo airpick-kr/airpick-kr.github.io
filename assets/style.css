@@ -119,6 +119,7 @@ strong { font-weight: 700; }
   color: var(--ink-2);
 }
 .nav a:hover { background: var(--slate-soft); text-decoration: none; }
+.nav a[aria-current="page"] { background: var(--slate-soft); color: var(--ink); }
 
 /* ---------------------------------------------------------------- banner */
 .banner {
@@ -914,7 +915,7 @@ strong { font-weight: 700; }
 .page-body--tool { max-width: 68rem; }
 
 /* ================================================= 면세 계산기·공항 교통(travel) */
-.travel-section { margin-top: clamp(30px, 5vw, 48px); }
+.travel-section { margin-top: clamp(30px, 5vw, 48px); scroll-margin-top: 78px; }
 .travel-section h3 { margin-top: 1.5em; }
 .travel-note { font-size: 12.5px; color: var(--muted); margin: 12px 0 0; max-width: 82ch; word-break: keep-all; }
 .small { font-size: 12px; }
@@ -953,6 +954,9 @@ strong { font-weight: 700; }
   -webkit-appearance: none; appearance: none;
 }
 .input:focus { outline: none; border-color: var(--sky); box-shadow: 0 0 0 4px rgba(56, 189, 248, .18); }
+.input::-webkit-outer-spin-button, .input::-webkit-inner-spin-button,
+.crow__input::-webkit-outer-spin-button, .crow__input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.input, .crow__input { -moz-appearance: textfield; appearance: textfield; }
 .seg--calc { margin: 0; }
 
 .calc__group {
