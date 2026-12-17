@@ -907,3 +907,6 @@ strong { font-weight: 700; }
 .link-card:hover { text-decoration: none; border-color: #bae6fd; box-shadow: var(--shadow); }
 .link-card strong { display: block; font-size: 14px; color: var(--accent-ink); margin-bottom: 3px; }
 .link-card span { font-size: 12.5px; color: var(--muted); }
+
+/* 가이드처럼 표가 많은 페이지는 본문 폭을 넓게 씁니다. */
+.page-body--wide { max-width: 52rem; }
