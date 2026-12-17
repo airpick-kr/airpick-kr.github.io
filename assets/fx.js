@@ -240,7 +240,15 @@
     var digits = value >= 100 ? 0 : (value >= 1 ? 1 : 2);
     var fixed = value.toFixed(digits);
     var parts = fixed.split('.');
-    return groupDigits(parts[0]) + (parts[1] ? '.' + parts[1] : '') + (currency ? ' ' + currency.code : '');
+    return groupDigits(parts[0]) + (parts[1] ? '.' + parts[1] : '') + (currency ? currencyAmountUnit(currency) : '');
+  }
+
+  /* 금액 뒤에 붙는 단위 — 엔·동은 한글, 나머지는 통화 코드 */
+  function currencyAmountUnit(currency) {
+    if (!currency) return '';
+    if (currency.code === 'JPY') return '엔';
+    if (currency.code === 'VND') return '동';
+    return ' ' + currency.code;
   }
 
   function renderConverter() {

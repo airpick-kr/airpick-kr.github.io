@@ -382,7 +382,9 @@
     html += '<ul class="result__lines">';
     html += '<li><span>주차 시간</span><strong>' + formatDuration(result.totalMinutes) + '</strong></li>';
     html += '<li><span>감면 전 요금</span><strong>' + formatKrw(result.gross) + '</strong></li>';
-    html += '<li><span>감면 (' + result.discountRate + '%)</span><strong>-' + formatKrw(result.discountAmount) + '</strong></li>';
+    if (result.discountRate > 0) {
+      html += '<li><span>감면 (' + result.discountRate + '%)</span><strong>-' + formatKrw(result.discountAmount) + '</strong></li>';
+    }
     html += '<li><span>예상 납부액</span><strong>' + formatKrw(result.total) + '</strong></li>';
     html += '</ul>';
 

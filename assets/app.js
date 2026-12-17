@@ -375,13 +375,15 @@
     return result;
   }
 
-  /* 운항 요약 배지 — 총 편수 / 정시·정상 / 지연 / 결항 과 정시율 */
+  /* 운항 요약 배지 — 총 편수 / 정시·정상 / 지연 / 결항 과 정시율
+     정시·정상은 지연·결항을 뺀 나머지(운항 중·출발·도착 포함)로 셈해
+     네 숫자의 합이 총 편수와 맞도록 합니다. */
   function boardSummary(counts) {
     var c = counts || {};
     var total = c.all || 0;
-    var normal = c.normal || 0;
     var delayed = c.delayed || 0;
     var canceled = c.canceled || 0;
+    var normal = Math.max(0, total - delayed - canceled);
     var operating = normal + delayed;
     return {
       total: total,
@@ -1265,7 +1267,7 @@
   }
 
   /* 인기 취항지 원클릭 필터 — 편수가 있는 취항지만 보여 줍니다. */
-  function renderDestChips(list) {
+  function renderDestChips(list, total) {
     var wrap = document.getElementById('dest-chips');
     var box = document.getElementById('dest-quick');
     if (!wrap || !box) return;
@@ -1278,7 +1280,7 @@
     box.hidden = false;
     var chips = ['<button type="button" class="chip chip--filter' + (state.dest ? '' : ' is-active') + '"' +
       ' role="radio" aria-checked="' + (state.dest ? 'false' : 'true') + '" data-dest="">전체<span class="chip__n">' +
-      items.reduce(function (sum, entry) { return sum + entry.count; }, 0) + '</span></button>'];
+      (typeof total === 'number' ? total : 0) + '</span></button>'];
     items.forEach(function (entry) {
       var active = state.dest === entry.id;
       var title = entry.destination.label + ' 편만 보기' + (entry.destination.note ? ' (' + entry.destination.note + ')' : '');
@@ -1530,13 +1532,14 @@
       if (!keep) state.dest = '';
     }
     var counts = countByGroup(state.flights, Object.assign({ destination: destinationById(state.dest) }, baseOpts));
+    var baseCounts = countByGroup(state.flights, baseOpts);
     var flights = filterFlights(state.flights, Object.assign({ status: state.status, destination: destinationById(state.dest) }, baseOpts));
 
     renderStatusChips(counts);
     renderAirportMeta();
     renderWindowChips();
     renderShareChips();
-    renderDestChips(destList);
+    renderDestChips(destList, baseCounts.all);
     renderBoardSummary(counts);
 
     var fheadRoute = document.getElementById('fhead-route');
