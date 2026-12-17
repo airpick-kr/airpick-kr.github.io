@@ -910,6 +910,8 @@ strong { font-weight: 700; }
 
 /* 가이드처럼 표가 많은 페이지는 본문 폭을 넓게 씁니다. */
 .page-body--wide { max-width: 52rem; }
+/* 계산기와 표를 함께 놓는 도구 페이지는 조금 더 넓게 씁니다. */
+.page-body--tool { max-width: 68rem; }
 
 /* ================================================= 면세 계산기·공항 교통(travel) */
 .travel-section { margin-top: clamp(30px, 5vw, 48px); }
@@ -984,6 +986,13 @@ strong { font-weight: 700; }
 .crow__del:hover { border-color: #fecdd3; color: var(--red); background: #fff1f2; }
 .calc__actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 .calc__sep { display: grid; gap: 10px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.result__items { display: grid; gap: 8px; margin: 12px 0 0; }
+.result__item { background: #f8fafc; border: 1px solid var(--line-2); border-radius: 10px; padding: 9px 11px; }
+.result__item-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.result__item-head strong { font-size: 12.5px; color: var(--ink); word-break: keep-all; }
+.result__item-head span { flex: none; font-size: 12.5px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.result__item-meta { margin: 3px 0 0; font-size: 11.5px; color: var(--muted); line-height: 1.5; word-break: keep-all; }
+.result__item-meta b { color: var(--ink-2); font-variant-numeric: tabular-nums; }
 .calc__declare {
   margin-top: 14px; padding: 12px 13px;
   background: #f0f9ff; border: 1px solid #bae6fd; border-radius: 12px;
@@ -1036,6 +1045,9 @@ strong { font-weight: 700; }
 
 @media (min-width: 640px) {
   .calc__settings { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+}
+
+@media (min-width: 980px) {
   .calc__sep { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 

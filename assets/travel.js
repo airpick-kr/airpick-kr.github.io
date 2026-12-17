@@ -418,18 +418,17 @@
     html += '<li><span>미신고 적발 시 총액</span><strong>' + formatKrw(result.payableUndeclared) + '</strong></li>';
     html += '</ul>';
 
-    html += '<div class="table-wrap"><table class="result__table"><caption class="sr-only">품목별 면세 공제와 예상 세액</caption>';
-    html += '<thead><tr><th scope="col">품목</th><th scope="col">금액</th><th scope="col">공제</th><th scope="col">과세가격</th><th scope="col">세율</th><th scope="col">세액</th></tr></thead><tbody>';
+    html += '<h3 class="result__title">품목별 계산</h3><div class="result__items">';
     for (var i = 0; i < result.items.length; i++) {
       var item = result.items[i];
-      html += '<tr><th scope="row">' + item.label + '</th>' +
-        '<td>' + formatUsd(item.usd, 2) + '</td>' +
-        '<td>' + formatUsd(item.allowanceUsd, 2) + '</td>' +
-        '<td>' + formatKrw(item.taxableKrw) + '</td>' +
-        '<td>' + item.rate + '%</td>' +
-        '<td>' + formatKrw(item.tax) + '</td></tr>';
+      html += '<div class="result__item">' +
+        '<div class="result__item-head"><strong>' + item.label + '</strong><span>' + formatUsd(item.usd, 2) + '</span></div>' +
+        '<p class="result__item-meta">공제 ' + formatUsd(item.allowanceUsd, 2) +
+        ' · 과세가격 <b>' + formatKrw(item.taxableKrw) + '</b>' +
+        ' · 세율 <b>' + item.rate + '%</b>' +
+        ' · 세액 <b>' + formatKrw(item.tax) + '</b></p></div>';
     }
-    html += '</tbody></table></div>';
+    html += '</div>';
 
     html += '<h3 class="result__title">주류·담배·향수 별도 면세</h3><ul class="result__lines">';
     html += separateStatus('주류 (2L 이하 · $400 이하)',
