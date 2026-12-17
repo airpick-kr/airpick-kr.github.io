@@ -20,13 +20,13 @@
   'use strict';
 
   var CATEGORIES = [
-    { id: 'battery', label: '배터리·전자기기', icon: '🔋' },
-    { id: 'liquid', label: '액체·화장품', icon: '🧴' },
-    { id: 'food', label: '음식·건강', icon: '🍱' },
-    { id: 'smoke', label: '담배·라이터', icon: '🚬' },
-    { id: 'tool', label: '공구·날카로운 물건', icon: '🔧' },
-    { id: 'medicine', label: '의약품', icon: '💊' },
-    { id: 'gear', label: '여행용품', icon: '🎒' }
+    { id: 'battery', label: '배터리·전자기기' },
+    { id: 'liquid', label: '액체·화장품' },
+    { id: 'food', label: '음식·건강' },
+    { id: 'smoke', label: '담배·라이터' },
+    { id: 'tool', label: '공구·날카로운 물건' },
+    { id: 'medicine', label: '의약품' },
+    { id: 'gear', label: '여행용품' }
   ];
 
   var YES = 'yes';
@@ -487,7 +487,7 @@
     return '<article class="bag__item" role="listitem" data-bag-id="' + item.id + '">' +
       '<div class="bag__head">' +
         '<h3 class="bag__name">' + item.name + '</h3>' +
-        '<span class="bag__cat">' + (category ? category.icon + ' ' + category.label : '') + '</span>' +
+        '<span class="bag__cat">' + (category ? category.label : '') + '</span>' +
       '</div>' +
       '<div class="bag__badges">' + badge('기내', item.carry) + badge('위탁', item.checked) + '</div>' +
       '<p class="bag__note">' + item.note + '</p>' +
@@ -498,12 +498,12 @@
     var wrap = el('bag-cats');
     if (!wrap) return;
     var counts = countByCategory();
-    var items = [{ id: 'all', label: '전체', icon: '🔎' }].concat(CATEGORIES);
+    var items = [{ id: 'all', label: '전체' }].concat(CATEGORIES);
     wrap.innerHTML = items.map(function (category) {
       var active = state.category === category.id;
       return '<button type="button" class="chip chip--filter' + (active ? ' is-active' : '') + '"' +
         ' role="radio" aria-checked="' + active + '" data-bag-cat="' + category.id + '">' +
-        category.icon + ' ' + category.label +
+        category.label +
         '<span class="chip__n">' + (counts[category.id] || 0) + '</span></button>';
     }).join('');
   }
@@ -529,7 +529,7 @@
     var html = [];
     for (var i = 0; i < groups.length; i++) {
       html.push('<section class="bag__group" aria-label="' + groups[i].category.label + '">' +
-        '<h3 class="bag__group-title">' + groups[i].category.icon + ' ' + groups[i].category.label +
+        '<h3 class="bag__group-title">' + groups[i].category.label +
         ' <span class="bag__group-n">' + groups[i].items.length + '</span></h3>' +
         '<div class="bag__items">' + groups[i].items.map(itemHtml).join('') + '</div>' +
         '</section>');

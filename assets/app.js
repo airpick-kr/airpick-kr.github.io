@@ -684,14 +684,14 @@
       '<div class="fcell fcell--pin">' +
         '<button type="button" class="fcopy" data-copy-flight="' + escapeHtml(flight.id) + '"' +
           ' title="카톡 요약 복사" aria-label="' + escapeHtml(flight.flightNo) + ' 요약 복사">' +
-          '<span aria-hidden="true">📋</span>' +
+          '<span aria-hidden="true">복사</span>' +
         '</button>' +
         '<button type="button" class="fpin' + (pinned ? ' is-on' : '') + '"' +
           ' data-pin="' + escapeHtml(pinKeyOf(flight)) + '"' +
           ' aria-pressed="' + (pinned ? 'true' : 'false') + '"' +
           ' title="' + (pinned ? '내 항공편 핀 해제' : '내 항공편으로 핀 고정') + '"' +
           ' aria-label="' + escapeHtml(flight.flightNo) + ' ' + (pinned ? '핀 해제' : '핀 고정') + '">' +
-          '<span aria-hidden="true">📌</span>' +
+          '<span aria-hidden="true">핀</span>' +
         '</button>' +
       '</div>' +
       '</article>';
@@ -1057,7 +1057,7 @@
     var meta = place.length ? '<div class="pin__meta">' + place.join('') + '</div>' : '';
     var actions = '<div class="pin__act">' +
       '<button type="button" class="pin__copy" data-copy-pin="' + escapeHtml(pin.key) + '"' +
-        ' title="카톡 요약 복사">📋 요약 복사</button>' +
+        ' title="카톡 요약 복사">요약 복사</button>' +
       (direction === 'dep'
         ? '<a class="pin__tl" href="#timeline" data-timeline-pin="' + escapeHtml(pin.key) + '">출국 타임라인 →</a>'
         : '') +
