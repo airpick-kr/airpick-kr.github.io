@@ -1579,6 +1579,7 @@ html.xmas-season .page-hero .xmas-lights { margin-bottom: 2px; }
 /* ---------------------------------------------- 반응형 */
 @media (max-width: 900px) {
   html.xmas-season .hero__inner { grid-template-columns: minmax(0, 1fr); }
+  html.xmas-season .page-hero .wrap { grid-template-columns: minmax(0, 1fr); }
   html.xmas-season .xmas-scene { grid-column: 1; grid-row: auto; max-width: none; justify-self: stretch; margin-bottom: 4px; }
   html.xmas-season .xmas-scene__frame { aspect-ratio: 16 / 7; }
   html.xmas-season .xmas-scene__cap { text-align: center; margin-right: 0; }
