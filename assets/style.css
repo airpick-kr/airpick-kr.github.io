@@ -910,3 +910,16 @@ strong { font-weight: 700; }
 
 /* 가이드처럼 표가 많은 페이지는 본문 폭을 넓게 씁니다. */
 .page-body--wide { max-width: 52rem; }
+
+/* index 이용 안내의 좁은 시간표는 모바일에서 줄바꿈해 4열이 모두 보이게 합니다. */
+.time-table {
+  width: 100%; border-collapse: collapse; font-size: 13px;
+  background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden;
+}
+.time-table th, .time-table td {
+  border-bottom: 1px solid var(--line-2); padding: 9px 10px;
+  text-align: left; vertical-align: middle; word-break: keep-all;
+}
+.time-table thead th { background: var(--line-2); font-size: 11.5px; color: var(--muted); }
+.time-table tbody th { font-weight: 800; }
+.time-table tbody tr:last-child th, .time-table tbody tr:last-child td { border-bottom: 0; }
