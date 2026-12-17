@@ -406,7 +406,7 @@ strong { font-weight: 700; }
 .frow--normal { border-left: 3px solid #cbd5e1; }
 
 .fcell { min-width: 0; }
-.fcell--time { grid-area: time; display: flex; align-items: baseline; gap: 8px; }
+.fcell--time { grid-area: time; display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 8px; }
 .ftime {
   font-family: var(--mono); font-variant-numeric: tabular-nums;
   font-size: 17px; font-weight: 700; letter-spacing: -.02em; color: var(--ink);
@@ -423,6 +423,7 @@ strong { font-weight: 700; }
   text-decoration-thickness: 2px;
   text-decoration-color: #cbd5e1;
 }
+.ftime--est, .ftime--now { white-space: nowrap; }
 .ftime--now { font-size: 15px; }
 .ftime--now.is-late { color: var(--amber); }
 .ftime--now.is-early { color: var(--green); }
@@ -564,7 +565,7 @@ strong { font-weight: 700; }
 .pin__body { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; }
 .pin__meta { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; }
 .pin__times { display: flex; align-items: baseline; gap: 5px; font-family: var(--mono); font-size: 13px; font-weight: 700; }
-.pin__time--est { color: var(--amber); font-size: 12px; }
+.pin__time--est { color: var(--amber); font-size: 12px; white-space: nowrap; }
 .pin__time--est.is-early { color: var(--green); }
 .pin__time--est::before { content: "→ "; }
 .pin__time--old { color: var(--muted); text-decoration: line-through; text-decoration-thickness: 2px; text-decoration-color: #cbd5e1; }
@@ -888,6 +889,9 @@ strong { font-weight: 700; }
 
 @media (max-width: 559px) {
   .nav { display: none; }
+  .board__links { display: none; }
+  .tracker__head { flex-wrap: wrap; }
+  .tracker__act { width: 100%; justify-content: flex-end; }
   .board { border-radius: 18px; margin-top: -14px; }
   .board__jump { display: none; }
   .brand__tag { display: none; }
