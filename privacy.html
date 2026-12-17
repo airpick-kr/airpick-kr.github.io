@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://airpick-kr.github.io/assets/og-image.png" />
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
-<link rel="stylesheet" href="assets/style.css?v=20261218g" />
+<link rel="stylesheet" href="assets/style.css?v=20261218h" />
 <!-- Google AdSense -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2802554156227715" crossorigin="anonymous"></script>
 </head>
@@ -101,7 +101,7 @@
     <h2>5. 쿠키 및 로컬 저장소</h2>
     <p>
       서비스는 이용 환경을 기억하고 광고를 게재하기 위해 쿠키(cookie)와 브라우저 로컬 저장소(localStorage)를 사용합니다.
-      로컬 저장소에는 서비스의 보기 설정과 핀 고정한 항공편만 저장되며, 이 값은 서버로 전송되지 않고 다른 기기와 공유되지 않습니다.
+      로컬 저장소에는 서비스의 보기 설정, 핀 고정한 항공편, 출국 체크리스트의 체크 상태만 저장되며, 이 값은 서버로 전송되지 않고 다른 기기와 공유되지 않습니다.
     </p>
     <table>
       <tr><th>구분</th><th>무엇을 하나</th><th>보관 위치</th></tr>
@@ -124,6 +124,11 @@
         <td>필수·기능</td>
         <td>공항별 오늘~모레 단기예보(기온·강수확률·강수량)를 30분 동안 다시 요청하지 않도록 임시 저장</td>
         <td>브라우저 로컬 저장소(<span class="muted">airpick.wxf.v1</span>)</td>
+      </tr>
+      <tr>
+        <td>필수·기능</td>
+        <td>출국 D-day 체크리스트에서 체크한 항목</td>
+        <td>브라우저 로컬 저장소(<span class="muted">airpick.checklist.v1</span>)</td>
       </tr>
       <tr>
         <td>광고</td>

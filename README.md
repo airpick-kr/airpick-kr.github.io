@@ -443,6 +443,8 @@ python3 tests/verify_site.py
 | 기내·위탁 수하물 검색기 | `travel.html#baggage`, `assets/baggage.js` (`ITEMS` 54개) | 인천공항 제한물품 안내, 국토부·ICAO 2026-04-20 시행 보조배터리 기준 | `tests/baggage.test.js` |
 | 공항 주차비 계산기 | `travel.html#parking`, `assets/parking.js` (`LOTS`) | 인천국제공항공사 주차요금, 한국공항공사 주차요금(김포·김해), 2026-12-17 확인 | `tests/parking.test.js` |
 | 취항지 환율·원화 환산기 | `travel.html#fx`, `index.html` 환율 띠, `assets/fx.js` | open.er-api.com(무료·CORS 허용), 실패 시 2026-12-17 내장 기준환율 | `tests/fx.test.js` |
+| 항공사별 무료 수하물·초과 요금 비교 | `travel.html#airline-baggage`, `assets/airline-baggage.js` (`AIRLINES` 7곳) | 각 항공사 공식 수하물 안내, 2026-12-18 확인. 대한항공·진에어·트리니티(TW)·제주항공·에어부산·에어서울·이스타항공 | `tests/airline-baggage.test.js` |
+| 출국 D-day 체크리스트 | `travel.html#checklist`, `assets/checklist.js` (`ITEMS` 26개) | 인천공항 출국 안내, 국토부·ICAO 액체류·보조배터리 기준, 항공사 체크인 마감. 체크 상태는 `airpick.checklist.v1` 에만 저장 | `tests/checklist.test.js` |
 | 공항별 오늘 날씨 | `index.html#wx`, `assets/weather.js` | 공항 기상 실황(METAR) · Iowa Environmental Mesonet(무료·상업적 이용 허용), 실패 시 직전 캐시 | `tests/weather.test.js` |
 | 유류할증료 표 | `travel.html#fuel` | 대한항공 등 항공사 공지(2026년 12월·2027년 1월), 국토부 보도자료 | `tests/verify_site.py` `check_travel()` |
 
