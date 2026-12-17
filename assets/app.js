@@ -8,12 +8,28 @@
 (function (global) {
   'use strict';
 
+  /* 화면에 노출하는 빠른 시간대는 pm3(지금 ±3시간)·all(전체) 두 가지입니다.
+     next2/next6/past1 은 세밀한 조회·테스트용으로 남겨 둡니다. */
   var TIME_WINDOWS = [
-    { id: 'all', label: '전체 시간' },
-    { id: 'next2', label: '지금부터 2시간' },
-    { id: 'next6', label: '지금부터 6시간' },
-    { id: 'past1', label: '최근 1시간(지난 편)' }
+    { id: 'pm3', label: '지금 ±3시간', desc: '지금 3시간 전부터 3시간 뒤까지' },
+    { id: 'all', label: '전체', desc: '오늘 하루 전체 편' },
+    { id: 'pm1', label: '지금 ±1시간', desc: '지금 1시간 전부터 1시간 뒤까지' },
+    { id: 'next2', label: '지금부터 2시간', desc: '앞으로 2시간' },
+    { id: 'next6', label: '지금부터 6시간', desc: '앞으로 6시간' },
+    { id: 'past1', label: '최근 1시간(지난 편)', desc: '지난 1시간' }
   ];
+
+  /* 공동운항(코드셰어) 표시 방식 */
+  var SHARE_MODES = [
+    { id: 'group', label: '공동운항 묶기', desc: '실제 운항편 하나로 묶고 공동운항편 수를 표시합니다' },
+    { id: 'hide', label: '숨기기', desc: '공동운항 중복 편을 목록에서 감춥니다' },
+    { id: 'all', label: '모두 보기', desc: '공동운항편을 각각 한 줄로 모두 표시합니다' }
+  ];
+
+  var DEFAULT_WINDOW = 'pm3';
+  var DEFAULT_SHARE = 'group';
+  var ROW_PAGE = 60;
+  var VIEW_STORAGE_KEY = 'airpick.view.v1';
 
   var state = {
     airport: 'ICN',
@@ -21,7 +37,15 @@
     direction: 'dep',
     query: '',
     status: 'all',
-    window: 'all',
+    window: DEFAULT_WINDOW,
+    codeshare: DEFAULT_SHARE,
+    renderLimit: ROW_PAGE,
+    expanded: {},
+    totalRows: 0,
+    renderedRows: 0,
+    hiddenShares: 0,
+    tquery: '',
+    tfilter: 'all',
     flights: [],
     loading: false,
     error: '',
@@ -293,6 +317,8 @@
     if (!windowKey || windowKey === 'all') return true;
     var now = typeof nowMinutes === 'number' ? nowMinutes : 0;
     var rel = relativeMinutes(flight, now);
+    if (windowKey === 'pm3') return rel >= -180 && rel <= 180;
+    if (windowKey === 'pm1') return rel >= -60 && rel <= 60;
     if (windowKey === 'next2') return rel >= 0 && rel < 120;
     if (windowKey === 'next6') return rel >= 0 && rel < 360;
     if (windowKey === 'past1') return rel < 0 && rel >= -60;
@@ -341,6 +367,92 @@
     return counts;
   }
 
+  /* ------------------------------------------------ 공동운항(코드셰어) 묶기
+     실제로 비행기를 운항하는 편(Master) 하나를 대표 행으로 두고,
+     같은 비행기에 붙은 공동운항 편명(Slave)은 접어서 보여 줍니다. */
+  function isCodeshareDup(flight) {
+    if (!flight) return false;
+    var master = String(flight.masterFlightNo || '').toUpperCase();
+    if (!master) return false;
+    return flightNoKey(master) !== flightNoKey(flight.flightNo);
+  }
+
+  /* 대표 편과 그 공동운항편이 같은 키를 갖도록 운항편 번호로 묶습니다. */
+  function shareGroupKey(flight) {
+    if (!flight) return '';
+    var masterKey = isCodeshareDup(flight) ? flightNoKey(flight.masterFlightNo) : flightNoKey(flight.flightNo);
+    return 'S:' + masterKey;
+  }
+
+  function pickSharePrimary(flights, masterKey) {
+    var i;
+    for (i = 0; i < flights.length; i++) {
+      if (!isCodeshareDup(flights[i]) && flightNoKey(flights[i].flightNo) === masterKey) return flights[i];
+    }
+    for (i = 0; i < flights.length; i++) {
+      if (!isCodeshareDup(flights[i])) return flights[i];
+    }
+    return flights[0];
+  }
+
+  /* mode: 'group' (묶기) | 'hide' (숨기기) | 'all' (모두 보기)
+     반환값: [{ key, flight, shares: [] }] — 화면에 그릴 대표 행 목록 */
+  function groupFlights(flights, mode, expanded) {
+    var list = flights || [];
+    var i;
+    if (mode === 'all') {
+      var rows = [];
+      for (i = 0; i < list.length; i++) {
+        if (!list[i]) continue;
+        rows.push({ key: pinKeyOf(list[i]), flight: list[i], shares: [] });
+      }
+      return rows;
+    }
+    if (mode === 'hide') {
+      var kept = [];
+      for (i = 0; i < list.length; i++) {
+        if (!list[i] || isCodeshareDup(list[i])) continue;
+        kept.push({ key: pinKeyOf(list[i]), flight: list[i], shares: [] });
+      }
+      return kept;
+    }
+
+    var order = [];
+    var groups = {};
+    for (i = 0; i < list.length; i++) {
+      var flight = list[i];
+      if (!flight) continue;
+      var key = shareGroupKey(flight);
+      if (!groups[key]) {
+        groups[key] = {
+          key: key,
+          masterKey: isCodeshareDup(flight) ? flightNoKey(flight.masterFlightNo) : flightNoKey(flight.flightNo),
+          flights: []
+        };
+        order.push(key);
+      }
+      groups[key].flights.push(flight);
+    }
+    return order.map(function (groupKey) {
+      var group = groups[groupKey];
+      var primary = pickSharePrimary(group.flights, group.masterKey);
+      var shares = [];
+      for (var j = 0; j < group.flights.length; j++) {
+        if (group.flights[j] !== primary) shares.push(group.flights[j]);
+      }
+      return { key: groupKey, flight: primary, shares: shares };
+    });
+  }
+
+  /* 묶어서 접힌 공동운항편 수 */
+  function countHiddenShares(rows) {
+    var total = 0;
+    for (var i = 0; i < (rows || []).length; i++) {
+      if (rows[i] && rows[i].shares) total += rows[i].shares.length;
+    }
+    return total;
+  }
+
   function statusBadge(flight) {
     var badge = global.FlightAPI
       ? global.FlightAPI.badgeFor(flight.status, flight.delayMinutes)
@@ -361,13 +473,16 @@
 
   /* ------------------------------------------------------------ 행 렌더링 */
   function rowHtml(flight, nowMinutes, options) {
+    var opts = options || {};
     var badge = statusBadge(flight);
     var isPast = relativeMinutes(flight, nowMinutes || 0) < -10;
-    var pinned = isPinned(options && options.pinned, flight);
+    var pinned = isPinned(opts.pinned, flight);
     var classes = ['frow', 'frow--' + badge.group];
     if (isPast) classes.push('is-past');
     if (flight.demo) classes.push('is-demo');
     if (pinned) classes.push('is-pinned');
+    if (opts.shareChild) classes.push('frow--share');
+    if (isCodeshareDup(flight)) classes.push('frow--codeshare');
 
     var sched = formatClock(flight.scheduled);
     var est = formatClock(flight.estimated);
@@ -393,9 +508,19 @@
       '<div class="fcell fcell--status"><span class="badge ' + badge.cls + '">' + escapeHtml(badge.label) + '</span>' +
         (flight.demo ? '<span class="tag-sample">샘플</span>' : '') + '</div>' +
       '<div class="fcell fcell--flight">' +
+        (opts.shareChild ? '<span class="fshare__mark" aria-hidden="true">↳</span>' : '') +
         '<span class="fno">' + escapeHtml(flight.flightNo) + '</span>' +
         '<span class="fair">' + escapeHtml(flight.airlineName || flight.airlineCode) + '</span>' +
-        (flight.masterFlightNo && flight.masterFlightNo !== flight.flightNo ? '<span class="fcodeshare">공동운항 ' + escapeHtml(flight.masterFlightNo) + '</span>' : '') +
+        (isCodeshareDup(flight)
+          ? '<span class="fcodeshare">공동운항 ' + escapeHtml(flight.masterFlightNo) + '</span>'
+          : '') +
+        (opts.shareCount
+          ? '<button type="button" class="fshare" data-share-toggle="' + escapeHtml(opts.shareKey || '') + '"' +
+            ' aria-expanded="' + (opts.shareOpen ? 'true' : 'false') + '"' +
+            ' title="공동운항편을 ' + (opts.shareOpen ? '접습니다' : '펼칩니다') + '">' +
+            '공동운항 ' + opts.shareCount + '편 ' + (opts.shareOpen ? '접기' : '보기') +
+          '</button>'
+          : '') +
       '</div>' +
       '<div class="fcell fcell--route">' +
         '<span class="fcity">' + escapeHtml(flight.city || '—') + '</span>' +
@@ -854,6 +979,101 @@
     }).join('');
   }
 
+  /* 빠른 시간대 필터 — 지금 ±3시간(기본) / 전체 */
+  var QUICK_WINDOWS = ['pm3', 'all'];
+
+  function renderWindowChips() {
+    var wrap = document.getElementById('window-chips');
+    if (!wrap) return;
+    wrap.innerHTML = QUICK_WINDOWS.map(function (id) {
+      var item = null;
+      for (var i = 0; i < TIME_WINDOWS.length; i++) {
+        if (TIME_WINDOWS[i].id === id) item = TIME_WINDOWS[i];
+      }
+      if (!item) return '';
+      var pressed = state.window === item.id || (item.id === 'pm3' && state.window === 'pm1');
+      return '<button type="button" class="chip chip--filter" role="radio" aria-checked="' + pressed +
+        '" data-window="' + escapeHtml(item.id) + '" title="' + escapeHtml(item.desc) + '">' +
+        escapeHtml(item.label) + '</button>';
+    }).join('');
+  }
+
+  function renderShareChips() {
+    var wrap = document.getElementById('share-chips');
+    if (!wrap) return;
+    wrap.innerHTML = SHARE_MODES.map(function (item) {
+      var pressed = state.codeshare === item.id;
+      return '<button type="button" class="chip chip--filter" role="radio" aria-checked="' + pressed +
+        '" data-share="' + escapeHtml(item.id) + '" title="' + escapeHtml(item.desc) + '">' +
+        escapeHtml(item.label) + '</button>';
+    }).join('');
+  }
+
+  function nowLineHtml(now) {
+    return '<div class="nowline" role="presentation" aria-hidden="true"><span>지금 ' + escapeHtml(formatMinutes(now)) + '</span></div>';
+  }
+
+  function summaryNote(hiddenShares) {
+    var note = '';
+    if (state.codeshare === 'group' && hiddenShares > 0) note += ' · 공동운항 ' + hiddenShares + '편 묶음';
+    if (state.codeshare === 'hide') note += ' · 공동운항편 숨김';
+    return note;
+  }
+
+  /* 처음 60행만 그리고, 남은 편은 ‘더 보기’로 이어서 그립니다. */
+  function renderMore() {
+    var wrap = document.getElementById('load-more');
+    if (!wrap) return;
+    var rest = state.totalRows - state.renderedRows;
+    if (rest <= 0) {
+      wrap.hidden = true;
+      return;
+    }
+    wrap.hidden = false;
+    var btn = wrap.querySelector('button');
+    if (btn) {
+      btn.textContent = '다음 ' + Math.min(ROW_PAGE, rest) + '편 더 보기 (' + rest + '편 남음)';
+    }
+  }
+
+  function resetView() {
+    state.renderLimit = ROW_PAGE;
+    state.expanded = {};
+  }
+
+  /* 화면 설정(시간대·공동운항)을 브라우저에 기억해 다음 방문에 그대로 엽니다. */
+  function loadViewPrefs() {
+    var store = pinStore();
+    if (!store) return;
+    try {
+      var raw = store.getItem(VIEW_STORAGE_KEY);
+      if (!raw) return;
+      var data = JSON.parse(raw);
+      if (data && typeof data.window === 'string') {
+        for (var i = 0; i < TIME_WINDOWS.length; i++) {
+          if (TIME_WINDOWS[i].id === data.window) state.window = data.window;
+        }
+      }
+      if (data && typeof data.codeshare === 'string') {
+        for (var j = 0; j < SHARE_MODES.length; j++) {
+          if (SHARE_MODES[j].id === data.codeshare) state.codeshare = data.codeshare;
+        }
+      }
+    } catch (e) {
+      /* 설정을 읽지 못하면 기본값을 그대로 사용합니다. */
+    }
+  }
+
+  function saveViewPrefs() {
+    var store = pinStore();
+    if (!store) return;
+    try {
+      store.setItem(VIEW_STORAGE_KEY, JSON.stringify({ window: state.window, codeshare: state.codeshare }));
+    } catch (e) {
+      /* 저장할 수 없는 환경은 무시 */
+    }
+  }
+
   function renderWindowOptions() {
     var select = document.getElementById('time-window');
     if (!select) return;
@@ -861,6 +1081,121 @@
       return '<option value="' + item.id + '">' + escapeHtml(item.label) + '</option>';
     }).join('');
     select.value = state.window;
+  }
+
+  /* ------------------------------------------- 항공사별 터미널·카운터 안내 */
+  function gmpLabelOf(airline) {
+    if (!airline || !airline.gmp) return '';
+    if (airline.gmp === 'both') return '김포 국내선·국제선 청사';
+    if (airline.gmp === 'dom') return '김포 국내선 청사';
+    if (airline.gmp === 'intl') return '김포 국제선 청사';
+    return '';
+  }
+
+  function terminalCardHtml(airline) {
+    var icnMeta = global.TerminalGuide ? global.TerminalGuide.getTerminalMeta('ICN', airline.icn) : null;
+    var terms = [];
+    if (icnMeta) {
+      terms.push('<span class="tterm tterm--icn tterm--' + escapeHtml(airline.icn) + '">' +
+        '<b>인천 ' + escapeHtml(icnMeta.short) + '</b>' + escapeHtml(icnMeta.label) + '</span>');
+    }
+    var gmpText = gmpLabelOf(airline);
+    if (gmpText) terms.push('<span class="tterm tterm--gmp">' + escapeHtml(gmpText) + '</span>');
+
+    var counter = airline.counters
+      ? '<p class="tcard__counter">체크인 ' + escapeHtml(airline.counters) + '</p>'
+      : '<p class="tcard__counter tcard__counter--hint">체크인 카운터는 출발 당일 인천공항 전광판·항공사 앱에서 확인하세요. 아래 운항표에서 오늘 편의 카운터를 바로 볼 수 있습니다.</p>';
+
+    var buttons = [];
+    if (icnMeta) {
+      buttons.push('<button type="button" class="tcard__btn" data-airline-board="' + escapeHtml(airline.code) + '"' +
+        ' data-board-airport="ICN" data-board-terminal="' + escapeHtml(airline.icn) + '">인천 ' + escapeHtml(icnMeta.short) + ' 운항표</button>');
+    }
+    if (gmpText) {
+      buttons.push('<button type="button" class="tcard__btn" data-airline-board="' + escapeHtml(airline.code) + '"' +
+        ' data-board-airport="GMP" data-board-terminal="all">김포 운항표</button>');
+    }
+
+    return '<article class="tcard" role="listitem" data-airline-card="' + escapeHtml(airline.code) + '">' +
+      '<div class="tcard__head">' +
+        '<span class="tcard__code">' + escapeHtml(airline.code) + '</span>' +
+        '<span class="tcard__name">' + escapeHtml(airline.name) + '</span>' +
+        (airline.en && airline.en !== airline.name ? '<span class="tcard__en">' + escapeHtml(airline.en) + '</span>' : '') +
+      '</div>' +
+      '<div class="tcard__terms">' + terms.join('') + '</div>' +
+      counter +
+      (airline.note ? '<p class="tcard__note">' + escapeHtml(airline.note) + '</p>' : '') +
+      (buttons.length ? '<div class="tcard__act">' + buttons.join('') + '</div>' : '') +
+      '</article>';
+  }
+
+  function renderTerminalGuide() {
+    if (typeof document === 'undefined') return;
+    var box = document.getElementById('terminal-results');
+    if (!box || !global.TerminalGuide) return;
+    var list = global.TerminalGuide.findTerminalAirlines({ query: state.tquery, filter: state.tfilter });
+    box.innerHTML = list.map(terminalCardHtml).join('');
+    var empty = document.getElementById('terminal-empty');
+    if (empty) empty.hidden = list.length > 0;
+    var count = document.getElementById('terminal-count');
+    if (count) count.textContent = list.length + '개 항공사';
+  }
+
+  /* 터미널 안내에서 항공사를 골랐을 때: 운항표를 그 항공사 편으로 좁혀 줍니다. */
+  function showAirlineOnBoard(code, airportCode, terminal) {
+    if (!global.TerminalGuide || !global.getAirport) return;
+    var airline = global.TerminalGuide.getTerminalAirline(code);
+    if (!airline || !global.getAirport(airportCode)) return;
+
+    state.query = airline.name;
+    var input = document.getElementById('search-input');
+    if (input) input.value = airline.name;
+    state.status = 'all';
+    state.window = 'all';
+    state.terminal = terminal && terminal !== 'all' ? terminal : 'all';
+    resetView();
+    saveViewPrefs();
+
+    if (state.airport !== airportCode) {
+      selectAirport(airportCode);
+      state.terminal = terminal && terminal !== 'all' ? terminal : 'all';
+      renderTerminalTabs();
+      render();
+    } else {
+      renderTerminalTabs();
+      render();
+    }
+    renderBoardHint(airline);
+
+    var board = document.getElementById('board');
+    if (board && board.scrollIntoView) {
+      try { board.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { board.scrollIntoView(); }
+    }
+  }
+
+  function renderBoardHint(airline) {
+    var box = document.getElementById('board-hint');
+    var text = document.getElementById('board-hint-text');
+    if (!box || !text) return;
+    if (!airline) {
+      box.hidden = true;
+      text.textContent = '';
+      return;
+    }
+    box.hidden = false;
+    text.textContent = '터미널 안내에서 고른 ‘' + airline.name + '’ 편만 표시 중';
+  }
+
+  function clearBoardHint() {
+    var input = document.getElementById('search-input');
+    if (input) input.value = '';
+    state.query = '';
+    state.status = 'all';
+    state.window = DEFAULT_WINDOW;
+    resetView();
+    saveViewPrefs();
+    renderBoardHint(null);
+    render();
   }
 
   function render() {
@@ -882,20 +1217,54 @@
 
     renderStatusChips(counts);
     renderAirportMeta();
+    renderWindowChips();
+    renderShareChips();
 
     var fheadRoute = document.getElementById('fhead-route');
     if (fheadRoute) fheadRoute.textContent = state.direction === 'dep' ? '목적지' : '출발지';
     var fheadInfo = document.getElementById('fhead-info');
     if (fheadInfo) fheadInfo.textContent = state.direction === 'dep' ? '탑승구·체크인' : '탑승구·수하물';
 
-    var summary = document.getElementById('result-summary');
-    if (summary) summary.textContent = summaryOf(flights, counts.all);
+    var rows = groupFlights(flights, state.codeshare, state.expanded);
+    state.totalRows = rows.length;
+    state.hiddenShares = state.codeshare === 'group' ? countHiddenShares(rows) : 0;
 
+    var limit = Math.max(ROW_PAGE, state.renderLimit || ROW_PAGE);
+    var visible = rows.slice(0, limit);
     var pinnedIndex = pinIndex(loadPins());
-    list.innerHTML = flights.map(function (flight) {
-      return rowHtml(flight, now, { pinned: pinnedIndex });
-    }).join('');
+    var html = [];
+    var nowLineAdded = false;
+    for (var i = 0; i < visible.length; i++) {
+      var row = visible[i];
+      if (!nowLineAdded && state.window !== 'next2' && state.window !== 'next6' && state.window !== 'past1') {
+        var rel = relativeMinutes(row.flight, now);
+        if (rel >= 0 && i > 0) {
+          html.push(nowLineHtml(now));
+          nowLineAdded = true;
+        }
+      }
+      var shareKey = row.key;
+      var shareOpen = !!state.expanded[shareKey];
+      html.push(rowHtml(row.flight, now, {
+        pinned: pinnedIndex,
+        shareCount: row.shares.length,
+        shareKey: shareKey,
+        shareOpen: shareOpen
+      }));
+      if (shareOpen && row.shares.length) {
+        for (var s = 0; s < row.shares.length; s++) {
+          html.push(rowHtml(row.shares[s], now, { pinned: pinnedIndex, shareChild: true }));
+        }
+      }
+    }
+    list.innerHTML = html.join('');
     list.setAttribute('aria-busy', state.loading ? 'true' : 'false');
+    state.renderedRows = visible.length;
+
+    var summary = document.getElementById('result-summary');
+    if (summary) summary.textContent = summaryOf(flights, counts.all) + summaryNote(state.hiddenShares);
+
+    renderMore();
     renderTracker();
 
     var empty = document.getElementById('board-empty');
@@ -952,6 +1321,7 @@
     state.terminal = 'all';
     state.flights = [];
     state.error = '';
+    resetView();
     renderTerminalTabs();
     Array.prototype.forEach.call(document.querySelectorAll('[data-airport]'), function (btn) {
       var active = btn.getAttribute('data-airport') === state.airport;
@@ -964,6 +1334,7 @@
 
   function selectDirection(direction) {
     state.direction = direction === 'arr' ? 'arr' : 'dep';
+    resetView();
     Array.prototype.forEach.call(document.querySelectorAll('[data-direction]'), function (btn) {
       var active = btn.getAttribute('data-direction') === state.direction;
       btn.classList.toggle('is-active', active);
@@ -1058,7 +1429,11 @@
     }
 
     renderWindowOptions();
+    loadViewPrefs();
     renderTerminalTabs();
+    renderWindowChips();
+    renderShareChips();
+    renderTerminalGuide();
 
     Array.prototype.forEach.call(document.querySelectorAll('[data-airport]'), function (btn) {
       var active = btn.getAttribute('data-airport') === state.airport;
@@ -1081,8 +1456,105 @@
         var btn = event.target.closest('[data-terminal]');
         if (!btn) return;
         state.terminal = btn.getAttribute('data-terminal');
+        resetView();
         renderTerminalTabs();
         render();
+      });
+    }
+
+    /* 빠른 시간대 필터 (±3시간 / 전체) */
+    var windowWrap = document.getElementById('window-chips');
+    if (windowWrap) {
+      windowWrap.addEventListener('click', function (event) {
+        var btn = event.target.closest('[data-window]');
+        if (!btn) return;
+        state.window = btn.getAttribute('data-window');
+        resetView();
+        saveViewPrefs();
+        render();
+      });
+    }
+
+    /* 공동운항 묶기 / 숨기기 / 모두 보기 */
+    var shareWrap = document.getElementById('share-chips');
+    if (shareWrap) {
+      shareWrap.addEventListener('click', function (event) {
+        var btn = event.target.closest('[data-share]');
+        if (!btn) return;
+        state.codeshare = btn.getAttribute('data-share');
+        resetView();
+        saveViewPrefs();
+        render();
+      });
+    }
+
+    var moreWrap = document.getElementById('load-more');
+    if (moreWrap) {
+      moreWrap.addEventListener('click', function () {
+        state.renderLimit = (state.renderLimit || ROW_PAGE) + ROW_PAGE;
+        render();
+      });
+    }
+
+    var hintClear = document.getElementById('board-hint-clear');
+    if (hintClear) {
+      hintClear.addEventListener('click', clearBoardHint);
+    }
+
+    /* 항공사별 터미널 빠른 찾기 */
+    var tSearch = document.getElementById('terminal-search');
+    if (tSearch) {
+      var tTimer = null;
+      tSearch.addEventListener('input', function () {
+        clearTimeout(tTimer);
+        tTimer = setTimeout(function () {
+          state.tquery = tSearch.value;
+          renderTerminalGuide();
+        }, 120);
+      });
+      tSearch.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape') {
+          tSearch.value = '';
+          state.tquery = '';
+          renderTerminalGuide();
+        }
+      });
+    }
+    var tClear = document.getElementById('terminal-clear');
+    if (tClear) {
+      tClear.addEventListener('click', function () {
+        if (tSearch) {
+          tSearch.value = '';
+          tSearch.focus();
+        }
+        state.tquery = '';
+        renderTerminalGuide();
+      });
+    }
+    var tFilter = document.getElementById('terminal-filter');
+    if (tFilter) {
+      tFilter.addEventListener('click', function (event) {
+        var btn = event.target.closest('[data-tfilter]');
+        if (!btn) return;
+        state.tfilter = btn.getAttribute('data-tfilter');
+        Array.prototype.forEach.call(tFilter.querySelectorAll('[data-tfilter]'), function (item) {
+          var on = item === btn;
+          item.setAttribute('aria-checked', on ? 'true' : 'false');
+          item.classList.toggle('is-active', on);
+        });
+        renderTerminalGuide();
+      });
+    }
+    var tResults = document.getElementById('terminal-results');
+    if (tResults) {
+      tResults.addEventListener('click', function (event) {
+        var btn = event.target && event.target.closest ? event.target.closest('[data-airline-board]') : null;
+        if (!btn) return;
+        showAirlineOnBoard(
+          btn.getAttribute('data-airline-board'),
+          btn.getAttribute('data-board-airport'),
+          btn.getAttribute('data-board-terminal')
+        );
       });
     }
 
@@ -1092,6 +1564,7 @@
         var btn = event.target.closest('[data-status]');
         if (!btn) return;
         state.status = btn.getAttribute('data-status');
+        resetView();
         render();
       });
     }
@@ -1103,6 +1576,7 @@
         clearTimeout(timer);
         timer = setTimeout(function () {
           state.query = input.value;
+          state.renderLimit = ROW_PAGE;
           render();
         }, 120);
       });
@@ -1110,6 +1584,7 @@
         if (event.key === 'Escape') {
           input.value = '';
           state.query = '';
+          resetView();
           render();
         }
       });
@@ -1120,6 +1595,7 @@
       clear.addEventListener('click', function () {
         if (input) input.value = '';
         state.query = '';
+        resetView();
         render();
         if (input) input.focus();
       });
@@ -1129,6 +1605,8 @@
     if (windowSelect) {
       windowSelect.addEventListener('change', function () {
         state.window = windowSelect.value;
+        resetView();
+        saveViewPrefs();
         render();
       });
     }
@@ -1141,7 +1619,17 @@
     var flightList = document.getElementById('flight-list');
     if (flightList) {
       flightList.addEventListener('click', function (event) {
-        var btn = event.target && event.target.closest ? event.target.closest('[data-pin]') : null;
+        var target = event.target;
+        var shareBtn = target && target.closest ? target.closest('[data-share-toggle]') : null;
+        if (shareBtn) {
+          var shareKey = shareBtn.getAttribute('data-share-toggle');
+          if (shareKey) {
+            state.expanded[shareKey] = !state.expanded[shareKey];
+            render();
+          }
+          return;
+        }
+        var btn = target && target.closest ? target.closest('[data-pin]') : null;
         if (!btn) return;
         var row = btn.closest('.frow');
         var id = row ? row.getAttribute('data-flight-id') : '';
@@ -1200,9 +1688,18 @@
 
   var AirportApp = {
     TIME_WINDOWS: TIME_WINDOWS,
+    SHARE_MODES: SHARE_MODES,
+    QUICK_WINDOWS: QUICK_WINDOWS,
+    ROW_PAGE: ROW_PAGE,
+    DEFAULT_WINDOW: DEFAULT_WINDOW,
+    DEFAULT_SHARE: DEFAULT_SHARE,
     state: state,
     filterFlights: filterFlights,
     countByGroup: countByGroup,
+    groupFlights: groupFlights,
+    isCodeshareDup: isCodeshareDup,
+    shareGroupKey: shareGroupKey,
+    countHiddenShares: countHiddenShares,
     matchQuery: matchQuery,
     matchStatusGroup: matchStatusGroup,
     matchTerminal: matchTerminal,
@@ -1240,7 +1737,10 @@
     isLive: isLive,
     load: load,
     render: render,
-    boot: boot
+    boot: boot,
+    renderTerminalGuide: renderTerminalGuide,
+    showAirlineOnBoard: showAirlineOnBoard,
+    clearBoardHint: clearBoardHint
   };
 
   global.AirportApp = AirportApp;

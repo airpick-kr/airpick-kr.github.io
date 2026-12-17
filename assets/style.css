@@ -312,6 +312,56 @@ strong { font-weight: 700; }
 }
 .select select:focus { outline: none; border-color: var(--sky); box-shadow: 0 0 0 4px rgba(56, 189, 248, .18); }
 
+/* 빠른 시간대·공동운항 필터 */
+.quick {
+  display: grid; gap: 8px; margin: 2px 0 10px;
+  padding: 10px 12px; background: #f8fbff;
+  border: 1px solid var(--line-2); border-radius: 13px;
+}
+.quick__row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.quick__label {
+  flex: none; min-width: 52px; font-size: 11.5px; font-weight: 800;
+  color: var(--muted); letter-spacing: .02em;
+}
+.chips--quick { padding: 0; gap: 5px; overflow: visible; flex-wrap: wrap; }
+.chips--quick .chip { padding: 6px 11px; font-size: 12.5px; }
+
+.board__hint {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  margin: 8px 0 0; padding: 8px 11px;
+  background: var(--accent-soft); border: 1px solid #bae6fd; border-radius: 10px;
+  font-size: 12.5px; font-weight: 700; color: var(--accent-ink);
+}
+.board__hint button { margin-left: auto; }
+
+.more { display: flex; justify-content: center; margin-top: 12px; }
+.more__btn { padding: 10px 18px; font-size: 13px; }
+
+/* 지금 시각 구분선 */
+.nowline {
+  display: flex; align-items: center; gap: 10px;
+  margin: 4px 0; color: var(--red); font-size: 11.5px; font-weight: 800;
+}
+.nowline::before, .nowline::after {
+  content: ""; flex: 1; height: 0; border-top: 1px dashed #fca5a5;
+}
+.nowline span {
+  flex: none; background: #fff1f2; border: 1px solid #fecdd3;
+  border-radius: 999px; padding: 1px 9px;
+}
+
+/* 공동운항 행 */
+.fshare {
+  border: 1px dashed #cbd5e1; background: #f8fafc; color: var(--ink-2);
+  border-radius: 999px; padding: 1px 8px; font-size: 10.5px; font-weight: 800;
+  cursor: pointer; white-space: nowrap;
+}
+.fshare:hover { border-color: var(--sky); color: var(--accent-ink); background: #f0f9ff; }
+.frow--share { background: #fbfcfe; }
+.frow--share .fno { font-size: 14px; color: var(--ink-2); }
+.frow--share .fcity { font-size: 13.5px; color: var(--ink-2); }
+.fshare__mark { color: var(--muted); font-size: 12px; margin-right: -2px; }
+
 /* 보드 메타 */
 .board__meta {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 10px;
@@ -542,6 +592,91 @@ strong { font-weight: 700; }
 .arrival__warn { color: var(--red); font-weight: 800; font-size: 12px; }
 .arrival__note { font-size: 12.5px; color: var(--muted); margin: 10px 0 0; max-width: 80ch; }
 
+/* --------------------------------------- 항공사별 터미널·카운터 빠른 찾기 */
+.terminal { margin-top: clamp(30px, 5vw, 48px); }
+
+.tquick {
+  display: grid; gap: 8px; margin-top: 14px;
+  grid-template-columns: 1fr;
+}
+.tquick__card {
+  background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--line);
+  border-radius: 14px; padding: 12px 14px;
+}
+.tquick__card--t2 { border-left-color: #0284c7; }
+.tquick__card--t1 { border-left-color: #0ea5e9; }
+.tquick__card--gmp { border-left-color: #8b5cf6; }
+.tquick__tag {
+  display: inline-block; font-size: 11px; font-weight: 800; color: #fff;
+  background: var(--navy); border-radius: 999px; padding: 2px 9px; margin-bottom: 6px;
+}
+.tquick__card--t2 .tquick__tag { background: #0369a1; }
+.tquick__card--t1 .tquick__tag { background: #0284c7; }
+.tquick__card--gmp .tquick__tag { background: #6d28d9; }
+.tquick__air { margin: 0; font-size: 13.5px; font-weight: 700; color: var(--ink); }
+.tquick__sub { margin: 2px 0 0; font-size: 12.5px; color: var(--muted); }
+
+.tsearch { position: relative; margin: 14px 0 8px; }
+.tsearch__ico {
+  position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+  color: var(--muted); display: grid; place-items: center; pointer-events: none;
+}
+.tsearch input {
+  width: 100%; height: 48px; padding: 0 46px 0 42px;
+  font-size: 15px; font-weight: 600; color: var(--ink);
+  background: #fff; border: 1.5px solid var(--line); border-radius: 13px;
+  -webkit-appearance: none; appearance: none;
+}
+.tsearch input::placeholder { color: #9aa8ba; font-weight: 500; }
+.tsearch input:focus { outline: none; border-color: var(--sky); box-shadow: 0 0 0 4px rgba(56, 189, 248, .18); }
+.tsearch input::-webkit-search-cancel-button { -webkit-appearance: none; }
+.tfilters { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+.tfilters__count { margin: 0; font-size: 12px; font-weight: 700; color: var(--muted); }
+
+.tgrid { display: grid; gap: 8px; grid-template-columns: 1fr; }
+.tcard {
+  background: #fff; border: 1px solid var(--line); border-radius: 14px;
+  padding: 12px 14px 13px;
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+.tcard:hover { border-color: #bae6fd; box-shadow: var(--shadow); }
+.tcard__head { display: flex; align-items: baseline; gap: 7px; flex-wrap: wrap; }
+.tcard__code {
+  font-family: var(--mono); font-size: 12px; font-weight: 800; color: var(--accent-ink);
+  background: var(--accent-soft); border-radius: 5px; padding: 1px 6px;
+}
+.tcard__name { font-size: 15px; font-weight: 800; color: var(--ink); }
+.tcard__en { font-size: 11.5px; color: var(--muted); }
+.tcard__terms { display: flex; flex-wrap: wrap; gap: 5px; margin: 7px 0 6px; }
+.tterm {
+  display: inline-flex; align-items: baseline; gap: 5px;
+  font-size: 12px; color: var(--ink-2); font-weight: 600;
+  background: var(--slate-soft); border-radius: 7px; padding: 3px 8px;
+}
+.tterm b { font-weight: 800; color: var(--ink); }
+.tterm--T2 { background: #e0f2fe; color: #075985; }
+.tterm--T2 b { color: #075985; }
+.tterm--T1 { background: #e0f7fa; color: #0e7490; }
+.tterm--T1 b { color: #0e7490; }
+.tterm--gmp { background: #f3e8ff; color: #6b21a8; }
+.tcard__counter { margin: 0; font-size: 12px; color: var(--ink-2); line-height: 1.5; }
+.tcard__counter--hint { color: var(--muted); }
+.tcard__note { margin: 6px 0 0; font-size: 11.5px; color: var(--amber); line-height: 1.5; }
+.tcard__act { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+.tcard__btn {
+  border: 1px solid var(--line); background: #fff; border-radius: 9px;
+  padding: 6px 11px; font-size: 12px; font-weight: 800; color: var(--accent-ink); cursor: pointer;
+}
+.tcard__btn:hover { border-color: var(--sky); background: #f0f9ff; }
+
+.tnotice {
+  margin-top: 14px; padding: 12px 14px;
+  background: #fff; border: 1px solid var(--line-2); border-radius: 13px;
+}
+.tnotice p { margin: 0 0 6px; font-size: 12.5px; color: var(--ink-2); line-height: 1.6; }
+.tnotice p:last-child { margin-bottom: 0; }
+.tnotice .muted { font-size: 12px; }
+
 .utility { margin-top: clamp(28px, 5vw, 46px); }
 .utility__grid {
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;
@@ -648,11 +783,15 @@ strong { font-weight: 700; }
   .filters { flex-direction: row; align-items: center; }
   .chips { flex: 1; }
   .select { flex: none; width: 190px; }
+  .tquick { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .tgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .site-footer__inner { grid-template-columns: 1fr auto; align-items: start; }
 }
 
 @media (min-width: 860px) {
   .utility__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .tgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .quick { grid-template-columns: auto auto; justify-content: start; gap: 10px 18px; }
   .fhead,
   .frow {
     display: grid;

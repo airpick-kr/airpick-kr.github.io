@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>인천·김포·김해·제주공항 실시간 출발 도착 운항 조회 | 에어픽</title>
-<meta name="description" content="인천국제공항(T1·T2), 김포, 김해·부산, 제주, 청주, 대구, 광주, 무안공항의 출발·도착 시간과 편명을 한 화면에서 조회하세요. 편명·항공사·도시 검색, 지연·결항 상태, 터미널과 탑승구, 수하물 수취대까지 무료로 확인할 수 있습니다." />
+<meta name="description" content="인천국제공항(T1·T2), 김포, 김해·부산, 제주, 청주, 대구, 광주, 무안공항의 출발·도착 시간과 편명을 한 화면에서 조회하세요. 편명·항공사·도시 검색, 지금 ±3시간 빠른 필터, 공동운항 묶기, 항공사별 터미널·체크인 카운터, 지연·결항 상태까지 무료로 확인할 수 있습니다." />
 <meta name="keywords" content="공항 운항정보, 인천공항 출발, 인천공항 도착, 김포공항 운항조회, 김해공항, 제주공항, 편명 조회, 항공편 지연, 실시간 운항표" />
 <meta name="author" content="에어픽(AirPick)" />
 <meta name="robots" content="index, follow, max-image-preview:large" />
@@ -29,7 +29,7 @@
 
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
-<link rel="stylesheet" href="assets/style.css?v=20261217b" />
+<link rel="stylesheet" href="assets/style.css?v=20261217c" />
 
 <!-- Google AdSense -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2802554156227715" crossorigin="anonymous"></script>
@@ -78,7 +78,23 @@
           "name": "인천공항 제1터미널과 제2터미널은 어떻게 구분하나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "항공사마다 이용 터미널이 정해져 있습니다. 운항표의 터미널 항목에 T1·T2가 표시되며, 인천공항을 선택하면 상단의 터미널 탭으로 제1여객터미널과 제2여객터미널 편만 따로 볼 수 있습니다."
+            "text": "항공사마다 이용 터미널이 정해져 있습니다. 2026년 12월 17일 통합 대한항공 출범으로 대한항공과 아시아나항공(편명 OZ→KE)은 모두 제2여객터미널(T2)에서 출발하며, 진에어·에어부산·에어서울·델타항공·에어프랑스·KLM도 T2를 사용합니다. 제주항공·트리니티항공(구 티웨이)·이스타항공·에어프레미아와 대부분의 외국 항공사는 제1여객터미널(T1)입니다. 운항표의 터미널 탭으로 T1·T2 편을 따로 볼 수 있고, 편명을 모르면 항공사별 터미널 빠른 찾기에서 항공사 이름만으로 확인할 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "공동운항(코드셰어) 편은 어느 터미널로 가야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "표를 구입한 항공사가 아니라 실제로 비행기를 운항하는 항공사의 터미널로 가셔야 합니다. 전자항공권의 ‘운항사(Operated by)’를 확인하고, 운항표에서 공동운항 묶기나 숨기기를 쓰면 실제 운항편만 골라 볼 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "지금 ±3시간 보기와 전체 보기는 어떻게 다른가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "화면은 처음에 지금 시각 기준 3시간 전부터 3시간 뒤까지의 편만 보여 줍니다. 공항 전체 시간표를 보려면 시간대에서 ‘전체’를 누르면 되고, 목록은 60편씩 나누어 그려 스크롤과 로딩이 가볍습니다."
           }
         },
         {
@@ -145,6 +161,7 @@
     </a>
     <nav class="nav" aria-label="주요 메뉴">
       <a href="#board">운항 조회</a>
+      <a href="#terminal">터미널 찾기</a>
       <a href="#arrival">도착·주차 안내</a>
       <a href="#guide">이용 안내</a>
       <a href="#faq">FAQ</a>
@@ -171,9 +188,10 @@
       </p>
       <ul class="hero__points">
         <li>편명 검색 <span>KE081 · OZ102 · 7C1104 · LJ501</span></li>
+        <li>지금 ±3시간 <span>한 화면에 꼭 필요한 편만</span></li>
+        <li>공동운항 묶기 <span>중복 편명 접어 보기</span></li>
+        <li>터미널 빠른 찾기 <span>항공사만으로 T1·T2·김포</span></li>
         <li>📌 내 항공편 핀 고정 <span>남은 시간 카운트다운</span></li>
-        <li>상태 필터 <span>정시 · 지연 · 결항 · 탑승</span></li>
-        <li>모바일 최적화 <span>한 손으로 확인</span></li>
       </ul>
     </div>
   </section>
@@ -246,15 +264,27 @@
         <p id="search-hint" class="sr-only">편명 앞자리 0은 생략해도 됩니다. 예를 들어 KE81로 검색해도 KE081이 표시됩니다.</p>
       </div>
 
+      <div class="quick" aria-label="보기 방식">
+        <div class="quick__row">
+          <span class="quick__label" id="window-label">시간대</span>
+          <div id="window-chips" class="chips chips--quick" role="radiogroup" aria-labelledby="window-label">
+            <button type="button" class="chip chip--filter" role="radio" aria-checked="true" data-window="pm3" title="지금 3시간 전부터 3시간 뒤까지">지금 ±3시간</button>
+            <button type="button" class="chip chip--filter" role="radio" aria-checked="false" data-window="all" title="오늘 하루 전체 편">전체</button>
+          </div>
+        </div>
+        <div class="quick__row">
+          <span class="quick__label" id="share-label">공동운항</span>
+          <div id="share-chips" class="chips chips--quick" role="radiogroup" aria-labelledby="share-label">
+            <button type="button" class="chip chip--filter" role="radio" aria-checked="true" data-share="group" title="실제 운항편 하나로 묶고 공동운항편 수를 표시합니다">묶기</button>
+            <button type="button" class="chip chip--filter" role="radio" aria-checked="false" data-share="hide" title="공동운항 중복 편을 목록에서 감춥니다">숨기기</button>
+            <button type="button" class="chip chip--filter" role="radio" aria-checked="false" data-share="all" title="공동운항편을 각각 한 줄로 모두 표시합니다">모두 보기</button>
+          </div>
+        </div>
+      </div>
+
       <div class="filters">
         <div id="status-chips" class="chips" role="radiogroup" aria-label="운항 상태 필터">
           <button type="button" class="chip chip--filter" role="radio" aria-checked="true" data-status="all">전체<span class="chip__n">0</span></button>
-        </div>
-        <div class="select">
-          <label class="sr-only" for="time-window">시간대 필터</label>
-          <select id="time-window">
-            <option value="all">전체 시간</option>
-          </select>
         </div>
       </div>
 
@@ -276,7 +306,15 @@
         <span class="fhead__pin" aria-hidden="true"></span>
       </div>
 
+      <div id="board-hint" class="board__hint" hidden>
+        <span id="board-hint-text"></span>
+        <button type="button" id="board-hint-clear" class="ghost">전체 보기</button>
+      </div>
+
       <div id="flight-list" class="flist" role="list" aria-live="polite" aria-busy="false"></div>
+      <div id="load-more" class="more" hidden>
+        <button type="button" class="ghost more__btn">더 보기</button>
+      </div>
       <p id="board-loading" class="state" hidden>운항정보를 불러오는 중입니다…</p>
       <p id="board-empty" class="state" hidden>조건에 맞는 항공편이 없습니다. 검색어나 필터를 바꿔 보세요.</p>
       <p id="board-error" class="state state--error" role="alert" hidden></p>
@@ -300,6 +338,59 @@
       <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
       -->
     </aside>
+
+    <section id="terminal" class="terminal" aria-labelledby="terminal-title">
+      <h2 id="terminal-title" class="section-title">항공사별 터미널·체크인 카운터 빠른 찾기</h2>
+      <p class="section-lead">편명을 몰라도 괜찮습니다. 항공사 이름이나 코드만으로 인천 T1·T2, 김포 국내선·국제선 청사를 바로 확인하세요.</p>
+
+      <div class="tquick">
+        <div class="tquick__card tquick__card--t2">
+          <span class="tquick__tag">인천 T2</span>
+          <p class="tquick__air">대한항공(아시아나 통합) · 진에어 · 에어부산 · 에어서울</p>
+          <p class="tquick__sub">델타 · 에어프랑스 · KLM · 중화 · 샤먼 · 가루다 등</p>
+        </div>
+        <div class="tquick__card tquick__card--t1">
+          <span class="tquick__tag">인천 T1</span>
+          <p class="tquick__air">제주항공 · 트리니티(구 티웨이) · 이스타 · 에어프레미아</p>
+          <p class="tquick__sub">싱가포르 · 타이 · 베트남 · 캐세이 등 대부분의 외항사</p>
+        </div>
+        <div class="tquick__card tquick__card--gmp">
+          <span class="tquick__tag">김포</span>
+          <p class="tquick__air">국내선 노선 → 국내선 청사</p>
+          <p class="tquick__sub">국제선 노선(하네다·간사이·베이징 등) → 국제선 청사</p>
+        </div>
+      </div>
+
+      <div class="tsearch">
+        <label class="sr-only" for="terminal-search">항공사 이름 또는 코드 검색</label>
+        <span class="tsearch__ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg>
+        </span>
+        <input id="terminal-search" type="search" autocomplete="off" spellcheck="false" inputmode="search" placeholder="항공사 이름 · 코드 (예: 대한항공, KE, 제주항공, 7C)" aria-describedby="terminal-search-hint" />
+        <button id="terminal-clear" type="button" class="search__clear" aria-label="항공사 검색어 지우기">✕</button>
+        <p id="terminal-search-hint" class="sr-only">편명(예: KE081)을 넣어도 항공사 코드로 터미널을 찾아 줍니다.</p>
+      </div>
+
+      <div class="tfilters">
+        <div id="terminal-filter" class="chips" role="radiogroup" aria-label="터미널로 좁히기">
+          <button type="button" class="chip chip--filter is-active" role="radio" aria-checked="true" data-tfilter="all">전체</button>
+          <button type="button" class="chip chip--filter" role="radio" aria-checked="false" data-tfilter="ICN:T1">인천 T1</button>
+          <button type="button" class="chip chip--filter" role="radio" aria-checked="false" data-tfilter="ICN:T2">인천 T2</button>
+          <button type="button" class="chip chip--filter" role="radio" aria-checked="false" data-tfilter="GMP:DOM">김포 국내선</button>
+          <button type="button" class="chip chip--filter" role="radio" aria-checked="false" data-tfilter="GMP:INT">김포 국제선</button>
+        </div>
+        <p id="terminal-count" class="tfilters__count" aria-live="polite">50개 항공사</p>
+      </div>
+
+      <div id="terminal-results" class="tgrid" role="list"></div>
+      <p id="terminal-empty" class="state" hidden>해당하는 항공사를 찾지 못했습니다. 항공사 코드 두 글자(예: KE)로 다시 검색해 보세요.</p>
+
+      <div class="tnotice">
+        <p><strong>2026년 12월 17일 통합 대한항공 출범</strong> — 아시아나항공(OZ) 편명이 대한항공(KE) 편명으로 바뀌었고, 수속은 두 항공사 모두 인천 <strong>T2</strong>에서 합니다. 아시아나항공은 2026년 1월 14일부터 T2를 사용해 왔습니다.</p>
+        <p>공동운항(코드셰어) 편은 표를 산 항공사가 아니라 <strong>실제로 비행기를 운항하는 항공사</strong>의 터미널로 가셔야 합니다. 전자항공권의 ‘운항사(Operated by)’를 확인하세요.</p>
+        <p class="muted">터미널·카운터는 항공사 사정으로 바뀔 수 있습니다. 기준일 2026-12-17 · 인천국제공항공사 취항정보와 에어픽 실시간 운항정보의 운항사 터미널 표시를 바탕으로 정리했습니다. 최종 확인은 <a href="https://www.airport.kr/ap_ko/881/subview.do" target="_blank" rel="noopener">인천공항 취항정보</a>와 항공사 안내를 따르세요.</p>
+      </div>
+    </section>
 
     <section id="arrival" class="arrival" aria-labelledby="arrival-title">
       <h2 id="arrival-title" class="section-title">공항 도착 시간·주차 안내</h2>
@@ -447,20 +538,25 @@
           <p><strong>KE081</strong>, <strong>OZ102</strong>, <strong>7C1104</strong>, <strong>LJ501</strong>처럼 편명을 입력하면 해당 편만 남습니다. 항공사 이름이나 도시 이름으로도 검색됩니다.</p>
         </article>
         <article class="card">
-          <h3>③ 상태·시간대로 좁히기</h3>
-          <p><strong>지연</strong>·<strong>결항</strong>·<strong>탑승/출발/도착</strong> 칩과 시간대 선택으로 지금 필요한 편만 골라 볼 수 있습니다.</p>
+          <h3>③ 시간대·공동운항으로 줄이기</h3>
+          <p><strong>지금 ±3시간</strong>을 기본으로 보여 주고, <strong>전체</strong>를 누르면 하루 전체 편이 나옵니다. 공동운항편은 <strong>묶기·숨기기·모두 보기</strong> 중에서 고를 수 있습니다.</p>
         </article>
         <article class="card">
           <h3>④ 내 항공편 핀 고정</h3>
           <p>항공편 오른쪽 <strong>📌</strong>를 누르면 화면 위 <strong>내 항공편 추적</strong> 카드에 출발·도착까지 남은 시간과 터미널·탑승구·체크인 카운터가 함께 표시됩니다. 핀은 이 브라우저에만 저장되어 새로고침해도 그대로 남습니다.</p>
         </article>
+        <article class="card">
+          <h3>⑤ 항공사로 터미널 찾기</h3>
+          <p>편명을 모를 때는 아래 <a href="#terminal">항공사별 터미널 안내</a>에서 항공사 이름·코드를 검색하세요. 인천 T1·T2와 김포 국내선·국제선 청사를 바로 확인하고, 그 항공사의 오늘 운항표로 이동해 체크인 카운터까지 볼 수 있습니다.</p>
+        </article>
       </div>
 
       <h3>인천공항 터미널 구분</h3>
       <p>
-        인천국제공항은 대한항공과 일부 외항사가 제2여객터미널(T2)을, 아시아나항공과 대부분의 저비용 항공사가
-        제1여객터미널(T1)을 사용합니다. 항공사가 바뀌면 터미널도 바뀔 수 있으므로 출발 당일 운항표의 터미널 표시를
-        확인하시기 바랍니다.
+        인천국제공항은 <strong>제2여객터미널(T2)</strong>을 대한항공(2026년 12월 17일 통합 대한항공 출범으로 아시아나항공 편명 포함), 진에어, 에어부산,
+        에어서울, 델타항공, 에어프랑스, KLM 등이 사용하고, <strong>제1여객터미널(T1)</strong>을 제주항공, 트리니티항공(구 티웨이항공), 이스타항공,
+        에어프레미아 등 국적 저비용 항공사와 대부분의 외국 항공사가 사용합니다. 아시아나항공은 2026년 1월 14일부터 T2를 쓰고 있습니다.
+        항공사가 바뀌면 터미널도 바뀔 수 있으므로 출발 당일 운항표의 터미널 표시를 확인하시기 바랍니다.
       </p>
       <p>
         김포·김해·제주·청주·대구·광주·무안공항은 한국공항공사가 운영하며, 국내선과 국제선 청사가 따로 있는 공항은
@@ -480,7 +576,15 @@
       </details>
       <details class="faq">
         <summary>제1터미널과 제2터미널은 어떻게 구분하나요?</summary>
-        <p>항공사마다 이용 터미널이 정해져 있습니다. 인천공항을 선택하면 터미널 탭이 나타나며, 제1여객터미널(T1)과 제2여객터미널(T2) 편을 따로 볼 수 있습니다.</p>
+        <p>항공사마다 이용 터미널이 정해져 있습니다. 인천공항을 선택하면 터미널 탭이 나타나며, 제1여객터미널(T1)과 제2여객터미널(T2) 편을 따로 볼 수 있습니다. 편명을 모르면 <a href="#terminal">항공사별 터미널 안내</a>에서 항공사 이름만으로 확인할 수 있습니다. 2026년 12월 17일 통합 대한항공 출범으로 아시아나항공(OZ) 편명은 대한항공(KE)으로 바뀌었고, 두 항공사 모두 T2를 사용합니다.</p>
+      </details>
+      <details class="faq">
+        <summary>공동운항(코드셰어) 편은 어느 터미널로 가야 하나요?</summary>
+        <p>표를 구입한 항공사가 아니라 <strong>실제로 비행기를 운항하는 항공사</strong>의 터미널로 가셔야 합니다. 전자항공권의 ‘운항사(Operated by)’를 확인하고, 운항표에서는 <strong>공동운항 묶기</strong>(실제 운항편 하나로 모아 표시)나 <strong>숨기기</strong>를 쓰면 중복 편명을 걷어 볼 수 있습니다.</p>
+      </details>
+      <details class="faq">
+        <summary>지금 ±3시간 보기와 전체 보기는 어떻게 다른가요?</summary>
+        <p>화면은 처음에 지금 시각 기준 3시간 전부터 3시간 뒤까지의 편만 보여 줍니다. 하루 전체 시간표를 보려면 시간대에서 <strong>전체</strong>를 누르면 되고, 목록은 60편씩 나누어 그려서 모바일에서도 스크롤이 가볍습니다.</p>
       </details>
       <details class="faq">
         <summary>KE81과 KE081은 같은 항공편인가요?</summary>
@@ -554,10 +658,11 @@
   </div>
 </footer>
 
-<script src="assets/config.js?v=20261217b"></script>
-<script src="assets/airports.js?v=20261217b"></script>
-<script src="assets/flight-api.js?v=20261217b"></script>
-<script src="assets/sample-data.js?v=20261217b"></script>
-<script src="assets/app.js?v=20261217b"></script>
+<script src="assets/config.js?v=20261217c"></script>
+<script src="assets/airports.js?v=20261217c"></script>
+<script src="assets/terminals.js?v=20261217c"></script>
+<script src="assets/flight-api.js?v=20261217c"></script>
+<script src="assets/sample-data.js?v=20261217c"></script>
+<script src="assets/app.js?v=20261217c"></script>
 </body>
 </html>
