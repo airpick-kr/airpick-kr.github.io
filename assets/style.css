@@ -921,9 +921,10 @@ strong { font-weight: 700; }
 .small { font-size: 12px; }
 
 .travel-table {
-  width: 100%; border-collapse: collapse; font-size: 13.5px;
+  width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 560px;
   background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow: hidden;
 }
+.travel-table--wide { min-width: 760px; }
 .travel-table th, .travel-table td {
   border-bottom: 1px solid var(--line-2); padding: 10px 12px;
   text-align: left; vertical-align: top; word-break: keep-all;
