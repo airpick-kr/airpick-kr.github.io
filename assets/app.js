@@ -440,7 +440,10 @@
       for (var j = 0; j < group.flights.length; j++) {
         if (group.flights[j] !== primary) shares.push(group.flights[j]);
       }
+      shares.sort(compareByTime);
       return { key: groupKey, flight: primary, shares: shares };
+    }).sort(function (a, b) {
+      return compareByTime(a.flight, b.flight);
     });
   }
 
@@ -492,14 +495,15 @@
         : '');
 
     var info = [];
+    var counterText = String(flight.counter || '').trim();
     if (flight.gate) {
       info.push('<span class="fmeta"><span class="fmeta__k">탑승구</span>' + escapeHtml(flight.gate) + '</span>');
     }
     if (flight.direction === 'arr' && flight.carousel) {
       info.push('<span class="fmeta"><span class="fmeta__k">수하물</span>' + escapeHtml(flight.carousel) + '</span>');
     }
-    if (flight.direction === 'dep' && flight.counter) {
-      info.push('<span class="fmeta"><span class="fmeta__k">체크인</span>' + escapeHtml(flight.counter) + '</span>');
+    if (flight.direction === 'dep' && counterText && /[0-9A-Za-z가-힣]/.test(counterText)) {
+      info.push('<span class="fmeta"><span class="fmeta__k">체크인</span>' + escapeHtml(counterText) + '</span>');
     }
     if (!info.length) info.push('<span class="fmeta fmeta--empty">안내 없음</span>');
 
@@ -770,7 +774,7 @@
         escapeHtml(flight.terminalShort) + '</span>');
     }
     if (flight && flight.gate) place.push('<span class="fmeta"><span class="fmeta__k">탑승구</span>' + escapeHtml(flight.gate) + '</span>');
-    if (flight && direction === 'dep' && flight.counter) {
+    if (flight && direction === 'dep' && flight.counter && /[0-9A-Za-z가-힣]/.test(String(flight.counter))) {
       place.push('<span class="fmeta"><span class="fmeta__k">체크인</span>' + escapeHtml(flight.counter) + '</span>');
     }
     if (flight && direction === 'arr' && flight.carousel) {
