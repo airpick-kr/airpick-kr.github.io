@@ -28,7 +28,7 @@
 
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
-<link rel="stylesheet" href="assets/style.css?v=20261217t" />
+<link rel="stylesheet" href="assets/style.css?v=20261217x" />
 
 <!-- Google AdSense -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2802554156227715" crossorigin="anonymous"></script>
@@ -135,6 +135,15 @@
   ]
 }
 </script>
+<!-- 🎄 xmas-season: 2026 연말·크리스마스 여행 시즌 (2026-12-26까지 노출 / 2026-12-27 00:00 KST 자동 해제) -->
+<script>
+/* 🎄 xmas-season — 시즌 배지 자동 원복: 2026-12-27 00:00 KST 이후에는 클래스를 붙이지 않습니다. */
+(function () {
+  if (Date.now() < Date.UTC(2026, 11, 26, 15, 0, 0)) {
+    document.documentElement.classList.add("xmas-season");
+  }
+})();
+</script>
 </head>
 <body>
 <a class="skip-link" href="#content">본문으로 바로 가기</a>
@@ -165,6 +174,12 @@
 <main id="content">
   <section class="page-hero">
     <div class="wrap">
+      <!-- 🎄 xmas-season: 연말·크리스마스 여행 시즌 배지 (2026-12-26까지) — 12/27 원복 시 이 블록 삭제 -->
+      <p class="xmas-badge" role="note">
+        <span class="xmas-badge__tag">🎄 연말·크리스마스 여행 시즌</span>
+        <span class="xmas-badge__sep" aria-hidden="true">·</span>
+        <span class="xmas-badge__sub">겨울 성수기 출국/수하물/환율 한눈에</span>
+      </p>
       <h1>면세 계산기 · 수하물 규정 · 주차비 · 환율 · 유류할증료</h1>
       <p>귀국 면세 한도 · 기내·위탁 수하물 검색 · 인천·김포·김해 주차비 예상 요금 · 취항지 환율 환산 · 최신 유류할증료 · 기준일 2026년 12월 17일</p>
     </div>
@@ -593,6 +608,13 @@
         34,600원~256,900원입니다. 아래 금액은 항공사가 공지한 확정 금액만 실었습니다.
       </p>
 
+      <!-- ⛽ 12월 → 1월 유류할증료 변동 요약 -->
+      <p class="fuel-summary">
+        <strong>2027년 1월 발권분은 12월보다 내려갑니다</strong> — 대한항공 국제선은 편도 <strong>16,200원 ~ 12만 900원</strong>,
+        국내선은 <strong>3,300원</strong> 낮아집니다(왕복은 2배). 유류할증료는 탑승일이 아니라 <strong>발권일</strong> 기준이므로,
+        연말 출국이어도 1월 1일 이후 발권하면 인하된 금액이 적용됩니다.
+      </p>
+
       <div class="notice">
         <p><strong>적용 기간</strong> — 2026년 12월분은 12월 1일~31일 발권분, 2027년 1월분은 1월 1일~31일 발권분입니다.
         아시아나항공은 2026년 12월 16일 발권분까지만 별도 금액이 적용되고, 12월 17일 통합 대한항공 출범 이후에는 대한항공 요율을 따릅니다.</p>
@@ -602,20 +624,20 @@
       <h3>대한항공 국제선 (한국 출발 · 1인 편도)</h3>
       <div class="table-wrap">
         <table class="travel-table travel-table--wide">
-          <caption class="sr-only">대한항공 국제선 유류할증료 2026년 12월·2027년 1월</caption>
+          <caption class="sr-only">대한항공 국제선 유류할증료 2026년 12월·2027년 1월과 1월 인하폭</caption>
           <thead>
-            <tr><th scope="col">대권거리(마일)</th><th scope="col">대표 노선</th><th scope="col">2026년 12월</th><th scope="col">2027년 1월</th></tr>
+            <tr><th scope="col">대권거리(마일)</th><th scope="col">대표 노선</th><th scope="col">2026년 12월</th><th scope="col">2027년 1월</th><th scope="col">12월→1월</th></tr>
           </thead>
           <tbody>
-            <tr><th scope="row">~499</th><td>후쿠오카 · 칭다오 · 다롄 · 선양</td><td>50,800원</td><td>34,600원</td></tr>
-            <tr><th scope="row">500~999</th><td>도쿄(나리타) · 오사카 · 삿포로 · 타이베이 · 김포–하네다</td><td>69,500원</td><td>46,600원</td></tr>
-            <tr><th scope="row">1,000~1,499</th><td>홍콩 · 마카오 · 광저우 · 울란바타르</td><td>97,500원</td><td>65,300원</td></tr>
-            <tr><th scope="row">1,500~1,999</th><td>다낭 · 하노이 · 세부 · 마닐라</td><td>120,200원</td><td>81,200원</td></tr>
-            <tr><th scope="row">2,000~2,999</th><td>방콕 · 싱가포르 · 호찌민 · 괌 · 푸껫</td><td>169,600원</td><td>102,500원</td></tr>
-            <tr><th scope="row">3,000~3,999</th><td>자카르타 · 덴파사르(발리)</td><td>172,200원</td><td>103,800원</td></tr>
-            <tr><th scope="row">4,000~4,999</th><td>두바이 · 호놀룰루 · 이스탄불 · 브리즈번</td><td>231,000원</td><td>171,700원</td></tr>
-            <tr><th scope="row">5,000~6,499</th><td>LA · 런던 · 파리 · 로마 · 시드니 · 밴쿠버</td><td>336,400원</td><td>232,900원</td></tr>
-            <tr><th scope="row">6,500~9,999</th><td>뉴욕 · 시카고 · 워싱턴 · 댈러스 · 토론토</td><td>377,800원</td><td>256,900원</td></tr>
+            <tr><th scope="row">~499</th><td>후쿠오카 · 칭다오 · 다롄 · 선양</td><td>50,800원</td><td>34,600원</td><td class="fuel-diff">16,200원</td></tr>
+            <tr><th scope="row">500~999</th><td>도쿄(나리타) · 오사카 · 삿포로 · 타이베이 · 김포–하네다</td><td>69,500원</td><td>46,600원</td><td class="fuel-diff">22,900원</td></tr>
+            <tr><th scope="row">1,000~1,499</th><td>홍콩 · 마카오 · 광저우 · 울란바타르</td><td>97,500원</td><td>65,300원</td><td class="fuel-diff">32,200원</td></tr>
+            <tr><th scope="row">1,500~1,999</th><td>다낭 · 하노이 · 세부 · 마닐라</td><td>120,200원</td><td>81,200원</td><td class="fuel-diff">39,000원</td></tr>
+            <tr><th scope="row">2,000~2,999</th><td>방콕 · 싱가포르 · 호찌민 · 괌 · 푸껫</td><td>169,600원</td><td>102,500원</td><td class="fuel-diff">67,100원</td></tr>
+            <tr><th scope="row">3,000~3,999</th><td>자카르타 · 덴파사르(발리)</td><td>172,200원</td><td>103,800원</td><td class="fuel-diff">68,400원</td></tr>
+            <tr><th scope="row">4,000~4,999</th><td>두바이 · 호놀룰루 · 이스탄불 · 브리즈번</td><td>231,000원</td><td>171,700원</td><td class="fuel-diff">59,300원</td></tr>
+            <tr><th scope="row">5,000~6,499</th><td>LA · 런던 · 파리 · 로마 · 시드니 · 밴쿠버</td><td>336,400원</td><td>232,900원</td><td class="fuel-diff">103,500원</td></tr>
+            <tr><th scope="row">6,500~9,999</th><td>뉴욕 · 시카고 · 워싱턴 · 댈러스 · 토론토</td><td>377,800원</td><td>256,900원</td><td class="fuel-diff">120,900원</td></tr>
           </tbody>
         </table>
       </div>
@@ -657,7 +679,7 @@
             <tr><th scope="col">항공사</th><th scope="col">2026년 12월</th><th scope="col">2027년 1월</th></tr>
           </thead>
           <tbody>
-            <tr><th scope="row">대한항공</th><td>24,200원</td><td>20,900원</td></tr>
+            <tr><th scope="row">대한항공</th><td>24,200원</td><td>20,900원<br /><span class="fuel-diff">3,300원</span></td></tr>
             <tr><th scope="row">아시아나항공</th><td>24,200원 (12월 16일 발권분까지)</td><td>공지 확인 필요</td></tr>
             <tr><th scope="row">트리니티항공 · 에어부산</th><td>24,200원</td><td>공지 확인 필요</td></tr>
             <tr><th scope="row">제주항공 · 진에어 · 이스타항공 · 에어서울</th><td>25,300원</td><td>공지 확인 필요</td></tr>

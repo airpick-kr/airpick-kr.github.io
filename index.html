@@ -29,7 +29,7 @@
 
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
-<link rel="stylesheet" href="assets/style.css?v=20261217t" />
+<link rel="stylesheet" href="assets/style.css?v=20261217x" />
 
 <!-- Google AdSense -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2802554156227715" crossorigin="anonymous"></script>
@@ -158,6 +158,15 @@
   ]
 }
 </script>
+<!-- 🎄 xmas-season: 2026 연말·크리스마스 여행 시즌 (2026-12-26까지 노출 / 2026-12-27 00:00 KST 자동 해제) -->
+<script>
+/* 🎄 xmas-season — 시즌 배지 자동 원복: 2026-12-27 00:00 KST 이후에는 클래스를 붙이지 않습니다. */
+(function () {
+  if (Date.now() < Date.UTC(2026, 11, 26, 15, 0, 0)) {
+    document.documentElement.classList.add("xmas-season");
+  }
+})();
+</script>
 </head>
 <body>
 <a class="skip-link" href="#board">운항 조회로 바로 가기</a>
@@ -194,9 +203,24 @@
   </div>
 </div>
 
+<!-- ⛽ 유류할증료 변동 요약 (index 상단) — 2027년 1월 발권분 공지 반영 -->
+<a class="fuel-jump" href="travel.html#fuel">
+  <span class="wrap fuel-jump__inner">
+    <span class="fuel-jump__tag">⛽ 유류할증료</span>
+    <span class="fuel-jump__text">2027년 1월 국제선 <b>25→17단계</b> 인하 · 대한항공 최대 <b>12만 900원↓</b>(편도)</span>
+    <span class="fuel-jump__more">자세히 보기 →</span>
+  </span>
+</a>
+
 <main id="main">
   <section class="hero">
     <div class="wrap hero__inner">
+      <!-- 🎄 xmas-season: 연말·크리스마스 여행 시즌 배지 (2026-12-26까지) — 12/27 원복 시 이 블록 삭제 -->
+      <p class="xmas-badge" role="note">
+        <span class="xmas-badge__tag">🎄 연말·크리스마스 여행 시즌</span>
+        <span class="xmas-badge__sep" aria-hidden="true">·</span>
+        <span class="xmas-badge__sub">겨울 성수기 출국/수하물/환율 한눈에</span>
+      </p>
       <h1>대한민국 공항 출발·도착 운항 조회</h1>
       <p class="hero__lead">
         인천국제공항(제1·제2여객터미널)부터 김포, 김해·부산, 제주, 청주, 대구, 광주, 무안공항까지

@@ -1349,3 +1349,126 @@ strong { font-weight: 700; }
 
 /* select.input 은 기본 화살표를 그대로 쓰되 높이만 맞춥니다. */
 select.input { padding-right: 10px; cursor: pointer; }
+
+/* =========================================================
+   🎄 xmas-season — 2026 연말·크리스마스 여행 시즌 (2026-12-26 한정)
+   · 노출 조건: <html class="xmas-season"> 일 때만 (각 페이지 head의 시즌 스크립트가 부여)
+   · 자동 원복: 2026-12-27 00:00 KST 이후에는 스크립트가 클래스를 붙이지 않아 아래 규칙 전체가 무효
+   · 완전 원복(12/27): 이 블록 + 각 HTML의 .xmas-badge 마크업·시즌 스크립트를 지우면 끝
+   ========================================================= */
+.xmas-badge { display: none; }
+
+html.xmas-season .xmas-badge {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .12rem .4rem;
+  max-width: 100%;
+  margin: 0 0 14px;
+  padding: 7px 14px;
+  border: 1px solid rgba(253, 230, 138, .38);
+  border-radius: 999px;
+  background: linear-gradient(100deg, #0a2233 0%, #0d3b35 100%);
+  box-shadow: 0 8px 18px -14px rgba(11, 26, 43, .6);
+  color: #f1f5f9;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: -.01em;
+  word-break: keep-all;
+}
+
+html.xmas-season .xmas-badge__tag { color: #ffffff; font-weight: 800; white-space: nowrap; }
+html.xmas-season .xmas-badge__sep { color: rgba(253, 230, 138, .72); }
+html.xmas-season .xmas-badge__sub { color: #fde68a; font-weight: 700; }
+
+/* 시즌에는 히어로에 아주 옅은 솔잎빛 그늘만 더합니다 (움직임·JS 없음) */
+html.xmas-season .hero {
+  background:
+    radial-gradient(900px 320px at 12% -20%, rgba(56, 189, 248, .22), transparent 70%),
+    radial-gradient(700px 300px at 92% 0%, rgba(14, 165, 233, .12), transparent 65%),
+    radial-gradient(520px 260px at 82% 118%, rgba(15, 74, 53, .10), transparent 70%),
+    linear-gradient(180deg, #ffffff, #f4f6fb);
+}
+
+@media (max-width: 560px) {
+  html.xmas-season .xmas-badge { font-size: 12px; padding: 7px 12px; row-gap: .15rem; }
+  html.xmas-season .xmas-badge__sep { display: none; }
+}
+
+/* ---------------------------------------------------------
+   ⛽ 유류할증료 변동 요약 (시즌과 무관한 상시 콘텐츠)
+   --------------------------------------------------------- */
+.fuel-jump {
+  display: block;
+  text-decoration: none;
+  color: var(--ink);
+  background: linear-gradient(180deg, #f2fdf6, #ecfdf5);
+  border-bottom: 1px solid #bbf7d0;
+}
+
+.fuel-jump__inner {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px 12px;
+  padding-block: 9px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.fuel-jump__tag {
+  flex: none;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #14532d;
+  color: #ecfdf5;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .01em;
+}
+
+.fuel-jump__text { color: var(--ink-2); font-weight: 600; word-break: keep-all; }
+.fuel-jump__text b { color: #14532d; font-weight: 800; white-space: nowrap; }
+.fuel-jump__more {
+  justify-self: end;
+  color: #14532d;
+  font-size: 12.5px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.fuel-jump:hover .fuel-jump__more { text-decoration: underline; }
+
+@media (max-width: 640px) {
+  .fuel-jump__inner {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 5px 8px;
+    padding-block: 8px;
+    font-size: 12.5px;
+  }
+  .fuel-jump__tag { grid-area: 1 / 1; }
+  .fuel-jump__more { grid-area: 1 / 2; justify-self: end; align-self: center; font-size: 12px; }
+  .fuel-jump__text { grid-area: 2 / 1 / 3 / 3; }
+}
+
+/* 여행 페이지 §6 — 12월 → 1월 변동 표시 */
+.fuel-summary {
+  margin: 14px 0 0;
+  padding: 11px 14px;
+  border: 1px solid #bbf7d0;
+  border-left-width: 4px;
+  border-radius: 10px;
+  background: #f0fdf4;
+  color: var(--ink-2);
+  font-size: 13.5px;
+  line-height: 1.62;
+  word-break: keep-all;
+}
+.fuel-summary strong { color: #14532d; }
+
+.fuel-diff {
+  color: #15803d;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.fuel-diff::before { content: "▼ "; font-size: .82em; }
