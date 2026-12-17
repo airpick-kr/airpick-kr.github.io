@@ -1304,10 +1304,55 @@ strong { font-weight: 700; }
 .wx--error { border-color: #fecdd3; background: #fff7f8; }
 .wx--error .wx__cond { color: var(--red); }
 
+/* 오늘~모레 단기예보 (기상청) */
+.wx__fcst {
+  margin-top: 10px; padding-top: 9px;
+  border-top: 1px dashed var(--line); min-width: 0;
+}
+.wx__fcst-head {
+  display: flex; align-items: baseline; justify-content: space-between;
+  gap: 4px 10px; flex-wrap: wrap; min-width: 0;
+}
+.wx__fcst-title { margin: 0; font-size: 12.5px; font-weight: 800; color: var(--ink); }
+.wx__days {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px; margin: 8px 0 0; padding: 0; list-style: none;
+}
+.wx-day {
+  min-width: 0; padding: 7px 5px 8px; border-radius: 10px;
+  background: #fff; border: 1px solid var(--line-2); text-align: center;
+}
+.wx-day p { margin: 0; }
+.wx-day__name {
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline;
+  gap: 0 4px; font-size: 11px; font-weight: 800; color: var(--ink); line-height: 1.3;
+}
+.wx-day__label { color: var(--navy); }
+.wx-day__date { font-size: 10px; font-weight: 700; color: var(--muted); }
+.wx-day__ico { margin-top: 2px !important; font-size: 20px; line-height: 1.15; }
+.wx-day__cond { font-size: 11.5px; font-weight: 800; color: var(--ink-2); overflow-wrap: anywhere; }
+.wx-day__temp {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 0 4px;
+  margin-top: 2px !important; font-size: 10.5px; font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.wx-day__lo { color: #2563eb; }
+.wx-day__hi { color: #dc2626; }
+.wx-day__pop, .wx-day__pcp {
+  font-size: 10.5px; font-weight: 800; color: var(--navy);
+  font-variant-numeric: tabular-nums; overflow-wrap: anywhere;
+}
+.wx-day__pcp { color: var(--muted); }
+
 @media (min-width: 560px) {
   .wx__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .wx__temp { font-size: 32px; }
   .wx__body { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .wx-day { padding: 8px 8px 9px; }
+  .wx-day__ico { font-size: 24px; }
+  .wx-day__cond { font-size: 12.5px; }
+  .wx-day__temp { font-size: 11.5px; }
+  .wx-day__pop, .wx-day__pcp { font-size: 11.5px; }
 }
 
 /* --------------------------------------------------- 오늘의 환율 띠(index) */
