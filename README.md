@@ -2,8 +2,11 @@
 
 인천국제공항(제1·제2여객터미널), 김포, 김해·부산, 제주, 청주, 대구, 광주, 무안공항의
 **출발·도착 시간과 편명**을 한 화면에서 조회하는 모바일 우선 정적 웹사이트입니다.
-편명·항공사·도시 검색, 상태(정시·지연·결항·탑승) 필터, 터미널·탑승구·체크인 카운터·수하물 수취대 표시를 지원합니다.
+편명·항공사·도시 검색, 상태(정시·지연·결항·탑승) 필터, 터미널·탑승구·체크인 카운터·수하물 수취대·입국장 표시를 지원합니다.
+예정 시각과 변경(예상) 시각이 **10분 이상** 다르면 예정 시각에 취소선을 치고 변경 시각과 ‘25분 지연’ 배지를 띄웁니다.
+각 행의 📋 버튼으로 ‘[KE011] 인천 T2 · 19:40 출발 (예상 20:05) · 체크인 H01~H18 · 게이트 232’ 같은 **카톡 요약**을 바로 복사할 수 있습니다.
 항공편을 📌 로 고정하면 화면 위 **내 항공편 추적** 카드에서 출발·도착까지 남은 시간(카운트다운)과 탑승구·체크인 카운터·운항 상태를 계속 볼 수 있고,
+**출국 타임라인 역산기**에서 출발 시각만으로 공항 도착·수속 마감·탑승 시각을 거꾸로 계산합니다.
 공항별 **권장 도착 시간**과 공항공사 공식 주차·출국장 혼잡도 페이지 바로가기를 함께 제공합니다.
 
 - 문의: ksakist4@gmail.com
@@ -44,7 +47,8 @@ airport-flight-site/
 │  ├─ terminals.js             항공사별 인천 T1·T2 / 김포 청사 기준정보 (기준일 2026-12-17)
 │  ├─ flight-api.js            ★ API 응답 파서·정규화·요청 계획 (순수 로직)
 │  ├─ sample-data.js           샘플 시간표 (실제 항공편 아님)
-│  ├─ app.js                   화면 상태·검색·필터·렌더링
+│  ├─ timeline.js              ★ 출국 타임라인 역산 로직(순수 함수) + 화면 연결
+│  ├─ app.js                   화면 상태·검색·필터·렌더링·요약 복사
 │  ├─ travel.js                ★ 면세 한도 계산 로직(순수 함수) + 계산기 화면 연결
 │  ├─ favicon.svg / og-image.png
 ├─ worker/
@@ -55,8 +59,9 @@ airport-flight-site/
 │  └─ make_og_image.py         OG 이미지 재생성 (도메인 변경 시)
 └─ tests/
    ├─ verify_site.py           전체 검증 스크립트
-   ├─ flight.test.js           파싱·필터·공동운항·핀·터미널 안내·Worker 단위 테스트 62건
-   ├─ travel.test.js           면세 한도·간이세율·자진신고 감면·가산세 단위 테스트
+   ├─ flight.test.js           파싱·필터·공동운항·핀·터미널 안내·시간 변경·요약 복사·Worker 단위 테스트 69건
+   ├─ timeline.test.js         출국 타임라인 역산 단위 테스트 12건
+   ├─ travel.test.js           면세 한도·간이세율·자진신고 감면·가산세 단위 테스트 25건
    ├─ harness-stubs.js         quickjs 실행용 웹 API 스텁
    └─ fixtures/                IIAC·KAC 실제 응답 형태 픽스처
 ```
@@ -144,7 +149,8 @@ PROXY_URL: 'https://airpick-api.<계정>.workers.dev',
 - 출발: `https://apis.data.go.kr/B551177/StatusOfPassengerFlightsOdp/getPassengerDeparturesOdp`
 - 도착: `https://apis.data.go.kr/B551177/StatusOfPassengerFlightsOdp/getPassengerArrivalsOdp`
 - 파라미터: `serviceKey`(필), `from_time`(HHMM), `to_time`(HHMM), `airport`(상대 공항 IATA), `flight_id`, `airline`, `lang=K`, `type=json|xml`
-- 주요 응답: `airline`, `flightId`, `scheduleDateTime`, `estimatedDateTime`, `airport`(도시명), `airportCode`, `cityCode`, `terminalId`(`P01`=T1, `P02`=탑승동(T1), `P03`=T2), `gatenumber`, `carousel`, `chkinrange`(체크인 카운터), `remark`(출발/도착/지연/결항/회항/탑승중…), `codeshare`, `masterflightid`
+- 주요 응답: `airline`, `flightId`, `scheduleDateTime`, `estimatedDateTime`, `airport`(도시명), `airportCode`, `cityCode`, `terminalId`(`P01`=T1, `P02`=탑승동(T1), `P03`=T2), `gatenumber`, `carousel`, `chkinrange`(체크인 카운터), `exitnumber`(입국장·출구), `remark`(출발/도착/지연/결항/회항/탑승중…), `codeshare`, `masterflightid`, 경유지 `firstopover`~`tenstopover`
+- 방향별 제공 범위(2026-12-17 실측): **출발편**은 `chkinrange`·`gatenumber`(980편 중 976·978건), **도착편**은 `carousel`·`exitnumber`·`gatenumber`(933편 중 907·933·933건)가 내려옵니다. `carousel`·`exitnumber`는 출발편에 없습니다.
 - `scheduleDateTime` 은 기본 조회에서 `HHMM`, 상세 조회에서 `YYYYMMDDHHMM` 이므로 **둘 다 처리**합니다.
 
 ### 한국공항공사 (ICN 제외 7개 공항)
@@ -155,6 +161,7 @@ PROXY_URL: 'https://airpick-api.<계정>.workers.dev',
 - 도착: `https://apis.data.go.kr/B551178/flight-status/arrival`
 - 파라미터: `serviceKey`, `pageNo`, `numOfRows`, `searchday`(YYYYMMDD), `from_time`, `to_time`, `airport_code`(GMP/PUS/CJU/CJJ/TAE/KWJ/MWX), `flight_id`, `line`(D/I), `type=json`
 - 2026-12 기준 두 경로 모두 응답 확인(`/departure` 가 아니라 **`/depart`** 입니다).
+- 응답에는 탑승구·체크인 카운터·수하물 수취대 필드가 **없습니다**(공항공사 제공 범위). 그래서 이들 항목은 인천공항 편에서만 표시되고, 나머지 공항은 터미널·운항 상태 중심으로 보입니다.
 
 2) **레거시** `KAC_MODE=legacy`
 
@@ -174,6 +181,8 @@ PROXY_URL: 'https://airpick-api.<계정>.workers.dev',
 - **공동운항(코드셰어)**: `묶기`(기본)는 실제 운항편 한 줄로 모으고 `공동운항 N편 보기` 버튼으로 펼쳐 봅니다. `숨기기`는 공동운항 중복 편을 감추고, `모두 보기`는 모든 편명을 각각 표시합니다.
 - 목록은 **60행씩** 나누어 그리고 `더 보기`로 이어서 그립니다. 인천공항처럼 하루 900편이 넘는 날에도 첫 화면이 가볍습니다.
 - 목록 중간에 **지금 시각** 구분선을 넣어 지난 편과 곧 출발하는 편을 구분합니다.
+- **시간 변경 하이라이트**: 예정과 변경(예상) 시각이 **10분 이상** 차이 나면 예정 시각에 취소선, 변경 시각 강조 색, ‘25분 지연·10분 빠름’ 배지를 함께 보여 줍니다. 운항 상태가 ‘지연’인 편은 차이가 작아도 강조하고, 몇 분 수준의 조정은 📌 내 항공편 카드에서만 ‘예상’ 시각으로 나옵니다(실시간 응답은 980편 전부 예상 시각이 몇 분씩 달라 전부 강조하면 신호가 사라집니다).
+- **📋 카톡 요약 복사**: 행마다 `[KE011] 인천 T2 · 19:40 출발 (예상 20:05) · 체크인 H01~H18 · 게이트 232` 형식의 한 줄을 클립보드로 복사합니다. 도착편은 `게이트 · 수하물 · 입국장`, 결항편은 `(결항)`으로 표기합니다.
 
 ### 6-2. 항공사별 터미널·체크인 카운터 빠른 찾기
 
@@ -190,6 +199,7 @@ PROXY_URL: 'https://airpick-api.<계정>.workers.dev',
 - 핀이 있으면 운항표 위 **내 항공편 추적** 카드가 나타나 `출발 1시간 42분 전` 같은 카운트다운과 터미널·탑승구·체크인 카운터(도착편은 수하물 수취대)·상태 배지를 보여 줍니다.
 - 카운트다운은 20초마다, 운항 데이터는 운항표 갱신(기본 60초) 때마다 다시 계산됩니다. 현재 보고 있지 않은 공항의 핀은 5분마다 따로 조회해 갱신합니다.
 - 지연이 있으면 예정이 아닌 **변경(예상) 시각** 기준으로 남은 시간을 계산합니다.
+- 카드에는 터미널·탑승구·체크인 카운터(도착편은 수하물 수취대·입국장)와 경유지가 표시되고, **📋 요약 복사**와 **출국 타임라인 →** 링크가 붙습니다. 추적 카드 머리의 **📋 요약 복사**는 핀 고정한 모든 출발·도착편을 여러 줄로 한 번에 복사합니다.
 
 ### 6-4. 권장 도착 시간 · 주차·혼잡도
 
@@ -219,6 +229,10 @@ PROXY_URL: 'https://airpick-api.<계정>.workers.dev',
 | 방향 | 레거시의 `io`(O/I)를 우선 사용하고, GW·IIAC 는 호출한 엔드포인트로 판단 |
 | 필터 | 레거시 응답은 한 번에 출발·도착이 섞여 오므로 `io`·`schAirCode`·`flightDate` 로 걸러 냅니다 |
 | 편명 검색 | `KE081` 과 `KE81` 을 같은 편으로 정규화 |
+| 체크인 카운터 | `A B C D F H J` → `A·B·C·D·F·H·J`, `H01-H18` → `H01~H18` 로 정리 |
+| 시간 변경 | `변경−예정` 10분 이상 또는 상태가 `delayed` 면 강조, 그 미만은 핀 카드에서만 ‘예상’으로 표시(`CHANGE_MINUTES`) |
+| 입국장·경유 | 도착편 `exitnumber` → 입국장, `firstopover`~`tenstopover` → 경유지 목록 |
+| 실제 remark 값 | `마감예정→closing`, `체크인오픈`·`수속중→checkin`, `탑승준비→ready` 로 세분화 |
 
 ---
 
@@ -301,21 +315,23 @@ python3 tests/verify_site.py
 
 검사 항목
 
-1. **HTTP**: 6개 페이지 + 자산 13개 200 응답, 없는 경로 404
+1. **HTTP**: 6개 페이지 + 자산 16개 200 응답, 없는 경로 404
 2. **HTML**: 중복 id, h1, 메타 길이, canonical/og:url 일치, 내부 링크, JSON-LD 파싱, 광고 슬롯, 샘플 배너 문구 일치
 3. **가이드·페이지 연결**: `guide.html` 필수 섹션·주제(스마트패스·수하물 마감·보조배터리·지연 대처 등)와 모든 페이지의 푸터·상단 메뉴 링크 확인
 4. **개인정보**: 실명·핸들·기존 브랜드 문자열 스캔
 5. **SEO 파일**: sitemap XML 파싱·URL 정합성, robots 사이트맵
 6. **Worker 정적 점검**: 키 노출 없음, 필수 요소 존재
-7. **JS 실행(quickjs)**: 87건
+7. **JS 실행(quickjs)**: 106건
    - XML 파서(CDATA·엔티티·반복 노드)
-   - IIAC JSON/XML 정규화(상태·터미널·지연·자정 보정·코드쉐어·카운터)
+   - IIAC JSON/XML 정규화(상태·터미널·지연·자정 보정·코드쉐어·카운터·수하물 수취대·입국장)
    - KAC 레거시 정규화(io/공항/날짜 필터, 결항 `0000` 처리) · KAC GW 정규화
    - 오류·빈 응답 처리
    - 검색(편명 0 생략)·상태/터미널/시간창(±1·±3시간 포함) 필터·자정 시간창·배지·이스케이프
    - 공동운항 묶기/숨기기/모두 보기·대표 편 선택·묶인 편수·행 버튼 렌더링
    - 항공사별 터미널 안내(이름·코드·편명·개명 전 이름 검색, T1/T2·김포 필터, 카드 데이터 형식)
    - 핀 키·핀 매칭·카운트다운·권장 도착 시각·핀 버튼 렌더링
+   - 체크인 카운터·입국장 표기 정리, 실제 remark 값 상태 매핑, 시간 변경(10분 기준·지연 상태·자정 보정), 카톡 요약·전체 복사
+   - **출국 타임라인(timeline.js) 12건**: 국제선/국내선·수하물 유무 기준값, 예상 시각 반영, 자정 넘김·전날 표시, 다음 단계·남은 시간, 결항 경고, 시각 파싱
    - 샘플 데이터 무결성(8개 공항 × 2방향, 상태 그룹 커버, 터미널 표기)
    - 업스트림 요청 계획 · **Worker CORS/검증/키 인코딩/캐시/오류 전달** · 클라이언트↔Worker 계획 일치
    - **면세 계산기(travel.js) 25건**: 기본 면세 800달러·별도 면세·고세율 우선 공제·품목별 간이세율(15/18/19/21%, 고급 시계·가방·보석 정액+45%)·자진신고 30% 경감(20만원 한도)·미신고 가산세 40%·원화 입력·10원 절사·표시 형식
@@ -329,6 +345,7 @@ python3 tests/verify_site.py
 - **조회 창**: 기본 `-60분 ~ +360분`. `config.js` 의 `WINDOW_BEFORE_MIN` / `WINDOW_AFTER_MIN` 으로 조정합니다. 자정을 넘는 구간은 하루 전체(`0000~2400`)로 요청합니다.
 - **자동 갱신**: `REFRESH_MS`(기본 60초), 탭이 숨겨지면 멈춥니다.
 - **호출 한도**: Worker 캐시(45초)와 브라우저 캐시로 완화하지만, 트래픽이 늘면 운영계정 전환(활용사례 등록)이 필요합니다.
+- **시간 변경 기준**: `assets/flight-api.js` 의 `CHANGE_MINUTES`(기본 10분). 실시간 응답은 거의 모든 편의 예상 시각이 몇 분씩 다르므로 기준을 줄이면 목록이 온통 취소선이 됩니다.
 - **KAC 페이지네이션**: `numOfRows=400` 1페이지만 사용합니다. 공항별 하루 운항 편수가 이를 넘는 경우(제주 등 성수기) 일부가 누락될 수 있어, 필요하면 Worker 에 페이지 반복 수집을 추가하세요.
 - **최종 확인**: 공공데이터는 참고 정보입니다. 실제 탑승·출발 여부는 항공사 안내가 우선입니다(사이트에도 명시).
 - **용어**: 인천공항 `P02` 는 탑승동으로 T1 소속이므로 `T1` 으로 표시합니다.
@@ -389,7 +406,8 @@ python3 tests/verify_site.py
 | 항목 | 파일 |
 | --- | --- |
 | 면세 한도·간이세율·경감률 | `assets/travel.js` 의 `DUTY` 상수 |
+| 출국 타임라인 기준값(도착·마감·탑승 시각) | `assets/timeline.js` 의 `RULES` (guide.html 1장과 동일하게 유지) |
 | 별도 면세 표·간이세율 표·주의 문구 | `travel.html` 2장 |
 | 운임·소요시간·첫차·막차 | `travel.html` 3~5장 |
 | 계산기 스타일 | `assets/style.css` 의 `면세 계산기·공항 교통(travel)` 블록 |
-| 검증 | `tests/travel.test.js`, `tests/verify_site.py` 의 `check_travel()` |
+| 검증 | `tests/travel.test.js`, `tests/timeline.test.js`, `tests/verify_site.py` 의 `check_travel()` |

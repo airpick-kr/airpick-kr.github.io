@@ -206,6 +206,8 @@
       gate: flight.gate,
       counter: flight.counter,
       carousel: flight.carousel,
+      exit: flight.exit,
+      stops: flight.stops || [],
       demo: !!flight.demo
     };
   }
@@ -463,6 +465,53 @@
     return badge;
   }
 
+  /* 예정·변경 시각 차이 — 10분 이상이거나 상태가 '지연'이면 화면에서 강조 */
+  function changeOf(flight) {
+    if (global.FlightAPI && global.FlightAPI.changeInfo) return global.FlightAPI.changeInfo(flight);
+    return { changed: false, late: false, early: false, minutes: 0, text: '', estimated: '' };
+  }
+
+  function airportShortOf(code) {
+    var airport = (global.getAirport && global.getAirport(code)) || null;
+    return airport ? (airport.short || airport.name || code) : String(code || '');
+  }
+
+  /* 카톡·메신저 공유용 한 줄 요약 (예: [KE011] 인천 T2 · 19:40 출발 (예상 20:05) · …) */
+  function summaryOfFlight(flight) {
+    if (!flight || !global.FlightAPI || !global.FlightAPI.summaryLine) return '';
+    return global.FlightAPI.summaryLine(flight, { airportName: airportShortOf(flight.airport) });
+  }
+
+  function summaryOfPins(pins) {
+    var lines = [];
+    for (var i = 0; i < (pins || []).length; i++) {
+      var line = summaryOfFlight(pins[i] && pins[i].snapshot);
+      if (line) lines.push(line);
+    }
+    return lines.join('\n');
+  }
+
+  /* 예정/변경 시각 표시 — 큰 변경은 예정 취소선 + 변경 시각 강조,
+     몇 분 수준의 차이는 흐린 글씨로만 남깁니다. */
+  function timeHtmlOf(flight) {
+    var sched = formatClock(flight.scheduled);
+    var est = formatClock(flight.estimated);
+    var change = changeOf(flight);
+    if (flight.status === 'canceled') {
+      return '<span class="ftime ftime--old">' + escapeHtml(sched) + '</span>';
+    }
+    if (change.changed && est) {
+      return '<span class="ftime ftime--old">' + escapeHtml(sched) + '</span>' +
+        '<span class="ftime ftime--est ftime--now ' + (change.late ? 'is-late' : 'is-early') + '">' +
+          escapeHtml(est) + '</span>' +
+        '<span class="tchange ' + (change.late ? 'is-late' : 'is-early') + '">' + escapeHtml(change.text) + '</span>';
+    }
+    return '<span class="ftime">' + escapeHtml(sched) + '</span>' +
+      (est && est !== sched
+        ? '<span class="ftime ftime--est is-quiet">' + escapeHtml(est) + '</span>'
+        : '');
+  }
+
   function summaryOf(flights, total) {
     var shown = flights.length;
     var base = total && total !== shown
@@ -488,11 +537,7 @@
     if (isCodeshareDup(flight)) classes.push('frow--codeshare');
 
     var sched = formatClock(flight.scheduled);
-    var est = formatClock(flight.estimated);
-    var timeHtml = '<span class="ftime">' + escapeHtml(sched) + '</span>' +
-      (est && est !== sched
-        ? '<span class="ftime ftime--est ' + (flight.delayMinutes > 0 ? 'is-late' : 'is-early') + '">' + escapeHtml(est) + '</span>'
-        : '');
+    var timeHtml = timeHtmlOf(flight);
 
     var info = [];
     var counterText = String(flight.counter || '').trim();
@@ -501,6 +546,9 @@
     }
     if (flight.direction === 'arr' && flight.carousel) {
       info.push('<span class="fmeta"><span class="fmeta__k">수하물</span>' + escapeHtml(flight.carousel) + '</span>');
+    }
+    if (flight.direction === 'arr' && flight.exit) {
+      info.push('<span class="fmeta"><span class="fmeta__k">입국장</span>' + escapeHtml(flight.exit) + '</span>');
     }
     if (flight.direction === 'dep' && counterText && /[0-9A-Za-z가-힣]/.test(counterText)) {
       info.push('<span class="fmeta"><span class="fmeta__k">체크인</span>' + escapeHtml(counterText) + '</span>');
@@ -529,12 +577,20 @@
       '<div class="fcell fcell--route">' +
         '<span class="fcity">' + escapeHtml(flight.city || '—') + '</span>' +
         (flight.cityCode ? '<span class="fcode">' + escapeHtml(flight.cityCode) + '</span>' : '') +
+        (flight.stops && flight.stops.length
+          ? '<span class="fstops" title="경유">경유 ' +
+            escapeHtml(flight.stops.map(function (stop) { return stop.name || stop.code; }).join('·')) + '</span>'
+          : '') +
       '</div>' +
       '<div class="fcell fcell--place">' +
         (flight.terminalShort ? '<span class="chip chip--terminal" title="' + escapeHtml(flight.terminalLabel || '') + '">' + escapeHtml(flight.terminalShort) + '</span>' : '<span class="fmeta--empty">—</span>') +
       '</div>' +
       '<div class="fcell fcell--info">' + info.join('') + '</div>' +
       '<div class="fcell fcell--pin">' +
+        '<button type="button" class="fcopy" data-copy-flight="' + escapeHtml(flight.id) + '"' +
+          ' title="카톡 요약 복사" aria-label="' + escapeHtml(flight.flightNo) + ' 요약 복사">' +
+          '<span aria-hidden="true">📋</span>' +
+        '</button>' +
         '<button type="button" class="fpin' + (pinned ? ' is-on' : '') + '"' +
           ' data-pin="' + escapeHtml(pinKeyOf(flight)) + '"' +
           ' aria-pressed="' + (pinned ? 'true' : 'false') + '"' +
@@ -624,6 +680,97 @@
         }
       }, 5000);
     }
+  }
+
+  /* ------------------------------------------------ 카톡·메신저 요약 복사 */
+  function flightById(id) {
+    for (var i = 0; i < state.flights.length; i++) {
+      if (state.flights[i] && state.flights[i].id === id) return state.flights[i];
+    }
+    return null;
+  }
+
+  /* 클립보드 API를 쓸 수 없는 브라우저(비보안 컨텍스트 등)를 위한 대체 경로 */
+  function copyFallback(text) {
+    if (typeof document === 'undefined' || !document.body) return false;
+    var area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', 'readonly');
+    area.style.position = 'fixed';
+    area.style.top = '-1000px';
+    area.style.opacity = '0';
+    document.body.appendChild(area);
+    var copied = false;
+    try {
+      area.select();
+      copied = document.execCommand && document.execCommand('copy');
+    } catch (e) {
+      copied = false;
+    }
+    document.body.removeChild(area);
+    return !!copied;
+  }
+
+  function copyText(text, done) {
+    var finish = typeof done === 'function' ? done : function () {};
+    if (!text) {
+      finish(false);
+      return;
+    }
+    var nav = global.navigator;
+    if (nav && nav.clipboard && typeof nav.clipboard.writeText === 'function') {
+      nav.clipboard.writeText(text).then(function () { finish(true); }, function () { finish(copyFallback(text)); });
+      return;
+    }
+    finish(copyFallback(text));
+  }
+
+  function showToast(message) {
+    if (typeof document === 'undefined') return;
+    var toast = document.getElementById('toast');
+    if (!toast) return;
+    toast.textContent = message;
+    toast.hidden = false;
+    toast.classList.add('is-on');
+    if (showToast._timer) clearTimeout(showToast._timer);
+    showToast._timer = setTimeout(function () {
+      toast.classList.remove('is-on');
+      toast.hidden = true;
+    }, 3400);
+  }
+
+  function previewOf(text) {
+    var value = String(text || '');
+    return value.length > 72 ? value.slice(0, 72) + '…' : value;
+  }
+
+  function copyFlightSummary(flight) {
+    var text = summaryOfFlight(flight);
+    if (!text) return;
+    copyText(text, function (copied) {
+      showToast(copied
+        ? '복사됨 · ' + previewOf(text)
+        : '복사하지 못했습니다. 문구를 길게 눌러 직접 복사해 주세요.');
+    });
+  }
+
+  function copyPinSummary(pin) {
+    if (!pin) return;
+    copyFlightSummary(pin.snapshot || pin);
+  }
+
+  function copyAllPins() {
+    var pins = loadPins();
+    var text = summaryOfPins(pins);
+    if (!text) {
+      showToast('핀 고정한 항공편이 없습니다.');
+      return;
+    }
+    copyText(text, function (copied) {
+      showToast(copied
+        ? '핀 고정 ' + pins.length + '편 요약을 복사했습니다.'
+        : '복사하지 못했습니다. 문구를 길게 눌러 직접 복사해 주세요.');
+    });
   }
 
   function togglePin(flight) {
@@ -761,11 +908,18 @@
     var badge = flight ? statusBadge(flight) : { label: '확인 중', cls: 'is-scheduled', group: 'normal' };
     var sched = flight ? formatClock(flight.scheduled) : '';
     var est = flight ? formatClock(flight.estimated) : '';
+    var change = flight ? changeOf(flight) : { changed: false, late: false, early: false, minutes: 0, text: '' };
 
-    var times = '<span class="pin__time">' + escapeHtml(sched || '--:--') + '</span>';
-    if (est && est !== sched) {
-      times += '<span class="pin__time pin__time--est ' + (flight.delayMinutes > 0 ? 'is-late' : 'is-early') + '">' +
-        escapeHtml(est) + '</span>';
+    var times = '';
+    if (flight && change.changed && est) {
+      times = '<span class="pin__time pin__time--old">' + escapeHtml(sched) + '</span>' +
+        '<span class="pin__time pin__time--est ' + (change.late ? 'is-late' : 'is-early') + '">' + escapeHtml(est) + '</span>' +
+        '<span class="tchange ' + (change.late ? 'is-late' : 'is-early') + '">' + escapeHtml(change.text) + '</span>';
+    } else {
+      times = '<span class="pin__time">' + escapeHtml(sched || '--:--') + '</span>' +
+        (est && est !== sched
+          ? '<span class="pin__time pin__time--est is-quiet">' + escapeHtml(est) + '</span>'
+          : '');
     }
 
     var place = [];
@@ -779,6 +933,13 @@
     }
     if (flight && direction === 'arr' && flight.carousel) {
       place.push('<span class="fmeta"><span class="fmeta__k">수하물</span>' + escapeHtml(flight.carousel) + '</span>');
+    }
+    if (flight && direction === 'arr' && flight.exit) {
+      place.push('<span class="fmeta"><span class="fmeta__k">입국장</span>' + escapeHtml(flight.exit) + '</span>');
+    }
+    if (flight && flight.stops && flight.stops.length) {
+      place.push('<span class="fmeta"><span class="fmeta__k">경유</span>' +
+        escapeHtml(flight.stops.map(function (stop) { return stop.name || stop.code; }).join('·')) + '</span>');
     }
 
     var route = '';
@@ -799,6 +960,13 @@
 
     var stale = trackerTimeNote(pin);
     var meta = place.length ? '<div class="pin__meta">' + place.join('') + '</div>' : '';
+    var actions = '<div class="pin__act">' +
+      '<button type="button" class="pin__copy" data-copy-pin="' + escapeHtml(pin.key) + '"' +
+        ' title="카톡 요약 복사">📋 요약 복사</button>' +
+      (direction === 'dep'
+        ? '<a class="pin__tl" href="#timeline" data-timeline-pin="' + escapeHtml(pin.key) + '">출국 타임라인 →</a>'
+        : '') +
+      '</div>';
 
     return '<article class="pin pin--' + escapeHtml(count.tone) + '" role="listitem" data-pin-key="' + escapeHtml(pin.key) + '">' +
       '<div class="pin__head">' +
@@ -818,6 +986,7 @@
         (stale ? '<span class="pin__stale">' + escapeHtml(stale) + '</span>' : '') +
       '</div>' +
       guide +
+      actions +
       '</article>';
   }
 
@@ -831,12 +1000,14 @@
       section.hidden = true;
       list.innerHTML = '';
       renderArrivalMine(pins);
+      if (global.DepartureTimeline && global.DepartureTimeline.refresh) global.DepartureTimeline.refresh();
       return;
     }
     section.hidden = false;
     var now = nowMinutes();
     list.innerHTML = pins.map(function (pin) { return pinCardHtml(pin, now); }).join('');
     renderArrivalMine(pins);
+    if (global.DepartureTimeline && global.DepartureTimeline.refresh) global.DepartureTimeline.refresh();
   }
 
   function renderArrivalMine(pins) {
@@ -1635,6 +1806,12 @@
           }
           return;
         }
+        var copyBtn = target && target.closest ? target.closest('[data-copy-flight]') : null;
+        if (copyBtn) {
+          var copyTarget = flightById(copyBtn.getAttribute('data-copy-flight'));
+          if (copyTarget) copyFlightSummary(copyTarget);
+          return;
+        }
         var btn = target && target.closest ? target.closest('[data-pin]') : null;
         if (!btn) return;
         var row = btn.closest('.frow');
@@ -1650,10 +1827,30 @@
     var trackerList = document.getElementById('tracker-list');
     if (trackerList) {
       trackerList.addEventListener('click', function (event) {
+        var target = event.target;
+        var copyBtn = target && target.closest ? target.closest('[data-copy-pin]') : null;
+        if (copyBtn) {
+          var key = copyBtn.getAttribute('data-copy-pin');
+          var list = loadPins();
+          for (var i = 0; i < list.length; i++) {
+            if (list[i].key === key) { copyPinSummary(list[i]); break; }
+          }
+          return;
+        }
+        var tlLink = target && target.closest ? target.closest('[data-timeline-pin]') : null;
+        if (tlLink && global.DepartureTimeline) {
+          global.DepartureTimeline.selectPin(tlLink.getAttribute('data-timeline-pin'));
+          return;
+        }
         var btn = event.target && event.target.closest ? event.target.closest('[data-pin-remove]') : null;
         if (!btn) return;
         removePin(btn.getAttribute('data-pin-remove'));
       });
+    }
+
+    var trackerCopy = document.getElementById('tracker-copy');
+    if (trackerCopy) {
+      trackerCopy.addEventListener('click', copyAllPins);
     }
 
     var trackerClear = document.getElementById('tracker-clear');
@@ -1717,6 +1914,16 @@
     normalizeQuery: normalizeQuery,
     formatClock: formatClock,
     statusBadge: statusBadge,
+    changeOf: changeOf,
+    timeHtmlOf: timeHtmlOf,
+    summaryOfFlight: summaryOfFlight,
+    summaryOfPins: summaryOfPins,
+    airportShortOf: airportShortOf,
+    flightById: flightById,
+    copyText: copyText,
+    copyFlightSummary: copyFlightSummary,
+    copyAllPins: copyAllPins,
+    showToast: showToast,
     summaryOf: summaryOf,
     rowHtml: rowHtml,
     escapeHtml: escapeHtml,

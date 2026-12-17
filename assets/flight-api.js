@@ -22,7 +22,9 @@
   var STATUS_META = {
     scheduled: { label: '예정', cls: 'is-scheduled', group: 'normal' },
     ontime: { label: '정시', cls: 'is-ontime', group: 'normal' },
+    ready: { label: '탑승준비', cls: 'is-ready', group: 'active' },
     boarding: { label: '탑승중', cls: 'is-active', group: 'active' },
+    checkin: { label: '체크인', cls: 'is-checkin', group: 'active' },
     closing: { label: '탑승마감', cls: 'is-active', group: 'active' },
     departed: { label: '출발', cls: 'is-active', group: 'active' },
     arrived: { label: '도착', cls: 'is-active', group: 'active' },
@@ -77,6 +79,43 @@
     var mm = parseInt(digits.slice(2), 10);
     if (isNaN(hh) || isNaN(mm) || hh > 23 || mm > 59) return null;
     return { hhmm: pad2(hh) + pad2(mm), minutes: hh * 60 + mm, date: date };
+  }
+
+  /* 표시용 시각 (HHMM → HH:MM) */
+  function clockText(value) {
+    var info = clockInfo(value);
+    return info ? info.hhmm.slice(0, 2) + ':' + info.hhmm.slice(2) : '';
+  }
+
+  /* 체크인 카운터 표기 정리 ------------------------------------------------
+     실제 응답은 'A B C D F H J'(구역 나열), 'H01-H18'·'L13-L36'(범위),
+     'J01-J09' 처럼 내려옵니다. 화면·공유 문구에서 읽기 좋게 다듬습니다. */
+  function counterText(raw) {
+    var text = str(raw).replace(/\s+/g, ' ').trim().toUpperCase();
+    if (!text) return '';
+    if (/^[A-Z]( [A-Z])+$/.test(text)) return text.split(' ').join('·');
+    return text.replace(/([A-Z]?\d{1,3})\s*[-~]\s*([A-Z]?\d{1,3})/g, '$1~$2');
+  }
+
+  /* 입국장(출구) 표기: 'B' · '국내선' 그대로, 한 글자 소문자는 대문자로 */
+  function exitText(raw) {
+    var text = str(raw);
+    if (!text) return '';
+    return /^[a-z]$/.test(text) ? text.toUpperCase() : text;
+  }
+
+  /* 경유지(IIAC 응답의 firstopover ~ tenstopover) -------------------------- */
+  var STOP_KEYS = ['firstopover', 'secstopover', 'thistopover', 'foustopover', 'fifstopover',
+    'sixstopover', 'sevstopover', 'eigstopover', 'ninstopover', 'tenstopover'];
+
+  function stopsOf(raw) {
+    var list = [];
+    for (var i = 0; i < STOP_KEYS.length; i++) {
+      var code = str(raw[STOP_KEYS[i]]).toUpperCase();
+      if (!code) continue;
+      list.push({ code: code, name: str(raw[STOP_KEYS[i].replace('over', 'overname')]) });
+    }
+    return list;
   }
 
   function kstDate(now) {
@@ -247,8 +286,10 @@
     [/결항|운항\s*취소|cancel/i, 'canceled'],
     [/회항|divert/i, 'diverted'],
     [/지연|delay/i, 'delayed'],
-    [/탑승\s*마감|게이트\s*마감|final\s*call|gate\s*clos/i, 'closing'],
+    [/탑승\s*마감|게이트\s*마감|마감\s*예정|final\s*call|gate\s*clos/i, 'closing'],
     [/탑승\s*중|탑승중|boarding/i, 'boarding'],
+    [/탑승\s*준비|탑승준비|boarding\s*(soon|prep)/i, 'ready'],
+    [/체크인\s*오픈|수속\s*중|check-?in\s*(open|progress)/i, 'checkin'],
     [/출발\s*준비|준비|scheduled|예정|on\s*schedule/i, 'scheduled'],
     [/출발|depart|take\s*off/i, 'departed'],
     [/도착|착륙|arriv|landed/i, 'arrived'],
@@ -292,6 +333,70 @@
       return { code: '', short: '', label: '' };
     }
     return { code: '', short: value ? value.slice(0, 4) : '', label: value };
+  }
+
+  /* 예정 시각과 변경(예상) 시각의 차이 ------------------------------------
+     실제 응답은 거의 모든 편의 예상 시각이 몇 분씩 다르게 내려오므로,
+     공항 현장 안내처럼 10분 이상 차이 나거나 운항 상태가 '지연'인 경우만
+     '시간 변경'으로 강조합니다. 그보다 작은 차이는 상세(핀) 카드에서
+     '예상' 시각으로만 보여 줍니다. */
+  var CHANGE_MINUTES = 10;
+
+  function changeInfo(flight, minMinutes) {
+    var threshold = typeof minMinutes === 'number' ? minMinutes : CHANGE_MINUTES;
+    var base = {
+      changed: false, late: false, early: false, minutes: 0, delta: 0,
+      text: '', estimated: '', threshold: threshold
+    };
+    if (!flight) return base;
+    var sched = clockInfo(flight.scheduled);
+    var est = clockInfo(flight.estimated);
+    if (!sched || !est) return base;
+    var diff = est.minutes - sched.minutes;
+    if (diff < -720) diff += 1440;
+    if (diff > 720) diff -= 1440;
+    if (!diff) return base;
+    var late = diff > 0;
+    return {
+      changed: Math.abs(diff) >= threshold || (late && flight.status === 'delayed'),
+      late: late,
+      early: !late,
+      minutes: Math.abs(diff),
+      delta: diff,
+      text: late ? diff + '분 지연' : (-diff) + '분 빠름',
+      estimated: est.hhmm,
+      threshold: threshold
+    };
+  }
+
+  /* 카톡·메신저 공유용 한 줄 요약 -----------------------------------------
+     예) [KE011] 인천 T2 · 19:40 출발 (예상 20:05) · 체크인 H01~H18 · 게이트 232 */
+  function summaryLine(flight, opts) {
+    opts = opts || {};
+    if (!flight) return '';
+    var time = clockText(flight.scheduled);
+    if (!time) return '';
+    var name = str(opts.airportName || opts.airport || flight.airport);
+    var head = '[' + str(flight.flightNo) + ']';
+    if (name) head += ' ' + name;
+    if (flight.terminalShort) head += ' ' + flight.terminalShort;
+
+    var line = time + (flight.direction === 'arr' ? ' 도착' : ' 출발');
+    var change = changeInfo(flight);
+    if (flight.status === 'canceled') line += ' (결항)';
+    else if (flight.status === 'diverted') line += ' (회항)';
+    else if (change.estimated) line += ' (예상 ' + clockText(change.estimated) + ')';
+
+    var details = [];
+    if (flight.direction === 'arr') {
+      if (flight.gate) details.push('게이트 ' + flight.gate);
+      if (flight.carousel) details.push('수하물 ' + flight.carousel + '번');
+      if (flight.exit) details.push('입국장 ' + flight.exit);
+    } else {
+      if (flight.counter) details.push('체크인 ' + flight.counter);
+      if (flight.gate) details.push('게이트 ' + flight.gate);
+    }
+    return [head, line].concat(details).join(' · ');
   }
 
   /* 단일 항목 정규화 ------------------------------------------------------ */
@@ -376,8 +481,9 @@
       statusText: statusText,
       gate: str(raw.gatenumber || raw.gate || raw.boardGate),
       carousel: str(raw.carousel || raw.baggage || raw.carouselNo),
-      counter: str(raw.chkinrange || raw.checkInRange || raw.counter || raw.checkinCounter),
-      exit: str(raw.exitnumber || raw.exit || ''),
+      counter: counterText(raw.chkinrange || raw.checkInRange || raw.counter || raw.checkinCounter),
+      exit: exitText(raw.exitnumber || raw.exit || ''),
+      stops: stopsOf(raw),
       codeshare: codeshare,
       masterFlightNo: str(raw.masterflightid || raw.masterFlightId),
       date: schedInfo.date || isoToYmd(raw.flightDate),
@@ -570,6 +676,13 @@
     buildUpstreamRequest: buildUpstreamRequest,
     buildProxyQuery: buildProxyQuery,
     clockFromMinutes: clockFromMinutes,
+    clockText: clockText,
+    counterText: counterText,
+    exitText: exitText,
+    stopsOf: stopsOf,
+    changeInfo: changeInfo,
+    summaryLine: summaryLine,
+    CHANGE_MINUTES: CHANGE_MINUTES,
     kstDate: kstDate,
     kstMinutes: kstMinutes,
     isoToYmd: isoToYmd
