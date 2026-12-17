@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="ko" class="xmas-season">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>에어픽 산타 썰매 미리보기 (임시)</title>
+<link rel="stylesheet" href="assets/style.css?v=xmasprev" />
+<style id="xmas-preview-css">
+/* =========================================================
+   🎄 xmas-season — 산타 썰매 & 크리스마스 장식 (2026-12-18 ~ 12-26)
+   · 노출 조건: <html class="xmas-season"> 일 때만 (각 페이지 head의 시즌 스크립트가 부여)
+   · 자동 원복: 2026-12-27 00:00 KST 이후에는 스크립트가 클래스를 붙이지 않아 아래 규칙 전체가 무효
+     → 유류할증료 띠·공항 날씨 카드·항로 지도·광고 등 상시 기능은 시즌과 무관하게 그대로 남습니다.
+   · 구성: 인라인 SVG + 순수 CSS (외부 이미지·핫링크 없음, JS 눈 애니메이션·리스너 없음)
+   ========================================================= */
+.xmas-lights, .xmas-scene, .xmas-badge { display: none; }
+
+/* ---------------------------------------------- 상단 전구 가랜드 */
+html.xmas-season .xmas-lights {
+  display: block;
+  position: relative;
+  height: 42px;
+  margin: 0;
+  pointer-events: none;
+  user-select: none;
+}
+.xmas-lights__wire { position: absolute; top: 0; left: 0; width: 100%; height: 42px; }
+.xmas-lights__bulb {
+  position: absolute;
+  width: 13px;
+  height: 18px;
+  transform: translateX(-50%);
+  border-radius: 50% 50% 46% 46% / 42% 42% 58% 58%;
+  background: var(--bulb, #ef5350);
+  box-shadow: 0 0 9px 1px var(--glow, rgba(239, 83, 80, .55));
+}
+.xmas-lights__bulb::before {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  width: 6px;
+  height: 5px;
+  margin-left: -3px;
+  border-radius: 2px;
+  background: #2f6b57;
+}
+html.xmas-season .xmas-lights__bulb { animation: xmas-twinkle 3.6s ease-in-out infinite; }
+html.xmas-season .xmas-lights__bulb:nth-child(3n) { animation-duration: 4.9s; animation-delay: -1.3s; }
+html.xmas-season .xmas-lights__bulb:nth-child(4n) { animation-duration: 5.8s; animation-delay: -2.6s; }
+@keyframes xmas-twinkle { 0%, 100% { opacity: 1; } 50% { opacity: .58; } }
+
+/* ---------------------------------------------- 로고 산타 모자 */
+.brand__mark { position: relative; }
+.xmas-hat { display: none; position: absolute; top: -10px; right: -8px; width: 24px; height: 19px; transform: rotate(14deg); pointer-events: none; }
+html.xmas-season .xmas-hat { display: block; }
+
+/* ---------------------------------------------- 밤하늘 히어로 */
+html.xmas-season .hero {
+  position: relative;
+  overflow: hidden;
+  color: #eaf2fb;
+  background:
+    radial-gradient(760px 320px at 82% -10%, rgba(56, 189, 248, .26), transparent 70%),
+    radial-gradient(620px 280px at 6% 4%, rgba(99, 102, 241, .16), transparent 68%),
+    radial-gradient(520px 240px at 42% 116%, rgba(16, 185, 129, .12), transparent 72%),
+    linear-gradient(176deg, #08192b 0%, #0a2137 46%, #0c2b42 76%, #113650 100%);
+  border-bottom: 1px solid #16324a;
+}
+/* 눈발 — 반복되는 작은 점(이미지·스크립트 없음) */
+html.xmas-season .hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: .55;
+  background-image:
+    radial-gradient(1.6px 1.6px at 18% 22%, #ffffff 50%, transparent 51%),
+    radial-gradient(1.3px 1.3px at 64% 12%, #ffffff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 88% 38%, #ffffff 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 34% 62%, #ffffff 50%, transparent 51%),
+    radial-gradient(1.4px 1.4px at 76% 74%, #ffffff 50%, transparent 51%),
+    radial-gradient(1.1px 1.1px at 8% 84%, #ffffff 50%, transparent 51%);
+  background-size: 340px 260px;
+  background-repeat: repeat;
+}
+html.xmas-season .hero__inner { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 430px); column-gap: clamp(12px, 3vw, 40px); align-items: center; }
+html.xmas-season .hero h1 { color: #ffffff; }
+html.xmas-season .hero__lead { color: #c6dcef; }
+html.xmas-season .hero__lead strong { color: #ffffff; }
+html.xmas-season .hero__points li {
+  background: rgba(255, 255, 255, .08);
+  border-color: rgba(255, 255, 255, .18);
+  color: #eaf2fb;
+  box-shadow: none;
+}
+html.xmas-season .hero__points li span { color: #a6c0d6; }
+html.xmas-season .hero__points li a { color: #7dd3fc; }
+html.xmas-season .skip-link { color: var(--ink); }
+
+/* ---------------------------------------------- 산타 썰매 장면 */
+html.xmas-season .xmas-scene {
+  display: block;
+  grid-column: 2;
+  grid-row: 1 / span 4;
+  align-self: center;
+  justify-self: end;
+  width: 100%;
+  max-width: 430px;
+  min-width: 0;
+}
+.xmas-scene__frame { aspect-ratio: 7 / 4; min-height: 0; overflow: hidden; }
+.xmas-scene__svg { display: block; width: 100%; height: 100%; }
+.xmas-scene__cap {
+  margin: 2px 6px 0 0;
+  text-align: right;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .01em;
+  color: #f7d488;
+  opacity: .82;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---------------------------------------------- 시즌 배지 (어두운 히어로용) */
+html.xmas-season .xmas-badge {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .12rem .4rem;
+  max-width: 100%;
+  margin: 0 0 14px;
+  padding: 7px 14px;
+  border: 1px solid rgba(253, 230, 138, .42);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .08);
+  box-shadow: 0 8px 18px -14px rgba(0, 0, 0, .7);
+  color: #f1f5f9;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: -.01em;
+  word-break: keep-all;
+}
+html.xmas-season .xmas-badge__tag { color: #ffffff; font-weight: 800; white-space: nowrap; }
+html.xmas-season .xmas-badge__sep { color: rgba(253, 230, 138, .72); }
+html.xmas-season .xmas-badge__sub { color: #fde68a; font-weight: 700; }
+
+/* ---------------------------------------------- travel.html 페이지 히어로 */
+html.xmas-season .page-hero {
+  position: relative;
+  overflow: hidden;
+  color: #eaf2fb;
+  background:
+    radial-gradient(700px 300px at 86% -14%, rgba(56, 189, 248, .24), transparent 70%),
+    radial-gradient(560px 260px at 4% 8%, rgba(99, 102, 241, .15), transparent 68%),
+    linear-gradient(176deg, #08192b 0%, #0a2137 52%, #10334b 100%);
+  border-bottom: 1px solid #16324a;
+}
+html.xmas-season .page-hero h1 { color: #ffffff; }
+html.xmas-season .page-hero p { color: #c6dcef; }
+html.xmas-season .page-hero .wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(240px, 400px);
+  column-gap: clamp(14px, 3vw, 40px);
+  align-items: center;
+}
+html.xmas-season .page-hero .xmas-scene { max-width: 400px; margin: 0; justify-self: end; }
+html.xmas-season .page-hero .xmas-lights { margin-bottom: 2px; }
+
+/* ---------------------------------------------- 반응형 */
+@media (max-width: 900px) {
+  html.xmas-season .hero__inner { grid-template-columns: minmax(0, 1fr); }
+  html.xmas-season .xmas-scene { grid-column: 1; grid-row: auto; max-width: none; justify-self: stretch; margin-bottom: 4px; }
+  html.xmas-season .xmas-scene__frame { aspect-ratio: 16 / 7; }
+  html.xmas-season .xmas-scene__cap { text-align: center; margin-right: 0; }
+  html.xmas-season .page-hero .xmas-scene { max-width: none; margin: 10px 0 0; justify-self: stretch; }
+}
+@media (max-width: 560px) {
+  html.xmas-season .xmas-lights { height: 34px; }
+  html.xmas-season .xmas-lights__wire { height: 34px; }
+  .xmas-lights__bulb { width: 10px; height: 14px; }
+  html.xmas-season .xmas-badge { font-size: 12px; padding: 7px 12px; row-gap: .15rem; }
+  html.xmas-season .xmas-badge__sep { display: none; }
+  html.xmas-season .xmas-scene__cap { font-size: 10.5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.xmas-season .xmas-lights__bulb { animation: none; }
+}
+</style>
+<style>
+  body {{ background: #eef2f7; }}
+  .pv-label {{ font: 700 13px/1.5 system-ui, sans-serif; color: #334155; padding: 10px 16px; }}
+  .pv-frame {{ border: 1px solid #cbd5e1; background: #fff; display: block; }}
+</style>
+</head>
+<body class="xmas-season">
+<div class="pv-label">데스크톱 (창 폭 전체) — 실제 히어로 마크업</div>
+<section class="hero">
+  <div class="xmas-lights" aria-hidden="true">
+    <svg class="xmas-lights__wire" viewBox="0 0 1200 42" preserveAspectRatio="none" focusable="false">
+      <path d="M0 6Q600 30 1200 6" fill="none" stroke="#2f6b57" stroke-width="2.4" vector-effect="non-scaling-stroke" stroke-linecap="round"/>
+    </svg>
+    <span class="xmas-lights__bulb" style="left:3.57%;top:8.7px;--bulb:#ef5350;--glow:rgba(239,83,80,.55)"></span>
+    <span class="xmas-lights__bulb" style="left:10.71%;top:11.6px;--bulb:#f6c453;--glow:rgba(246,196,83,.55)"></span>
+    <span class="xmas-lights__bulb" style="left:17.86%;top:14.0px;--bulb:#4ade80;--glow:rgba(74,222,128,.5)"></span>
+    <span class="xmas-lights__bulb" style="left:25.00%;top:16.0px;--bulb:#60a5fa;--glow:rgba(96,165,250,.5)"></span>
+    <span class="xmas-lights__bulb" style="left:32.14%;top:17.5px;--bulb:#ef5350;--glow:rgba(239,83,80,.55)"></span>
+    <span class="xmas-lights__bulb" style="left:39.29%;top:18.4px;--bulb:#f6c453;--glow:rgba(246,196,83,.55)"></span>
+    <span class="xmas-lights__bulb" style="left:46.43%;top:18.9px;--bulb:#4ade80;--glow:rgba(74,222,128,.5)"></span>
+    <span class="xmas-lights__bulb" style="left:53.57%;top:18.9px;--bulb:#60a5fa;--glow:rgba(96,165,250,.5)"></span>
+    <span class="xmas-lights__bulb" style="left:60.71%;top:18.4px;--bulb:#ef5350;--glow:rgba(239,83,80,.55)"></span>
+    <span class="xmas-lights__bulb" style="left:67.86%;top:17.5px;--bulb:#f6c453;--glow:rgba(246,196,83,.55)"></span>
+    <span class="xmas-lights__bulb" style="left:75.00%;top:16.0px;--bulb:#4ade80;--glow:rgba(74,222,128,.5)"></span>
+    <span class="xmas-lights__bulb" style="left:82.14%;top:14.0px;--bulb:#60a5fa;--glow:rgba(96,165,250,.5)"></span>
+    <span class="xmas-lights__bulb" style="left:89.29%;top:11.6px;--bulb:#ef5350;--glow:rgba(239,83,80,.55)"></span>
+    <span class="xmas-lights__bulb" style="left:96.43%;top:8.7px;--bulb:#f6c453;--glow:rgba(246,196,83,.55)"></span>
+  </div>
+  <div class="wrap hero__inner">
+  <div class="xmas-scene" aria-hidden="true">
+    <div class="xmas-scene__frame">
+      <svg class="xmas-scene__svg" viewBox="0 0 560 320" preserveAspectRatio="xMidYMid slice" focusable="false" role="presentation">
+      <defs>
+      <radialGradient id="moon" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#fffbe8" stop-opacity=".9"/><stop offset="52%" stop-color="#fdf3cf" stop-opacity=".28"/><stop offset="100%" stop-color="#fdf3cf" stop-opacity="0"/></radialGradient>
+      <linearGradient id="sleigh" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ef5350"/><stop offset="60%" stop-color="#d92b2b"/><stop offset="100%" stop-color="#a51d24"/></linearGradient>
+      <radialGradient id="nose" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#ffb3b3" stop-opacity=".95"/><stop offset="60%" stop-color="#ff6b6b" stop-opacity=".45"/><stop offset="100%" stop-color="#ff6b6b" stop-opacity="0"/></radialGradient>
+      </defs>
+      <circle cx="62" cy="56" r="46" fill="url(#moon)"/>
+      <circle cx="62" cy="56" r="21" fill="#fdf5da"/>
+      <circle cx="55" cy="50" r="4" fill="#f2e6bd" opacity=".8"/>
+      <circle cx="69" cy="63" r="5.4" fill="#f2e6bd" opacity=".7"/>
+      <circle cx="66" cy="46" r="2.6" fill="#f2e6bd" opacity=".8"/>
+      <path d="M126 28L127.56 32.44L132 34L127.56 35.56L126 40L124.44 35.56L120 34L124.44 32.44Z" fill="#ffffff" opacity=".75"/>
+      <path d="M196 61.4L197.196 64.804L200.6 66L197.196 67.196L196 70.6L194.804 67.196L191.4 66L194.804 64.804Z" fill="#ffffff" opacity=".55"/>
+      <path d="M262 24.6L263.404 28.596L267.4 30L263.404 31.404L262 35.4L260.596 31.404L256.6 30L260.596 28.596Z" fill="#ffffff" opacity=".7"/>
+      <path d="M338 53.8L339.092 56.908L342.2 58L339.092 59.092L338 62.2L336.908 59.092L333.8 58L336.908 56.908Z" fill="#ffffff" opacity=".5"/>
+      <path d="M404 20.2L405.508 24.492L409.8 26L405.508 27.508L404 31.8L402.492 27.508L398.2 26L402.492 24.492Z" fill="#ffffff" opacity=".7"/>
+      <path d="M486 91.4L487.196 94.804L490.6 96L487.196 97.196L486 100.6L484.804 97.196L481.4 96L484.804 94.804Z" fill="#ffffff" opacity=".5"/>
+      <path d="M528 35L529.3 38.7L533 40L529.3 41.3L528 45L526.7 41.3L523 40L526.7 38.7Z" fill="#ffffff" opacity=".6"/>
+      <path d="M300 92.6L300.884 95.116L303.4 96L300.884 96.884L300 99.4L299.116 96.884L296.6 96L299.116 95.116Z" fill="#ffffff" opacity=".4"/>
+      <path d="M24 124L25.04 126.96L28 128L25.04 129.04L24 132L22.96 129.04L20 128L22.96 126.96Z" fill="#ffffff" opacity=".45"/>
+      <g fill="#ffffff"><circle cx="160" cy="18" r="1.6" opacity=".55"/><circle cx="224" cy="110" r="1.4" opacity=".45"/><circle cx="372" cy="112" r="1.6" opacity=".5"/><circle cx="452" cy="150" r="1.4" opacity=".4"/><circle cx="100" cy="90" r="1.4" opacity=".45"/><circle cx="540" cy="150" r="1.6" opacity=".45"/></g>
+      <g fill="#ffffff"><circle cx="18" cy="200" r="2" opacity=".55"/><circle cx="548" cy="232" r="2" opacity=".45"/></g>
+      <g stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" opacity=".5" transform="translate(148 132)"><path d="M0 -5.5 V5.5"/><path d="M-5.5 0 H5.5"/><path d="M-3.41 -3.41 L3.41 3.41"/><path d="M3.41 -3.41 L-3.41 3.41"/><path d="M0 -3.96 l1.21 1.65 M0 -3.96 l-1.21 1.65"/></g>
+      <g stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" opacity=".42" transform="translate(300 72)"><path d="M0 -4.5 V4.5"/><path d="M-4.5 0 H4.5"/><path d="M-2.79 -2.79 L2.79 2.79"/><path d="M2.79 -2.79 L-2.79 2.79"/><path d="M0 -3.24 l0.99 1.35 M0 -3.24 l-0.99 1.35"/></g>
+      <g stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" opacity=".45" transform="translate(516 196)"><path d="M0 -5 V5"/><path d="M-5 0 H5"/><path d="M-3.1 -3.1 L3.1 3.1"/><path d="M3.1 -3.1 L-3.1 3.1"/><path d="M0 -3.6 l1.1 1.5 M0 -3.6 l-1.1 1.5"/></g>
+      <g stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" opacity=".4" transform="translate(238 232)"><path d="M0 -4.4 V4.4"/><path d="M-4.4 0 H4.4"/><path d="M-2.728 -2.728 L2.728 2.728"/><path d="M2.728 -2.728 L-2.728 2.728"/><path d="M0 -3.168 l0.968 1.32 M0 -3.168 l-0.968 1.32"/></g>
+      <g fill="#ffffff"><circle cx="88" cy="158" r="1.8" opacity=".6"/><circle cx="206" cy="176" r="1.6" opacity=".45"/><circle cx="268" cy="146" r="1.4" opacity=".4"/><circle cx="352" cy="196" r="1.8" opacity=".45"/><circle cx="462" cy="240" r="1.6" opacity=".4"/><circle cx="40" cy="246" r="1.6" opacity=".45"/><circle cx="396" cy="130" r="1.4" opacity=".4"/><circle cx="126" cy="226" r="1.4" opacity=".4"/></g>
+      <g fill="#ffffff" opacity=".16"><ellipse cx="56" cy="304" rx="46" ry="9"/><ellipse cx="92" cy="316" rx="30" ry="7"/><ellipse cx="146" cy="314" rx="44" ry="8"/><ellipse cx="500" cy="308" rx="42" ry="9"/></g>
+      <g fill="#ffffff" opacity=".08"><path d="M0 318c120-10 240 4 360-4 80-5 140 2 200-2v12H0z"/></g>
+      <g transform="translate(46 246) scale(1.05)">
+        <rect x="-3" y="26" width="6" height="16" rx="2.4" fill="#7c5233"/>
+        <path d="M0 0 L17 26 H-17 Z" fill="#146b43"/>
+        <path d="M0 -14 L13 8 H-13 Z" fill="#1a8a56"/>
+        <path d="M0 -26 L9 -6 H-9 Z" fill="#22a468"/>
+        <path d="M-17 26 Q-9 21 0 26 Q9 21 17 26 Q9 30 0 27 Q-9 30 -17 26Z" fill="#ffffff" opacity=".9"/>
+        <path d="M-13 8 Q-7 4 0 8 Q7 4 13 8 Q7 12 0 9 Q-7 12 -13 8Z" fill="#ffffff" opacity=".75"/>
+        <circle cx="0" cy="-26" r="2.6" fill="#f6c453"/>
+      </g>
+      <g transform="translate(86 262) scale(0.78)">
+        <rect x="-3" y="26" width="6" height="16" rx="2.4" fill="#7c5233"/>
+        <path d="M0 0 L17 26 H-17 Z" fill="#146b43"/>
+        <path d="M0 -14 L13 8 H-13 Z" fill="#1a8a56"/>
+        <path d="M0 -26 L9 -6 H-9 Z" fill="#22a468"/>
+        <path d="M-17 26 Q-9 21 0 26 Q9 21 17 26 Q9 30 0 27 Q-9 30 -17 26Z" fill="#ffffff" opacity=".9"/>
+        <path d="M-13 8 Q-7 4 0 8 Q7 4 13 8 Q7 12 0 9 Q-7 12 -13 8Z" fill="#ffffff" opacity=".75"/>
+        <circle cx="0" cy="-26" r="2.6" fill="#f6c453"/>
+      </g>
+      <g transform="translate(498 250) scale(0.95)">
+        <rect x="-3" y="26" width="6" height="16" rx="2.4" fill="#7c5233"/>
+        <path d="M0 0 L17 26 H-17 Z" fill="#146b43"/>
+        <path d="M0 -14 L13 8 H-13 Z" fill="#1a8a56"/>
+        <path d="M0 -26 L9 -6 H-9 Z" fill="#22a468"/>
+        <path d="M-17 26 Q-9 21 0 26 Q9 21 17 26 Q9 30 0 27 Q-9 30 -17 26Z" fill="#ffffff" opacity=".9"/>
+        <path d="M-13 8 Q-7 4 0 8 Q7 4 13 8 Q7 12 0 9 Q-7 12 -13 8Z" fill="#ffffff" opacity=".75"/>
+        <circle cx="0" cy="-26" r="2.6" fill="#f6c453"/>
+      </g>
+      <g transform="translate(128 300)">
+        <rect x="-12" y="-16" width="24" height="16" rx="2" fill="#d92b2b"/>
+        <rect x="-13" y="-21" width="26" height="6" rx="2" fill="#ef5350"/>
+        <rect x="-2.6" y="-21" width="5.2" height="21" fill="#fff6e6"/>
+        <ellipse cx="-5" cy="-22" rx="4" ry="2.6" fill="#fff6e6" transform="rotate(-22 -5 -22)"/>
+        <ellipse cx="5" cy="-22" rx="4" ry="2.6" fill="#fff6e6" transform="rotate(22 5 -22)"/>
+      </g>
+      <g transform="translate(156 306)">
+        <rect x="-12" y="-16" width="24" height="16" rx="2" fill="#2f7d5d"/>
+        <rect x="-13" y="-21" width="26" height="6" rx="2" fill="#3f9d6f"/>
+        <rect x="-2.6" y="-21" width="5.2" height="21" fill="#fff6e6"/>
+        <ellipse cx="-5" cy="-22" rx="4" ry="2.6" fill="#fff6e6" transform="rotate(-22 -5 -22)"/>
+        <ellipse cx="5" cy="-22" rx="4" ry="2.6" fill="#fff6e6" transform="rotate(22 5 -22)"/>
+      </g>
+      <g transform="translate(446 300)">
+        <rect x="-12" y="-16" width="24" height="16" rx="2" fill="#e4b23f"/>
+        <rect x="-13" y="-21" width="26" height="6" rx="2" fill="#f0c65c"/>
+        <rect x="-2.6" y="-21" width="5.2" height="21" fill="#fff6e6"/>
+        <ellipse cx="-5" cy="-22" rx="4" ry="2.6" fill="#fff6e6" transform="rotate(-22 -5 -22)"/>
+        <ellipse cx="5" cy="-22" rx="4" ry="2.6" fill="#fff6e6" transform="rotate(22 5 -22)"/>
+      </g>
+      <path d="M14 236c34-18 62-6 96-18 22-8 44-6 62 0" fill="none" stroke="#cfe6f7" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="1 11" opacity=".55"/>
+      <g stroke="#dbeafe" stroke-width="2.4" stroke-linecap="round" opacity=".3"><path d="M58 214h34"/><path d="M76 232h44"/><path d="M42 246h26"/></g>
+      <g fill="#fde68a"><circle cx="114" cy="200" r="2.2" opacity=".8"/><circle cx="142" cy="212" r="1.6" opacity=".6"/><circle cx="94" cy="222" r="1.4" opacity=".5"/></g>
+      <g stroke="#e9d3a8" stroke-width="2.6" fill="none" stroke-linecap="round"><path d="M312 186c22-10 44-16 66-14"/><path d="M308 208c26-4 52-2 74 4"/></g>
+      <g transform="rotate(-5 448 182)">
+      <path d="M392 198c-16 14-28 28-34 44" stroke="#8f5f3b" stroke-width="9" fill="none" stroke-linecap="round"/>
+      <path d="M358 242l-3 8" stroke="#5d4028" stroke-width="9" fill="none" stroke-linecap="round"/>
+      <path d="M412 202c-10 14-16 28-18 42" stroke="#a9744a" stroke-width="9" fill="none" stroke-linecap="round"/>
+      <path d="M394 244l-1 8" stroke="#5d4028" stroke-width="9" fill="none" stroke-linecap="round"/>
+      <path d="M466 190c10 14 18 28 22 46" stroke="#8f5f3b" stroke-width="9" fill="none" stroke-linecap="round"/>
+      <path d="M488 236l1 8" stroke="#5d4028" stroke-width="9" fill="none" stroke-linecap="round"/>
+      <path d="M480 186c14 10 26 24 34 42" stroke="#a9744a" stroke-width="9" fill="none" stroke-linecap="round"/>
+      <path d="M514 228l2 8" stroke="#5d4028" stroke-width="9" fill="none" stroke-linecap="round"/>
+      <ellipse cx="424" cy="182" rx="56" ry="27" fill="#b57f52" transform="rotate(-7 424 182)"/>
+      <ellipse cx="430" cy="194" rx="44" ry="13" fill="#c79a72" opacity=".5"/>
+      <path d="M368 172c-9-4-16-1-18 7 7 4 13 5 19 3z" fill="#a9744a"/>
+      <circle cx="464" cy="174" r="22" fill="#b57f52"/>
+      <path d="M466 168c4-22 16-38 32-48l12 18c-14 10-24 24-28 40z" fill="#b57f52"/>
+      <ellipse cx="506" cy="122" rx="23" ry="14" fill="#b57f52" transform="rotate(-22 506 122)"/>
+      <ellipse cx="520" cy="132" rx="12" ry="9" fill="#e9c9a9" transform="rotate(-22 520 132)"/>
+      <ellipse cx="492" cy="108" rx="9" ry="5" fill="#a9744a" transform="rotate(-58 492 108)"/>
+      <circle cx="507" cy="116" r="3.4" fill="#3a2a28"/><circle cx="508" cy="115" r="1.1" fill="#ffffff"/>
+      <circle cx="532" cy="134" r="13" fill="url(#nose)"/>
+      <circle cx="530" cy="133" r="5.2" fill="#ff5252"/><circle cx="528.4" cy="131.4" r="1.7" fill="#ffd1d1"/>
+      <g stroke="#8a5a34" stroke-width="4" fill="none" stroke-linecap="round"><path d="M496 106c-3-13-1-24 5-33"/><path d="M500 78c-7-4-10-10-11-16"/><path d="M499 90c8-4 15-2 19 4"/><path d="M497 74c6-6 13-8 19-6"/><path d="M512 108c3-12 8-20 16-25"/><path d="M526 84c3-6 9-9 15-9"/><path d="M518 96c8-2 15 1 19 7"/></g>
+      <path d="M452 186c14 4 26 2 36-6" stroke="#7a4a2a" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <circle cx="470" cy="190" r="4" fill="#f6c453"/>
+      </g>
+      <g>
+      <path d="M132 254h150c14 0 24-8 26-20 1-6-4-9-8-6-3 2-3 6 0 8" fill="none" stroke="#8a5a34" stroke-width="6" stroke-linecap="round"/>
+      <path d="M132 254c-8 0-12-6-9-12 3-5 10-4 10 1" fill="none" stroke="#8a5a34" stroke-width="6" stroke-linecap="round"/>
+      <g stroke="#a9744a" stroke-width="5" stroke-linecap="round"><path d="M164 230v22"/><path d="M248 230v22"/><path d="M286 228v22"/></g>
+      <path d="M152 196h130c13 0 22 8 21 20l-3 15c-2 10-9 16-19 16H158c-10 0-17-6-19-16l-3-15c-1-12 6-20 16-20z" fill="url(#sleigh)"/>
+      <path d="M152 196h130c13 0 22 8 21 20l-.5 3c-30 7-150 7-171 0l-.5-3c-1-12 6-20 16-20z" fill="#ef5350" opacity=".5"/>
+      <path d="M139 226h178" stroke="#f6c453" stroke-width="4" stroke-linecap="round"/>
+      <path d="M300 199c11 3 17 10 16 20l-2 12" fill="none" stroke="#f6c453" stroke-width="4" stroke-linecap="round"/>
+      <path d="M158 206c-14 4-22 16-20 28 1 8 8 12 18 12 12 0 20-6 20-15 0-12-8-23-18-25z" fill="#c79a72"/>
+      <path d="M156 206c-3-4-2-8 2-9 4-1 7 2 7 6" fill="none" stroke="#8d6743" stroke-width="3.4" stroke-linecap="round"/>
+      <path d="M142 224c10 4 24 4 34 0" stroke="#8d6743" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <circle cx="160" cy="234" r="3.2" fill="#f6c453" opacity=".9"/>
+      <path d="M214 158c-16 0-26 10-27 24l-2 18c-1 7 4 11 11 11h36c7 0 12-4 11-11l-2-18c-1-14-11-24-27-24z" fill="#d92b2b"/>
+      <path d="M188 182h52l1 8h-54z" fill="#33251f" opacity=".85"/>
+      <rect x="210" y="180" width="9" height="12" rx="2" fill="#f6c453"/>
+      <path d="M243 168c12 2 20 10 24 20" stroke="#d92b2b" stroke-width="11" fill="none" stroke-linecap="round"/>
+      <circle cx="269" cy="190" r="7.5" fill="#ffffff"/><circle cx="272" cy="192" r="6.4" fill="#c02424"/>
+      <circle cx="228" cy="140" r="17" fill="#f7c9a3"/>
+      <path d="M228 148c-11 0-18 7-18 15 0 9 8 15 18 15s18-6 18-15c0-8-7-15-18-15z" fill="#ffffff"/>
+      <circle cx="214" cy="171" r="6.6" fill="#ffffff"/><circle cx="228" cy="176" r="7" fill="#ffffff"/><circle cx="242" cy="171" r="6.6" fill="#ffffff"/>
+      <circle cx="220" cy="146" r="4.4" fill="#f2a0a0" opacity=".55"/>
+      <circle cx="236" cy="146" r="4.4" fill="#f2a0a0" opacity=".55"/>
+      <circle cx="222" cy="136" r="2.2" fill="#33251f"/><circle cx="234" cy="136" r="2.2" fill="#33251f"/>
+      <circle cx="228" cy="143" r="4.4" fill="#ef8f7a"/>
+      <ellipse cx="222" cy="153" rx="7" ry="4.2" fill="#ffffff" transform="rotate(-12 222 153)"/>
+      <ellipse cx="234" cy="153" rx="7" ry="4.2" fill="#ffffff" transform="rotate(12 234 153)"/>
+      <path d="M228 108c9-2 16 1 19 7" stroke="#d92b2b" stroke-width="8" fill="none" stroke-linecap="round"/>
+      <circle cx="250" cy="116" r="6.4" fill="#ffffff"/>
+      <path d="M210 126c0-14 8-24 18-24s18 10 18 24z" fill="#d92b2b"/>
+      <rect x="207" y="120" width="42" height="10" rx="5" fill="#ffffff"/>
+      </g>
+      </svg>
+    </div>
+    <p class="xmas-scene__cap">🎅 산타 1편 · 북극 → 서울 · 정시 출발</p>
+  </div>
+      <p class="xmas-badge">
+        <span class="xmas-badge__tag">🎄 연말·크리스마스 여행 시즌</span>
+        <span class="xmas-badge__sep" aria-hidden="true">·</span>
+        <span class="xmas-badge__sub">겨울 성수기 출국/수하물/환율 한눈에</span>
+      </p>
+      <h1>대한민국 공항 출발·도착 운항 조회</h1>
+      <p class="hero__lead">
+        인천국제공항(제1·제2여객터미널)부터 김포, 김해·부산, 제주, 청주, 대구, 광주, 무안공항까지
+        <strong>출발·도착 시간과 편명</strong>을 한 화면에서 확인하세요. 편명·항공사·도시로 바로 검색하고,
+        지연·결항 상태와 터미널·탑승구·수하물 수취대까지 함께 볼 수 있습니다.
+      </p>
+      <ul class="hero__points">
+        <li>편명 검색 <span>KE081 · OZ102 · 7C1104 · LJ501</span></li>
+        <li>지금 ±3시간 <span>한 화면에 꼭 필요한 편만</span></li>
+        <li>인기 취항지 <span>도쿄·오사카·방콕 한 번에</span></li>
+        <li><a href="#skymap">🛩️ 하늘길 라이브 항로 지도</a> <span>비행 중 위치 · FR24 연결</span></li>
+      </ul>
+  </div>
+</section>
+<div class="pv-label">사이트 헤더 (로고 산타 모자)</div>
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="#">
+      <span class="brand__mark">
+        <svg viewBox="0 0 32 32" width="26" height="26" fill="none" aria-hidden="true">
+          <path d="M4 19.2 15.1 15 8.4 6.2l3.1-1.1 11 7.1 5.9-1.9a2.4 2.4 0 0 1 1.5 4.6l-5.6 1.8-2.6 12-3 1 .4-9.8-8.2 2.7z" fill="currentColor"/>
+        </svg>
+        <svg class="xmas-hat" viewBox="0 0 32 26" focusable="false" aria-hidden="true"><path d="M4 20C6 11.2 12 4.8 20 3.8c2.5-.3 4.3 1 5.1 3.4.6 1.8 1.1 4.9 1.5 9.2.2 1.6.3 2.7.5 3.6z" fill="#d92b2b"/><path d="M4.2 18.2c4.6-1.1 9.3-1.1 14 .1 2.7.7 5.5 1.3 8.4 1.7.9.1 1.3.7 1.2 1.5l-.4 2.5c-.1.8-.6 1.2-1.4 1.2H4.6c-.8 0-1.3-.5-1.3-1.3l.1-2.6c0-.9.4-2.8.8-3.1z" fill="#ffffff"/><circle cx="20.4" cy="3.6" r="3.8" fill="#ffffff"/></svg>
+      </span>
+      <span class="brand__text">
+        <strong class="brand__name">에어픽</strong>
+        <span class="brand__tag">AirPick · 국내공항 운항조회</span>
+      </span>
+    </a>
+    <nav class="nav"><a href="#">운항 조회</a><a href="#">항로 지도</a><a href="#">터미널 찾기</a></nav>
+  </div>
+</header>
+<div class="pv-label">travel.html 페이지 히어로</div>
+<section class="page-hero">
+    <div class="xmas-lights" aria-hidden="true">
+      <svg class="xmas-lights__wire" viewBox="0 0 1200 42" preserveAspectRatio="none" focusable="false">
+        <path d="M0 6Q600 30 1200 6" fill="none" stroke="#2f6b57" stroke-width="2.4" vector-effect="non-scaling-stroke" stroke-linecap="round"/>
+      </svg>
+      <span class="xmas-lights__bulb" style="left:3.57%;top:8.7px;--bulb:#ef5350;--glow:rgba(239,83,80,.55)"></span>
+      <span class="xmas-lights__bulb" style="left:10.71%;top:11.6px;--bulb:#f6c453;--glow:rgba(246,196,83,.55)"></span>
+      <span class="xmas-lights__bulb" style="left:17.86%;top:14.0px;--bulb:#4ade80;--glow:rgba(74,222,128,.5)"></span>
+      <span class="xmas-lights__bulb" style="left:25.00%;top:16.0px;--bulb:#60a5fa;--glow:rgba(96,165,250,.5)"></span>
+      <span class="xmas-lights__bulb" style="left:32.14%;top:17.5px;--bulb:#ef5350;--glow:rgba(239,83,80,.55)"></span>
+      <span class="xmas-lights__bulb" style="left:39.29%;top:18.4px;--bulb:#f6c453;--glow:rgba(246,196,83,.55)"></span>
+      <span class="xmas-lights__bulb" style="left:46.43%;top:18.9px;--bulb:#4ade80;--glow:rgba(74,222,128,.5)"></span>
+      <span class="xmas-lights__bulb" style="left:53.57%;top:18.9px;--bulb:#60a5fa;--glow:rgba(96,165,250,.5)"></span>
+      <span class="xmas-lights__bulb" style="left:60.71%;top:18.4px;--bulb:#ef5350;--glow:rgba(239,83,80,.55)"></span>
+      <span class="xmas-lights__bulb" style="left:67.86%;top:17.5px;--bulb:#f6c453;--glow:rgba(246,196,83,.55)"></span>
+      <span class="xmas-lights__bulb" style="left:75.00%;top:16.0px;--bulb:#4ade80;--glow:rgba(74,222,128,.5)"></span>
+      <span class="xmas-lights__bulb" style="left:82.14%;top:14.0px;--bulb:#60a5fa;--glow:rgba(96,165,250,.5)"></span>
+      <span class="xmas-lights__bulb" style="left:89.29%;top:11.6px;--bulb:#ef5350;--glow:rgba(239,83,80,.55)"></span>
+      <span class="xmas-lights__bulb" style="left:96.43%;top:8.7px;--bulb:#f6c453;--glow:rgba(246,196,83,.55)"></span>
+    </div>
+  <div class="wrap">
+      <p class="xmas-badge">
+        <span class="xmas-badge__tag">🎄 연말·크리스마스 여행 시즌</span>
+        <span class="xmas-badge__sep" aria-hidden="true">·</span>
+        <span class="xmas-badge__sub">겨울 성수기 출국/수하물/환율 한눈에</span>
+      </p>
+      <h1>면세 계산기 · 수하물 규정 · 주차비 · 환율 · 유류할증료</h1>
+      <p>귀국 면세 한도 · 기내·위탁 수하물 검색 · 인천·김포·김해 주차비 예상 요금 · 취항지 환율 환산 · 최신 유류할증료 · 기준일 2026년 12월 17일</p>
+      <div class="xmas-scene" aria-hidden="true">
+        <div class="xmas-scene__frame">
+          <svg class="xmas-scene__svg" viewBox="0 0 560 320" preserveAspectRatio="xMidYMid slice" focusable="false" role="presentation">
+          <defs>
+          <radialGradient id="moon" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#fffbe8" stop-opacity=".9"/><stop offset="52%" stop-color="#fdf3cf" stop-opacity=".28"/><stop offset="100%" stop-color="#fdf3cf" stop-opacity="0"/></radialGradient>
+          <linearGradient id="sleigh" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ef5350"/><stop offset="60%" stop-color="#d92b2b"/><stop offset="100%" stop-color="#a51d24"/></linearGradient>
+          <radialGradient id="nose" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#ffb3b3" stop-opacity=".95"/><stop offset="60%" stop-color="#ff6b6b" stop-opacity=".45"/><stop offset="100%" stop-color="#ff6b6b" stop-opacity="0"/></radialGradient>
+          </defs>
+          <circle cx="62" cy="56" r="46" fill="url(#moon)"/>
+          <circle cx="62" cy="56" r="21" fill="#fdf5da"/>
+          <circle cx="55" cy="50" r="4" fill="#f2e6bd" opacity=".8"/>
+          <circle cx="69" cy="63" r="5.4" fill="#f2e6bd" opacity=".7"/>
+          <circle cx="66" cy="46" r="2.6" fill="#f2e6bd" opacity=".8"/>
+          <path d="M126 28L127.56 32.44L132 34L127.56 35.56L126 40L124.44 35.56L120 34L124.44 32.44Z" fill="#ffffff" opacity=".75"/>
+          <path d="M196 61.4L197.196 64.804L200.6 66L197.196 67.196L196 70.6L194.804 67.196L191.4 66L194.804 64.804Z" fill="#ffffff" opacity=".55"/>
+          <path d="M262 24.6L263.404 28.596L267.4 30L263.404 31.404L262 35.4L260.596 31.404L256.6 30L260.596 28.596Z" fill="#ffffff" opacity=".7"/>
+          <path d="M338 53.8L339.092 56.908L342.2 58L339.092 59.092L338 62.2L336.908 59.092L333.8 58L336.908 56.908Z" fill="#ffffff" opacity=".5"/>
+          <path d="M404 20.2L405.508 24.492L409.8 26L405.508 27.508L404 31.8L402.492 27.508L398.2 26L402.492 24.492Z" fill="#ffffff" opacity=".7"/>
+          <path d="M486 91.4L487.196 94.804L490.6 96L487.196 97.196L486 100.6L484.804 97.196L481.4 96L484.804 94.804Z" fill="#ffffff" opacity=".5"/>
+          <path d="M528 35L529.3 38.7L533 40L529.3 41.3L528 45L526.7 41.3L523 40L526.7 38.7Z" fill="#ffffff" opacity=".6"/>
+          <path d="M300 92.6L300.884 95.116L303.4 96L300.884 96.884L300 99.4L299.116 96.884L296.6 96L299.116 95.116Z" fill="#ffffff" opacity=".4"/>
+          <path d="M24 124L25.04 126.96L28 128L25.04 129.04L24 132L22.96 129.04L20 128L22.96 126.96Z" fill="#ffffff" opacity=".45"/>
+          <g fill="#ffffff"><circle cx="160" cy="18" r="1.6" opacity=".55"/><circle cx="224" cy="110" r="1.4" opacity=".45"/><circle cx="372" cy="112" r="1.6" opacity=".5"/><circle cx="452" cy="150" r="1.4" opacity=".4"/><circle cx="100" cy="90" r="1.4" opacity=".45"/><circle cx="540" cy="150" r="1.6" opacity=".45"/></g>
+          <g fill="#ffffff"><circle cx="18" cy="200" r="2" opacity=".55"/><circle cx="548" cy="232" r="2" opacity=".45"/></g>
+          <g stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" opacity=".5" transform="translate(148 132)"><path d="M0 -5.5 V5.5"/><path d="M-5.5 0 H5.5"/><path d="M-3.41 -3.41 L3.41 3.41"/><path d="M3.41 -3.41 L-3.41 3.41"/><path d="M0 -3.96 l1.21 1.65 M0 -3.96 l-1.21 1.65"/></g>
+          <g stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" opacity=".42" transform="translate(300 72)"><path d="M0 -4.5 V4.5"/><path d="M-4.5 0 H4.5"/><path d="M-2.79 -2.79 L2.79 2.79"/><path d="M2.79 -2.79 L-2.79 2.79"/><path d="M0 -3.24 l0.99 1.35 M0 -3.24 l-0.99 1.35"/></g>
+          <g stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" opacity=".45" transform="translate(516 196)"><path d="M0 -5 V5"/><path d="M-5 0 H5"/><path d="M-3.1 -3.1 L3.1 3.1"/><path d="M3.1 -3.1 L-3.1 3.1"/><path d="M0 -3.6 l1.1 1.5 M0 -3.6 l-1.1 1.5"/></g>
+          <g stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" opacity=".4" transform="translate(238 232)"><path d="M0 -4.4 V4.4"/><path d="M-4.4 0 H4.4"/><path d="M-2.728 -2.728 L2.728 2.728"/><path d="M2.728 -2.728 L-2.728 2.728"/><path d="M0 -3.168 l0.968 1.32 M0 -3.168 l-0.968 1.32"/></g>
+          <g fill="#ffffff"><circle cx="88" cy="158" r="1.8" opacity=".6"/><circle cx="206" cy="176" r="1.6" opacity=".45"/><circle cx="268" cy="146" r="1.4" opacity=".4"/><circle cx="352" cy="196" r="1.8" opacity=".45"/><circle cx="462" cy="240" r="1.6" opacity=".4"/><circle cx="40" cy="246" r="1.6" opacity=".45"/><circle cx="396" cy="130" r="1.4" opacity=".4"/><circle cx="126" cy="226" r="1.4" opacity=".4"/></g>
+          <g fill="#ffffff" opacity=".16"><ellipse cx="56" cy="304" rx="46" ry="9"/><ellipse cx="92" cy="316" rx="30" ry="7"/><ellipse cx="146" cy="314" rx="44" ry="8"/><ellipse cx="500" cy="308" rx="42" ry="9"/></g>
+          <g fill="#ffffff" opacity=".08"><path d="M0 318c120-10 240 4 360-4 80-5 140 2 200-2v12H0z"/></g>
+          <g transform="translate(46 246) scale(1.05)">
+            <rect x="-3" y="26" width="6" height="16" rx="2.4" fill="#7c5233"/>
+            <path d="M0 0 L17 26 H-17 Z" fill="#146b43"/>
+            <path d="M0 -14 L13 8 H-13 Z" fill="#1a8a56"/>
+            <path d="M0 -26 L9 -6 H-9 Z" fill="#22a468"/>
+            <path d="M-17 26 Q-9 21 0 26 Q9 21 17 26 Q9 30 0 27 Q-9 30 -17 26Z" fill="#ffffff" opacity=".9"/>
+            <path d="M-13 8 Q-7 4 0 8 Q7 4 13 8 Q7 12 0 9 Q-7 12 -13 8Z" fill="#ffffff" opacity=".75"/>
+            <circle cx="0" cy="-26" r="2.6" fill="#f6c453"/>
+          </g>
+          <g transform="translate(86 262) scale(0.78)">
+            <rect x="-3" y="26" width="6" height="16" rx="2.4" fill="#7c5233"/>
+            <path d="M0 0 L17 26 H-17 Z" fill="#146b43"/>
+            <path d="M0 -14 L13 8 H-13 Z" fill="#1a8a56"/>
+            <path d="M0 -26 L9 -6 H-9 Z" fill="#22a468"/>
+            <path d="M-17 26 Q-9 21 0 26 Q9 21 17 26 Q9 30 0 27 Q-9 30 -17 26Z" fill="#ffffff" opacity=".9"/>
+            <path d="M-13 8 Q-7 4 0 8 Q7 4 13 8 Q7 12 0 9 Q-7 12 -13 8Z" fill="#ffffff" opacity=".75"/>
+            <circle cx="0" cy="-26" r="2.6" fill="#f6c453"/>
+          </g>
+          <g transform="translate(498 250) scale(0.95)">
+            <rect x="-3" y="26" width="6" height="16" rx="2.4" fill="#7c5233"/>
+            <path d="M0 0 L17 26 H-17 Z" fill="#146b43"/>
+            <path d="M0 -14 L13 8 H-13 Z" fill="#1a8a56"/>
+            <path d="M0 -26 L9 -6 H-9 Z" fill="#22a468"/>
+            <path d="M-17 26 Q-9 21 0 26 Q9 21 17 26 Q9 30 0 27 Q-9 30 -17 26Z" fill="#ffffff" opacity=".9"/>
+            <path d="M-13 8 Q-7 4 0 8 Q7 4 13 8 Q7 12 0 9 Q-7 12 -13 8Z" fill="#ffffff" opacity=".75"/>
+            <circle cx="0" cy="-26" r="2.6" fill="#f6c453"/>
+          </g>
+          <g transform="translate(128 300)">
+            <rect x="-12" y="-16" width="24" height="16" rx="2" fill="#d92b2b"/>
+            <rect x="-13" y="-21" width="26" height="6" rx="2" fill="#ef5350"/>
+            <rect x="-2.6" y="-21" width="5.2" height="21" fill="#fff6e6"/>
+            <ellipse cx="-5" cy="-22" rx="4" ry="2.6" fill="#fff6e6" transform="rotate(-22 -5 -22)"/>
+            <ellipse cx="5" cy="-22" rx="4" ry="2.6" fill="#fff6e6" transform="rotate(22 5 -22)"/>
+          </g>
+          <g transform="translate(156 306)">
+            <rect x="-12" y="-16" width="24" height="16" rx="2" fill="#2f7d5d"/>
+            <rect x="-13" y="-21" width="26" height="6" rx="2" fill="#3f9d6f"/>
+            <rect x="-2.6" y="-21" width="5.2" height="21" fill="#fff6e6"/>
+            <ellipse cx="-5" cy="-22" rx="4" ry="2.6" fill="#fff6e6" transform="rotate(-22 -5 -22)"/>
+            <ellipse cx="5" cy="-22" rx="4" ry="2.6" fill="#fff6e6" transform="rotate(22 5 -22)"/>
+          </g>
+          <g transform="translate(446 300)">
+            <rect x="-12" y="-16" width="24" height="16" rx="2" fill="#e4b23f"/>
+            <rect x="-13" y="-21" width="26" height="6" rx="2" fill="#f0c65c"/>
+            <rect x="-2.6" y="-21" width="5.2" height="21" fill="#fff6e6"/>
+            <ellipse cx="-5" cy="-22" rx="4" ry="2.6" fill="#fff6e6" transform="rotate(-22 -5 -22)"/>
+            <ellipse cx="5" cy="-22" rx="4" ry="2.6" fill="#fff6e6" transform="rotate(22 5 -22)"/>
+          </g>
+          <path d="M14 236c34-18 62-6 96-18 22-8 44-6 62 0" fill="none" stroke="#cfe6f7" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="1 11" opacity=".55"/>
+          <g stroke="#dbeafe" stroke-width="2.4" stroke-linecap="round" opacity=".3"><path d="M58 214h34"/><path d="M76 232h44"/><path d="M42 246h26"/></g>
+          <g fill="#fde68a"><circle cx="114" cy="200" r="2.2" opacity=".8"/><circle cx="142" cy="212" r="1.6" opacity=".6"/><circle cx="94" cy="222" r="1.4" opacity=".5"/></g>
+          <g stroke="#e9d3a8" stroke-width="2.6" fill="none" stroke-linecap="round"><path d="M312 186c22-10 44-16 66-14"/><path d="M308 208c26-4 52-2 74 4"/></g>
+          <g transform="rotate(-5 448 182)">
+          <path d="M392 198c-16 14-28 28-34 44" stroke="#8f5f3b" stroke-width="9" fill="none" stroke-linecap="round"/>
+          <path d="M358 242l-3 8" stroke="#5d4028" stroke-width="9" fill="none" stroke-linecap="round"/>
+          <path d="M412 202c-10 14-16 28-18 42" stroke="#a9744a" stroke-width="9" fill="none" stroke-linecap="round"/>
+          <path d="M394 244l-1 8" stroke="#5d4028" stroke-width="9" fill="none" stroke-linecap="round"/>
+          <path d="M466 190c10 14 18 28 22 46" stroke="#8f5f3b" stroke-width="9" fill="none" stroke-linecap="round"/>
+          <path d="M488 236l1 8" stroke="#5d4028" stroke-width="9" fill="none" stroke-linecap="round"/>
+          <path d="M480 186c14 10 26 24 34 42" stroke="#a9744a" stroke-width="9" fill="none" stroke-linecap="round"/>
+          <path d="M514 228l2 8" stroke="#5d4028" stroke-width="9" fill="none" stroke-linecap="round"/>
+          <ellipse cx="424" cy="182" rx="56" ry="27" fill="#b57f52" transform="rotate(-7 424 182)"/>
+          <ellipse cx="430" cy="194" rx="44" ry="13" fill="#c79a72" opacity=".5"/>
+          <path d="M368 172c-9-4-16-1-18 7 7 4 13 5 19 3z" fill="#a9744a"/>
+          <circle cx="464" cy="174" r="22" fill="#b57f52"/>
+          <path d="M466 168c4-22 16-38 32-48l12 18c-14 10-24 24-28 40z" fill="#b57f52"/>
+          <ellipse cx="506" cy="122" rx="23" ry="14" fill="#b57f52" transform="rotate(-22 506 122)"/>
+          <ellipse cx="520" cy="132" rx="12" ry="9" fill="#e9c9a9" transform="rotate(-22 520 132)"/>
+          <ellipse cx="492" cy="108" rx="9" ry="5" fill="#a9744a" transform="rotate(-58 492 108)"/>
+          <circle cx="507" cy="116" r="3.4" fill="#3a2a28"/><circle cx="508" cy="115" r="1.1" fill="#ffffff"/>
+          <circle cx="532" cy="134" r="13" fill="url(#nose)"/>
+          <circle cx="530" cy="133" r="5.2" fill="#ff5252"/><circle cx="528.4" cy="131.4" r="1.7" fill="#ffd1d1"/>
+          <g stroke="#8a5a34" stroke-width="4" fill="none" stroke-linecap="round"><path d="M496 106c-3-13-1-24 5-33"/><path d="M500 78c-7-4-10-10-11-16"/><path d="M499 90c8-4 15-2 19 4"/><path d="M497 74c6-6 13-8 19-6"/><path d="M512 108c3-12 8-20 16-25"/><path d="M526 84c3-6 9-9 15-9"/><path d="M518 96c8-2 15 1 19 7"/></g>
+          <path d="M452 186c14 4 26 2 36-6" stroke="#7a4a2a" stroke-width="6" fill="none" stroke-linecap="round"/>
+          <circle cx="470" cy="190" r="4" fill="#f6c453"/>
+          </g>
+          <g>
+          <path d="M132 254h150c14 0 24-8 26-20 1-6-4-9-8-6-3 2-3 6 0 8" fill="none" stroke="#8a5a34" stroke-width="6" stroke-linecap="round"/>
+          <path d="M132 254c-8 0-12-6-9-12 3-5 10-4 10 1" fill="none" stroke="#8a5a34" stroke-width="6" stroke-linecap="round"/>
+          <g stroke="#a9744a" stroke-width="5" stroke-linecap="round"><path d="M164 230v22"/><path d="M248 230v22"/><path d="M286 228v22"/></g>
+          <path d="M152 196h130c13 0 22 8 21 20l-3 15c-2 10-9 16-19 16H158c-10 0-17-6-19-16l-3-15c-1-12 6-20 16-20z" fill="url(#sleigh)"/>
+          <path d="M152 196h130c13 0 22 8 21 20l-.5 3c-30 7-150 7-171 0l-.5-3c-1-12 6-20 16-20z" fill="#ef5350" opacity=".5"/>
+          <path d="M139 226h178" stroke="#f6c453" stroke-width="4" stroke-linecap="round"/>
+          <path d="M300 199c11 3 17 10 16 20l-2 12" fill="none" stroke="#f6c453" stroke-width="4" stroke-linecap="round"/>
+          <path d="M158 206c-14 4-22 16-20 28 1 8 8 12 18 12 12 0 20-6 20-15 0-12-8-23-18-25z" fill="#c79a72"/>
+          <path d="M156 206c-3-4-2-8 2-9 4-1 7 2 7 6" fill="none" stroke="#8d6743" stroke-width="3.4" stroke-linecap="round"/>
+          <path d="M142 224c10 4 24 4 34 0" stroke="#8d6743" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <circle cx="160" cy="234" r="3.2" fill="#f6c453" opacity=".9"/>
+          <path d="M214 158c-16 0-26 10-27 24l-2 18c-1 7 4 11 11 11h36c7 0 12-4 11-11l-2-18c-1-14-11-24-27-24z" fill="#d92b2b"/>
+          <path d="M188 182h52l1 8h-54z" fill="#33251f" opacity=".85"/>
+          <rect x="210" y="180" width="9" height="12" rx="2" fill="#f6c453"/>
+          <path d="M243 168c12 2 20 10 24 20" stroke="#d92b2b" stroke-width="11" fill="none" stroke-linecap="round"/>
+          <circle cx="269" cy="190" r="7.5" fill="#ffffff"/><circle cx="272" cy="192" r="6.4" fill="#c02424"/>
+          <circle cx="228" cy="140" r="17" fill="#f7c9a3"/>
+          <path d="M228 148c-11 0-18 7-18 15 0 9 8 15 18 15s18-6 18-15c0-8-7-15-18-15z" fill="#ffffff"/>
+          <circle cx="214" cy="171" r="6.6" fill="#ffffff"/><circle cx="228" cy="176" r="7" fill="#ffffff"/><circle cx="242" cy="171" r="6.6" fill="#ffffff"/>
+          <circle cx="220" cy="146" r="4.4" fill="#f2a0a0" opacity=".55"/>
+          <circle cx="236" cy="146" r="4.4" fill="#f2a0a0" opacity=".55"/>
+          <circle cx="222" cy="136" r="2.2" fill="#33251f"/><circle cx="234" cy="136" r="2.2" fill="#33251f"/>
+          <circle cx="228" cy="143" r="4.4" fill="#ef8f7a"/>
+          <ellipse cx="222" cy="153" rx="7" ry="4.2" fill="#ffffff" transform="rotate(-12 222 153)"/>
+          <ellipse cx="234" cy="153" rx="7" ry="4.2" fill="#ffffff" transform="rotate(12 234 153)"/>
+          <path d="M228 108c9-2 16 1 19 7" stroke="#d92b2b" stroke-width="8" fill="none" stroke-linecap="round"/>
+          <circle cx="250" cy="116" r="6.4" fill="#ffffff"/>
+          <path d="M210 126c0-14 8-24 18-24s18 10 18 24z" fill="#d92b2b"/>
+          <rect x="207" y="120" width="42" height="10" rx="5" fill="#ffffff"/>
+          </g>
+          </svg>
+        </div>
+        <p class="xmas-scene__cap">🎅 산타 1편 · 북극 → 서울 · 정시 출발</p>
+      </div>
+  </div>
+</section>
+<div class="pv-label">모바일 390px</div>
+<iframe class="pv-frame" src="xmas-preview.html?inner=1&amp;v=bc1fe474" width="390" height="720" title="모바일 미리보기"></iframe>
+</body>
+<script>if (location.search.indexOf("inner") > -1) { var f = document.querySelector(".pv-frame, .pv-label:last-of-type"); if (f) { document.querySelectorAll(".pv-frame").forEach(function (n) { n.remove(); }); } }</script>
+</html>
