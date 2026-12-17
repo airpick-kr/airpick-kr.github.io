@@ -1413,13 +1413,124 @@ strong { font-weight: 700; }
 select.input { padding-right: 10px; cursor: pointer; }
 
 /* =========================================================
-   🎄 xmas-season — 2026 연말·크리스마스 여행 시즌 (2026-12-26 한정)
+   🎄 xmas-season — 산타 썰매 & 크리스마스 장식 (2026-12-18 ~ 12-26)
    · 노출 조건: <html class="xmas-season"> 일 때만 (각 페이지 head의 시즌 스크립트가 부여)
    · 자동 원복: 2026-12-27 00:00 KST 이후에는 스크립트가 클래스를 붙이지 않아 아래 규칙 전체가 무효
-   · 완전 원복(12/27): 이 블록 + 각 HTML의 .xmas-badge 마크업·시즌 스크립트를 지우면 끝
+     → 유류할증료 띠·공항 날씨 카드·항로 지도·광고 등 상시 기능은 시즌과 무관하게 그대로 남습니다.
+   · 구성: 인라인 SVG + 순수 CSS (외부 이미지·핫링크 없음, JS 눈 애니메이션·리스너 없음)
    ========================================================= */
-.xmas-badge { display: none; }
+.xmas-lights, .xmas-scene, .xmas-badge { display: none; }
 
+/* ---------------------------------------------- 상단 전구 가랜드 */
+html.xmas-season .xmas-lights {
+  display: block;
+  position: relative;
+  height: 42px;
+  margin: 0;
+  pointer-events: none;
+  user-select: none;
+}
+.xmas-lights__wire { position: absolute; top: 0; left: 0; width: 100%; height: 42px; }
+.xmas-lights__bulb {
+  position: absolute;
+  width: 13px;
+  height: 18px;
+  transform: translateX(-50%);
+  border-radius: 50% 50% 46% 46% / 42% 42% 58% 58%;
+  background: var(--bulb, #ef5350);
+  box-shadow: 0 0 9px 1px var(--glow, rgba(239, 83, 80, .55));
+}
+.xmas-lights__bulb::before {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  width: 6px;
+  height: 5px;
+  margin-left: -3px;
+  border-radius: 2px;
+  background: #2f6b57;
+}
+html.xmas-season .xmas-lights__bulb { animation: xmas-twinkle 3.6s ease-in-out infinite; }
+html.xmas-season .xmas-lights__bulb:nth-child(3n) { animation-duration: 4.9s; animation-delay: -1.3s; }
+html.xmas-season .xmas-lights__bulb:nth-child(4n) { animation-duration: 5.8s; animation-delay: -2.6s; }
+@keyframes xmas-twinkle { 0%, 100% { opacity: 1; } 50% { opacity: .58; } }
+
+/* ---------------------------------------------- 로고 산타 모자 */
+.brand__mark { position: relative; }
+.xmas-hat { display: none; position: absolute; top: -10px; right: -8px; width: 24px; height: 19px; transform: rotate(14deg); pointer-events: none; }
+html.xmas-season .xmas-hat { display: block; }
+
+/* ---------------------------------------------- 밤하늘 히어로 */
+html.xmas-season .hero {
+  position: relative;
+  overflow: hidden;
+  color: #eaf2fb;
+  background:
+    radial-gradient(760px 320px at 82% -10%, rgba(56, 189, 248, .26), transparent 70%),
+    radial-gradient(620px 280px at 6% 4%, rgba(99, 102, 241, .16), transparent 68%),
+    radial-gradient(520px 240px at 42% 116%, rgba(16, 185, 129, .12), transparent 72%),
+    linear-gradient(176deg, #08192b 0%, #0a2137 46%, #0c2b42 76%, #113650 100%);
+  border-bottom: 1px solid #16324a;
+}
+/* 눈발 — 반복되는 작은 점(이미지·스크립트 없음) */
+html.xmas-season .hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: .55;
+  background-image:
+    radial-gradient(1.6px 1.6px at 18% 22%, #ffffff 50%, transparent 51%),
+    radial-gradient(1.3px 1.3px at 64% 12%, #ffffff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 88% 38%, #ffffff 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 34% 62%, #ffffff 50%, transparent 51%),
+    radial-gradient(1.4px 1.4px at 76% 74%, #ffffff 50%, transparent 51%),
+    radial-gradient(1.1px 1.1px at 8% 84%, #ffffff 50%, transparent 51%);
+  background-size: 340px 260px;
+  background-repeat: repeat;
+}
+html.xmas-season .hero__inner { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 430px); column-gap: clamp(12px, 3vw, 40px); align-items: center; }
+html.xmas-season .hero h1 { color: #ffffff; }
+html.xmas-season .hero__lead { color: #c6dcef; }
+html.xmas-season .hero__lead strong { color: #ffffff; }
+html.xmas-season .hero__points li {
+  background: rgba(255, 255, 255, .08);
+  border-color: rgba(255, 255, 255, .18);
+  color: #eaf2fb;
+  box-shadow: none;
+}
+html.xmas-season .hero__points li span { color: #a6c0d6; }
+html.xmas-season .hero__points li a { color: #7dd3fc; }
+html.xmas-season .skip-link { color: var(--ink); }
+
+/* ---------------------------------------------- 산타 썰매 장면 */
+html.xmas-season .xmas-scene {
+  display: block;
+  grid-column: 2;
+  grid-row: 1 / span 4;
+  align-self: center;
+  justify-self: end;
+  width: 100%;
+  max-width: 430px;
+  min-width: 0;
+}
+.xmas-scene__frame { aspect-ratio: 7 / 4; min-height: 0; overflow: hidden; }
+.xmas-scene__svg { display: block; width: 100%; height: 100%; }
+.xmas-scene__cap {
+  margin: 2px 6px 0 0;
+  text-align: right;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .01em;
+  color: #f7d488;
+  opacity: .82;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---------------------------------------------- 시즌 배지 (어두운 히어로용) */
 html.xmas-season .xmas-badge {
   display: inline-flex;
   flex-wrap: wrap;
@@ -1428,10 +1539,10 @@ html.xmas-season .xmas-badge {
   max-width: 100%;
   margin: 0 0 14px;
   padding: 7px 14px;
-  border: 1px solid rgba(253, 230, 138, .38);
+  border: 1px solid rgba(253, 230, 138, .42);
   border-radius: 999px;
-  background: linear-gradient(100deg, #0a2233 0%, #0d3b35 100%);
-  box-shadow: 0 8px 18px -14px rgba(11, 26, 43, .6);
+  background: rgba(255, 255, 255, .08);
+  box-shadow: 0 8px 18px -14px rgba(0, 0, 0, .7);
   color: #f1f5f9;
   font-size: 12.5px;
   font-weight: 700;
@@ -1439,23 +1550,50 @@ html.xmas-season .xmas-badge {
   letter-spacing: -.01em;
   word-break: keep-all;
 }
-
 html.xmas-season .xmas-badge__tag { color: #ffffff; font-weight: 800; white-space: nowrap; }
 html.xmas-season .xmas-badge__sep { color: rgba(253, 230, 138, .72); }
 html.xmas-season .xmas-badge__sub { color: #fde68a; font-weight: 700; }
 
-/* 시즌에는 히어로에 아주 옅은 솔잎빛 그늘만 더합니다 (움직임·JS 없음) */
-html.xmas-season .hero {
+/* ---------------------------------------------- travel.html 페이지 히어로 */
+html.xmas-season .page-hero {
+  position: relative;
+  overflow: hidden;
+  color: #eaf2fb;
   background:
-    radial-gradient(900px 320px at 12% -20%, rgba(56, 189, 248, .22), transparent 70%),
-    radial-gradient(700px 300px at 92% 0%, rgba(14, 165, 233, .12), transparent 65%),
-    radial-gradient(520px 260px at 82% 118%, rgba(15, 74, 53, .10), transparent 70%),
-    linear-gradient(180deg, #ffffff, #f4f6fb);
+    radial-gradient(700px 300px at 86% -14%, rgba(56, 189, 248, .24), transparent 70%),
+    radial-gradient(560px 260px at 4% 8%, rgba(99, 102, 241, .15), transparent 68%),
+    linear-gradient(176deg, #08192b 0%, #0a2137 52%, #10334b 100%);
+  border-bottom: 1px solid #16324a;
 }
+html.xmas-season .page-hero h1 { color: #ffffff; }
+html.xmas-season .page-hero p { color: #c6dcef; }
+html.xmas-season .page-hero .wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(240px, 400px);
+  column-gap: clamp(14px, 3vw, 40px);
+  align-items: center;
+}
+html.xmas-season .page-hero .xmas-scene { max-width: 400px; margin: 0; justify-self: end; }
+html.xmas-season .page-hero .xmas-lights { margin-bottom: 2px; }
 
+/* ---------------------------------------------- 반응형 */
+@media (max-width: 900px) {
+  html.xmas-season .hero__inner { grid-template-columns: minmax(0, 1fr); }
+  html.xmas-season .xmas-scene { grid-column: 1; grid-row: auto; max-width: none; justify-self: stretch; margin-bottom: 4px; }
+  html.xmas-season .xmas-scene__frame { aspect-ratio: 16 / 7; }
+  html.xmas-season .xmas-scene__cap { text-align: center; margin-right: 0; }
+  html.xmas-season .page-hero .xmas-scene { max-width: none; margin: 10px 0 0; justify-self: stretch; }
+}
 @media (max-width: 560px) {
+  html.xmas-season .xmas-lights { height: 34px; }
+  html.xmas-season .xmas-lights__wire { height: 34px; }
+  .xmas-lights__bulb { width: 10px; height: 14px; }
   html.xmas-season .xmas-badge { font-size: 12px; padding: 7px 12px; row-gap: .15rem; }
   html.xmas-season .xmas-badge__sep { display: none; }
+  html.xmas-season .xmas-scene__cap { font-size: 10.5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.xmas-season .xmas-lights__bulb { animation: none; }
 }
 
 /* ---------------------------------------------------------
