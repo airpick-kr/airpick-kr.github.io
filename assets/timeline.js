@@ -252,7 +252,7 @@
   }
 
   /* ------------------------------------------------------------- 화면부 */
-  var view = { key: 'manual', line: 'intl', baggage: true, time: '' };
+  var view = { key: 'manual', line: 'intl', baggage: true, time: '', timeEdited: false };
   var manualTouched = false;
 
   function doc() {
@@ -335,18 +335,17 @@
   }
 
   /* 고른 핀의 출발 시각·국내외 구분·예상 시각을 입력값에 반영 */
-  function applyPin(pin) {
+  function applyPin(pin, options) {
     if (!pin || !pin.snapshot) return;
+    var opts = options || {};
     var flight = pin.snapshot;
     var schedMinutes = typeof flight.scheduledMinutes === 'number'
       ? flight.scheduledMinutes
       : (parseClock(flight.scheduled) || { minutes: null }).minutes;
-    var estMinutes = typeof flight.effectiveMinutes === 'number' ? flight.effectiveMinutes : null;
-    if (schedMinutes !== null) {
+    if (opts.time !== false && schedMinutes !== null) {
       view.time = formatClock(schedMinutes);
       var input = byId('tl-time');
       if (input) input.value = view.time;
-      view.estimatedMinutes = estMinutes !== null && estMinutes !== schedMinutes ? estMinutes : null;
     }
     view.line = isDomesticFlight(flight) ? 'dom' : 'intl';
     setSeg('tl-line', 'data-line', view.line);
@@ -380,7 +379,10 @@
       var schedMinutes = typeof flight.scheduledMinutes === 'number'
         ? flight.scheduledMinutes
         : (parseClock(flight.scheduled) || { minutes: null }).minutes;
-      if (typeof flight.effectiveMinutes === 'number' && schedMinutes !== null && flight.effectiveMinutes !== schedMinutes) {
+      var parsed = parseClock(time);
+      /* 입력한 시각이 핀 편의 예정 시각과 같을 때만 예상 시각을 적용합니다. */
+      if (parsed && schedMinutes !== null && parsed.minutes === schedMinutes % 1440 &&
+          typeof flight.effectiveMinutes === 'number' && flight.effectiveMinutes !== schedMinutes) {
         estimated = formatClock(flight.effectiveMinutes);
       }
     }
@@ -451,21 +453,27 @@
   }
 
   function syncFromForm() {
-    var select = byId('tl-flight');
-    if (select) {
-      view.key = select.value || 'manual';
-      if (view.key !== 'manual') {
-        var pin = pinByKey(view.key);
-        if (pin) applyPin(pin);
-        else clearPinNote();
-      } else {
-        clearPinNote();
-        view.time = byId('tl-time') ? byId('tl-time').value : view.time;
-      }
-    }
     var input = byId('tl-time');
     if (input && input.value) view.time = input.value;
+    view.timeEdited = true;
     manualTouched = true;
+    render();
+  }
+
+  /* 항공편 선택이 바뀌었을 때: 시각·국내외 구분을 다시 채웁니다. */
+  function selectFlight() {
+    var select = byId('tl-flight');
+    if (!select) return;
+    view.key = select.value || 'manual';
+    view.timeEdited = false;
+    manualTouched = true;
+    if (view.key !== 'manual') {
+      var pin = pinByKey(view.key);
+      if (pin) applyPin(pin, { time: true });
+      else clearPinNote();
+    } else {
+      clearPinNote();
+    }
     render();
   }
 
@@ -478,9 +486,12 @@
         view.key = pins[0].key;
         var select = byId('tl-flight');
         if (select) select.value = view.key;
-        applyPin(pins[0]);
+        applyPin(pins[0], { time: true });
       }
     }
+    /* 운항표 갱신으로 핀 스냅샷이 바뀌면 게이트·체크인 안내도 따라 갱신합니다. */
+    var pin = view.key !== 'manual' ? pinByKey(view.key) : null;
+    if (pin) applyPin(pin, { time: !view.timeEdited });
     render();
   }
 
@@ -489,10 +500,11 @@
     var pin = pinByKey(key);
     if (!pin) return;
     view.key = pin.key;
+    view.timeEdited = false;
     manualTouched = true;
     var select = byId('tl-flight');
     if (select) select.value = pin.key;
-    applyPin(pin);
+    applyPin(pin, { time: true });
     render();
   }
 
@@ -504,7 +516,7 @@
     refresh();
 
     var select = byId('tl-flight');
-    if (select) select.addEventListener('change', syncFromForm);
+    if (select) select.addEventListener('change', selectFlight);
 
     var input = byId('tl-time');
     if (input) {
@@ -544,6 +556,7 @@
         view.line = 'intl';
         view.baggage = true;
         view.time = '';
+        view.timeEdited = false;
         if (input) input.value = '';
         if (select) select.value = 'manual';
         clearPinNote();

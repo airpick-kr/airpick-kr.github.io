@@ -369,7 +369,8 @@ strong { font-weight: 700; }
   margin: 12px 0 6px;
 }
 .summary { margin: 0; font-size: 13px; font-weight: 700; color: var(--ink-2); }
-.board__links { display: flex; flex-wrap: wrap; gap: 10px; }
+.board__links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.board__sep { color: var(--muted); }
 .board__meta-right { display: flex; align-items: center; gap: 8px; }
 .stamp { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .ghost {
