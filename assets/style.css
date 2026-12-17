@@ -412,7 +412,7 @@ strong { font-weight: 700; }
   width: 34px; height: 34px; display: grid; place-items: center;
   border: 1px solid var(--line); border-radius: 10px; background: #fff;
   font-size: 14px; line-height: 1; cursor: pointer; color: var(--muted);
-  filter: grayscale(1); opacity: .5;
+  filter: grayscale(1); opacity: .6;
   transition: background .15s ease, border-color .15s ease, opacity .15s ease, filter .15s ease;
 }
 .fpin:hover { border-color: #fcd34d; background: #fffbeb; opacity: 1; filter: none; }
@@ -472,6 +472,7 @@ strong { font-weight: 700; }
 .pin--gone .pin__count, .pin--past .pin__count { color: var(--muted); }
 .pin--canceled .pin__count { color: var(--red); }
 .pin__body { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; }
+.pin__meta { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; }
 .pin__times { display: flex; align-items: baseline; gap: 5px; font-family: var(--mono); font-size: 13px; font-weight: 700; }
 .pin__time--est { color: var(--amber); font-size: 12px; }
 .pin__time--est.is-early { color: var(--green); }
