@@ -558,6 +558,14 @@
     return airport ? (airport.short || airport.name || code) : String(code || '');
   }
 
+  /* Flightradar24 실시간 레이더 링크 — 편명은 소문자 (KE081 → ke081) */
+  function fr24HrefOf(flightNo) {
+    var code = String(flightNo || '').replace(/[^0-9A-Za-z]/g, '').toLowerCase();
+    if (!code) return '';
+    if (global.SkyMap && global.SkyMap.fr24Url) return global.SkyMap.fr24Url(code);
+    return 'https://www.flightradar24.com/' + code;
+  }
+
   /* 카톡·메신저 공유용 한 줄 요약 (예: [KE011] 인천 T2 · 19:40 출발 (예상 20:05) · …) */
   function summaryOfFlight(flight) {
     if (!flight || !global.FlightAPI || !global.FlightAPI.summaryLine) return '';
@@ -644,6 +652,11 @@
       '<div class="fcell fcell--flight">' +
         (opts.shareChild ? '<span class="fshare__mark" aria-hidden="true">↳</span>' : '') +
         '<span class="fno">' + escapeHtml(flight.flightNo) + '</span>' +
+        (fr24HrefOf(flight.flightNo)
+          ? '<a class="ffr24" href="' + escapeHtml(fr24HrefOf(flight.flightNo)) + '" target="_blank" rel="noopener"' +
+            ' title="' + escapeHtml(flight.flightNo) + ' Flightradar24 실시간 위치"' +
+            ' aria-label="' + escapeHtml(flight.flightNo) + ' Flightradar24에서 보기">FR24</a>'
+          : '') +
         '<span class="fair">' + escapeHtml(flight.airlineName || flight.airlineCode) + '</span>' +
         (isCodeshareDup(flight)
           ? '<span class="fcodeshare">공동운항 ' + escapeHtml(flight.masterFlightNo) + '</span>'
@@ -1508,6 +1521,19 @@
     render();
   }
 
+  /* 하늘길 라이브 항로 지도(assets/sky-map.js)에 현재 공항·방향의 운항편을 넘깁니다. */
+  function renderSky(now) {
+    if (typeof document === 'undefined') return;
+    if (!global.SkyMap || typeof global.SkyMap.render !== 'function') return;
+    if (!document.getElementById('sky-stage')) return;
+    global.SkyMap.render(state.flights, {
+      airport: state.airport,
+      direction: state.direction,
+      nowMinutes: now,
+      demo: state.demo
+    });
+  }
+
   function render() {
     if (typeof document === 'undefined') return;
     var list = document.getElementById('flight-list');
@@ -1588,6 +1614,7 @@
 
     renderMore();
     renderTracker();
+    renderSky(now);
 
     var empty = document.getElementById('board-empty');
     if (empty) empty.hidden = flights.length > 0 || state.loading;
@@ -1756,6 +1783,21 @@
     renderWindowChips();
     renderShareChips();
     renderTerminalGuide();
+
+    /* 지도 팝업의 ‘운항표에서 보기’ — 편명을 검색창에 넣고 운항표로 안내합니다. */
+    document.addEventListener('airpick:focus-flight', function (event) {
+      var flightNo = event && event.detail ? String(event.detail.flightNo || '') : '';
+      if (!flightNo) return;
+      state.query = flightNo;
+      state.status = 'all';
+      state.dest = '';
+      resetView();
+      var input = document.getElementById('search-input');
+      if (input) input.value = flightNo;
+      render();
+      var board = document.getElementById('board');
+      if (board && board.scrollIntoView) board.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
 
     Array.prototype.forEach.call(document.querySelectorAll('[data-airport]'), function (btn) {
       var active = btn.getAttribute('data-airport') === state.airport;
@@ -2079,6 +2121,7 @@
     changeOf: changeOf,
     timeHtmlOf: timeHtmlOf,
     summaryOfFlight: summaryOfFlight,
+    fr24HrefOf: fr24HrefOf,
     summaryOfPins: summaryOfPins,
     airportShortOf: airportShortOf,
     flightById: flightById,

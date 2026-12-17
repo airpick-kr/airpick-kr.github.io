@@ -29,7 +29,7 @@
 
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
-<link rel="stylesheet" href="assets/style.css?v=20261217x" />
+<link rel="stylesheet" href="assets/style.css?v=20261218a" />
 
 <!-- Google AdSense -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2802554156227715" crossorigin="anonymous"></script>
@@ -152,6 +152,14 @@
             "@type": "Answer",
             "text": "주차장 잔여 면수와 출국장 실시간 대기 시간은 공항공사가 운영하는 공식 페이지에서 확인할 수 있습니다. 인천공항은 주차 현황·출국장 대기·예상 혼잡도 페이지를, 나머지 공항은 한국공항공사 공항별 홈페이지를 링크했습니다."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "지도에 나오는 비행기는 실제 위치인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "지도의 위치는 공공데이터의 출발·도착 예정(예상) 시각과 대권항로로 계산한 예상 위치입니다. 외부 ADS-B 위치를 받아오지 않으므로 실제 항로·기상에 따라 차이가 날 수 있고, 실제 기체 위치는 각 항공편의 Flightradar24 링크에서 확인할 수 있습니다."
+          }
         }
       ]
     }
@@ -186,6 +194,7 @@
     </a>
     <nav class="nav" aria-label="주요 메뉴">
       <a href="#board">운항 조회</a>
+      <a href="#skymap">항로 지도</a>
       <a href="#terminal">터미널 찾기</a>
       <a href="#guide">이용 안내</a>
       <a href="guide.html">공항 가이드</a>
@@ -233,6 +242,7 @@
         <li>인기 취항지 <span>도쿄·오사카·방콕 한 번에</span></li>
         <li>공동운항 묶기 <span>중복 편명 접어 보기</span></li>
         <li>터미널 빠른 찾기 <span>항공사만으로 T1·T2·김포</span></li>
+        <li><a href="#skymap">🛩️ 하늘길 라이브 항로 지도</a> <span>비행 중 위치 · FR24 연결</span></li>
         <li>📌 내 항공편 핀 고정 <span>남은 시간 카운트다운</span></li>
         <li><a href="#timeline">출국 타임라인 역산기</a> <span>도착·수속·탑승 시각 계산</span></li>
         <li><a href="travel.html#baggage">수하물·주차비</a> <span>기내 반입 검색 · 주차 요금 계산</span></li>
@@ -257,6 +267,8 @@
           <p class="board__airport"><strong id="board-airport-name">인천국제공항</strong>의 출발·도착 정보입니다.</p>
         </div>
         <div class="board__links">
+          <a class="board__jump" href="#skymap">항로 지도</a>
+          <span class="board__sep" aria-hidden="true">·</span>
           <a class="board__jump" href="#guide">운항표 읽는 법</a>
           <span class="board__sep" aria-hidden="true">·</span>
           <a class="board__jump" href="#timeline">출국 타임라인</a>
@@ -415,6 +427,43 @@
       <noscript>
         <p class="state state--error">운항표를 보려면 브라우저에서 자바스크립트를 허용해 주세요. 공식 운항정보는 인천국제공항(airport.kr)과 한국공항공사(airport.co.kr)에서도 확인할 수 있습니다.</p>
       </noscript>
+    </section>
+
+    <section id="skymap" class="skymap" aria-labelledby="skymap-title">
+      <div class="skymap__head">
+        <div class="skymap__intro">
+          <h2 id="skymap-title" class="section-title">하늘길 라이브 항로 지도</h2>
+          <p class="section-lead">
+            운항표의 <strong>출발·도착 시각</strong>과 대권항로(지구를 따라 가장 짧은 길)로 지금 비행 중인 편의
+            <strong>예상 위치</strong>를 그립니다. 비행기나 항로를 누르면 편명·출발/도착 시각과
+            <strong>Flightradar24</strong> 실시간 위치 링크가 함께 열립니다.
+          </p>
+        </div>
+        <div id="sky-modes" class="chips chips--quick skymap__modes" role="radiogroup" aria-label="지도에 표시할 항공편">
+          <button type="button" class="chip chip--filter is-active" role="radio" aria-checked="true" data-sky-mode="all">비행 중 + 출발 예정</button>
+          <button type="button" class="chip chip--filter" role="radio" aria-checked="false" data-sky-mode="flying">비행 중만</button>
+        </div>
+      </div>
+
+      <div id="sky-stage" class="skymap__stage">
+        <svg id="sky-svg" class="skymap__svg" viewBox="0 0 720 330" role="group"
+             aria-label="출발·도착 시각으로 계산한 항공편 예상 위치 지도"></svg>
+        <div id="sky-pop" class="skypop" role="dialog" aria-label="항공편 정보" hidden></div>
+        <p id="sky-empty" class="skymap__empty" hidden>지금 지도에 표시할 항공편이 없습니다. 다른 공항이나 시간대를 골라 보세요.</p>
+      </div>
+
+      <p id="sky-status" class="skymap__status" aria-live="polite">지도를 준비하는 중입니다…</p>
+      <ul class="skymap__legend">
+        <li><span class="skydot skydot--air" aria-hidden="true"></span>비행 중(예상 위치)</li>
+        <li><span class="skydot skydot--soon" aria-hidden="true"></span>출발 예정</li>
+        <li><span class="skydot skydot--ap" aria-hidden="true"></span>공항</li>
+        <li>비행기를 누르면 Flightradar24 실시간 위치로 이동</li>
+      </ul>
+      <p class="skymap__foot">
+        지도는 <strong>실제 기체 위치가 아니라</strong> 운항정보의 예정·예상 시각과 대권항로로 계산한 값입니다.
+        실제 항로는 기상·항로 통제에 따라 달라지므로, 기체 위치는 각 편의
+        <a href="https://www.flightradar24.com/" target="_blank" rel="noopener">Flightradar24</a>와 항공사 앱에서 확인하세요.
+      </p>
     </section>
 
     <aside class="ad-slot" aria-label="광고 영역">
@@ -837,6 +886,14 @@
         <p>출발 시각에서 거꾸로 계산해 <strong>공항 도착 권장 시각 → 체크인·수하물 위탁 마감 → 보안검색·출국심사 → 탑승 시작 → 탑승구 마감 → 출발</strong>을 시간 순서로 보여 줍니다. 국제선·국내선과 위탁수하물 유무를 고르면 기준이 달라지고, 📌로 고정한 출발편이 있으면 그 편의 예정·예상 시각이 자동으로 들어갑니다.</p>
       </details>
       <details class="faq">
+        <summary>지도에 나오는 비행기는 실제 위치인가요?</summary>
+        <p>지도의 위치는 <strong>공공데이터의 출발·도착 예정(예상) 시각과 대권항로로 계산한 예상 위치</strong>입니다. 외부 ADS-B 위치를 받아오지 않기 때문에 실제 항로·기상에 따라 차이가 날 수 있습니다. 실제 기체 위치는 지도에서 비행기를 누르거나 운항표 각 행의 <strong>FR24</strong> 버튼을 눌러 여는 <a href="https://www.flightradar24.com/" target="_blank" rel="noopener">Flightradar24</a>에서 확인하세요.</p>
+      </details>
+      <details class="faq">
+        <summary>Flightradar24 링크는 어떻게 열리나요?</summary>
+        <p>운항표의 각 항공편 행과 지도 팝업에 <strong>Flightradar24</strong> 링크가 있습니다. 편명을 소문자로 바꾼 주소(예: KE081 → flightradar24.com/ke081)로 열리며, 같은 사이트의 운항 기록·기재 정보 페이지도 함께 연결했습니다.</p>
+      </details>
+      <details class="faq">
         <summary>이용 요금이 있나요?</summary>
         <p>무료입니다. 운영 비용은 화면에 표시되는 광고로 충당하며, 광고가 있어도 운항정보 조회 기능은 그대로 무료입니다.</p>
       </details>
@@ -904,13 +961,15 @@
 
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
-<script src="assets/config.js?v=20261217t"></script>
-<script src="assets/airports.js?v=20261217t"></script>
-<script src="assets/terminals.js?v=20261217t"></script>
-<script src="assets/flight-api.js?v=20261217t"></script>
-<script src="assets/sample-data.js?v=20261217t"></script>
-<script src="assets/timeline.js?v=20261217t"></script>
-<script src="assets/fx.js?v=20261217t"></script>
-<script src="assets/app.js?v=20261217t"></script>
+<script src="assets/config.js?v=20261218a"></script>
+<script src="assets/airports.js?v=20261218a"></script>
+<script src="assets/terminals.js?v=20261218a"></script>
+<script src="assets/flight-api.js?v=20261218a"></script>
+<script src="assets/sky-data.js?v=20261218a"></script>
+<script src="assets/sky-map.js?v=20261218a"></script>
+<script src="assets/sample-data.js?v=20261218a"></script>
+<script src="assets/timeline.js?v=20261218a"></script>
+<script src="assets/fx.js?v=20261218a"></script>
+<script src="assets/app.js?v=20261218a"></script>
 </body>
 </html>

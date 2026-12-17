@@ -1472,3 +1472,177 @@ html.xmas-season .hero {
   white-space: nowrap;
 }
 .fuel-diff::before { content: "▼ "; font-size: .82em; }
+
+/* --------------------------------------------- 하늘길 라이브 항로 지도(skymap) */
+.skymap {
+  position: relative;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: clamp(16px, 2.4vw, 26px);
+  margin: 18px 0 6px;
+}
+.skymap__head {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.skymap__intro .section-lead { margin: 0; }
+.skymap__modes { flex: none; }
+.skymap__modes .chip { font-size: 11.5px; padding: 5px 10px; }
+
+.skymap__stage {
+  position: relative;
+  width: 100%;
+  height: clamp(250px, 38vw, 390px);
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid #16324c;
+  background:
+    radial-gradient(120% 130% at 18% -10%, #173650 0%, #0d2033 52%, #071320 100%);
+}
+.skymap__svg { display: block; width: 100%; height: 100%; }
+
+.sky-land { fill: #17364f; stroke: #26536f; stroke-width: .6; stroke-linejoin: round; }
+.sky-grid { fill: none; stroke: rgba(148, 190, 220, .12); stroke-width: 1; }
+
+.sky-route { fill: none; stroke: rgba(56, 189, 248, .26); stroke-width: .9; stroke-linecap: round; }
+.sky-route.is-air { stroke: rgba(56, 189, 248, .5); stroke-width: 1.1; }
+.sky-route.is-soon { stroke-dasharray: 3 4; }
+.sky-route.is-sel { stroke: #fcd34d; stroke-width: 1.9; stroke-dasharray: none; }
+.sky-route:hover { stroke: rgba(125, 211, 252, .85); }
+
+.sky-ap__dot { fill: #cbd5e1; opacity: .8; }
+.sky-ap.is-home .sky-ap__dot { fill: #fbbf24; opacity: 1; }
+.sky-ap__label {
+  fill: rgba(203, 213, 225, .62);
+  font-family: var(--mono);
+  font-size: 8.5px;
+  font-weight: 700;
+  paint-order: stroke;
+  stroke: rgba(7, 19, 32, .75);
+  stroke-width: 2.4px;
+}
+.sky-ap.is-home .sky-ap__label { fill: #fcd34d; font-size: 9.5px; }
+
+.sky-soon { cursor: pointer; }
+.sky-soon circle { fill: #fbbf24; opacity: .92; stroke: rgba(7, 19, 32, .6); stroke-width: .8; }
+.sky-soon:hover circle, .sky-soon:focus-visible circle { fill: #fef08a; }
+.sky-soon.is-sel circle { fill: #fff; stroke: #f59e0b; stroke-width: 1.6; }
+
+.sky-plane { cursor: pointer; }
+.sky-plane__halo { fill: rgba(56, 189, 248, .14); }
+.sky-plane__body { fill: #e0f2fe; stroke: rgba(8, 32, 50, .85); stroke-width: .7; }
+.sky-plane.is-sel .sky-plane__body { fill: #fcd34d; }
+.sky-plane.is-sel .sky-plane__halo { fill: rgba(252, 211, 77, .22); }
+.sky-plane.is-landed { opacity: .5; }
+.sky-plane:hover .sky-plane__halo, .sky-plane:focus-visible .sky-plane__halo { fill: rgba(56, 189, 248, .34); }
+.sky-plane__label {
+  fill: #eaf6ff;
+  font-family: var(--mono);
+  font-size: 9px;
+  font-weight: 800;
+  paint-order: stroke;
+  stroke: rgba(7, 19, 32, .85);
+  stroke-width: 2.6px;
+}
+
+.skymap__empty {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  padding: 0 20px;
+  text-align: center;
+  color: rgba(226, 232, 240, .8);
+  font-size: 13px;
+  background: rgba(7, 19, 32, .25);
+}
+
+/* 지도 위 항공편 팝업 */
+.skypop {
+  position: absolute;
+  z-index: 6;
+  max-width: calc(100% - 16px);
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: var(--shadow-lg);
+  padding: 10px 12px 11px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+.skypop__head { display: flex; align-items: center; gap: 6px; }
+.skypop__no { font-family: var(--mono); font-size: 14px; font-weight: 800; letter-spacing: -.01em; }
+.skypop__demo {
+  font-size: 9.5px; font-weight: 800; color: #92400e; background: #fff7ed;
+  border: 1px solid #fed7aa; border-radius: 4px; padding: 0 4px;
+}
+.skypop__air {
+  min-width: 0; font-size: 11.5px; color: var(--muted); font-weight: 600;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.skypop__close {
+  margin-left: auto; flex: none; border: 0; background: none; cursor: pointer;
+  color: var(--muted); font-size: 13px; line-height: 1; padding: 3px 4px; border-radius: 6px;
+}
+.skypop__close:hover { background: var(--slate-soft); color: var(--ink); }
+.skypop__route { margin: 5px 0 0; font-size: 12px; font-weight: 700; color: var(--ink-2); }
+.skypop__time, .skypop__phase { margin: 3px 0 0; font-size: 11.5px; color: var(--ink-2); }
+.skypop__time b { font-family: var(--mono); font-weight: 800; color: var(--ink); }
+.skypop__pct { color: var(--muted); font-size: 11px; margin-left: 3px; }
+.skypop__note, .skypop__foot { margin: 6px 0 0; font-size: 10.5px; line-height: 1.45; color: var(--muted); }
+.skypop__acts { display: flex; flex-direction: column; gap: 5px; margin-top: 8px; }
+.skypop__fr24 {
+  display: block; text-align: center; text-decoration: none;
+  background: #f97316; color: #fff; border: 1px solid #f97316;
+  font-size: 11.5px; font-weight: 800; padding: 6px 8px; border-radius: 8px;
+}
+.skypop__fr24:hover { background: #ea580c; border-color: #ea580c; text-decoration: none; }
+.skypop__fr24--sub { background: #fff7ed; color: #c2410c; border-color: #fed7aa; }
+.skypop__fr24--sub:hover { background: #ffedd5; border-color: #fdba74; color: #9a3412; }
+.skypop__board { font-size: 11.5px; padding: 5px 8px; }
+
+.skymap__status { margin: 10px 0 0; font-size: 12.5px; color: var(--ink-2); }
+.skymap__status b { font-family: var(--mono); color: var(--accent-ink); }
+.skymap__legend {
+  list-style: none; margin: 8px 0 0; padding: 0;
+  display: flex; flex-wrap: wrap; gap: 5px 14px;
+  font-size: 11.5px; color: var(--muted);
+}
+.skymap__legend li { margin: 0; display: flex; align-items: center; }
+.skydot {
+  display: inline-block; width: 8px; height: 8px; border-radius: 999px;
+  margin-right: 5px; flex: none;
+}
+.skydot--air { background: var(--sky); }
+.skydot--soon { background: #fbbf24; }
+.skydot--ap { background: #cbd5e1; }
+.skymap__foot { margin: 8px 0 0; font-size: 11.5px; line-height: 1.6; color: var(--muted); }
+
+@media (min-width: 720px) {
+  .skymap__head { flex-direction: row; align-items: flex-start; justify-content: space-between; gap: 18px; }
+}
+@media (max-width: 559px) {
+  .skymap { padding: 14px 12px 12px; border-radius: 18px; }
+  .skymap__stage { height: 290px; }
+  .skymap__modes { width: 100%; }
+  .skymap__modes .chip { flex: 1; justify-content: center; }
+  .skymap__legend { gap: 4px 10px; font-size: 11px; }
+}
+
+/* 운항표 행의 Flightradar24 링크 */
+.ffr24 {
+  font-size: 10px; font-weight: 800; letter-spacing: .02em;
+  color: #c2410c; background: #fff7ed; border: 1px solid #fed7aa;
+  border-radius: 5px; padding: 1px 5px; line-height: 1.6; white-space: nowrap;
+}
+.ffr24:hover { background: #ffedd5; color: #9a3412; text-decoration: none; }
+.sky-more {
+  fill: #fbbf24; font-family: var(--mono); font-size: 9px; font-weight: 800;
+  paint-order: stroke; stroke: rgba(7, 19, 32, .8); stroke-width: 2.4px;
+}
