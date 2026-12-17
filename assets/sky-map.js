@@ -449,6 +449,19 @@
     lastDraw: 0
   };
 
+  /* 지도는 운항표(±3시간)보다 넓은 구간을 따로 받아 '비행 중' 편을 확보합니다.
+     운항표 목록은 그대로 두고, 지도용 조회는 공항·방향이 바뀔 때와 5분마다만 합니다. */
+  var skyFetch = {
+    airport: '',
+    direction: '',
+    at: 0,
+    flights: [],
+    loading: false
+  };
+  var SKY_LOOKBACK_MIN = 720;   /* 지난 12시간 출발편까지 */
+  var SKY_AHEAD_MIN = 180;      /* 앞으로 3시간 출발편까지 */
+  var SKY_REFRESH_MS = 300000;
+
   function storageGet(key) {
     try {
       if (typeof localStorage !== 'undefined' && localStorage) return localStorage.getItem(key);
@@ -517,7 +530,8 @@
     if (!stage || !svg) return;
 
     var opts = ui.opts || {};
-    var result = plansOf(ui.flights, {
+    var list = flightsForMap(opts.airport, opts.direction);
+    var result = plansOf(list, {
       airport: opts.airport,
       nowMinutes: typeof opts.nowMinutes === 'number' ? opts.nowMinutes : 0,
       soon: ui.mode !== 'flying'
@@ -938,6 +952,112 @@
     });
   }
 
+  function proxyConfigured() {
+    var cfg = global.CONFIG || {};
+    return typeof cfg.PROXY_URL === 'string' && cfg.PROXY_URL.indexOf('http') === 0;
+  }
+
+  function mapRequestUrl(airport, direction, when) {
+    var cfg = global.CONFIG || {};
+    var API = global.FlightAPI;
+    if (!API || !API.buildUpstreamRequest || !API.buildProxyQuery) return '';
+    var proxy = String(cfg.PROXY_URL || '').replace(/\?+$/, '');
+    if (!proxy) return '';
+    var now = when ? new Date(when) : new Date();
+    var plan = API.buildUpstreamRequest({
+      airport: airport,
+      direction: direction,
+      now: now,
+      cfg: {
+        WINDOW_BEFORE_MIN: SKY_LOOKBACK_MIN,
+        WINDOW_AFTER_MIN: SKY_AHEAD_MIN,
+        KAC_MODE: cfg.KAC_MODE
+      }
+    });
+    var from = (plan.params && (plan.params.from_time || plan.params.schStTime)) || '0000';
+    var to = (plan.params && (plan.params.to_time || plan.params.schEdTime)) || '2400';
+    var query = API.buildProxyQuery({
+      airport: airport, dir: direction, from: from, to: to, date: API.kstDate(now)
+    });
+    return proxy + (proxy.indexOf('?') === -1 ? '?' : '&') + query;
+  }
+
+  function requestSkyFlights(airport, direction) {
+    if (skyFetch.loading) return;
+    var url = mapRequestUrl(airport, direction);
+    if (!url || typeof fetch !== 'function') return;
+    skyFetch.loading = true;
+    skyFetch.airport = airport;
+    skyFetch.direction = direction;
+    skyFetch.at = typeof Date !== 'undefined' ? Date.now() : 0;
+    var controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    var timer = typeof setTimeout !== 'undefined' ? setTimeout(function () {
+      if (controller) controller.abort();
+    }, (global.CONFIG && global.CONFIG.REQUEST_TIMEOUT_MS) || 12000) : 0;
+    fetch(url, { method: 'GET', headers: { Accept: 'application/json' }, signal: controller ? controller.signal : undefined })
+      .then(function (res) {
+        if (!res.ok) throw new Error('프록시 응답 ' + res.status);
+        return res.json();
+      })
+      .then(function (payload) {
+        var API = global.FlightAPI;
+        var result = API.normalizeResponse(payload, {
+          airport: airport, direction: direction, source: payload && payload.source
+        });
+        if (!result.ok) throw new Error(result.resultMsg || 'API 오류');
+        skyFetch.flights = result.flights || [];
+        draw();
+      })
+      .catch(function () {
+        /* 지도용 조회가 실패하면 운항표 목록으로 그대로 그립니다. */
+      })
+      .then(function () {
+        if (typeof clearTimeout !== 'undefined' && timer) clearTimeout(timer);
+        skyFetch.loading = false;
+      });
+  }
+
+  /* 지도 섹션이 화면 가까이 왔을 때만 지도용 조회를 시작합니다(모바일 데이터 절약). */
+  var stageWatch = null;
+
+  function stageInView() {
+    var stage = stageElement();
+    if (!stage || !stage.getBoundingClientRect) return true;
+    var rect = stage.getBoundingClientRect();
+    var vh = (typeof window !== 'undefined' && window.innerHeight) || 800;
+    return rect.top < vh * 1.5 && rect.bottom > -200;
+  }
+
+  function watchStage() {
+    if (stageWatch || typeof IntersectionObserver === 'undefined') return;
+    var stage = stageElement();
+    if (!stage) return;
+    try {
+      stageWatch = new IntersectionObserver(function (entries) {
+        for (var i = 0; i < entries.length; i++) {
+          if (entries[i].isIntersecting) {
+            var opts = ui.opts || {};
+            requestSkyFlights(String(opts.airport || ''), String(opts.direction || ''));
+            if (stageWatch) stageWatch.disconnect();
+            stageWatch = null;
+            return;
+          }
+        }
+      }, { rootMargin: '300px' });
+      stageWatch.observe(stage);
+    } catch (e) {
+      stageWatch = null;
+    }
+  }
+
+  /* 지금 지도에 쓸 운항편 — 지도용 조회가 성공했으면 그 목록 */
+  function flightsForMap(airport, direction) {
+    if (skyFetch.flights.length && skyFetch.airport === airport && skyFetch.direction === direction) {
+      return skyFetch.flights;
+    }
+    return ui.flights;
+  }
+
   /* 앱(app.js)이 운항표를 그릴 때마다 호출합니다.
      검색어·필터 때문에 운항표만 다시 그린 경우에는 지도를 다시 계산하지 않습니다. */
   function render(flights, opts) {
@@ -962,6 +1082,16 @@
     }
     ui.lastFlights = list;
     ui.lastKey = key;
+
+    if (!next.demo && proxyConfigured()) {
+      var stale = skyFetch.airport !== String(next.airport || '') ||
+        skyFetch.direction !== String(next.direction || '') ||
+        nowMs - skyFetch.at > SKY_REFRESH_MS;
+      if (stale && !skyFetch.loading) {
+        if (stageInView()) requestSkyFlights(String(next.airport || ''), String(next.direction || ''));
+        else watchStage();
+      }
+    }
 
     if (!ui.timer && typeof setInterval !== 'undefined') {
       /* 위치·남은 시간은 20초마다 다시 계산합니다. */
@@ -1005,6 +1135,9 @@
     fitView: fitView,
     project: project,
     routeScreen: routeScreen,
+    mapRequestUrl: mapRequestUrl,
+    SKY_LOOKBACK_MIN: SKY_LOOKBACK_MIN,
+    SKY_AHEAD_MIN: SKY_AHEAD_MIN,
     landRings: landRings,
     landPathOf: landPathOf,
     graticulePathOf: graticulePathOf,

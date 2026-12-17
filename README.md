@@ -335,7 +335,7 @@ python3 tests/verify_site.py
 4. **개인정보**: 실명·핸들·기존 브랜드 문자열 스캔
 5. **SEO 파일**: sitemap XML 파싱·URL 정합성, robots 사이트맵
 6. **Worker 정적 점검**: 키 노출 없음, 필수 요소 존재
-7. **JS 실행(quickjs)**: 172건
+7. **JS 실행(quickjs)**: 173건
    - XML 파서(CDATA·엔티티·반복 노드)
    - IIAC JSON/XML 정규화(상태·터미널·지연·자정 보정·코드쉐어·카운터·수하물 수취대·입국장)
    - KAC 레거시 정규화(io/공항/날짜 필터, 결항 `0000` 처리) · KAC GW 정규화
