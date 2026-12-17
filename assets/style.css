@@ -559,7 +559,7 @@ strong { font-weight: 700; }
   width: 4px; border-radius: 4px;
   background: linear-gradient(180deg, var(--sky), var(--accent));
 }
-.section-lead { color: var(--muted); font-size: 14px; margin-top: -.2em; }
+.section-lead { color: var(--muted); font-size: 14px; margin-top: -.2em; word-break: keep-all; }
 
 /* 공항 도착 시간·주차 안내 */
 .arrival { margin-top: clamp(30px, 5vw, 48px); }
@@ -613,8 +613,8 @@ strong { font-weight: 700; }
 .tquick__card--t2 .tquick__tag { background: #0369a1; }
 .tquick__card--t1 .tquick__tag { background: #0284c7; }
 .tquick__card--gmp .tquick__tag { background: #6d28d9; }
-.tquick__air { margin: 0; font-size: 13.5px; font-weight: 700; color: var(--ink); }
-.tquick__sub { margin: 2px 0 0; font-size: 12.5px; color: var(--muted); }
+.tquick__air { margin: 0; font-size: 13.5px; font-weight: 700; color: var(--ink); word-break: keep-all; }
+.tquick__sub { margin: 2px 0 0; font-size: 12.5px; color: var(--muted); word-break: keep-all; }
 
 .tsearch { position: relative; margin: 14px 0 8px; }
 .tsearch__ico {
@@ -645,7 +645,7 @@ strong { font-weight: 700; }
   font-family: var(--mono); font-size: 12px; font-weight: 800; color: var(--accent-ink);
   background: var(--accent-soft); border-radius: 5px; padding: 1px 6px;
 }
-.tcard__name { font-size: 15px; font-weight: 800; color: var(--ink); }
+.tcard__name { font-size: 15px; font-weight: 800; color: var(--ink); word-break: keep-all; }
 .tcard__en { font-size: 11.5px; color: var(--muted); }
 .tcard__terms { display: flex; flex-wrap: wrap; gap: 5px; margin: 7px 0 6px; }
 .tterm {
@@ -659,9 +659,9 @@ strong { font-weight: 700; }
 .tterm--T1 { background: #e0f7fa; color: #0e7490; }
 .tterm--T1 b { color: #0e7490; }
 .tterm--gmp { background: #f3e8ff; color: #6b21a8; }
-.tcard__counter { margin: 0; font-size: 12px; color: var(--ink-2); line-height: 1.5; }
+.tcard__counter { margin: 0; font-size: 12px; color: var(--ink-2); line-height: 1.5; word-break: keep-all; }
 .tcard__counter--hint { color: var(--muted); }
-.tcard__note { margin: 6px 0 0; font-size: 11.5px; color: var(--amber); line-height: 1.5; }
+.tcard__note { margin: 6px 0 0; font-size: 11.5px; color: var(--amber); line-height: 1.5; word-break: keep-all; }
 .tcard__act { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
 .tcard__btn {
   border: 1px solid var(--line); background: #fff; border-radius: 9px;

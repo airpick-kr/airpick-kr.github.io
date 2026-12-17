@@ -1101,7 +1101,7 @@
     var terms = [];
     if (icnMeta) {
       terms.push('<span class="tterm tterm--icn tterm--' + escapeHtml(airline.icn) + '">' +
-        '<b>인천 ' + escapeHtml(icnMeta.short) + '</b>' + escapeHtml(icnMeta.label) + '</span>');
+        '<b>인천 ' + escapeHtml(icnMeta.short) + '</b> ' + escapeHtml(icnMeta.label) + '</span>');
     }
     var gmpText = gmpLabelOf(airline);
     if (gmpText) terms.push('<span class="tterm tterm--gmp">' + escapeHtml(gmpText) + '</span>');
