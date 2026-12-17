@@ -299,17 +299,21 @@
     if (!raw || typeof raw !== 'object') return null;
     ctx = ctx || {};
 
-    var flightNo = str(raw.flightId || raw.airFln || raw.flightNo || raw.fnm || raw.flight);
+    var flightNo = str(raw.flightId || raw.flightid || raw.airFln || raw.flightNo || raw.fnm || raw.flight);
     if (!flightNo) return null;
 
-    var legacyKac = raw.airFln !== undefined || raw.rmkKor !== undefined || raw.io !== undefined;
+    /* 레거시(openapi.airport.co.kr) XML 응답은 airFln/arrivedKor 같은 이름을 씁니다.
+       GW 응답도 io/rmkKor 를 갖고 있으므로 그것으로 레거시를 판별하지 않습니다. */
+    var legacyKac = raw.airFln !== undefined || raw.arrivedKor !== undefined || raw.boardingKor !== undefined;
     var io = str(raw.io).toUpperCase();
     var direction = io === 'O' ? 'dep' : (io === 'I' ? 'arr' : (ctx.direction === 'arr' ? 'arr' : 'dep'));
 
     var schedRaw = raw.scheduleDateTime !== undefined ? raw.scheduleDateTime
-      : (raw.std !== undefined ? raw.std : (raw.scheduledTime !== undefined ? raw.scheduledTime : raw.st));
+      : (raw.scheduledatetime !== undefined ? raw.scheduledatetime
+        : (raw.std !== undefined ? raw.std : (raw.scheduledTime !== undefined ? raw.scheduledTime : raw.st)));
     var estRaw = raw.estimatedDateTime !== undefined ? raw.estimatedDateTime
-      : (raw.etd !== undefined ? raw.etd : (raw.estimatedTime !== undefined ? raw.estimatedTime : raw.et));
+      : (raw.estimateddatetime !== undefined ? raw.estimateddatetime
+        : (raw.etd !== undefined ? raw.etd : (raw.estimatedTime !== undefined ? raw.estimatedTime : raw.et)));
 
     var schedInfo = clockInfo(schedRaw);
     var estInfo = clockInfo(estRaw);
@@ -332,9 +336,12 @@
       counterpartCode = str(raw.city).toUpperCase();
       facility = str(raw.airport).toUpperCase();
     } else {
-      counterpart = str(raw.airport || raw.airportName || raw.cityName);
-      counterpartEn = str(raw.airportEn || raw.cityNameEn);
-      counterpartCode = str(raw.airportCode || raw.cityCode || raw.city || '').toUpperCase();
+      counterpart = str(raw.airport || raw.airportName || raw.cityName ||
+        (direction === 'dep' ? raw.arrAirport : raw.depAirport));
+      counterpartEn = str(raw.airportEn || raw.cityNameEn ||
+        (direction === 'dep' ? raw.arrAirportEng : raw.depAirportEng));
+      counterpartCode = str(raw.airportCode || raw.cityCode || raw.city ||
+        (direction === 'dep' ? raw.arrvAirportCode : raw.depAirportCode)).toUpperCase();
       facility = str(ctx.airport).toUpperCase();
     }
 
@@ -524,7 +531,7 @@
       params: {
         serviceKey: '{SERVICE_KEY}',
         type: 'json',
-        numOfRows: 400,
+        numOfRows: 100,
         pageNo: 1,
         searchday: date,
         airport_code: airport,

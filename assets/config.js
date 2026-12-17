@@ -20,7 +20,7 @@ var CONFIG = {
   CONTACT_EMAIL: 'ksakist4@gmail.com',
 
   /* 실시간 연동: Worker 주소가 비어 있으면 샘플 모드 */
-  PROXY_URL: '',
+  PROXY_URL: 'https://airpick-proxy.ksakist4.workers.dev',
 
   /* 조회 창(분). 현재 시각 기준 -60분 ~ +360분 구간의 항공편을 가져옵니다. */
   WINDOW_BEFORE_MIN: 60,
