@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+# 검색엔진 수집을 허용합니다. 운항 조회 화면은 실시간 데이터를 포함합니다.
+Disallow: /404.html
+
+Sitemap: https://airpick-kr.github.io/sitemap.xml

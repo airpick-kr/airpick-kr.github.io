@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>페이지를 찾을 수 없습니다 | 에어픽</title>
+<meta name="description" content="요청하신 페이지를 찾을 수 없습니다. 주소가 바뀌었거나 삭제된 페이지입니다. 에어픽 운항 조회 화면에서 인천·김포·김해·제주 등 국내 공항의 출발·도착 시간과 편명을 확인하세요." />
+<meta name="robots" content="noindex, follow" />
+<meta name="theme-color" content="#0b1a2b" />
+<link rel="icon" href="https://airpick-kr.github.io/assets/favicon.svg" type="image/svg+xml" />
+<!-- 404 페이지는 어느 경로에서 열려도 모양이 유지되도록 스타일을 페이지 안에 둡니다. -->
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh;
+    display: grid; grid-template-rows: auto 1fr auto;
+    font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
+    color: #0f172a;
+    background:
+      radial-gradient(700px 320px at 20% 0%, rgba(56,189,248,.20), transparent 70%),
+      radial-gradient(600px 300px at 90% 10%, rgba(14,165,233,.12), transparent 65%),
+      #f4f6fb;
+  }
+  header { padding: 18px clamp(16px, 4vw, 32px); }
+  .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: #0f172a; }
+  .mark {
+    display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px;
+    background: linear-gradient(145deg, #0b1a2b, #1d4e6f 60%, #0ea5e9);
+    color: #e6f6ff; font-weight: 800; font-size: 18px;
+  }
+  .brand strong { font-size: 1.05rem; letter-spacing: -.02em; }
+  .brand span small { display: block; font-size: 11px; color: #64748b; font-weight: 600; }
+  main { display: grid; place-items: center; padding: 24px clamp(16px, 4vw, 32px) 48px; text-align: center; }
+  .code {
+    font-family: "SFMono-Regular", Menlo, Consolas, monospace;
+    font-size: clamp(3.4rem, 16vw, 6.4rem); font-weight: 800; letter-spacing: -.05em;
+    color: #0b1a2b; margin: 0; line-height: 1;
+  }
+  h1 { font-size: clamp(1.2rem, 4.4vw, 1.6rem); margin: 10px 0 8px; }
+  p { color: #64748b; margin: 0 0 22px; font-size: 14.5px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    background: #0b1a2b; color: #fff; text-decoration: none;
+    padding: 13px 22px; border-radius: 12px; font-weight: 800; font-size: 14px;
+  }
+  .btn:hover { background: #1c3550; }
+  .links { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px 16px; justify-content: center; font-size: 13.5px; }
+  .links a { color: #075985; font-weight: 700; text-decoration: none; }
+  .links a:hover { text-decoration: underline; }
+  footer { padding: 18px clamp(16px, 4vw, 32px) 28px; text-align: center; color: #94a3b8; font-size: 12px; }
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="https://airpick-kr.github.io/" aria-label="에어픽 홈">
+    <span class="mark" aria-hidden="true">✈</span>
+    <span><strong>에어픽</strong><small>AirPick · 국내공항 운항조회</small></span>
+  </a>
+</header>
+
+<main>
+  <div>
+    <p class="code">404</p>
+    <h1>페이지를 찾을 수 없습니다</h1>
+    <p>주소가 바뀌었거나 삭제된 페이지입니다.<br />아래에서 다시 운항정보를 확인해 보세요.</p>
+    <a class="btn" href="https://airpick-kr.github.io/">운항 조회로 이동</a>
+    <div class="links">
+      <a href="https://airpick-kr.github.io/about.html">사이트 소개</a>
+      <a href="https://airpick-kr.github.io/privacy.html">개인정보처리방침</a>
+      <a href="https://www.airport.kr/ap_ko/index.do" target="_blank" rel="noopener">인천공항 공식</a>
+      <a href="https://www.airport.co.kr/www/index.do" target="_blank" rel="noopener">한국공항공사</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  © 2026 에어픽(AirPick). 운항정보 출처: 인천국제공항공사 · 한국공항공사 · 공공데이터포털.
+</footer>
+</body>
+</html>

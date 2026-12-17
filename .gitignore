@@ -1,0 +1,6 @@
+# 개발/검증용 파일 (배포 사이트에는 포함하지 않음)
+tests/
+tools/
+__pycache__/
+*.pyc
+worker/
