@@ -217,7 +217,7 @@
       '<div class="fcell fcell--flight">' +
         '<span class="fno">' + escapeHtml(flight.flightNo) + '</span>' +
         '<span class="fair">' + escapeHtml(flight.airlineName || flight.airlineCode) + '</span>' +
-        (flight.masterFlightNo ? '<span class="fcodeshare">공동운항 ' + escapeHtml(flight.masterFlightNo) + '</span>' : '') +
+        (flight.masterFlightNo && flight.masterFlightNo !== flight.flightNo ? '<span class="fcodeshare">공동운항 ' + escapeHtml(flight.masterFlightNo) + '</span>' : '') +
       '</div>' +
       '<div class="fcell fcell--route">' +
         '<span class="fcity">' + escapeHtml(flight.city || '—') + '</span>' +
