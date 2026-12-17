@@ -207,10 +207,20 @@
     var skipped = [];
     var seen = {};
     var source = flights || [];
+    var present = {};
+
+    /* 공동운항(코드셰어) 중복 편은 실제 운항편 하나만 지도에 올립니다. */
+    function codeOf(value) {
+      return String(value || '').replace(/[^0-9A-Za-z]/g, '').toUpperCase();
+    }
+    for (var p = 0; p < source.length; p++) {
+      if (source[p] && source[p].flightNo) present[codeOf(source[p].flightNo)] = true;
+    }
 
     for (var i = 0; i < source.length; i++) {
       var flight = source[i];
       if (!flight || flight.status === 'canceled') continue;
+      if (flight.codeshare && flight.masterFlightNo && present[codeOf(flight.masterFlightNo)]) continue;
       var plan = planOf(flight, { airport: opts.airport, nowMinutes: now });
       if (!plan) {
         /* 좌표를 모르는 취항지는 지금 화면에 보일 편일 때만 '표시 못 함'으로 셉니다. */
