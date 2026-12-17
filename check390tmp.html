@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex" />
+<title>390px 검수 (임시)</title>
+<style>
+  body { margin: 0; background: #e8edf4; font: 13px/1.5 system-ui, sans-serif; }
+  .frame { width: 390px; margin: 0 auto; background: #fff; box-shadow: 0 0 0 1px #cbd5e1; }
+  iframe { width: 390px; height: 900px; border: 0; display: block; }
+  #out { position: fixed; left: 6px; bottom: 6px; right: 6px; margin: 0; padding: 8px;
+         background: #0b1a2b; color: #e2e8f0; font: 12px/1.5 ui-monospace, monospace;
+         white-space: pre-wrap; border-radius: 8px; }
+</style>
+</head>
+<body>
+<div class="frame"><iframe id="fr" src="index.html?airport=ICN&dir=dep"></iframe></div>
+<pre id="out">측정 중…</pre>
+<script>
+  var fr = document.getElementById('fr');
+  var out = document.getElementById('out');
+  fr.addEventListener('load', function () {
+    setTimeout(function () {
+      try {
+        var d = fr.contentDocument;
+        var w = fr.contentWindow;
+        var stage = d.getElementById('sky-stage');
+        var status = d.getElementById('sky-status');
+        var first = d.querySelector('.ffr24');
+        var res = {
+          iframeWidth: w.innerWidth,
+          docScrollWidth: d.documentElement.scrollWidth,
+          docClientWidth: d.documentElement.clientWidth,
+          overflowX: d.documentElement.scrollWidth - d.documentElement.clientWidth,
+          skyStatus: status ? status.textContent : '',
+          mapMarkers: d.querySelectorAll('#sky-svg [data-sky-flight]').length,
+          stageBox: stage ? [Math.round(stage.getBoundingClientRect().width), Math.round(stage.getBoundingClientRect().height), stage.getBoundingClientRect().top] : null,
+          firstFr24: first ? first.href : '',
+          boardRows: d.querySelectorAll('.frow').length
+        };
+        out.textContent = JSON.stringify(res, null, 1);
+        if (stage) w.scrollTo(0, stage.getBoundingClientRect().top + w.scrollY - 90);
+      } catch (e) {
+        out.textContent = 'ERR ' + (e && e.message);
+      }
+    }, 9000);
+  });
+</script>
+</body>
+</html>
