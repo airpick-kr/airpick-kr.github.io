@@ -26,6 +26,18 @@
     { id: 'all', label: '모두 보기', desc: '공동운항편을 각각 한 줄로 모두 표시합니다' }
   ];
 
+  /* 인기 취항지 원클릭 필터 — 도시 코드가 아니라 취항지 코드(NRT/HND)로 묶습니다.
+     같은 도시에 공항이 둘 이상이면 codes 에 함께 적고, city 로 도시명도 대조합니다. */
+  var DESTINATIONS = [
+    { id: 'tyo', label: '도쿄', codes: ['NRT', 'HND', 'TYO'], city: '도쿄', note: '나리타·하네다' },
+    { id: 'osa', label: '오사카', codes: ['KIX', 'ITM', 'OSA'], city: '오사카', note: '간사이' },
+    { id: 'fuk', label: '후쿠오카', codes: ['FUK'], city: '후쿠오카', note: '' },
+    { id: 'bkk', label: '방콕', codes: ['BKK', 'DMK'], city: '방콕', note: '' },
+    { id: 'dad', label: '다낭', codes: ['DAD'], city: '다낭', note: '' },
+    { id: 'tpe', label: '타이베이', codes: ['TPE', 'TSA'], city: '타이베이', note: '' },
+    { id: 'cju', label: '제주', codes: ['CJU'], city: '제주', note: '' }
+  ];
+
   var DEFAULT_WINDOW = 'pm3';
   var DEFAULT_SHARE = 'group';
   var ROW_PAGE = 60;
@@ -39,6 +51,7 @@
     status: 'all',
     window: DEFAULT_WINDOW,
     codeshare: DEFAULT_SHARE,
+    dest: '',
     renderLimit: ROW_PAGE,
     expanded: {},
     totalRows: 0,
@@ -315,6 +328,71 @@
     return flight.terminalCode === terminal;
   }
 
+  function destinationById(id) {
+    for (var i = 0; i < DESTINATIONS.length; i++) {
+      if (DESTINATIONS[i].id === id) return DESTINATIONS[i];
+    }
+    return null;
+  }
+
+  /* 취항지 필터: 공항 코드가 같거나, 도시명이 같으면 그 취항지로 봅니다.
+     (예: 도쿄 칩 = NRT·HND, city 가 '도쿄/나리타'인 편도 포함) */
+  function matchDestination(flight, destination) {
+    if (!destination) return true;
+    var codes = destination.codes || [];
+    var cityCode = String(flight && flight.cityCode || '').toUpperCase();
+    if (cityCode) {
+      for (var i = 0; i < codes.length; i++) {
+        if (codes[i] === cityCode) return true;
+      }
+    }
+    var city = String(flight && flight.city || '');
+    var name = String(destination.city || destination.label || '');
+    if (city && name && city.indexOf(name) !== -1) return true;
+    return false;
+  }
+
+  /* 취항지별 편수 — 선택한 취항지와 무관하게 같은 조건에서 셉니다. */
+  function destinationCounts(flights, options) {
+    var opts = options || {};
+    var result = [];
+    for (var d = 0; d < DESTINATIONS.length; d++) {
+      var destination = DESTINATIONS[d];
+      var count = 0;
+      for (var i = 0; i < (flights || []).length; i++) {
+        var flight = flights[i];
+        if (!flight) continue;
+        if (opts.airport && flight.airport && flight.airport !== opts.airport) continue;
+        if (opts.direction && flight.direction !== opts.direction) continue;
+        if (!matchTerminal(flight, opts.terminal)) continue;
+        if (!inTimeWindow(flight, opts.window, opts.nowMinutes)) continue;
+        if (!matchQuery(flight, opts.query)) continue;
+        if (!matchDestination(flight, destination)) continue;
+        count += 1;
+      }
+      result.push({ destination: destination, id: destination.id, label: destination.label, count: count });
+    }
+    return result;
+  }
+
+  /* 운항 요약 배지 — 총 편수 / 정시·정상 / 지연 / 결항 과 정시율 */
+  function boardSummary(counts) {
+    var c = counts || {};
+    var total = c.all || 0;
+    var normal = c.normal || 0;
+    var delayed = c.delayed || 0;
+    var canceled = c.canceled || 0;
+    var operating = normal + delayed;
+    return {
+      total: total,
+      normal: normal,
+      delayed: delayed,
+      canceled: canceled,
+      active: c.active || 0,
+      rate: operating ? Math.round(normal / operating * 100) : null
+    };
+  }
+
   function inTimeWindow(flight, windowKey, nowMinutes) {
     if (!windowKey || windowKey === 'all') return true;
     var now = typeof nowMinutes === 'number' ? nowMinutes : 0;
@@ -345,6 +423,7 @@
       if (!matchStatusGroup(flight, opts.status)) return false;
       if (!inTimeWindow(flight, opts.window, opts.nowMinutes)) return false;
       if (!matchQuery(flight, opts.query)) return false;
+      if (!matchDestination(flight, opts.destination)) return false;
       return true;
     });
     return list.sort(compareByTime);
@@ -361,6 +440,7 @@
       if (!matchTerminal(flight, opts.terminal)) continue;
       if (!inTimeWindow(flight, opts.window, opts.nowMinutes)) continue;
       if (!matchQuery(flight, opts.query)) continue;
+      if (!matchDestination(flight, opts.destination)) continue;
       var meta = (global.FlightAPI && global.FlightAPI.STATUS_META) || {};
       var info = meta[flight.status] || meta.scheduled;
       counts.all += 1;
@@ -1184,6 +1264,56 @@
     }).join('');
   }
 
+  /* 인기 취항지 원클릭 필터 — 편수가 있는 취항지만 보여 줍니다. */
+  function renderDestChips(list) {
+    var wrap = document.getElementById('dest-chips');
+    var box = document.getElementById('dest-quick');
+    if (!wrap || !box) return;
+    var items = (list || []).filter(function (entry) { return entry.count > 0; });
+    if (!items.length) {
+      box.hidden = true;
+      wrap.innerHTML = '';
+      return;
+    }
+    box.hidden = false;
+    var chips = ['<button type="button" class="chip chip--filter' + (state.dest ? '' : ' is-active') + '"' +
+      ' role="radio" aria-checked="' + (state.dest ? 'false' : 'true') + '" data-dest="">전체<span class="chip__n">' +
+      items.reduce(function (sum, entry) { return sum + entry.count; }, 0) + '</span></button>'];
+    items.forEach(function (entry) {
+      var active = state.dest === entry.id;
+      var title = entry.destination.label + ' 편만 보기' + (entry.destination.note ? ' (' + entry.destination.note + ')' : '');
+      chips.push('<button type="button" class="chip chip--filter' + (active ? ' is-active' : '') + '"' +
+        ' role="radio" aria-checked="' + (active ? 'true' : 'false') + '" data-dest="' + escapeHtml(entry.id) + '"' +
+        ' title="' + escapeHtml(title) + '">' + escapeHtml(entry.label) +
+        '<span class="chip__n">' + entry.count + '</span></button>');
+    });
+    wrap.innerHTML = chips.join('');
+  }
+
+  function renderBoardSummary(counts) {
+    if (typeof document === 'undefined') return;
+    var summary = boardSummary(counts);
+    var map = {
+      'bsum-total': summary.total,
+      'bsum-normal': summary.normal,
+      'bsum-delayed': summary.delayed,
+      'bsum-canceled': summary.canceled
+    };
+    Object.keys(map).forEach(function (id) {
+      var node = document.getElementById(id);
+      if (node) node.textContent = String(map[id]);
+    });
+    var rate = document.getElementById('bsum-rate');
+    if (rate) {
+      rate.textContent = summary.rate === null
+        ? '정시율 —'
+        : '정시·정상 ' + summary.rate + '%';
+      rate.setAttribute('title', '정시·정상 편 ÷ (정시·정상 + 지연) 편');
+    }
+    var box = document.getElementById('board-summary');
+    if (box) box.setAttribute('aria-busy', state.loading ? 'true' : 'false');
+  }
+
   function nowLineHtml(now) {
     return '<div class="nowline" role="presentation" aria-hidden="true"><span>지금 ' + escapeHtml(formatMinutes(now)) + '</span></div>';
   }
@@ -1368,6 +1498,7 @@
     state.status = 'all';
     state.terminal = 'all';
     state.window = DEFAULT_WINDOW;
+    state.dest = '';
     resetView();
     saveViewPrefs();
     renderTerminalTabs();
@@ -1389,13 +1520,24 @@
       nowMinutes: now,
       query: state.query
     };
-    var counts = countByGroup(state.flights, baseOpts);
-    var flights = filterFlights(state.flights, Object.assign({ status: state.status }, baseOpts));
+    var destList = destinationCounts(state.flights, baseOpts);
+    if (state.dest) {
+      var keep = false;
+      for (var d = 0; d < destList.length; d++) {
+        if (destList[d].id === state.dest && destList[d].count > 0) keep = true;
+      }
+      /* 공항·방향을 바꿔 고른 취항지에 편이 없으면 필터를 풀어 줍니다. */
+      if (!keep) state.dest = '';
+    }
+    var counts = countByGroup(state.flights, Object.assign({ destination: destinationById(state.dest) }, baseOpts));
+    var flights = filterFlights(state.flights, Object.assign({ status: state.status, destination: destinationById(state.dest) }, baseOpts));
 
     renderStatusChips(counts);
     renderAirportMeta();
     renderWindowChips();
     renderShareChips();
+    renderDestChips(destList);
+    renderBoardSummary(counts);
 
     var fheadRoute = document.getElementById('fhead-route');
     if (fheadRoute) fheadRoute.textContent = state.direction === 'dep' ? '목적지' : '출발지';
@@ -1665,6 +1807,18 @@
       });
     }
 
+    /* 인기 취항지 원클릭 필터 */
+    var destWrap = document.getElementById('dest-chips');
+    if (destWrap) {
+      destWrap.addEventListener('click', function (event) {
+        var btn = event.target.closest('[data-dest]');
+        if (!btn) return;
+        state.dest = btn.getAttribute('data-dest') || '';
+        resetView();
+        render();
+      });
+    }
+
     var moreWrap = document.getElementById('load-more');
     if (moreWrap) {
       moreWrap.addEventListener('click', function () {
@@ -1893,6 +2047,7 @@
     TIME_WINDOWS: TIME_WINDOWS,
     SHARE_MODES: SHARE_MODES,
     QUICK_WINDOWS: QUICK_WINDOWS,
+    DESTINATIONS: DESTINATIONS,
     ROW_PAGE: ROW_PAGE,
     DEFAULT_WINDOW: DEFAULT_WINDOW,
     DEFAULT_SHARE: DEFAULT_SHARE,
@@ -1906,6 +2061,10 @@
     matchQuery: matchQuery,
     matchStatusGroup: matchStatusGroup,
     matchTerminal: matchTerminal,
+    matchDestination: matchDestination,
+    destinationById: destinationById,
+    destinationCounts: destinationCounts,
+    boardSummary: boardSummary,
     inTimeWindow: inTimeWindow,
     relativeMinutes: relativeMinutes,
     effectiveOf: effectiveOf,

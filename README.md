@@ -8,6 +8,10 @@
 항공편을 📌 로 고정하면 화면 위 **내 항공편 추적** 카드에서 출발·도착까지 남은 시간(카운트다운)과 탑승구·체크인 카운터·운항 상태를 계속 볼 수 있고,
 **출국 타임라인 역산기**에서 출발 시각만으로 공항 도착·수속 마감·탑승 시각을 거꾸로 계산합니다.
 공항별 **권장 도착 시간**과 공항공사 공식 주차·출국장 혼잡도 페이지 바로가기를 함께 제공합니다.
+운항표 위에는 현재 조회 결과의 **총 편수·정시·정상·지연·결항 요약 배지**와 정시율이 표시되고,
+**도쿄·오사카·후쿠오카·방콕·다낭·타이베이·제주 인기 취항지 칩**을 누르면 해당 목적지 편만 즉시 걸러집니다.
+`travel.html` 에는 **기내·위탁 수하물 검색기(50여 개 품목)**, **인천 T1·T2·김포·김해 공항 주차비 계산기**,
+**취항지 환율·원화 환산기**, **최신 유류할증료 표(2026년 12월·2027년 1월)** 가 함께 있습니다.
 
 - 문의: ksakist4@gmail.com
 - 기술: 순수 HTML/CSS/JavaScript(빌드 도구 없음) + Cloudflare Worker 프록시 + 공공데이터포털(data.go.kr) 오픈API
@@ -35,7 +39,7 @@
 airport-flight-site/
 ├─ index.html                  운항 조회 화면 (검색·필터·운항표·공항 이용 안내·FAQ)
 ├─ guide.html                  공항 이용 가이드 (T1·T2, 스마트패스, 국내선, 반입 규정, 지연 대처)
-├─ travel.html                 여행자 도구 (면세 한도 계산기 · 공항철도·리무진·심야버스·김포공항 철도)
+├─ travel.html                 여행자 도구 (면세 계산기 · 수하물 검색 · 주차비 계산 · 환율 · 유류할증료 · 공항철도·심야버스)
 ├─ about.html                  사이트 소개 / 데이터 출처 / 광고·운영 원칙
 ├─ privacy.html                개인정보처리방침 (쿠키·로컬 저장소·AdSense 고지 포함)
 ├─ 404.html                    오류 페이지 (스타일 내장, 어느 경로에서도 동작)
@@ -50,6 +54,9 @@ airport-flight-site/
 │  ├─ timeline.js              ★ 출국 타임라인 역산 로직(순수 함수) + 화면 연결
 │  ├─ app.js                   화면 상태·검색·필터·렌더링·요약 복사
 │  ├─ travel.js                ★ 면세 한도 계산 로직(순수 함수) + 계산기 화면 연결
+│  ├─ baggage.js               ★ 기내·위탁 수하물 50여 개 데이터·검색(순수 함수) + 화면 연결
+│  ├─ parking.js               ★ 공항 주차 요금 계산(순수 함수) + 계산기 화면 연결
+│  ├─ fx.js                    ★ 취항지 환율 파싱·환산(순수 함수) + open.er-api.com 연결
 │  ├─ favicon.svg / og-image.png
 ├─ worker/
 │  ├─ cloudflare-worker.js     ★ CORS + 서비스키 보관 프록시
@@ -62,6 +69,10 @@ airport-flight-site/
    ├─ flight.test.js           파싱·필터·공동운항·핀·터미널 안내·시간 변경·요약 복사·Worker 단위 테스트 69건
    ├─ timeline.test.js         출국 타임라인 역산 단위 테스트 12건
    ├─ travel.test.js           면세 한도·간이세율·자진신고 감면·가산세 단위 테스트 25건
+   ├─ baggage.test.js          수하물 데이터·검색 단위 테스트
+   ├─ parking.test.js          인천·김포·김해 주차 요금·감면 단위 테스트
+   ├─ fx.test.js               환율 파싱·원화 환산 단위 테스트
+   ├─ board.test.js            운항 요약 배지·인기 취항지 필터 단위 테스트
    ├─ harness-stubs.js         quickjs 실행용 웹 API 스텁
    └─ fixtures/                IIAC·KAC 실제 응답 형태 픽스처
 ```
@@ -411,3 +422,20 @@ python3 tests/verify_site.py
 | 운임·소요시간·첫차·막차 | `travel.html` 3~5장 |
 | 계산기 스타일 | `assets/style.css` 의 `면세 계산기·공항 교통(travel)` 블록 |
 | 검증 | `tests/travel.test.js`, `tests/timeline.test.js`, `tests/verify_site.py` 의 `check_travel()` |
+
+---
+
+## 16. 추가 도구 — 수하물 검색 · 주차비 · 환율 · 유류할증료
+
+| 도구 | 위치 | 기준·출처 | 검증 |
+| --- | --- | --- | --- |
+| 인기 취항지 칩 · 운항 요약 배지 | `index.html`, `assets/app.js` (`DESTINATIONS`, `boardSummary`) | 현재 조회 조건(공항·방향·터미널·시간대·검색어) 기준 | `tests/board.test.js` |
+| 기내·위탁 수하물 검색기 | `travel.html#baggage`, `assets/baggage.js` (`ITEMS` 54개) | 인천공항 제한물품 안내, 국토부·ICAO 2026-04-20 시행 보조배터리 기준 | `tests/baggage.test.js` |
+| 공항 주차비 계산기 | `travel.html#parking`, `assets/parking.js` (`LOTS`) | 인천국제공항공사 주차요금, 한국공항공사 주차요금(김포·김해), 2026-12-17 확인 | `tests/parking.test.js` |
+| 취항지 환율·원화 환산기 | `travel.html#fx`, `index.html` 환율 띠, `assets/fx.js` | open.er-api.com(무료·CORS 허용), 실패 시 2026-12-17 내장 기준환율 | `tests/fx.test.js` |
+| 유류할증료 표 | `travel.html#fuel` | 대한항공 등 항공사 공지(2026년 12월·2027년 1월), 국토부 보도자료 | `tests/verify_site.py` `check_travel()` |
+
+- 주차 요금은 입차 시각부터 24시간 단위로 끊고, 김포·김해는 그 24시간이 시작한 요일(월~목 / 금~일·공휴일)의 상한을 적용합니다.
+- 감면은 경차·저공해 1·2종·다자녀 50%, 저공해 3종 20%이며 중복 적용되지 않습니다.
+- 환율은 6시간 동안 브라우저(localStorage, `airpick.fx.v1`)에 캐시하고, 요청이 실패하면 내장 기준 환율을 쓰면서 기준일과 이유를 화면에 표시합니다.
+- 유류할증료는 **발권일 기준**이며, 아직 공지되지 않은 달은 표에 넣지 않습니다.

@@ -29,7 +29,7 @@
 
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
-<link rel="stylesheet" href="assets/style.css?v=20261217r" />
+<link rel="stylesheet" href="assets/style.css?v=20261217s" />
 
 <!-- Google AdSense -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2802554156227715" crossorigin="anonymous"></script>
@@ -206,15 +206,26 @@
       <ul class="hero__points">
         <li>편명 검색 <span>KE081 · OZ102 · 7C1104 · LJ501</span></li>
         <li>지금 ±3시간 <span>한 화면에 꼭 필요한 편만</span></li>
+        <li>인기 취항지 <span>도쿄·오사카·방콕 한 번에</span></li>
         <li>공동운항 묶기 <span>중복 편명 접어 보기</span></li>
         <li>터미널 빠른 찾기 <span>항공사만으로 T1·T2·김포</span></li>
         <li>📌 내 항공편 핀 고정 <span>남은 시간 카운트다운</span></li>
         <li><a href="#timeline">출국 타임라인 역산기</a> <span>도착·수속·탑승 시각 계산</span></li>
+        <li><a href="travel.html#baggage">수하물·주차비</a> <span>기내 반입 검색 · 주차 요금 계산</span></li>
       </ul>
     </div>
   </section>
 
   <div class="wrap">
+    <section class="fxstrip" id="fx-strip" aria-labelledby="fx-strip-title">
+      <div class="fxstrip__head">
+        <h2 id="fx-strip-title" class="fxstrip__title">오늘의 취항지 환율</h2>
+        <a class="fxstrip__more" href="travel.html#fx">환율 계산기 →</a>
+      </div>
+      <div id="fx-strip-items" class="fxstrip__items" aria-live="polite"></div>
+      <p class="fxstrip__note" data-fx-status>환율을 불러오는 중입니다…</p>
+    </section>
+
     <section id="board" class="board" aria-labelledby="board-title">
       <div class="board__head">
         <div>
@@ -311,6 +322,36 @@
         <div id="status-chips" class="chips" role="radiogroup" aria-label="운항 상태 필터">
           <button type="button" class="chip chip--filter" role="radio" aria-checked="true" data-status="all">전체<span class="chip__n">0</span></button>
         </div>
+      </div>
+
+      <div id="dest-quick" class="quick quick--dest" hidden>
+        <div class="quick__row">
+          <span class="quick__label" id="dest-label">인기 취항지</span>
+          <div id="dest-chips" class="chips chips--quick" role="radiogroup" aria-labelledby="dest-label"></div>
+        </div>
+      </div>
+
+      <div id="board-summary" class="bsum" aria-label="조회 결과 요약">
+        <p class="bsum__lead">조회 결과 요약</p>
+        <div class="bsum__grid">
+          <div class="bsum__cell">
+            <span class="bsum__k">총 편수</span>
+            <span class="bsum__v" id="bsum-total">0</span><span class="bsum__u">편</span>
+          </div>
+          <div class="bsum__cell bsum__cell--ok">
+            <span class="bsum__k">정시·정상</span>
+            <span class="bsum__v" id="bsum-normal">0</span><span class="bsum__u">편</span>
+          </div>
+          <div class="bsum__cell bsum__cell--warn">
+            <span class="bsum__k">지연</span>
+            <span class="bsum__v" id="bsum-delayed">0</span><span class="bsum__u">편</span>
+          </div>
+          <div class="bsum__cell bsum__cell--bad">
+            <span class="bsum__k">결항</span>
+            <span class="bsum__v" id="bsum-canceled">0</span><span class="bsum__u">편</span>
+          </div>
+        </div>
+        <p class="bsum__rate" id="bsum-rate">정시율 —</p>
       </div>
 
       <div class="board__meta">
@@ -839,12 +880,13 @@
 
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
-<script src="assets/config.js?v=20261217r"></script>
-<script src="assets/airports.js?v=20261217r"></script>
-<script src="assets/terminals.js?v=20261217r"></script>
-<script src="assets/flight-api.js?v=20261217r"></script>
-<script src="assets/sample-data.js?v=20261217r"></script>
-<script src="assets/timeline.js?v=20261217r"></script>
-<script src="assets/app.js?v=20261217r"></script>
+<script src="assets/config.js?v=20261217s"></script>
+<script src="assets/airports.js?v=20261217s"></script>
+<script src="assets/terminals.js?v=20261217s"></script>
+<script src="assets/flight-api.js?v=20261217s"></script>
+<script src="assets/sample-data.js?v=20261217s"></script>
+<script src="assets/timeline.js?v=20261217s"></script>
+<script src="assets/fx.js?v=20261217s"></script>
+<script src="assets/app.js?v=20261217s"></script>
 </body>
 </html>

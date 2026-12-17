@@ -1211,3 +1211,141 @@ strong { font-weight: 700; }
 @media print {
   .toast { display: none !important; }
 }
+
+/* ================================== 운항 요약 배지·인기 취항지(index) */
+.quick--dest { margin-top: 10px; }
+.bsum {
+  margin: 12px 0 2px; padding: 12px 14px;
+  background: #fff; border: 1px solid var(--line); border-radius: 14px;
+  box-shadow: var(--shadow);
+}
+.bsum__lead {
+  margin: 0 0 8px; font-size: 11.5px; font-weight: 800;
+  color: var(--muted); letter-spacing: .02em;
+}
+.bsum__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.bsum__cell {
+  display: flex; align-items: baseline; gap: 5px; flex-wrap: wrap;
+  padding: 9px 11px; border-radius: 11px;
+  background: var(--slate-soft); border: 1px solid var(--line-2);
+}
+.bsum__k { flex: 1 1 100%; font-size: 11.5px; font-weight: 800; color: var(--muted); }
+.bsum__v {
+  font-family: var(--mono); font-size: 21px; font-weight: 800;
+  color: var(--navy); font-variant-numeric: tabular-nums; line-height: 1.1;
+}
+.bsum__u { font-size: 11.5px; font-weight: 700; color: var(--muted); }
+.bsum__cell--ok { background: var(--green-soft); border-color: #bbf7d0; }
+.bsum__cell--ok .bsum__v, .bsum__cell--ok .bsum__k { color: var(--green); }
+.bsum__cell--warn { background: var(--amber-soft); border-color: #fde68a; }
+.bsum__cell--warn .bsum__v, .bsum__cell--warn .bsum__k { color: var(--amber); }
+.bsum__cell--bad { background: var(--red-soft); border-color: #fecdd3; }
+.bsum__cell--bad .bsum__v, .bsum__cell--bad .bsum__k { color: var(--red); }
+.bsum__rate { margin: 8px 0 0; font-size: 12px; font-weight: 800; color: var(--ink-2); }
+
+@media (min-width: 560px) {
+  .bsum__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .bsum__v { font-size: 24px; }
+}
+
+/* --------------------------------------------------- 오늘의 환율 띠(index) */
+.fxstrip {
+  margin: 14px 0 0; padding: 12px 14px;
+  background: #fff; border: 1px solid var(--line); border-radius: 14px;
+  box-shadow: var(--shadow);
+}
+.fxstrip__head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.fxstrip__title { margin: 0; font-size: 14px; font-weight: 800; color: var(--ink); }
+.fxstrip__more { font-size: 12px; font-weight: 800; white-space: nowrap; }
+.fxstrip__items {
+  display: flex; gap: 8px; margin-top: 9px; overflow-x: auto; padding-bottom: 4px;
+  -webkit-overflow-scrolling: touch; scrollbar-width: thin;
+}
+.fxstrip__item {
+  flex: none; min-width: 104px; padding: 8px 11px; border-radius: 11px;
+  background: #f8fbff; border: 1px solid var(--line-2); text-decoration: none;
+}
+.fxstrip__item:hover { border-color: #bae6fd; text-decoration: none; }
+.fxstrip__k { display: block; font-size: 11px; font-weight: 700; color: var(--muted); }
+.fxstrip__v { display: block; margin-top: 2px; font-size: 14px; font-weight: 800; color: var(--navy); font-variant-numeric: tabular-nums; }
+.fxstrip__note { margin: 6px 0 0; font-size: 11px; color: var(--muted); line-height: 1.5; }
+@media (min-width: 720px) {
+  .fxstrip__items { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); overflow: visible; }
+}
+
+/* ---------------------------------------------- 수하물 검색기(travel) */
+.bag { margin-top: 16px; }
+.bag__search {
+  position: relative; display: flex; align-items: center;
+  background: #fff; border: 1.5px solid var(--line); border-radius: 13px;
+  box-shadow: var(--shadow);
+}
+.bag__search:focus-within { border-color: var(--sky); box-shadow: 0 0 0 4px rgba(56, 189, 248, .18); }
+.bag__search-ico { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--muted); display: flex; }
+.bag__search input {
+  flex: 1 1 auto; min-width: 0; height: 48px; padding: 0 44px 0 41px;
+  border: 0; background: transparent; border-radius: 13px;
+  font: inherit; font-size: 15px; font-weight: 700; color: var(--ink);
+}
+.bag__search input:focus { outline: none; }
+.bag__search input::-webkit-search-cancel-button { -webkit-appearance: none; }
+.bag__clear {
+  position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+  width: 32px; height: 32px; border: 0; border-radius: 50%;
+  background: transparent; color: var(--muted); font-size: 13px; cursor: pointer;
+}
+.bag__clear:hover { background: var(--slate-soft); color: var(--ink); }
+.bag__quick { margin-top: 10px; padding-bottom: 2px; flex-wrap: wrap; overflow: visible; }
+.bag__quick .chip { padding: 6px 11px; font-size: 12.5px; background: #f8fbff; }
+.bag__cats { margin-top: 6px; padding-bottom: 2px; flex-wrap: wrap; overflow: visible; }
+.bag__cats .chip { padding: 7px 11px; font-size: 12.5px; }
+.bag__count { margin: 10px 0 0; font-size: 12.5px; font-weight: 800; color: var(--ink-2); }
+.bag__list { margin-top: 10px; display: grid; gap: 18px; }
+.bag__group-title {
+  margin: 0 0 8px; font-size: 13px; font-weight: 800; color: var(--accent-ink);
+  display: flex; align-items: center; gap: 6px;
+}
+.bag__group-n {
+  font-family: var(--mono); font-size: 11px; font-weight: 700;
+  background: var(--accent-soft); color: var(--accent-ink);
+  padding: 1px 7px; border-radius: 999px;
+}
+.bag__items { display: grid; gap: 8px; }
+.bag__item {
+  background: #fff; border: 1px solid var(--line); border-radius: 13px;
+  padding: 12px 13px; box-shadow: var(--shadow);
+}
+.bag__head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.bag__name { margin: 0; font-size: 14.5px; font-weight: 800; color: var(--ink); word-break: keep-all; }
+.bag__cat { flex: none; font-size: 11px; font-weight: 700; color: var(--muted); }
+.bag__badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.bag__badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 4px 9px; border-radius: 999px; font-size: 12px; font-weight: 800;
+  border: 1px solid transparent;
+}
+.bag__badge-k { font-size: 10.5px; font-weight: 800; opacity: .78; }
+.bag__badge.is-yes { background: var(--green-soft); color: var(--green); border-color: #bbf7d0; }
+.bag__badge.is-no { background: var(--red-soft); color: var(--red); border-color: #fecdd3; }
+.bag__badge.is-cond { background: var(--amber-soft); color: var(--amber); border-color: #fde68a; }
+.bag__note { margin: 8px 0 0; font-size: 12.5px; line-height: 1.62; color: var(--ink-2); word-break: keep-all; }
+.bag__notice {
+  margin: 14px 0 0; padding: 11px 13px; font-size: 12px; line-height: 1.6; color: var(--ink-2);
+  background: #f8fafc; border: 1px solid var(--line); border-radius: 11px; word-break: keep-all;
+}
+@media (min-width: 760px) {
+  .bag__items { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ----------------------------------------------------- 환율 상태 표시 */
+.fx__status {
+  margin: 12px 0 0; padding: 8px 12px; border-radius: 10px;
+  font-size: 12px; font-weight: 700; color: var(--ink-2);
+  background: #f8fafc; border: 1px solid var(--line); word-break: keep-all;
+}
+.fx-code { font-family: var(--mono); font-size: 11px; color: var(--muted); font-weight: 700; }
+.fx-rev { color: var(--muted); font-size: 12px; white-space: nowrap; }
+.fx-note { margin: 10px 0 0; font-size: 11.5px; line-height: 1.6; color: var(--muted); word-break: keep-all; }
+
+/* select.input 은 기본 화살표를 그대로 쓰되 높이만 맞춥니다. */
+select.input { padding-right: 10px; cursor: pointer; }
