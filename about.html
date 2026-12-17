@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://airpick-kr.github.io/assets/og-image.png" />
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
-<link rel="stylesheet" href="assets/style.css" />
+<link rel="stylesheet" href="assets/style.css?v=20261217g" />
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -54,6 +54,7 @@
     </a>
     <nav class="nav" aria-label="주요 메뉴">
       <a href="index.html">운항 조회</a>
+      <a href="guide.html">이용 가이드</a>
       <a href="about.html">소개</a>
       <a href="privacy.html">개인정보</a>
     </nav>
@@ -79,16 +80,21 @@
 
     <h2>데이터는 어디에서 오나요</h2>
     <p>
-      공공데이터포털(data.go.kr)에서 제공하는 공공데이터를 사용합니다. 인천공항은 인천국제공항공사
-      여객편 운항현황을, 나머지 공항은 한국공항공사 항공기 운항정보를 기준으로 합니다.
-      주차 혼잡도 등 공항 안내는 각 공항 운영기관의 공식 페이지로 연결합니다.
+      운항정보는 <a href="https://www.data.go.kr/" target="_blank" rel="noopener">공공데이터포털(data.go.kr)</a>에서 제공하는
+      공공데이터 오픈API를 사용합니다. 인천공항은 인천국제공항공사가 제공하는 여객편 운항현황을, 나머지 공항은 한국공항공사가 제공하는
+      항공기 운항정보를 기준으로 합니다. 주차 혼잡도 등 공항 안내는 각 공항 운영기관의 공식 페이지로 연결합니다.
     </p>
     <table>
       <tr><th>구분</th><th>데이터</th><th>제공기관</th></tr>
-      <tr><td>인천공항</td><td>여객편 출발·도착 운항현황</td><td>인천국제공항공사</td></tr>
+      <tr><td>인천공항</td><td>여객편 운항현황(출발·도착)</td><td>인천국제공항공사</td></tr>
       <tr><td>김포·김해·제주·청주·대구·광주·무안</td><td>항공기 운항정보(출발·도착)</td><td>한국공항공사</td></tr>
       <tr><td>주차·시설 안내</td><td>공항별 주차 혼잡도, 이용 안내</td><td>인천국제공항공사 / 한국공항공사</td></tr>
+      <tr><td>이용 가이드</td><td>터미널·수속·보안 규정 안내</td><td>인천국제공항공사 / 한국공항공사 / 국토교통부 / 항공사</td></tr>
     </table>
+    <p>
+      화면에 표시되는 항공편 정보는 위 공공데이터를 에어픽이 자체 규칙으로 정리한 것입니다(상태 표기 통일, 터미널 표기 변환, 공동운항 묶기 등).
+      원본 데이터의 갱신 주기는 제공기관의 운영 정책을 따르며, 에어픽은 화면을 열 때와 새로고침할 때 데이터를 다시 요청합니다.
+    </p>
 
     <h2>운영 원칙</h2>
     <ul>
@@ -97,6 +103,28 @@
       <li><strong>최종 확인은 공식 안내로.</strong> 공공데이터는 참고 정보입니다. 탑승 수속과 실제 출발 여부는 항공사 앱·문자 안내와 공항 현장 안내를 우선해 주세요.</li>
       <li><strong>개인정보를 최소한으로.</strong> 회원가입 없이 이용할 수 있고, 운항 조회를 위해 개인정보를 요구하지 않습니다.</li>
     </ul>
+
+    <h2>실시간 데이터의 한계와 면책</h2>
+    <ul>
+      <li><strong>공공데이터는 참고 정보입니다.</strong> 제공기관의 시스템 상황에 따라 갱신이 늦거나 일부 편이 누락될 수 있습니다.</li>
+      <li><strong>최종 기준은 공항과 항공사입니다.</strong> 탑승구 변경, 지연·결항, 수하물 수취대는 공항 전광판(FIDS), 안내 방송, 항공사 앱·문자 안내가 우선합니다. 에어픽 화면의 탑승구·시각은 확정 정보가 아닙니다.</li>
+      <li><strong>샘플 화면을 실시간처럼 보여 주지 않습니다.</strong> 실시간 연동 전이거나 데이터를 불러오지 못하면 상단 배너와 행별 ‘샘플’ 표시로 구분합니다.</li>
+      <li><strong>이용 판단의 책임은 이용자에게 있습니다.</strong> 에어픽은 정보 제공 서비스이며, 표시된 정보를 근거로 한 탑승·환불·보상 결과에 대해 책임지지 않습니다.</li>
+    </ul>
+
+    <h2>이용 가이드 콘텐츠 기준</h2>
+    <p>
+      <a href="guide.html">공항 이용 가이드</a>는 공항공사·항공사·정부의 공개 안내를 확인해 정리하고, 각 페이지에 <strong>기준일</strong>을 표시합니다.
+      규정과 운영 시간은 바뀔 수 있어 출발 전에 항공사와 공항 공식 안내를 다시 확인하도록 안내하며, 확인되지 않은 내용은 단정하지 않습니다.
+      내용이 실제와 다르거나 바뀐 점을 발견하시면 아래 문의처로 알려 주세요. 확인 후 고치고 수정일을 남깁니다.
+    </p>
+
+    <h2>광고와 운영</h2>
+    <p>
+      에어픽은 무료로 운영되며, 운영 비용은 화면에 게재되는 <strong>Google AdSense</strong> 광고로 충당합니다.
+      광고는 에어픽의 콘텐츠나 운항정보에 영향을 주지 않으며, 광고 사업자는 쿠키를 사용해 이전 방문 기록에 기반한 맞춤형 광고를 표시할 수 있습니다.
+      쿠키와 맞춤형 광고 설정 방법은 <a href="privacy.html">개인정보처리방침</a>에 안내합니다.
+    </p>
 
     <h2>운영 및 문의</h2>
     <p>
@@ -119,6 +147,7 @@
     </div>
     <nav class="site-footer__nav" aria-label="바닥글 메뉴">
       <a href="index.html">운항 조회</a>
+      <a href="guide.html">이용 가이드</a>
       <a href="about.html">사이트 소개</a>
       <a href="privacy.html">개인정보처리방침</a>
     </nav>

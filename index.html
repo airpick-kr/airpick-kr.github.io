@@ -29,7 +29,7 @@
 
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
-<link rel="stylesheet" href="assets/style.css?v=20261217f" />
+<link rel="stylesheet" href="assets/style.css?v=20261217g" />
 
 <!-- Google AdSense -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2802554156227715" crossorigin="anonymous"></script>
@@ -162,8 +162,8 @@
     <nav class="nav" aria-label="주요 메뉴">
       <a href="#board">운항 조회</a>
       <a href="#terminal">터미널 찾기</a>
-      <a href="#arrival">도착·주차 안내</a>
       <a href="#guide">이용 안내</a>
+      <a href="guide.html">공항 가이드</a>
       <a href="#faq">FAQ</a>
       <a href="about.html">소개</a>
     </nav>
@@ -388,6 +388,7 @@
       <div class="tnotice">
         <p><strong>2026년 12월 17일 통합 대한항공 출범</strong> — 아시아나항공(OZ) 편명이 대한항공(KE) 편명으로 바뀌었고, 수속은 두 항공사 모두 인천 <strong>T2</strong>에서 합니다. 아시아나항공은 2026년 1월 14일부터 T2를 사용해 왔습니다.</p>
         <p>공동운항(코드셰어) 편은 표를 산 항공사가 아니라 <strong>실제로 비행기를 운항하는 항공사</strong>의 터미널로 가셔야 합니다. 전자항공권의 ‘운항사(Operated by)’를 확인하세요.</p>
+        <p>터미널별 수속 위치, 스마트패스 등록, 모바일 체크인과 수하물 위탁 마감 시간은 <a href="guide.html#icn">공항 이용 가이드</a>에 정리했습니다.</p>
         <p class="muted">터미널·카운터는 항공사 사정으로 바뀔 수 있습니다. 기준일 2026-12-17 · 인천국제공항공사 취항정보와 에어픽 실시간 운항정보의 운항사 터미널 표시를 바탕으로 정리했습니다. 최종 확인은 <a href="https://www.airport.kr/ap_ko/881/subview.do" target="_blank" rel="noopener">인천공항 취항정보</a>와 항공사 안내를 따르세요.</p>
       </div>
     </section>
@@ -468,17 +469,17 @@
             <tr>
               <th scope="row">광주공항</th>
               <td>1시간 전</td>
-              <td class="muted">—</td>
+              <td class="muted">운항 없음</td>
               <td class="arrival__links">
                 <a href="https://www.airport.co.kr/gwangju/index.do" target="_blank" rel="noopener">주차 안내</a>
               </td>
             </tr>
             <tr>
               <th scope="row">무안국제공항</th>
-              <td>1시간 전</td>
-              <td>2시간 30분 전</td>
+              <td class="muted">운항 중단</td>
+              <td class="muted">운항 중단</td>
               <td class="arrival__links">
-                <a href="https://www.airport.co.kr/muan/index.do" target="_blank" rel="noopener">주차·혼잡 안내</a>
+                <a href="https://www.airport.co.kr/muan/index.do" target="_blank" rel="noopener">공항 홈페이지</a>
               </td>
             </tr>
           </tbody>
@@ -490,6 +491,12 @@
         국내선은 <strong>1시간 전</strong> 도착을 기준으로 안내합니다. 주차장 잔여 면수와 출국장 대기 시간은 공항공사가 직접 운영하는
         실시간 페이지에서 확인할 수 있고, 인천공항은 <a href="https://www.airport.kr/ap_ko/883/subview.do" target="_blank" rel="noopener">시간대별 예상 혼잡도</a>도 함께 제공합니다.
         이 사이트는 공항공사 공식 서비스가 아니므로, 최종 안내는 공항 현장과 항공사를 따릅니다.
+      </p>
+
+      <p class="arrival__note">
+        <strong>광주·무안 안내</strong> — 광주공항은 현재 국제선 정기편이 없고 국내선 청사만 운영하며, 국내선 기능은 2027년 말까지 무안국제공항으로 이전할 계획입니다.
+        무안국제공항은 2024년 12월 29일 사고 이후 활주로 보수와 안전 조치로 운항이 중단되어 있고, 재개항 목표는 2027년 말입니다.
+        자세한 내용은 <a href="guide.html#domestic-airports">공항 이용 가이드의 공항별 참고 사항</a>을 확인하세요.
       </p>
     </section>
 
@@ -521,7 +528,10 @@
     </section>
 
     <section id="guide" class="prose" aria-labelledby="guide-title">
-      <h2 id="guide-title" class="section-title">운항표 읽는 법</h2>
+      <h2 id="guide-title" class="section-title">공항 이용 안내</h2>
+      <p class="section-lead">운항표 읽는 법부터 출국 시간 계획, 터미널·스마트패스, 지연·결항 대처까지 정리했습니다. 더 자세한 내용은 <a href="guide.html">공항 이용 가이드</a>에서 볼 수 있습니다.</p>
+
+      <h3>운항표 읽는 법</h3>
       <p>
         운항표는 <strong>예정 시간</strong>과 <strong>변경(예상) 시간</strong>을 나란히 보여 줍니다.
         변경 시간이 예정보다 늦으면 지연, 이르면 조기 도착입니다. 상태 배지는 탑승중·탑승마감·출발·도착·지연·결항을
@@ -559,9 +569,77 @@
         항공사가 바뀌면 터미널도 바뀔 수 있으므로 출발 당일 운항표의 터미널 표시를 확인하시기 바랍니다.
       </p>
       <p>
-        김포·김해·제주·청주·대구·광주·무안공항은 한국공항공사가 운영하며, 국내선과 국제선 청사가 따로 있는 공항은
-        운항표의 터미널 항목에 <strong>국내선 / 국제선</strong>으로 표시됩니다.
+        통합 대한항공 출범 이후 인천공항 수속은 T2로 일원화되었고, 카운터는 좌석 등급과 노선에 따라 나뉩니다
+        (일등·프레스티지·우수회원·교통약자 A~D, 일반석 미주·동남아·중국 D·F, 일본·유럽·대양주 G~J).
+        기존 대한항공 이용객도 카운터 위치가 바뀌었으므로 T2 3층 안내판에서 내 편명의 구역을 확인하세요.
       </p>
+      <p>
+        김포·김해·제주·청주·대구·광주·무안공항은 한국공항공사가 운영하며, 국내선과 국제선 청사가 따로 있는 공항은
+        운항표의 터미널 항목에 <strong>국내선 / 국제선</strong>으로 표시됩니다. 광주공항은 국제선 정기편 없이 국내선 청사만 운영하고,
+        무안국제공항은 2024년 12월 29일 사고 이후 활주로 보수·안전 조치로 운항이 중단되어 있습니다(재개항 목표 2027년 말).
+      </p>
+
+      <h3>출국 시간 계획: 국제선과 국내선</h3>
+      <p>
+        항공권의 출발 시각은 공항 도착 시각이 아닙니다. 체크인·수하물 위탁이 끝나야 보안검색과 출국심사를 거쳐 탑승구까지 갈 수 있으므로,
+        <strong>내 항공편의 수속 마감</strong>에서 거꾸로 계산하세요.
+      </p>
+      <div class="table-wrap">
+        <table class="arrival__table">
+          <caption class="sr-only">국제선·국내선 권장 도착과 수속·탑승 마감 시각</caption>
+          <thead>
+            <tr><th scope="col">구분</th><th scope="col">공항 도착</th><th scope="col">체크인·수하물 마감</th><th scope="col">탑승 마감</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">국제선(인천)</th><td>2시간 30분~3시간 전</td><td>출발 50~60분 전</td><td>출발 10~15분 전</td></tr>
+            <tr><th scope="row">국내선</th><td>출발 1시간 전</td><td>출발 30분 전</td><td>출발 10분 전</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="muted">수속 마감은 항공사별로 다릅니다(아래 ‘수하물 위탁 마감’ 참고). 셀프체크인 키오스크와 셀프백드랍은 출발 1시간 전에 운영이 끝나며, 국내선은 짐이 없으면 출발 40~50분 전 도착으로도 가능합니다.</p>
+
+      <h3>스마트패스·모바일 체크인</h3>
+      <ul>
+        <li><strong>스마트패스</strong> — 여권·얼굴·탑승권을 등록하면 인천공항 출국장과 일부 탑승구를 얼굴 인증으로 통과합니다. 얼굴 정보는 5년, 탑승권은 출국할 때마다 등록하며 여권을 재발급하면 다시 등록해야 합니다. 출국심사는 별도로 거칩니다. <a href="guide.html#smartpass">스마트패스 등록 방법</a></li>
+        <li><strong>모바일 체크인</strong> — 항공사 앱·홈페이지에서 출발 24~48시간 전부터 열리는 경우가 많습니다. 위탁수하물이 있으면 카운터나 셀프백드랍에서 짐을 맡기고, 서류 확인이 필요한 노선은 카운터를 방문해야 합니다.</li>
+        <li><strong>수하물 위탁 마감</strong> — 대한항공·제주항공·에어서울은 출발 60분 전, 에어부산·트리니티항공은 50분 전입니다. 마감 뒤에는 탑승이 제한될 수 있습니다. <a href="guide.html#baggage">항공사별 마감 표</a></li>
+      </ul>
+
+      <h3>지연·결항 때 이렇게 움직이세요</h3>
+      <div class="steps">
+        <article class="step">
+          <h3>운항 상태부터 확인</h3>
+          <p>위 운항표와 항공사 앱, 공항 전광판에서 편명·예정 시각·변경 시각을 확인하고 화면을 캡처합니다. 핀 고정한 편은 남은 시간이 자동으로 다시 계산됩니다.</p>
+        </article>
+        <article class="step">
+          <h3>항공사에서 대체편·환불 결정</h3>
+          <p>지연 사유와 예상 출발 시각을 확인하고 대체편 배정을 요청합니다. 같은 날 다른 편이나 다른 공항 출발편으로 바꿀 수 있는지도 물어보세요.</p>
+        </article>
+        <article class="step">
+          <h3>증빙 챙기고 보험·카드 청구</h3>
+          <p>지연·결항 확인서, 탑승권 사본, 예약내역, 식비·숙박비 영수증을 확보합니다. 여행자보험의 ‘항공기 지연·결항’ 특약과 항공권을 결제한 카드의 지연 보상을 각각 확인하세요.</p>
+        </article>
+      </div>
+      <p><a href="guide.html#delay">→ 지연·결항 실전 대처 순서와 청구 서류 전체 보기</a></p>
+
+      <div class="link-cards">
+        <a class="link-card" href="guide.html#icn">
+          <strong>인천 T1·T2 이용 가이드</strong>
+          <span>터미널 찾기, 통합 대한항공, 스마트패스, 수하물 위탁 마감</span>
+        </a>
+        <a class="link-card" href="guide.html#domestic">
+          <strong>국내선 탑승 준비</strong>
+          <span>신분증·전자신분증, 바이오패스, 공항별 참고 사항</span>
+        </a>
+        <a class="link-card" href="guide.html#security">
+          <strong>액체류·보조배터리 규정</strong>
+          <span>100ml 지퍼백, 160Wh·1인 2개 기준과 단락 방지</span>
+        </a>
+        <a class="link-card" href="guide.html#delay">
+          <strong>지연·결항 대처 순서</strong>
+          <span>확인 → 대체편 → 증빙 → 보험·카드 청구</span>
+        </a>
+      </div>
     </section>
 
     <section id="faq" class="prose" aria-labelledby="faq-title">
@@ -648,6 +726,7 @@
     </div>
     <nav class="site-footer__nav" aria-label="바닥글 메뉴">
       <a href="index.html">운항 조회</a>
+      <a href="guide.html">이용 가이드</a>
       <a href="about.html">사이트 소개</a>
       <a href="privacy.html">개인정보처리방침</a>
       <a href="#faq">자주 묻는 질문</a>
