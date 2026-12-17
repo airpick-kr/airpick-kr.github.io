@@ -1195,9 +1195,11 @@
     if (input) input.value = '';
     state.query = '';
     state.status = 'all';
+    state.terminal = 'all';
     state.window = DEFAULT_WINDOW;
     resetView();
     saveViewPrefs();
+    renderTerminalTabs();
     renderBoardHint(null);
     render();
   }
@@ -1240,7 +1242,7 @@
     var nowLineAdded = false;
     for (var i = 0; i < visible.length; i++) {
       var row = visible[i];
-      if (!nowLineAdded && state.window !== 'next2' && state.window !== 'next6' && state.window !== 'past1') {
+      if (!nowLineAdded && (state.window === 'pm3' || state.window === 'pm1')) {
         var rel = relativeMinutes(row.flight, now);
         if (rel >= 0 && i > 0) {
           html.push(nowLineHtml(now));
