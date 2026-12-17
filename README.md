@@ -59,6 +59,7 @@ airport-flight-site/
 │  ├─ baggage.js               ★ 기내·위탁 수하물 50여 개 데이터·검색(순수 함수) + 화면 연결
 │  ├─ parking.js               ★ 공항 주차 요금 계산(순수 함수) + 계산기 화면 연결
 │  ├─ fx.js                    ★ 취항지 환율 파싱·환산(순수 함수) + open.er-api.com 연결
+│  ├─ weather.js               ★ 공항별 오늘 날씨(METAR) 해석·표시 + Iowa Environmental Mesonet 연결
 │  ├─ favicon.svg / og-image.png
 ├─ worker/
 │  ├─ cloudflare-worker.js     ★ CORS + 서비스키 보관 프록시
@@ -76,6 +77,7 @@ airport-flight-site/
    ├─ fx.test.js               환율 파싱·원화 환산 단위 테스트
    ├─ board.test.js            운항 요약 배지·인기 취항지 필터 단위 테스트
    ├─ sky-map.test.js          항로 지도(대권거리·예상 위치·투영·FR24 링크) 단위 테스트
+   ├─ weather.test.js          공항 날씨(METAR 해석·단위 변환·주의 배지·갱신 지연) 단위 테스트
    ├─ harness-stubs.js         quickjs 실행용 웹 API 스텁
    └─ fixtures/                IIAC·KAC 실제 응답 형태 픽스처
 ```
@@ -437,6 +439,7 @@ python3 tests/verify_site.py
 | 기내·위탁 수하물 검색기 | `travel.html#baggage`, `assets/baggage.js` (`ITEMS` 54개) | 인천공항 제한물품 안내, 국토부·ICAO 2026-04-20 시행 보조배터리 기준 | `tests/baggage.test.js` |
 | 공항 주차비 계산기 | `travel.html#parking`, `assets/parking.js` (`LOTS`) | 인천국제공항공사 주차요금, 한국공항공사 주차요금(김포·김해), 2026-12-17 확인 | `tests/parking.test.js` |
 | 취항지 환율·원화 환산기 | `travel.html#fx`, `index.html` 환율 띠, `assets/fx.js` | open.er-api.com(무료·CORS 허용), 실패 시 2026-12-17 내장 기준환율 | `tests/fx.test.js` |
+| 공항별 오늘 날씨 | `index.html#wx`, `assets/weather.js` | 공항 기상 실황(METAR) · Iowa Environmental Mesonet(무료·상업적 이용 허용), 실패 시 직전 캐시 | `tests/weather.test.js` |
 | 유류할증료 표 | `travel.html#fuel` | 대한항공 등 항공사 공지(2026년 12월·2027년 1월), 국토부 보도자료 | `tests/verify_site.py` `check_travel()` |
 
 - 주차 요금은 입차 시각부터 24시간 단위로 끊고, 김포·김해는 그 24시간이 시작한 요일(월~목 / 금~일·공휴일)의 상한을 적용합니다.
@@ -465,3 +468,44 @@ python3 tests/verify_site.py
   운항 기록은 `…/data/flights/{편명}`으로 연결합니다. (예: `KE081` → `flightradar24.com/ke081`)
 - **팝업**: 편명·항공사·출발/도착 시각·진행률·게이트와 FR24 링크, ‘운항표에서 보기’(편명 검색으로 이동) 버튼.
 - **성능**: 20초마다 위치를 다시 계산하고, 검색·필터로 운항표만 다시 그릴 때는 4초 이내 재계산을 건너뜁니다.
+
+---
+
+## 18. 공항별 오늘 날씨 (`assets/weather.js`)
+
+운항 요약 바 바로 위에 **선택한 공항의 오늘 날씨** 카드(`#wx`)를 둡니다.
+공항 탭(인천·김포·김해·제주·청주·대구·광주·무안)을 바꾸면 카드도 함께 바뀌고,
+‘새로고침’을 누르면 10분 캐시를 무시하고 다시 받아 옵니다.
+
+- **표시 항목**: 현재 기온(°C) · 오늘 최고·최저 · 현재 날씨(맑음/구름조금/비/눈/안개…) ·
+  강수(있으면 mm) · 풍속(m/s)·풍향·돌풍·km/h · 시정 · 하늘 상태.
+- **운항 참고 배지**: 강풍(평균 13.9m/s 이상 또는 돌풍 15m/s 이상) · 뇌우 · 눈 · 강한 비 ·
+  안개(시정 1km 미만 또는 FG) · 저시정(3km 미만) · 결빙(FZ).
+
+### 데이터 출처와 라이선스 (중요)
+
+| 항목 | 내용 |
+| --- | --- |
+| 엔드포인트 | `https://mesonet.agron.iastate.edu/json/current.py?network=KR__ASOS&station=RKSI` |
+| 제공 | Iowa Environmental Mesonet (IEM) — 미국 아이오와주립대 농학과 |
+| 원자료 | 각 공항의 항공기상 실황(METAR/ASOS). 매시간(필요 시 특별관측) 발표 |
+| 관측소 | ICN `RKSI` · GMP `RKSS` · PUS `RKPK` · CJU `RKPC` · CJJ `RKTU` · TAE `RKTN` · KWJ `RKJJ` · MWX `RKJB` |
+| 라이선스 | IEM API 안내(<https://mesonet.agron.iastate.edu/api/>)에 **“You are free to use these services for any lawful purpose (including commercial …)”** 라고 명시 — 광고·제휴로 수익을 내는 이 사이트에서도 사용 가능. **비상업 전용 소스(Open-Meteo 무료 플랜 등)는 쓰지 않습니다.** |
+| 키·CORS | API 키 없음(사이트 코드에 비밀값 없음), `Access-Control-Allow-Origin: *` 이므로 브라우저에서 직접 호출 |
+
+### 표시 규칙
+
+- `airtemp[F]`·`max_dayairtemp[F]`·`min_dayairtemp[F]` → °C, `windspeed[kt]` → m/s·km/h(1kt = 0.514444m/s),
+  `visibility[mile]` → km(9999 = 10km 이상), `precip_today[in]` → mm.
+- 돌풍은 원문 METAR의 `…G25KT` 에서 뽑습니다(IEM JSON에는 돌풍 필드가 없습니다).
+- `presentwx`(`-RA`·`+SHRA`·`SN`·`BR`·`FG` …)와 `skycover[code]`(FEW/SCT/BKN/OVC)를 한글로 바꾸고,
+  `CAVOK` 는 ‘맑음’으로 읽습니다.
+- **갱신 지연**: 관측이 3시간을 넘으면 카드에 ‘갱신 지연’, 하루를 넘으면 값을 지우고
+  ‘실시간 관측 자료가 없습니다’로 표시합니다(예: 광주 `RKJJ` 는 IEM 피드가 2026-03 이후 끊겨 있습니다).
+- **실패 시**: 직전에 받아 둔 값(공항별 최근 8개, localStorage `airpick.wx.v1`)이 있으면
+  ‘저장된 값’으로 표시하고, 없으면 ‘불러오지 못했습니다’만 보여 줍니다. 값을 지어내지 않습니다.
+- 캐시는 10분(`CACHE_MS`)이며, 새 값이 필요하면 공항을 다시 고르거나 ‘새로고침’을 누릅니다.
+
+> 강수량은 METAR에 1시간 강수(`P` 그룹)가 있을 때만 mm로 나옵니다. 한국 공항 METAR는 강수량을
+> 자주 보고하지 않아 대부분 ‘비/눈’ 여부로 표시됩니다. mm 단위 강수량·예보까지 필요하면
+> 공공데이터포털 기상청 초단기실황(활용신청 필요)을 Worker `/weather` 라우트로 붙이는 방법이 있습니다.

@@ -1248,6 +1248,68 @@ strong { font-weight: 700; }
   .bsum__v { font-size: 24px; }
 }
 
+/* ------------------------------------- 선택한 공항의 오늘 날씨(index) */
+.wx {
+  margin: 12px 0 0; padding: 12px 14px;
+  background: linear-gradient(180deg, #f7fbff 0%, #fff 72%);
+  border: 1px solid #dbeafe; border-radius: 14px;
+  box-shadow: var(--shadow);
+}
+.wx__head {
+  display: flex; align-items: baseline; justify-content: space-between;
+  gap: 6px 10px; flex-wrap: wrap; min-width: 0;
+}
+.wx__title { margin: 0; font-size: 13.5px; font-weight: 800; color: var(--ink); min-width: 0; }
+.wx__stamp { margin: 0; font-size: 11px; font-weight: 700; color: var(--muted); overflow-wrap: anywhere; }
+.wx__body { margin-top: 8px; min-width: 0; }
+.wx__now { display: flex; align-items: baseline; gap: 7px; margin: 0; flex-wrap: wrap; min-width: 0; }
+.wx__ico { font-size: 22px; line-height: 1.1; }
+.wx__temp {
+  font-family: var(--mono); font-size: 29px; font-weight: 800; line-height: 1;
+  color: var(--navy); font-variant-numeric: tabular-nums;
+}
+.wx__cond { font-size: 13px; font-weight: 800; color: var(--ink-2); overflow-wrap: anywhere; min-width: 0; }
+.wx__range { margin: 4px 0 0; font-size: 11.5px; font-weight: 700; color: var(--muted); }
+.wx__grid {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px; margin: 9px 0 0; padding: 0; list-style: none;
+}
+.wx__cell {
+  min-width: 0; padding: 7px 10px; border-radius: 10px;
+  background: #fff; border: 1px solid var(--line-2);
+}
+.wx__k { display: block; font-size: 10.5px; font-weight: 800; color: var(--muted); }
+.wx__v {
+  display: block; margin-top: 1px; font-size: 12.5px; font-weight: 800;
+  color: var(--navy); font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere; line-height: 1.35;
+}
+.wx__s {
+  display: block; margin-top: 1px; font-size: 10.5px; font-weight: 700;
+  color: var(--muted); overflow-wrap: anywhere;
+}
+.wx__badges {
+  margin: 9px 0 0; padding: 6px 9px; border-radius: 10px;
+  background: #fff8ed; border: 1px solid #fde68a;
+  font-size: 11.5px; font-weight: 800; color: #92400e; line-height: 1.45;
+}
+.wx__note {
+  margin: 8px 0 0; font-size: 10.5px; color: var(--muted); line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.wx__sep { margin: 0 2px; color: var(--line); }
+.wx--stale { border-color: #fde68a; background: #fffdf6; }
+.wx--stale .wx__stamp { color: var(--amber); }
+.wx--dead .wx__temp, .wx--dead .wx__cond { color: var(--muted); }
+.wx--error { border-color: #fecdd3; background: #fff7f8; }
+.wx--error .wx__cond { color: var(--red); }
+
+@media (min-width: 560px) {
+  .wx__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .wx__temp { font-size: 32px; }
+  .wx__body { display: grid; grid-template-columns: minmax(0, 1fr); }
+}
+
 /* --------------------------------------------------- 오늘의 환율 띠(index) */
 .fxstrip {
   margin: 14px 0 0; padding: 12px 14px;

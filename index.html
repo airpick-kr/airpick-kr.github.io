@@ -29,7 +29,7 @@
 
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
-<link rel="stylesheet" href="assets/style.css?v=20261218c" />
+<link rel="stylesheet" href="assets/style.css?v=20261218d" />
 
 <!-- Google AdSense -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2802554156227715" crossorigin="anonymous"></script>
@@ -151,6 +151,14 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "주차장 잔여 면수와 출국장 실시간 대기 시간은 공항공사가 운영하는 공식 페이지에서 확인할 수 있습니다. 인천공항은 주차 현황·출국장 대기·예상 혼잡도 페이지를, 나머지 공항은 한국공항공사 공항별 홈페이지를 링크했습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "공항 날씨는 어디에서 가져오나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "공항 기상 관측 장비가 매시간 발표하는 항공기상 실황(METAR)을 Iowa Environmental Mesonet의 공개 API에서 받아 기온·강수·풍속·시정·하늘 상태로 보여 줍니다. 관측 시각을 함께 표시하고 3시간 넘게 갱신되지 않으면 ‘갱신 지연’, 하루가 넘으면 ‘실시간 관측 자료 없음’으로 표시합니다."
           }
         },
         {
@@ -366,6 +374,34 @@
           <div id="dest-chips" class="chips chips--quick" role="radiogroup" aria-labelledby="dest-label"></div>
         </div>
       </div>
+
+      <!-- 🌤️ 선택한 공항의 오늘 날씨 (기온·강수·풍속·시정) — 공항 탭을 바꾸면 함께 바뀝니다.
+           자료: 공항 기상 실황(METAR) · Iowa Environmental Mesonet(상업적 이용 허용, 키 없음) -->
+      <section id="wx" class="wx" aria-labelledby="wx-title">
+        <div class="wx__head">
+          <h3 id="wx-title" class="wx__title"><span aria-hidden="true">🌤️</span> <span id="wx-airport">인천국제공항</span> 오늘 날씨</h3>
+          <p id="wx-stamp" class="wx__stamp">불러오는 중…</p>
+        </div>
+        <div class="wx__body">
+          <p class="wx__now">
+            <span id="wx-ico" class="wx__ico" aria-hidden="true">🌤️</span>
+            <span id="wx-temp" class="wx__temp">—</span>
+            <span id="wx-cond" class="wx__cond" aria-live="polite">관측 정보를 불러오는 중입니다…</span>
+          </p>
+          <p id="wx-range" class="wx__range">최고 — · 최저 —</p>
+          <ul class="wx__grid">
+            <li class="wx__cell"><span class="wx__k">강수</span><span id="wx-precip" class="wx__v">—</span></li>
+            <li class="wx__cell"><span class="wx__k">풍속</span><span id="wx-wind" class="wx__v">—</span><span id="wx-wind-sub" class="wx__s"></span></li>
+            <li class="wx__cell"><span class="wx__k">시정</span><span id="wx-vis" class="wx__v">—</span></li>
+            <li class="wx__cell"><span class="wx__k">하늘</span><span id="wx-sky" class="wx__v">—</span></li>
+          </ul>
+        </div>
+        <p id="wx-badges" class="wx__badges" hidden></p>
+        <p class="wx__note">
+          공항 기상 실황(METAR) · <a href="https://mesonet.agron.iastate.edu/json/current.py?network=KR__ASOS&amp;station=RKSI" target="_blank" rel="noopener nofollow">Iowa Environmental Mesonet</a>
+          <span class="wx__sep" aria-hidden="true">·</span> API 키 없이 상업적 이용이 허용된 공개 관측 자료
+        </p>
+      </section>
 
       <div id="board-summary" class="bsum" aria-label="조회 결과 요약">
         <p class="bsum__lead">조회 결과 요약</p>
@@ -909,6 +945,10 @@
         <summary>주차장 혼잡도와 출국장 대기 시간은 어디서 보나요?</summary>
         <p>주차장 잔여 면수와 출국장 실시간 대기 시간은 공항공사가 직접 운영하는 페이지에서 확인할 수 있습니다. 인천공항은 주차 현황과 제1·제2여객터미널 출국장 대기 시간, 시간대별 예상 혼잡도를, 나머지 공항은 한국공항공사 공항별 홈페이지의 주차 안내를 링크했습니다. 공공데이터포털의 주차·혼잡도 API는 별도 활용 승인이 필요해 이 화면에서는 수치를 직접 가져오지 않고 공식 페이지로 안내합니다.</p>
       </details>
+      <details>
+        <summary>공항 날씨는 어디에서 가져오나요?</summary>
+        <p>공항에 설치된 기상 관측 장비가 매시간 발표하는 <strong>항공기상 실황(METAR)</strong>을 씁니다. 기온·이슬점·풍향·풍속·시정·운량·현재 날씨와 그날의 최고·최저 기온이 담겨 있어, 운항에 참고할 강풍·안개·눈 같은 상황을 함께 표시합니다. 값은 미국 아이오와주립대가 운영하는 <strong>Iowa Environmental Mesonet</strong>의 공개 API에서 API 키 없이 직접 받아 오며, 이 API는 상업적 이용을 포함해 자유롭게 쓸 수 있다고 안내하고 있습니다(비상업 전용 서비스가 아닙니다). 관측 시각과 함께 표시하고, 3시간이 넘게 갱신되지 않은 관측은 ‘갱신 지연’으로, 하루가 넘으면 ‘실시간 관측 자료 없음’으로 표시합니다.</p>
+      </details>
     </section>
 
     <aside class="ad-slot ad-slot--footer" aria-label="광고 영역">
@@ -929,6 +969,7 @@
         <li>인천국제공항 여객편 운항현황 — 인천국제공항공사, 공공데이터포털</li>
         <li>국내 14개 공항 항공기 운항정보 — 한국공항공사, 공공데이터포털</li>
         <li>주차 혼잡도·공항 안내 — 인천국제공항공사(airport.kr), 한국공항공사(airport.co.kr)</li>
+        <li>공항별 오늘 날씨(기온·강수·풍속·시정) — 공항 기상 실황(METAR/ASOS), Iowa Environmental Mesonet</li>
       </ul>
       <p class="muted">
         본 사이트는 공공데이터를 정리해 보여 주는 민간 정보 서비스이며, 인천국제공항공사·한국공항공사의 공식 서비스가 아닙니다.
@@ -961,15 +1002,16 @@
 
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
-<script src="assets/config.js?v=20261218c"></script>
-<script src="assets/airports.js?v=20261218c"></script>
-<script src="assets/terminals.js?v=20261218c"></script>
-<script src="assets/flight-api.js?v=20261218c"></script>
-<script src="assets/sky-data.js?v=20261218c"></script>
-<script src="assets/sky-map.js?v=20261218c"></script>
-<script src="assets/sample-data.js?v=20261218c"></script>
-<script src="assets/timeline.js?v=20261218c"></script>
-<script src="assets/fx.js?v=20261218c"></script>
-<script src="assets/app.js?v=20261218c"></script>
+<script src="assets/config.js?v=20261218d"></script>
+<script src="assets/airports.js?v=20261218d"></script>
+<script src="assets/terminals.js?v=20261218d"></script>
+<script src="assets/flight-api.js?v=20261218d"></script>
+<script src="assets/sky-data.js?v=20261218d"></script>
+<script src="assets/sky-map.js?v=20261218d"></script>
+<script src="assets/sample-data.js?v=20261218d"></script>
+<script src="assets/timeline.js?v=20261218d"></script>
+<script src="assets/fx.js?v=20261218d"></script>
+<script src="assets/weather.js?v=20261218d"></script>
+<script src="assets/app.js?v=20261218d"></script>
 </body>
 </html>
