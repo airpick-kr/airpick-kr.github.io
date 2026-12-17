@@ -333,12 +333,12 @@ strong { font-weight: 700; }
 
 .frow {
   display: grid;
-  grid-template-columns: auto 1fr auto;
+  grid-template-columns: auto 1fr auto auto;
   grid-template-areas:
-    "time time status"
-    "flight flight flight"
-    "route route route"
-    "place info info";
+    "time time status pin"
+    "flight flight flight flight"
+    "route route route route"
+    "place info info info";
   gap: 4px 10px;
   padding: 12px 13px 12px 15px;
   background: #fff;
@@ -406,6 +406,81 @@ strong { font-weight: 700; }
 .fmeta__k { font-size: 11px; color: var(--muted); font-weight: 600; margin-right: 4px; }
 .fmeta--empty { color: #9aa8ba; font-size: 12px; }
 
+/* 내 항공편 핀 */
+.fcell--pin { grid-area: pin; display: flex; align-items: center; justify-content: flex-end; }
+.fpin {
+  width: 34px; height: 34px; display: grid; place-items: center;
+  border: 1px solid var(--line); border-radius: 10px; background: #fff;
+  font-size: 14px; line-height: 1; cursor: pointer; color: var(--muted);
+  filter: grayscale(1); opacity: .5;
+  transition: background .15s ease, border-color .15s ease, opacity .15s ease, filter .15s ease;
+}
+.fpin:hover { border-color: #fcd34d; background: #fffbeb; opacity: 1; filter: none; }
+.fpin.is-on {
+  background: var(--amber-soft); border-color: #fcd34d; color: var(--amber);
+  filter: none; opacity: 1; box-shadow: 0 1px 3px rgba(180, 83, 9, .18);
+}
+.frow.is-pinned { background: #fffdf5; }
+.frow.is-pinned:hover { background: #fffceb; }
+
+/* 내 항공편 추적 */
+.tracker {
+  margin: 0 0 14px;
+  padding: 13px 14px 14px;
+  border: 1px solid #bfdbfe;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #f0f9ff, #ffffff 72%);
+  box-shadow: 0 1px 2px rgba(2, 132, 199, .07);
+}
+.tracker__head {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  margin-bottom: 10px;
+}
+.tracker__title {
+  margin: 0; font-size: 15px; font-weight: 800; color: var(--accent-ink);
+  display: flex; align-items: center; gap: 6px;
+}
+.tracker__title::before { content: "📌"; font-size: 14px; }
+.tracker__list { display: grid; gap: 8px; }
+.tracker__msg { margin: 8px 0 0; font-size: 12.5px; font-weight: 700; color: var(--amber); }
+
+.pin {
+  background: #fff; border: 1px solid var(--line); border-left: 3px solid var(--accent);
+  border-radius: 12px; padding: 11px 12px;
+}
+.pin--soon { border-left-color: #f59e0b; }
+.pin--gone, .pin--past { border-left-color: #cbd5e1; }
+.pin--canceled { border-left-color: #ef4444; }
+.pin--past { opacity: .8; }
+.pin__head { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+.pin__dir {
+  font-size: 11px; font-weight: 800; color: var(--accent-ink);
+  background: var(--accent-soft); padding: 2px 7px; border-radius: 999px; white-space: nowrap;
+}
+.pin__fno { font-size: 15px; }
+.pin__air { font-size: 12px; color: var(--muted); font-weight: 600; }
+.pin__del {
+  margin-left: auto; width: 26px; height: 26px; border: 0; border-radius: 8px;
+  background: transparent; color: var(--muted); font-size: 12px; cursor: pointer;
+}
+.pin__del:hover { background: var(--slate-soft); color: var(--ink); }
+.pin__count {
+  margin: 6px 0 6px; font-size: 16px; font-weight: 800; letter-spacing: -.01em;
+  font-variant-numeric: tabular-nums; color: var(--ink);
+}
+.pin--soon .pin__count { color: var(--amber); }
+.pin--gone .pin__count, .pin--past .pin__count { color: var(--muted); }
+.pin--canceled .pin__count { color: var(--red); }
+.pin__body { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; }
+.pin__times { display: flex; align-items: baseline; gap: 5px; font-family: var(--mono); font-size: 13px; font-weight: 700; }
+.pin__time--est { color: var(--amber); font-size: 12px; }
+.pin__time--est.is-early { color: var(--green); }
+.pin__time--est::before { content: "→ "; }
+.pin__route { font-size: 12.5px; font-weight: 700; color: var(--ink-2); }
+.pin__stale { font-size: 11px; color: var(--muted); }
+.pin__guide { margin: 7px 0 0; font-size: 12px; color: var(--ink-2); }
+.pin__guide strong { color: var(--accent-ink); font-variant-numeric: tabular-nums; }
+
 /* 상태/빈 화면 */
 .state {
   margin: 10px 0 0; padding: 16px; text-align: center;
@@ -434,6 +509,37 @@ strong { font-weight: 700; }
   background: linear-gradient(180deg, var(--sky), var(--accent));
 }
 .section-lead { color: var(--muted); font-size: 14px; margin-top: -.2em; }
+
+/* 공항 도착 시간·주차 안내 */
+.arrival { margin-top: clamp(30px, 5vw, 48px); }
+.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin-top: 14px; }
+.arrival__table {
+  width: 100%; border-collapse: collapse; font-size: 13.5px;
+  background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow: hidden;
+}
+.arrival__table th, .arrival__table td {
+  border-bottom: 1px solid var(--line-2); padding: 10px 12px;
+  text-align: left; vertical-align: middle; white-space: nowrap;
+}
+.arrival__table thead th { background: var(--line-2); font-size: 12px; color: var(--muted); font-weight: 700; }
+.arrival__table tbody th { font-weight: 800; color: var(--ink); }
+.arrival__table tbody tr:last-child th, .arrival__table tbody tr:last-child td { border-bottom: 0; }
+.arrival__links { display: flex; flex-wrap: wrap; gap: 4px 8px; }
+.arrival__links a {
+  font-size: 12px; font-weight: 700; color: var(--accent-ink); background: var(--accent-soft);
+  border-radius: 999px; padding: 3px 9px; text-decoration: none; white-space: nowrap;
+}
+.arrival__links a:hover { background: #bae6fd; text-decoration: none; }
+.arrival__mine {
+  background: #fff; border: 1px solid #bfdbfe; border-radius: 14px;
+  padding: 13px 15px; margin-top: 14px;
+}
+.arrival__mine-title { font-size: 14px; margin: 0 0 6px; color: var(--accent-ink); }
+.arrival__list { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; font-size: 13.5px; }
+.arrival__list strong { font-variant-numeric: tabular-nums; }
+.arrival__lead { color: var(--muted); font-size: 12px; }
+.arrival__warn { color: var(--red); font-weight: 800; font-size: 12px; }
+.arrival__note { font-size: 12.5px; color: var(--muted); margin: 10px 0 0; max-width: 80ch; }
 
 .utility { margin-top: clamp(28px, 5vw, 46px); }
 .utility__grid {
@@ -536,6 +642,8 @@ strong { font-weight: 700; }
 @media (min-width: 560px) {
   .utility__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #guide .cards { grid-template-columns: repeat(auto-fit, minmax(196px, 1fr)); }
+  .tracker__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .filters { flex-direction: row; align-items: center; }
   .chips { flex: 1; }
   .select { flex: none; width: 190px; }
@@ -547,8 +655,8 @@ strong { font-weight: 700; }
   .fhead,
   .frow {
     display: grid;
-    grid-template-columns: 88px 104px minmax(112px, 1fr) minmax(128px, 1.15fr) 76px minmax(148px, 1.1fr);
-    grid-template-areas: "time status flight route place info";
+    grid-template-columns: 82px 116px minmax(104px, 1fr) minmax(118px, 1.1fr) 70px minmax(130px, 1fr) 40px;
+    grid-template-areas: "time status flight route place info pin";
     align-items: center;
     gap: 10px;
   }
@@ -563,6 +671,7 @@ strong { font-weight: 700; }
   .fhead__route { grid-area: route; }
   .fhead__place { grid-area: place; }
   .fhead__info { grid-area: info; }
+  .fhead__pin { grid-area: pin; }
 
   .flist { gap: 0; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
   .frow {

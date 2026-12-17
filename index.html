@@ -96,6 +96,30 @@
             "@type": "Answer",
             "text": "도착 탭에서 각 항공편의 수하물 수취대 번호를 확인할 수 있습니다. 도착 예정 시각이 가까워질 때 확정되는 경우가 많으므로 출발 전후로 다시 확인하시기 바랍니다."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "핀 고정한 항공편은 어떻게 저장되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "항공편의 핀 버튼을 누르면 화면 위 ‘내 항공편 추적’ 카드에 출발·도착까지 남은 시간과 터미널, 탑승구, 체크인 카운터, 운항 상태가 표시됩니다. 핀은 브라우저(localStorage)에만 저장되어 새로고침해도 유지되고, 다른 기기에서는 보이지 않습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "공항에는 몇 시까지 도착해야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "국제선은 출발 2시간 30분~3시간 전, 국내선은 출발 1시간 전 도착을 기준으로 안내합니다. 핀 고정한 출발편이 있으면 그 시각에서 거꾸로 계산한 권장 도착 시각을 보여 줍니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "주차장 혼잡도와 출국장 대기 시간은 어디서 보나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "주차장 잔여 면수와 출국장 실시간 대기 시간은 공항공사가 운영하는 공식 페이지에서 확인할 수 있습니다. 인천공항은 주차 현황·출국장 대기·예상 혼잡도 페이지를, 나머지 공항은 한국공항공사 공항별 홈페이지를 링크했습니다."
+          }
         }
       ]
     }
@@ -121,6 +145,7 @@
     </a>
     <nav class="nav" aria-label="주요 메뉴">
       <a href="#board">운항 조회</a>
+      <a href="#arrival">도착·주차 안내</a>
       <a href="#guide">이용 안내</a>
       <a href="#faq">FAQ</a>
       <a href="about.html">소개</a>
@@ -146,6 +171,7 @@
       </p>
       <ul class="hero__points">
         <li>편명 검색 <span>KE081 · OZ102 · 7C1104 · LJ501</span></li>
+        <li>📌 내 항공편 핀 고정 <span>남은 시간 카운트다운</span></li>
         <li>상태 필터 <span>정시 · 지연 · 결항 · 탑승</span></li>
         <li>모바일 최적화 <span>한 손으로 확인</span></li>
       </ul>
@@ -161,6 +187,15 @@
         </div>
         <a class="board__jump" href="#guide">운항표 읽는 법 →</a>
       </div>
+
+      <section id="tracker" class="tracker" aria-labelledby="tracker-title" hidden>
+        <div class="tracker__head">
+          <h3 id="tracker-title" class="tracker__title">내 항공편 추적</h3>
+          <button type="button" id="tracker-clear" class="ghost">모두 해제</button>
+        </div>
+        <div id="tracker-list" class="tracker__list" role="list" aria-live="polite"></div>
+        <p id="tracker-msg" class="tracker__msg" role="status" hidden></p>
+      </section>
 
       <div class="airports" role="group" aria-label="공항 선택">
         <button type="button" class="airport is-active" data-airport="ICN" aria-pressed="true">
@@ -238,6 +273,7 @@
         <span class="fhead__route" id="fhead-route">목적지</span>
         <span class="fhead__place">터미널</span>
         <span class="fhead__info" id="fhead-info">탑승구·체크인</span>
+        <span class="fhead__pin" aria-hidden="true"></span>
       </div>
 
       <div id="flight-list" class="flist" role="list" aria-live="polite" aria-busy="false"></div>
@@ -264,6 +300,107 @@
       <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
       -->
     </aside>
+
+    <section id="arrival" class="arrival" aria-labelledby="arrival-title">
+      <h2 id="arrival-title" class="section-title">공항 도착 시간·주차 안내</h2>
+      <p class="section-lead">출발편에 맞춰 몇 시까지 공항에 도착하면 되는지, 주차장과 출국장이 얼마나 붐비는지는 어디서 확인하는지 정리했습니다.</p>
+
+      <div id="arrival-mine" class="arrival__mine" hidden>
+        <h3 class="arrival__mine-title">내 항공편 기준 권장 도착 시각</h3>
+        <ul id="arrival-mine-list" class="arrival__list"></ul>
+        <p class="arrival__note">예정(또는 변경) 시각에서 국제선 3시간, 국내선 1시간을 뺀 값입니다. 탑승 수속 마감 시각은 항공사 안내를 따르세요.</p>
+      </div>
+
+      <div class="table-wrap">
+        <table class="arrival__table">
+          <caption class="sr-only">공항별 권장 도착 시간과 공식 주차·혼잡도 안내 페이지</caption>
+          <thead>
+            <tr>
+              <th scope="col">공항</th>
+              <th scope="col">국내선</th>
+              <th scope="col">국제선</th>
+              <th scope="col">공식 실시간 안내</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">인천국제공항</th>
+              <td class="muted">—</td>
+              <td>2시간 30분~3시간 전</td>
+              <td class="arrival__links">
+                <a href="https://www.airport.kr/ap_ko/955/subview.do" target="_blank" rel="noopener">주차 현황</a>
+                <a href="https://www.airport.kr/ap_ko/6651/subview.do" target="_blank" rel="noopener">T1 출국장</a>
+                <a href="https://www.airport.kr/ap_ko/6652/subview.do" target="_blank" rel="noopener">T2 출국장</a>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">김포국제공항</th>
+              <td>1시간 전</td>
+              <td>2시간 30분~3시간 전</td>
+              <td class="arrival__links">
+                <a href="https://www.airport.co.kr/gimpo/cms/frCon/index.do?MENU_ID=1360" target="_blank" rel="noopener">주차 안내</a>
+                <a href="https://www.airport.co.kr/gimpo/index.do" target="_blank" rel="noopener">공항 홈페이지</a>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">김해국제공항</th>
+              <td>1시간 전</td>
+              <td>2시간 30분 전</td>
+              <td class="arrival__links">
+                <a href="https://www.airport.co.kr/gimhae/index.do" target="_blank" rel="noopener">주차·혼잡 안내</a>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">제주국제공항</th>
+              <td>1시간 전</td>
+              <td>2시간 30분 전</td>
+              <td class="arrival__links">
+                <a href="https://www.airport.co.kr/jeju/index.do" target="_blank" rel="noopener">주차·혼잡 안내</a>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">청주국제공항</th>
+              <td>1시간 전</td>
+              <td>2시간 30분 전</td>
+              <td class="arrival__links">
+                <a href="https://www.airport.co.kr/cheongju/index.do" target="_blank" rel="noopener">주차·혼잡 안내</a>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">대구국제공항</th>
+              <td>1시간 전</td>
+              <td>2시간 30분 전</td>
+              <td class="arrival__links">
+                <a href="https://www.airport.co.kr/daegu/index.do" target="_blank" rel="noopener">주차·혼잡 안내</a>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">광주공항</th>
+              <td>1시간 전</td>
+              <td class="muted">—</td>
+              <td class="arrival__links">
+                <a href="https://www.airport.co.kr/gwangju/index.do" target="_blank" rel="noopener">주차 안내</a>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">무안국제공항</th>
+              <td>1시간 전</td>
+              <td>2시간 30분 전</td>
+              <td class="arrival__links">
+                <a href="https://www.airport.co.kr/muan/index.do" target="_blank" rel="noopener">주차·혼잡 안내</a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="arrival__note">
+        국제선은 체크인·보안검색·출국심사 대기까지 감안해 <strong>2시간 30분~3시간 전</strong>(장거리·성수기는 3시간 권장),
+        국내선은 <strong>1시간 전</strong> 도착을 기준으로 안내합니다. 주차장 잔여 면수와 출국장 대기 시간은 공항공사가 직접 운영하는
+        실시간 페이지에서 확인할 수 있고, 인천공항은 <a href="https://www.airport.kr/ap_ko/883/subview.do" target="_blank" rel="noopener">시간대별 예상 혼잡도</a>도 함께 제공합니다.
+        이 사이트는 공항공사 공식 서비스가 아니므로, 최종 안내는 공항 현장과 항공사를 따릅니다.
+      </p>
+    </section>
 
     <section class="utility" aria-labelledby="utility-title">
       <h2 id="utility-title" class="section-title">공항 바로가기</h2>
@@ -313,6 +450,10 @@
           <h3>③ 상태·시간대로 좁히기</h3>
           <p><strong>지연</strong>·<strong>결항</strong>·<strong>탑승/출발/도착</strong> 칩과 시간대 선택으로 지금 필요한 편만 골라 볼 수 있습니다.</p>
         </article>
+        <article class="card">
+          <h3>④ 내 항공편 핀 고정</h3>
+          <p>항공편 오른쪽 <strong>📌</strong>를 누르면 화면 위 <strong>내 항공편 추적</strong> 카드에 출발·도착까지 남은 시간과 터미널·탑승구·체크인 카운터가 함께 표시됩니다. 핀은 이 브라우저에만 저장되어 새로고침해도 그대로 남습니다.</p>
+        </article>
       </div>
 
       <h3>인천공항 터미널 구분</h3>
@@ -352,6 +493,18 @@
       <details class="faq">
         <summary>이용 요금이 있나요?</summary>
         <p>무료입니다. 운영 비용은 화면에 표시되는 광고로 충당하며, 광고가 있어도 운항정보 조회 기능은 그대로 무료입니다.</p>
+      </details>
+      <details class="faq">
+        <summary>핀 고정한 항공편은 어떻게 저장되나요?</summary>
+        <p>항공편 오른쪽의 📌를 누르면 화면 위 <strong>내 항공편 추적</strong> 카드에 해당 편의 출발·도착까지 남은 시간과 터미널, 탑승구, 체크인 카운터, 운항 상태가 표시됩니다. 핀은 서버가 아니라 지금 쓰는 브라우저(localStorage)에만 저장되므로 새로고침해도 유지되고, 다른 기기나 다른 브라우저에서는 보이지 않습니다. 카드의 ✕나 ‘모두 해제’를 누르면 바로 지워집니다.</p>
+      </details>
+      <details class="faq">
+        <summary>공항에는 몇 시까지 도착해야 하나요?</summary>
+        <p>국제선은 체크인·보안검색·출국심사 시간을 감안해 <strong>출발 2시간 30분~3시간 전</strong>(장거리·성수기는 3시간 권장), 국내선은 <strong>출발 1시간 전</strong>을 기준으로 안내합니다. 핀 고정한 출발편이 있으면 그 시각에서 거꾸로 계산한 권장 도착 시각을 보여 줍니다. 탑승 수속 마감은 항공사 안내를 따르세요.</p>
+      </details>
+      <details class="faq">
+        <summary>주차장 혼잡도와 출국장 대기 시간은 어디서 보나요?</summary>
+        <p>주차장 잔여 면수와 출국장 실시간 대기 시간은 공항공사가 직접 운영하는 페이지에서 확인할 수 있습니다. 인천공항은 주차 현황과 제1·제2여객터미널 출국장 대기 시간, 시간대별 예상 혼잡도를, 나머지 공항은 한국공항공사 공항별 홈페이지의 주차 안내를 링크했습니다. 공공데이터포털의 주차·혼잡도 API는 별도 활용 승인이 필요해 이 화면에서는 수치를 직접 가져오지 않고 공식 페이지로 안내합니다.</p>
       </details>
     </section>
 
@@ -401,10 +554,10 @@
   </div>
 </footer>
 
-<script src="assets/config.js?v=20261217"></script>
-<script src="assets/airports.js?v=20261217"></script>
-<script src="assets/flight-api.js?v=20261217"></script>
-<script src="assets/sample-data.js?v=20261217"></script>
-<script src="assets/app.js?v=20261217"></script>
+<script src="assets/config.js?v=20261218"></script>
+<script src="assets/airports.js?v=20261218"></script>
+<script src="assets/flight-api.js?v=20261218"></script>
+<script src="assets/sample-data.js?v=20261218"></script>
+<script src="assets/app.js?v=20261218"></script>
 </body>
 </html>

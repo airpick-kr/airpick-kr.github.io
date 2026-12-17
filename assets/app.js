@@ -61,6 +61,182 @@
     return String(value || '').toUpperCase().replace(/[\s\-]/g, '');
   }
 
+  function pad2(text) {
+    var n = Number(text);
+    return (n < 10 ? '0' : '') + n;
+  }
+
+  function formatMinutes(minutes) {
+    if (typeof minutes !== 'number' || isNaN(minutes)) return '';
+    var m = ((Math.round(minutes) % 1440) + 1440) % 1440;
+    return pad2(Math.floor(m / 60)) + ':' + pad2(m % 60);
+  }
+
+  /* ------------------------------------------------- 내 항공편 핀 · 도착 안내
+     localStorage 저장/화면 갱신과 무관하게 검증할 수 있도록 순수 함수로 둡니다. */
+  var PIN_STORAGE_KEY = 'airpick.pins.v1';
+  var PIN_MAX = 8;
+
+  /* 핀 식별자: 같은 편을 새로고침·재조회해도 같은 값이 나옵니다.
+     (KE081/KE81 표기 차이, 소문자 입력도 같은 편으로 봅니다) */
+  function pinKeyOf(flight) {
+    if (!flight || !flight.flightNo) return '';
+    return [
+      String(flight.airport || '').toUpperCase(),
+      flight.direction === 'arr' ? 'arr' : 'dep',
+      flightNoKey(flight.flightNo),
+      String(flight.scheduled || '')
+    ].join('|');
+  }
+
+  function pinLooseKeyOf(flight) {
+    if (!flight || !flight.flightNo) return '';
+    return [
+      String(flight.airport || '').toUpperCase(),
+      flight.direction === 'arr' ? 'arr' : 'dep',
+      flightNoKey(flight.flightNo)
+    ].join('|');
+  }
+
+  function durationText(minutes) {
+    var m = Math.max(0, Math.round(Number(minutes) || 0));
+    if (m < 60) return m + '분';
+    var hours = Math.floor(m / 60);
+    var rest = m % 60;
+    return rest ? hours + '시간 ' + rest + '분' : hours + '시간';
+  }
+
+  /* 출발/도착까지 남은 시간 — 예) '출발 1시간 42분 전', '도착 12분 지남' */
+  function countdownOf(flight, nowMinutes) {
+    var direction = flight && flight.direction === 'arr' ? 'arr' : 'dep';
+    var prefix = direction === 'dep' ? '출발' : '도착';
+    if (!flight || typeof flight.scheduledMinutes !== 'number') {
+      return { text: prefix + ' 정보 확인 중', tone: 'wait' };
+    }
+    if (flight.status === 'canceled') return { text: prefix + ' 결항', tone: 'canceled' };
+    if (flight.status === 'diverted') return { text: prefix + ' 회항', tone: 'canceled' };
+    if (direction === 'dep' && flight.status === 'departed') return { text: '출발 완료', tone: 'gone' };
+    if (direction === 'arr' && flight.status === 'arrived') return { text: '도착 완료', tone: 'gone' };
+
+    var rel = relativeMinutes(flight, typeof nowMinutes === 'number' ? nowMinutes : 0);
+    if (rel > 1) {
+      return {
+        text: prefix + ' ' + durationText(rel) + ' 전',
+        tone: rel <= 60 ? 'soon' : 'ok'
+      };
+    }
+    if (rel >= -1) return { text: prefix + ' 임박', tone: 'soon' };
+    var passed = -rel;
+    return {
+      text: prefix + ' ' + durationText(passed) + ' 지남',
+      tone: passed <= 90 ? 'gone' : 'past'
+    };
+  }
+
+  /* 공항 권장 도착 시간: 국제선 3시간(최소 2시간 30분) 전, 국내선 1시간 전 */
+  var ARRIVAL_LEAD = { dom: 60, intl: 180 };
+
+  function isDomestic(flight) {
+    if (!flight) return false;
+    if (flight.terminalCode === 'DOM') return true;
+    return String(flight.line || '') === '국내';
+  }
+
+  function arrivalGuide(flight) {
+    var domestic = isDomestic(flight);
+    var lead = domestic ? ARRIVAL_LEAD.dom : ARRIVAL_LEAD.intl;
+    var base = flight ? effectiveOf(flight) : null;
+    var minutes = typeof base === 'number' && !isNaN(base) ? base - lead : null;
+    return {
+      domestic: domestic,
+      lead: lead,
+      minutes: minutes,
+      clock: minutes === null ? '' : formatMinutes(minutes),
+      label: domestic ? '국내선 1시간 전' : '국제선 3시간 전(최소 2시간 30분)',
+      shortLabel: domestic ? '국내선' : '국제선'
+    };
+  }
+
+  /* 저장용 스냅샷 — 화면에 필요한 값만 남겨 localStorage 크기를 줄입니다. */
+  function snapshotOf(flight) {
+    if (!flight) return null;
+    return {
+      id: flight.id,
+      airport: flight.airport,
+      direction: flight.direction,
+      flightNo: flight.flightNo,
+      airlineCode: flight.airlineCode,
+      airlineName: flight.airlineName,
+      city: flight.city,
+      cityCode: flight.cityCode,
+      terminalCode: flight.terminalCode,
+      terminalShort: flight.terminalShort,
+      terminalLabel: flight.terminalLabel,
+      line: flight.line,
+      scheduled: flight.scheduled,
+      scheduledMinutes: flight.scheduledMinutes,
+      estimated: flight.estimated,
+      effectiveMinutes: flight.effectiveMinutes,
+      delayMinutes: flight.delayMinutes,
+      status: flight.status,
+      gate: flight.gate,
+      counter: flight.counter,
+      carousel: flight.carousel,
+      demo: !!flight.demo
+    };
+  }
+
+  function makePin(flight) {
+    return {
+      key: pinKeyOf(flight),
+      looseKey: pinLooseKeyOf(flight),
+      airport: String(flight.airport || '').toUpperCase(),
+      direction: flight.direction === 'arr' ? 'arr' : 'dep',
+      flightNo: flight.flightNo,
+      flightNoKey: flightNoKey(flight.flightNo),
+      scheduled: flight.scheduled || '',
+      addedAt: new Date().toISOString(),
+      snapshotAt: new Date().toISOString(),
+      snapshot: snapshotOf(flight)
+    };
+  }
+
+  function mergePin(pin, flight) {
+    return Object.assign({}, pin, {
+      snapshot: snapshotOf(flight),
+      snapshotAt: new Date().toISOString(),
+      scheduled: flight.scheduled || pin.scheduled
+    });
+  }
+
+  function findFlightForPin(pin, flights) {
+    var loose = null;
+    for (var i = 0; i < (flights || []).length; i++) {
+      var flight = flights[i];
+      if (!flight) continue;
+      if (pinKeyOf(flight) === pin.key) return flight;
+      if (!loose && pinLooseKeyOf(flight) === (pin.looseKey || pinLooseKeyOf(pin))) loose = flight;
+    }
+    return loose;
+  }
+
+  /* 핀 목록 → 행 렌더링용 조회표 */
+  function pinIndex(pins) {
+    var index = { keys: {}, loose: {} };
+    for (var i = 0; i < (pins || []).length; i++) {
+      if (!pins[i]) continue;
+      if (pins[i].key) index.keys[pins[i].key] = true;
+      var looseKey = pins[i].looseKey || pinLooseKeyOf(pins[i]);
+      if (looseKey) index.loose[looseKey] = true;
+    }
+    return index;
+  }
+
+  function isPinned(index, flight) {
+    if (!index || !flight) return false;
+    return !!(index.keys[pinKeyOf(flight)] || index.loose[pinLooseKeyOf(flight)]);
+  }
+
   /* ------------------------------------------------------------ 필터 로직 */
   function effectiveOf(flight) {
     var value = flight && flight.effectiveMinutes;
@@ -184,12 +360,14 @@
   }
 
   /* ------------------------------------------------------------ 행 렌더링 */
-  function rowHtml(flight, nowMinutes) {
+  function rowHtml(flight, nowMinutes, options) {
     var badge = statusBadge(flight);
     var isPast = relativeMinutes(flight, nowMinutes || 0) < -10;
+    var pinned = isPinned(options && options.pinned, flight);
     var classes = ['frow', 'frow--' + badge.group];
     if (isPast) classes.push('is-past');
     if (flight.demo) classes.push('is-demo');
+    if (pinned) classes.push('is-pinned');
 
     var sched = formatClock(flight.scheduled);
     var est = formatClock(flight.estimated);
@@ -227,7 +405,336 @@
         (flight.terminalShort ? '<span class="chip chip--terminal" title="' + escapeHtml(flight.terminalLabel || '') + '">' + escapeHtml(flight.terminalShort) + '</span>' : '<span class="fmeta--empty">—</span>') +
       '</div>' +
       '<div class="fcell fcell--info">' + info.join('') + '</div>' +
+      '<div class="fcell fcell--pin">' +
+        '<button type="button" class="fpin' + (pinned ? ' is-on' : '') + '"' +
+          ' data-pin="' + escapeHtml(pinKeyOf(flight)) + '"' +
+          ' aria-pressed="' + (pinned ? 'true' : 'false') + '"' +
+          ' title="' + (pinned ? '내 항공편 핀 해제' : '내 항공편으로 핀 고정') + '"' +
+          ' aria-label="' + escapeHtml(flight.flightNo) + ' ' + (pinned ? '핀 해제' : '핀 고정') + '">' +
+          '<span aria-hidden="true">📌</span>' +
+        '</button>' +
+      '</div>' +
       '</article>';
+  }
+
+  /* ------------------------------------------------------ 핀 저장소(localStorage) */
+  var pinMemory = [];
+
+  function pinStore() {
+    try {
+      if (typeof localStorage !== 'undefined' && localStorage) return localStorage;
+    } catch (e) {
+      /* 사생활 보호 모드 등 저장소를 쓸 수 없는 환경 */
+    }
+    return null;
+  }
+
+  function normalizePin(record) {
+    if (!record || !record.airport || !record.flightNo) return null;
+    var flight = record.snapshot || {
+      airport: record.airport,
+      direction: record.direction,
+      flightNo: record.flightNo,
+      scheduled: record.scheduled
+    };
+    return {
+      key: record.key || pinKeyOf(flight),
+      looseKey: record.looseKey || pinLooseKeyOf(flight),
+      airport: String(record.airport).toUpperCase(),
+      direction: record.direction === 'arr' ? 'arr' : 'dep',
+      flightNo: record.flightNo,
+      flightNoKey: record.flightNoKey || flightNoKey(record.flightNo),
+      scheduled: record.scheduled || (flight && flight.scheduled) || '',
+      addedAt: record.addedAt || '',
+      snapshotAt: record.snapshotAt || '',
+      snapshot: record.snapshot || null
+    };
+  }
+
+  function loadPins() {
+    var store = pinStore();
+    if (!store) return pinMemory.slice();
+    try {
+      var raw = store.getItem(PIN_STORAGE_KEY);
+      if (!raw) return [];
+      var list = JSON.parse(raw);
+      if (!Array.isArray(list)) return [];
+      var pins = [];
+      for (var i = 0; i < list.length; i++) {
+        var pin = normalizePin(list[i]);
+        if (pin) pins.push(pin);
+      }
+      return pins;
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function savePins(pins) {
+    pinMemory = (pins || []).slice();
+    var store = pinStore();
+    if (!store) return false;
+    try {
+      store.setItem(PIN_STORAGE_KEY, JSON.stringify(pins || []));
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function setPinNotice(message) {
+    var box = document.getElementById('tracker-msg');
+    if (!box) return;
+    box.hidden = !message;
+    box.textContent = message || '';
+    if (message) {
+      setTimeout(function () {
+        if (box.textContent === message) {
+          box.hidden = true;
+          box.textContent = '';
+        }
+      }, 5000);
+    }
+  }
+
+  function togglePin(flight) {
+    if (!flight || !flight.flightNo) return;
+    var pins = loadPins();
+    var index = pinIndex(pins);
+    var key = pinKeyOf(flight);
+    if (isPinned(index, flight)) {
+      var loose = pinLooseKeyOf(flight);
+      var removed = false;
+      pins = pins.filter(function (pin) {
+        if (removed) return true;
+        var pinFlight = pin.snapshot || pin;
+        if (pinKeyOf(pinFlight) === key) { removed = true; return false; }
+        return true;
+      });
+      if (!removed) {
+        pins = pins.filter(function (pin) {
+          if (removed) return true;
+          if ((pin.looseKey || pinLooseKeyOf(pin.snapshot || pin)) === loose) { removed = true; return false; }
+          return true;
+        });
+      }
+      savePins(pins);
+      setPinNotice(flight.flightNo + ' 핀을 해제했습니다.');
+    } else {
+      if (pins.length >= PIN_MAX) {
+        setPinNotice('핀은 최대 ' + PIN_MAX + '개까지 고정할 수 있습니다. 하나를 해제한 뒤 다시 시도해 주세요.');
+        return;
+      }
+      pins.push(makePin(flight));
+      savePins(pins);
+      setPinNotice(flight.flightNo + '을(를) 내 항공편으로 고정했습니다.');
+    }
+    render();
+  }
+
+  function removePin(key) {
+    var pins = loadPins().filter(function (pin) { return pin.key !== key; });
+    savePins(pins);
+    render();
+  }
+
+  /* 운항표를 새로 받을 때마다 핀 스냅샷을 최신 상태로 갱신합니다. */
+  function syncPinSnapshots(flights, airport, direction) {
+    if (!flights || !flights.length) return;
+    var pins = loadPins();
+    if (!pins.length) return;
+    var changed = false;
+    var code = String(airport || '').toUpperCase();
+    for (var i = 0; i < pins.length; i++) {
+      if (pins[i].airport !== code || pins[i].direction !== direction) continue;
+      var match = findFlightForPin(pins[i], flights);
+      if (!match) continue;
+      pins[i] = mergePin(pins[i], match);
+      changed = true;
+    }
+    if (changed) savePins(pins);
+  }
+
+  /* 현재 운항표가 보고 있지 않은 공항·방향의 핀은 따로 받아 옵니다. */
+  function pinnedGroups() {
+    var pins = loadPins();
+    var groups = [];
+    for (var i = 0; i < pins.length; i++) {
+      if (pins[i].airport === state.airport && pins[i].direction === state.direction) continue;
+      var group = pins[i].airport + '|' + pins[i].direction;
+      if (groups.indexOf(group) === -1) groups.push(group);
+    }
+    return groups;
+  }
+
+  function refreshPinnedGroups() {
+    if (typeof document === 'undefined' || !isLive()) return;
+    var API = global.FlightAPI;
+    if (!API) return;
+    var groups = pinnedGroups().slice(0, 3);
+    if (!groups.length) return;
+    var cfg = global.CONFIG || {};
+    var now = new Date();
+    var date = API.kstDate(now);
+    var base = String(cfg.PROXY_URL).replace(/\?+$/, '');
+
+    groups.forEach(function (group) {
+      var parts = group.split('|');
+      var airport = parts[0];
+      var direction = parts[1] === 'arr' ? 'arr' : 'dep';
+      var query = API.buildProxyQuery({ airport: airport, dir: direction, from: '0000', to: '2400', date: date });
+      var url = base + (base.indexOf('?') === -1 ? '?' : '&') + query;
+      var controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      var timer = setTimeout(function () {
+        if (controller) controller.abort();
+      }, cfg.REQUEST_TIMEOUT_MS || 12000);
+
+      fetch(url, { method: 'GET', headers: { Accept: 'application/json' }, signal: controller ? controller.signal : undefined })
+        .then(function (res) {
+          if (!res.ok) throw new Error('프록시 응답 ' + res.status);
+          return res.json();
+        })
+        .then(function (payload) {
+          var result = API.normalizeResponse(payload, {
+            airport: airport,
+            direction: direction,
+            date: date,
+            source: payload && payload.source
+          });
+          if (!result.ok) return;
+          syncPinSnapshots(result.flights, airport, direction);
+          renderTracker();
+        })
+        .catch(function () {
+          /* 실패해도 마지막으로 확인한 값을 그대로 보여 줍니다. */
+        })
+        .then(function () { clearTimeout(timer); });
+    });
+  }
+
+  /* ------------------------------------------------------ 내 항공편 추적 카드 */
+  function trackerTimeNote(pin) {
+    if (!pin.snapshotAt) return '';
+    var at = new Date(pin.snapshotAt);
+    if (isNaN(at.getTime())) return '';
+    if (Date.now() - at.getTime() > 10 * 60 * 1000) {
+      return pad2(at.getHours()) + ':' + pad2(at.getMinutes()) + ' 확인';
+    }
+    return '';
+  }
+
+  function pinCardHtml(pin, now) {
+    var flight = pin.snapshot;
+    var airport = (global.getAirport && global.getAirport(pin.airport)) || { code: pin.airport, short: pin.airport, name: pin.airport };
+    var direction = pin.direction === 'arr' ? 'arr' : 'dep';
+    var dirLabel = direction === 'dep' ? '출발' : '도착';
+    var count = countdownOf(flight, now);
+    var badge = flight ? statusBadge(flight) : { label: '확인 중', cls: 'is-scheduled', group: 'normal' };
+    var sched = flight ? formatClock(flight.scheduled) : '';
+    var est = flight ? formatClock(flight.estimated) : '';
+
+    var times = '<span class="pin__time">' + escapeHtml(sched || '--:--') + '</span>';
+    if (est && est !== sched) {
+      times += '<span class="pin__time pin__time--est ' + (flight.delayMinutes > 0 ? 'is-late' : 'is-early') + '">' +
+        escapeHtml(est) + '</span>';
+    }
+
+    var place = [];
+    if (flight && flight.terminalShort) {
+      place.push('<span class="chip chip--terminal" title="' + escapeHtml(flight.terminalLabel || '') + '">' +
+        escapeHtml(flight.terminalShort) + '</span>');
+    }
+    if (flight && flight.gate) place.push('<span class="fmeta"><span class="fmeta__k">탑승구</span>' + escapeHtml(flight.gate) + '</span>');
+    if (flight && direction === 'dep' && flight.counter) {
+      place.push('<span class="fmeta"><span class="fmeta__k">체크인</span>' + escapeHtml(flight.counter) + '</span>');
+    }
+    if (flight && direction === 'arr' && flight.carousel) {
+      place.push('<span class="fmeta"><span class="fmeta__k">수하물</span>' + escapeHtml(flight.carousel) + '</span>');
+    }
+
+    var route = '';
+    if (flight && flight.city) {
+      route = direction === 'dep'
+        ? airport.short + ' → ' + flight.city
+        : flight.city + ' → ' + airport.short;
+    }
+
+    var guide = '';
+    if (flight && direction === 'dep' && !flight.demo && count.tone !== 'canceled') {
+      var arrival = arrivalGuide(flight);
+      if (arrival.clock) {
+        guide = '<p class="pin__guide">권장 도착 <strong>' + escapeHtml(arrival.clock) + '</strong> · ' +
+          escapeHtml(arrival.label) + '</p>';
+      }
+    }
+
+    var stale = trackerTimeNote(pin);
+    var meta = place.length ? '<div class="pin__meta">' + place.join('') + '</div>' : '';
+
+    return '<article class="pin pin--' + escapeHtml(count.tone) + '" role="listitem" data-pin-key="' + escapeHtml(pin.key) + '">' +
+      '<div class="pin__head">' +
+        '<span class="pin__dir">' + escapeHtml(airport.short || pin.airport) + ' ' + dirLabel + '</span>' +
+        '<span class="fno pin__fno">' + escapeHtml(pin.flightNo) + '</span>' +
+        (flight && (flight.airlineName || flight.airlineCode)
+          ? '<span class="pin__air">' + escapeHtml(flight.airlineName || flight.airlineCode) + '</span>' : '') +
+        '<span class="badge ' + badge.cls + '">' + escapeHtml(badge.label) + '</span>' +
+        '<button type="button" class="pin__del" data-pin-remove="' + escapeHtml(pin.key) + '"' +
+          ' aria-label="' + escapeHtml(pin.flightNo) + ' 핀 해제" title="핀 해제">✕</button>' +
+      '</div>' +
+      '<p class="pin__count">' + escapeHtml(count.text) + '</p>' +
+      '<div class="pin__body">' +
+        '<div class="pin__times">' + times + '</div>' +
+        (route ? '<span class="pin__route">' + escapeHtml(route) + '</span>' : '') +
+        meta +
+        (stale ? '<span class="pin__stale">' + escapeHtml(stale) + '</span>' : '') +
+      '</div>' +
+      guide +
+      '</article>';
+  }
+
+  function renderTracker() {
+    if (typeof document === 'undefined') return;
+    var section = document.getElementById('tracker');
+    var list = document.getElementById('tracker-list');
+    if (!section || !list) return;
+    var pins = loadPins();
+    if (!pins.length) {
+      section.hidden = true;
+      list.innerHTML = '';
+      renderArrivalMine(pins);
+      return;
+    }
+    section.hidden = false;
+    var now = nowMinutes();
+    list.innerHTML = pins.map(function (pin) { return pinCardHtml(pin, now); }).join('');
+    renderArrivalMine(pins);
+  }
+
+  function renderArrivalMine(pins) {
+    if (typeof document === 'undefined') return;
+    var box = document.getElementById('arrival-mine');
+    var list = document.getElementById('arrival-mine-list');
+    if (!box || !list) return;
+    var items = (pins || []).filter(function (pin) {
+      return pin.direction === 'dep' && pin.snapshot;
+    });
+    if (!items.length) {
+      box.hidden = true;
+      list.innerHTML = '';
+      return;
+    }
+    box.hidden = false;
+    list.innerHTML = items.map(function (pin) {
+      var flight = pin.snapshot;
+      var airport = (global.getAirport && global.getAirport(pin.airport)) || { name: pin.airport };
+      var arrival = arrivalGuide(flight);
+      var clock = arrival.clock || '—';
+      var status = flight.status === 'canceled' ? ' <span class="arrival__warn">결항</span>' : '';
+      return '<li><strong>' + escapeHtml(pin.flightNo) + '</strong> ' +
+        escapeHtml(airport.name || pin.airport) + ' ' + escapeHtml(formatClock(flight.scheduled)) +
+        ' → <strong>' + escapeHtml(clock) + '</strong>까지 도착' +
+        ' <span class="arrival__lead">' + escapeHtml(arrival.label) + '</span>' + status + '</li>';
+    }).join('');
   }
 
   /* --------------------------------------------------------------- DOM 연결 */
@@ -238,6 +745,12 @@
 
   function currentAirport() {
     return (global.getAirport && global.getAirport(state.airport)) || { code: state.airport, name: state.airport };
+  }
+
+  /* setInterval 이 없는 실행기(테스트)에서도 안전하게 동작하도록 감쌉니다. */
+  function every(ms, fn) {
+    if (typeof setInterval === 'undefined') return null;
+    return setInterval(fn, ms);
   }
 
   function nowMinutes() {
@@ -257,6 +770,7 @@
       if (meta.error !== undefined) state.error = meta.error;
       if (meta.updatedAt !== undefined) state.updatedAt = meta.updatedAt;
     }
+    syncPinSnapshots(state.flights, state.airport, state.direction);
     render();
   }
 
@@ -377,8 +891,12 @@
     var summary = document.getElementById('result-summary');
     if (summary) summary.textContent = summaryOf(flights, counts.all);
 
-    list.innerHTML = flights.map(function (flight) { return rowHtml(flight, now); }).join('');
+    var pinnedIndex = pinIndex(loadPins());
+    list.innerHTML = flights.map(function (flight) {
+      return rowHtml(flight, now, { pinned: pinnedIndex });
+    }).join('');
     list.setAttribute('aria-busy', state.loading ? 'true' : 'false');
+    renderTracker();
 
     var empty = document.getElementById('board-empty');
     if (empty) empty.hidden = flights.length > 0 || state.loading;
@@ -620,15 +1138,63 @@
       refresh.addEventListener('click', function () { load(); });
     }
 
+    var flightList = document.getElementById('flight-list');
+    if (flightList) {
+      flightList.addEventListener('click', function (event) {
+        var btn = event.target && event.target.closest ? event.target.closest('[data-pin]') : null;
+        if (!btn) return;
+        var row = btn.closest('.frow');
+        var id = row ? row.getAttribute('data-flight-id') : '';
+        var flight = null;
+        for (var i = 0; i < state.flights.length; i++) {
+          if (state.flights[i].id === id) { flight = state.flights[i]; break; }
+        }
+        if (flight) togglePin(flight);
+      });
+    }
+
+    var trackerList = document.getElementById('tracker-list');
+    if (trackerList) {
+      trackerList.addEventListener('click', function (event) {
+        var btn = event.target && event.target.closest ? event.target.closest('[data-pin-remove]') : null;
+        if (!btn) return;
+        removePin(btn.getAttribute('data-pin-remove'));
+      });
+    }
+
+    var trackerClear = document.getElementById('tracker-clear');
+    if (trackerClear) {
+      trackerClear.addEventListener('click', function () {
+        savePins([]);
+        setPinNotice('핀 고정을 모두 해제했습니다.');
+        render();
+      });
+    }
+
+    renderTracker();
+
     syncUrl();
     load();
 
+    /* 카운트다운은 20초마다, 다른 공항의 핀 데이터는 5분마다 다시 확인합니다. */
+    every(20000, function () {
+      if (typeof document !== 'undefined' && document.hidden) return;
+      renderTracker();
+    });
+
     var cfg = global.CONFIG || {};
     if (isLive() && cfg.REFRESH_MS > 0) {
-      setInterval(function () {
+      every(cfg.REFRESH_MS, function () {
         if (typeof document !== 'undefined' && document.hidden) return;
         load();
-      }, cfg.REFRESH_MS);
+      });
+    }
+    if (isLive()) {
+      setTimeout(refreshPinnedGroups, 2500);
+      every(300000, function () {
+        if (typeof document !== 'undefined' && document.hidden) return;
+        refreshPinnedGroups();
+      });
     }
   }
 
@@ -651,6 +1217,26 @@
     summaryOf: summaryOf,
     rowHtml: rowHtml,
     escapeHtml: escapeHtml,
+    formatMinutes: formatMinutes,
+    pinKeyOf: pinKeyOf,
+    pinLooseKeyOf: pinLooseKeyOf,
+    pinIndex: pinIndex,
+    isPinned: isPinned,
+    snapshotOf: snapshotOf,
+    makePin: makePin,
+    findFlightForPin: findFlightForPin,
+    durationText: durationText,
+    countdownOf: countdownOf,
+    isDomestic: isDomestic,
+    arrivalGuide: arrivalGuide,
+    togglePin: togglePin,
+    removePin: removePin,
+    loadPins: loadPins,
+    savePins: savePins,
+    renderTracker: renderTracker,
+    syncPinSnapshots: syncPinSnapshots,
+    PIN_MAX: PIN_MAX,
+    PIN_STORAGE_KEY: PIN_STORAGE_KEY,
     isLive: isLive,
     load: load,
     render: render,
