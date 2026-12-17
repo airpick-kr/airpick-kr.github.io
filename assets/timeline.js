@@ -347,8 +347,10 @@
       var input = byId('tl-time');
       if (input) input.value = view.time;
     }
-    view.line = isDomesticFlight(flight) ? 'dom' : 'intl';
-    setSeg('tl-line', 'data-line', view.line);
+    if (opts.line !== false) {
+      view.line = isDomesticFlight(flight) ? 'dom' : 'intl';
+      setSeg('tl-line', 'data-line', view.line);
+    }
 
     var note = byId('tl-flight-note');
     if (note) {
@@ -489,9 +491,10 @@
         applyPin(pins[0], { time: true });
       }
     }
-    /* 운항표 갱신으로 핀 스냅샷이 바뀌면 게이트·체크인 안내도 따라 갱신합니다. */
+    /* 운항표 갱신으로 핀 스냅샷이 바뀌면 게이트·체크인 안내도 따라 갱신합니다.
+       국내·국제 구분은 사용자가 고른 값을 유지합니다. */
     var pin = view.key !== 'manual' ? pinByKey(view.key) : null;
-    if (pin) applyPin(pin, { time: !view.timeEdited });
+    if (pin) applyPin(pin, { time: !view.timeEdited, line: false });
     render();
   }
 
