@@ -2233,6 +2233,76 @@ html.xmas-season .page-hero .xmas-lights { margin-bottom: 2px; }
   .tc__table td strong { color: var(--ink); }
 }
 
+/* ---------------------------- 해외 로밍 vs eSIM vs 포켓와이파이(travel §9) */
+.roam { display: grid; gap: 14px; margin-top: 16px; }
+.roam__form { display: grid; gap: 14px; }
+.roam__row { display: grid; gap: 14px; }
+.roam__field { min-width: 0; }
+.roam__chips { margin: 0; }
+.roam__chips--wrap { flex-wrap: wrap; overflow: visible; }
+.roam__chip-sub { display: block; margin-top: 1px; font-size: 10.5px; font-weight: 600; color: var(--muted); }
+.roam__chips .chip[aria-checked="true"] .roam__chip-sub { color: #cfe9fb; }
+.roam__result { font-size: 13px; }
+.roam__lead {
+  margin: 0 0 12px; padding-bottom: 12px; border-bottom: 1px dashed var(--line);
+  font-size: 13.5px; line-height: 1.65; color: var(--ink-2); word-break: keep-all;
+}
+.roam__lead strong { color: var(--accent-ink); }
+.roam__table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 0; }
+.roam__table { width: 100%; min-width: 320px; border-collapse: collapse; font-size: 12.5px; }
+.roam__table caption { caption-side: top; }
+.roam__table th, .roam__table td {
+  padding: 8px 6px; text-align: right; border-bottom: 1px solid var(--line-2);
+  font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.roam__table thead th {
+  font-size: 11px; font-weight: 800; color: var(--muted); border-bottom: 1px solid var(--line);
+}
+.roam__table th[scope="row"] { min-width: 92px; text-align: left; font-weight: 800; color: var(--ink); white-space: normal; word-break: keep-all; }
+.roam__note { display: block; margin-top: 2px; font-size: 10.5px; font-weight: 600; color: var(--muted); white-space: normal; word-break: keep-all; }
+.roam__row--best { background: #f0fdf4; }
+.roam__row--best th, .roam__row--best td { color: #166534; }
+.roam__row--short { background: #fffbeb; }
+.roam__row--short th, .roam__row--short td { color: #92400e; }
+.roam__combo { margin-top: 14px; padding: 12px 13px; border: 1px solid #bae6fd; background: #f0f9ff; border-radius: 12px; }
+.roam__combo-title { margin: 0 0 4px; font-size: 12.5px; font-weight: 800; color: var(--accent-ink); word-break: keep-all; }
+.roam__combo-body { margin: 0; font-size: 12px; line-height: 1.6; color: var(--ink-2); word-break: keep-all; }
+.roam__tips { margin: 12px 0 0; padding-left: 18px; display: grid; gap: 6px; }
+.roam__tips li { font-size: 11.5px; line-height: 1.6; color: var(--muted); word-break: keep-all; }
+.roam__steps { margin: 12px 0 0; padding-left: 20px; display: grid; gap: 9px; }
+.roam__steps li { font-size: 13px; line-height: 1.65; color: var(--ink-2); word-break: keep-all; }
+.roam__steps strong { color: var(--accent-ink); }
+.roam__dualsim { display: grid; gap: 8px; margin-top: 12px; }
+.roam__set { border: 1px solid var(--line-2); border-radius: 12px; padding: 10px 12px; background: #f8fafc; }
+.roam__set strong { display: block; font-size: 12.5px; color: var(--ink); }
+.roam__set span { display: block; margin-top: 2px; font-size: 11.5px; line-height: 1.5; color: var(--muted); word-break: keep-all; }
+
+@media (min-width: 560px) {
+  .roam__row { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); align-items: start; }
+  .roam__dualsim { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 900px) {
+  .roam { grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); align-items: start; gap: 18px; }
+  .roam__result { position: sticky; top: 78px; }
+  .roam__dualsim { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 480px) {
+  .roam__chips--wrap .chip { flex: 1 1 calc(50% - 3px); justify-content: center; text-align: center; }
+  .roam__table { display: block; min-width: 0; }
+  .roam__table thead { display: none; }
+  .roam__table tbody { display: block; }
+  .roam__table tr { display: block; padding: 9px 0; border-bottom: 1px solid var(--line-2); }
+  .roam__table tr:last-child { border-bottom: 0; padding-bottom: 0; }
+  .roam__table th[scope="row"], .roam__table td {
+    display: block; min-width: 0; padding: 1px 0; border: 0;
+    text-align: left; white-space: normal;
+  }
+  .roam__table th[scope="row"] { font-size: 13px; }
+  .roam__table td { font-size: 12px; color: var(--ink-2); }
+  .roam__table td::before { content: attr(data-label) " "; font-weight: 700; color: var(--muted); }
+  .roam__table td strong { color: var(--ink); }
+}
+
 /* ---------------------------------------- 쿠팡 파트너스 배너(index·travel·guide)
    680×140 다이나믹 배너를 카드 폭에 맞춰 비율 그대로 줄입니다(promo.js). */
 .promo {
