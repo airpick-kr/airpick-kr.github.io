@@ -70,6 +70,8 @@ strong { font-weight: 700; }
 .wrap { width: 100%; max-width: var(--wrap); margin-inline: auto; padding-inline: clamp(14px, 4vw, 28px); }
 .muted { color: var(--muted); }
 
+.br-sm { display: none; }
+
 .sr-only {
   position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
   overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
@@ -99,7 +101,7 @@ strong { font-weight: 700; }
 }
 .site-header__inner {
   display: flex; align-items: center; justify-content: space-between;
-  gap: 12px; min-height: 62px;
+  gap: 12px; min-height: 56px;
 }
 .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; }
 .brand:hover { text-decoration: none; }
@@ -146,11 +148,12 @@ strong { font-weight: 700; }
     linear-gradient(180deg, #ffffff, #f4f6fb);
   border-bottom: 1px solid var(--line);
 }
-.hero__inner { padding-block: clamp(26px, 5vw, 46px) clamp(22px, 4vw, 34px); }
-.hero h1 { max-width: 20ch; }
-.hero__lead { max-width: 62ch; color: var(--ink-2); font-size: clamp(.95rem, 2.6vw, 1.05rem); }
+.hero__inner { padding-block: clamp(8px, 1.2vw, 12px) clamp(10px, 1.5vw, 14px); }
+.hero__text { min-width: 0; }
+.hero h1 { max-width: none; font-size: clamp(1.4rem, 3vw, 1.9rem); margin: 0 0 .26em; }
+.hero__lead { max-width: 96ch; color: var(--ink-2); font-size: clamp(.9rem, 2.3vw, .98rem); line-height: 1.55; margin: 0; text-wrap: pretty; }
 .hero__points {
-  display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 18px 0 0; list-style: none;
+  display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0; list-style: none;
 }
 .hero__points li {
   display: inline-flex; align-items: center; gap: 8px;
@@ -160,21 +163,27 @@ strong { font-weight: 700; }
 }
 .hero__points li span { font-weight: 600; color: var(--muted); font-size: 12.5px; }
 
+/* 기능 바로가기(히어로 아래 → 운항표 뒤로 이동) */
+.features { margin: clamp(16px, 2.6vw, 24px) 0 0; padding-top: clamp(14px, 2vw, 18px); border-top: 1px solid var(--line); }
+.features__title { font-size: 1rem; margin: 0 0 10px; }
+.features .hero__points { gap: 7px; }
+
 /* ----------------------------------------------------------------- board */
 .board {
-  margin-top: clamp(-26px, -2vw, -18px);
+  margin-top: clamp(-12px, -0.8vw, -6px);
   background: var(--card);
   border: 1px solid var(--line);
   border-radius: 22px;
   box-shadow: var(--shadow-lg);
-  padding: clamp(14px, 3vw, 26px);
+  padding: clamp(12px, 2.2vw, 20px);
   position: relative;
   z-index: 1;
 }
 .board__head {
   display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
-  margin-bottom: 14px;
+  margin-bottom: 10px;
 }
+.board__head h2 { font-size: clamp(1.15rem, 2.2vw, 1.38rem); }
 .board__head h2 { margin-bottom: 2px; }
 .board__airport { margin: 0; font-size: 13.5px; color: var(--muted); }
 .board__airport strong { color: var(--ink); }
@@ -190,8 +199,8 @@ strong { font-weight: 700; }
 .airport {
   flex: none; scroll-snap-align: start;
   display: grid; grid-template-rows: auto auto; align-content: center;
-  gap: 1px; min-width: 86px;
-  padding: 9px 12px 8px;
+  gap: 1px; min-width: 82px;
+  padding: 7px 11px 6px;
   background: #fff; border: 1px solid var(--line); border-radius: 14px;
   cursor: pointer; text-align: left;
   transition: border-color .15s ease, background .15s ease, transform .15s ease, box-shadow .15s ease;
@@ -211,7 +220,7 @@ strong { font-weight: 700; }
 
 /* 터미널 세그먼트 */
 .seg {
-  display: inline-flex; flex-wrap: wrap; gap: 4px; margin: 4px 0 10px;
+  display: inline-flex; flex-wrap: wrap; gap: 4px; margin: 2px 0 8px;
   padding: 4px; background: var(--slate-soft); border-radius: 12px;
 }
 .seg__btn {
@@ -226,11 +235,11 @@ strong { font-weight: 700; }
 .tabs {
   display: grid; grid-template-columns: 1fr 1fr; gap: 4px;
   background: var(--slate-soft); border-radius: 14px; padding: 4px;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
 }
 .tab {
   border: 0; background: transparent; border-radius: 11px;
-  padding: 11px 10px; font-size: 15px; font-weight: 800; color: var(--muted);
+  padding: 9px 10px; font-size: 15px; font-weight: 800; color: var(--muted);
   cursor: pointer; transition: background .15s ease, color .15s ease, box-shadow .15s ease;
 }
 .tab:hover { color: var(--ink); }
@@ -242,7 +251,7 @@ strong { font-weight: 700; }
 .tab[data-direction="arr"].is-active { color: #0369a1; }
 
 /* 검색 */
-.search { position: relative; margin-bottom: 10px; }
+.search { position: relative; margin-bottom: 8px; }
 .search__ico {
   position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
   color: var(--muted); display: grid; place-items: center; pointer-events: none;
@@ -271,7 +280,7 @@ strong { font-weight: 700; }
 /* 필터 */
 .filters { display: flex; flex-direction: column; gap: 8px; }
 .chips {
-  display: flex; gap: 6px; overflow-x: auto; padding: 2px 2px 6px;
+  display: flex; gap: 6px; overflow-x: auto; padding: 2px 2px 3px;
   -webkit-overflow-scrolling: touch; scrollbar-width: thin;
 }
 .chips::-webkit-scrollbar { height: 5px; }
@@ -315,8 +324,8 @@ strong { font-weight: 700; }
 
 /* 빠른 시간대·공동운항 필터 */
 .quick {
-  display: grid; gap: 8px; margin: 2px 0 10px;
-  padding: 10px 12px; background: #f8fbff;
+  display: grid; gap: 8px; margin: 2px 0 8px;
+  padding: 8px 11px; background: #f8fbff;
   border: 1px solid var(--line-2); border-radius: 13px;
 }
 .quick__row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
@@ -365,8 +374,8 @@ strong { font-weight: 700; }
 
 /* 보드 메타 */
 .board__meta {
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 10px;
-  margin: 12px 0 6px;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px;
+  margin: 6px 0 3px;
 }
 .summary { margin: 0; font-size: 13px; font-weight: 700; color: var(--ink-2); }
 .board__links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
@@ -799,9 +808,10 @@ strong { font-weight: 700; }
 .site-footer__bottom p { margin: 0; font-size: 12px; color: #93a8bd; }
 
 /* ------------------------------------------------------- 서브 페이지 공통 */
-.page-hero { background: #fff; border-bottom: 1px solid var(--line); padding-block: clamp(26px, 5vw, 44px); }
-.page-hero p { color: var(--muted); margin: 0; font-size: 14px; }
-.page-body { padding-top: clamp(22px, 4vw, 34px); }
+.page-hero { background: #fff; border-bottom: 1px solid var(--line); padding-block: clamp(10px, 1.6vw, 16px); }
+.page-hero h1 { font-size: clamp(1.3rem, 3vw, 1.75rem); margin: 0 0 .3em; }
+.page-hero p { color: var(--muted); margin: 0; font-size: 13.5px; max-width: 78ch; }
+.page-body { padding-top: clamp(12px, 2vw, 18px); }
 .page-body h2 { margin-top: 1.6em; font-size: 1.18rem; }
 .page-body h2:first-child { margin-top: 0; }
 .page-body table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin: 12px 0 20px; }
@@ -916,6 +926,25 @@ strong { font-weight: 700; }
 .guide-toc ol { margin: 0 0 8px; padding-left: 1.25em; font-size: 14px; }
 .guide-toc li { margin: .32em 0; }
 .guide-toc a { font-weight: 600; }
+
+/* travel 상단 목차 — 여러 열의 컴팩트 링크 그리드 */
+.guide-toc--compact {
+  padding: 11px 14px 10px; margin: 0 0 14px;
+}
+.guide-toc--compact h2 { font-size: .92rem; margin: 0 0 7px; }
+.guide-toc--compact ol {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 2px 16px; margin: 0; padding-left: 1.15em; font-size: 12.5px; line-height: 1.45;
+}
+.guide-toc--compact li { margin: 0; }
+.guide-toc--compact li .muted { font-size: 11.5px; }
+.guide-toc--compact .guide-toc__more { margin: 8px 0 0; font-size: 11.5px; line-height: 1.55; }
+@media (max-width: 760px) {
+  .guide-toc--compact ol { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px 10px; font-size: 11.5px; }
+  .guide-toc--compact li .muted { display: none; }
+  .guide-toc--compact .guide-toc__more { font-size: 11px; }
+}
 
 .steps { display: grid; gap: 10px; margin: 16px 0 8px; counter-reset: step; }
 .step {
@@ -1211,39 +1240,36 @@ strong { font-weight: 700; }
 }
 
 /* ================================== 운항 요약 배지·인기 취항지(index) */
-.quick--dest { margin-top: 10px; }
+.quick--dest { margin-top: 6px; }
 .bsum {
-  margin: 12px 0 2px; padding: 12px 14px;
-  background: #fff; border: 1px solid var(--line); border-radius: 14px;
+  margin: 6px 0 0; padding: 6px 12px;
+  background: #fff; border: 1px solid var(--line); border-radius: 12px;
   box-shadow: var(--shadow);
+  display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px;
 }
 .bsum__lead {
-  margin: 0 0 8px; font-size: 11.5px; font-weight: 800;
+  margin: 0; font-size: 11px; font-weight: 800;
   color: var(--muted); letter-spacing: .02em;
 }
-.bsum__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.bsum__grid { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; }
 .bsum__cell {
-  display: flex; align-items: baseline; gap: 5px; flex-wrap: wrap;
-  padding: 9px 11px; border-radius: 11px;
-  background: var(--slate-soft); border: 1px solid var(--line-2);
+  display: flex; align-items: baseline; gap: 3px; flex-wrap: wrap;
+  padding: 0; border-radius: 0; background: none; border: 0;
 }
-.bsum__k { flex: 1 1 100%; font-size: 11.5px; font-weight: 800; color: var(--muted); }
+.bsum__k { flex: none; font-size: 11px; font-weight: 800; color: var(--muted); }
 .bsum__v {
-  font-family: var(--mono); font-size: 21px; font-weight: 800;
-  color: var(--navy); font-variant-numeric: tabular-nums; line-height: 1.1;
+  font-family: var(--mono); font-size: 15px; font-weight: 800;
+  color: var(--navy); font-variant-numeric: tabular-nums; line-height: 1.2;
 }
-.bsum__u { font-size: 11.5px; font-weight: 700; color: var(--muted); }
-.bsum__cell--ok { background: var(--green-soft); border-color: #bbf7d0; }
+.bsum__u { font-size: 10.5px; font-weight: 700; color: var(--muted); }
 .bsum__cell--ok .bsum__v, .bsum__cell--ok .bsum__k { color: var(--green); }
-.bsum__cell--warn { background: var(--amber-soft); border-color: #fde68a; }
 .bsum__cell--warn .bsum__v, .bsum__cell--warn .bsum__k { color: var(--amber); }
-.bsum__cell--bad { background: var(--red-soft); border-color: #fecdd3; }
 .bsum__cell--bad .bsum__v, .bsum__cell--bad .bsum__k { color: var(--red); }
-.bsum__rate { margin: 8px 0 0; font-size: 12px; font-weight: 800; color: var(--ink-2); }
+.bsum__rate { margin: 0 0 0 auto; font-size: 11px; font-weight: 800; color: var(--ink-2); }
 
 @media (min-width: 560px) {
-  .bsum__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .bsum__v { font-size: 24px; }
+  .bsum { padding: 8px 14px; }
+  .bsum__v { font-size: 16px; }
 }
 
 /* ------------------------------------- 선택한 공항의 오늘 날씨(index) */
@@ -1468,12 +1494,12 @@ select.input { padding-right: 10px; cursor: pointer; }
 html.xmas-season .xmas-lights {
   display: block;
   position: relative;
-  height: 42px;
+  height: 30px;
   margin: 0;
   pointer-events: none;
   user-select: none;
 }
-.xmas-lights__wire { position: absolute; top: 0; left: 0; width: 100%; height: 42px; }
+.xmas-lights__wire { position: absolute; top: 0; left: 0; width: 100%; height: 30px; }
 .xmas-lights__bulb {
   position: absolute;
   width: 13px;
@@ -1533,32 +1559,33 @@ html.xmas-season .hero::after {
   background-size: 340px 260px;
   background-repeat: repeat;
 }
-html.xmas-season .hero__inner { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 430px); column-gap: clamp(12px, 3vw, 40px); align-items: center; }
+html.xmas-season .hero__inner { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(150px, 220px); column-gap: clamp(10px, 2.4vw, 30px); align-items: center; padding-block: 8px 10px; }
+html.xmas-season .hero__text { grid-column: 1; grid-row: 1; }
 html.xmas-season .hero h1 { color: #ffffff; }
 html.xmas-season .hero__lead { color: #c6dcef; }
 html.xmas-season .hero__lead strong { color: #ffffff; }
-html.xmas-season .hero__points li {
+html.xmas-season .hero .hero__points li {
   background: rgba(255, 255, 255, .08);
   border-color: rgba(255, 255, 255, .18);
   color: #eaf2fb;
   box-shadow: none;
 }
-html.xmas-season .hero__points li span { color: #a6c0d6; }
-html.xmas-season .hero__points li a { color: #7dd3fc; }
+html.xmas-season .hero .hero__points li span { color: #a6c0d6; }
+html.xmas-season .hero .hero__points li a { color: #7dd3fc; }
 html.xmas-season .skip-link { color: var(--ink); }
 
 /* ---------------------------------------------- 산타 썰매 장면 */
 html.xmas-season .xmas-scene {
   display: block;
   grid-column: 2;
-  grid-row: 1 / span 4;
+  grid-row: 1;
   align-self: center;
   justify-self: end;
   width: 100%;
-  max-width: 430px;
+  max-width: 220px;
   min-width: 0;
 }
-.xmas-scene__frame { aspect-ratio: 7 / 4; min-height: 0; overflow: hidden; }
+.xmas-scene__frame { aspect-ratio: 16 / 7; min-height: 0; overflow: hidden; border-radius: 10px; }
 .xmas-scene__svg { display: block; width: 100%; height: 100%; }
 .xmas-scene__cap {
   margin: 2px 6px 0 0;
@@ -1580,16 +1607,16 @@ html.xmas-season .xmas-badge {
   align-items: center;
   gap: .12rem .4rem;
   max-width: 100%;
-  margin: 0 0 14px;
-  padding: 7px 14px;
+  margin: 0 0 8px;
+  padding: 4px 11px;
   border: 1px solid rgba(253, 230, 138, .42);
   border-radius: 999px;
   background: rgba(255, 255, 255, .08);
   box-shadow: 0 8px 18px -14px rgba(0, 0, 0, .7);
   color: #f1f5f9;
-  font-size: 12.5px;
+  font-size: 11.5px;
   font-weight: 700;
-  line-height: 1.5;
+  line-height: 1.45;
   letter-spacing: -.01em;
   word-break: keep-all;
 }
@@ -1612,29 +1639,30 @@ html.xmas-season .page-hero h1 { color: #ffffff; }
 html.xmas-season .page-hero p { color: #c6dcef; }
 html.xmas-season .page-hero .wrap {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(240px, 400px);
-  column-gap: clamp(14px, 3vw, 40px);
+  grid-template-columns: minmax(0, 1fr) minmax(140px, 250px);
+  column-gap: clamp(10px, 2.4vw, 30px);
   align-items: center;
 }
-html.xmas-season .page-hero .xmas-scene { max-width: 400px; margin: 0; justify-self: end; }
+html.xmas-season .page-hero .xmas-scene { max-width: 250px; margin: 0; justify-self: end; }
 html.xmas-season .page-hero .xmas-lights { margin-bottom: 2px; }
 
 /* ---------------------------------------------- 반응형 */
-@media (max-width: 900px) {
-  html.xmas-season .hero__inner { grid-template-columns: minmax(0, 1fr); }
-  html.xmas-season .page-hero .wrap { grid-template-columns: minmax(0, 1fr); }
-  html.xmas-season .xmas-scene { grid-column: 1; grid-row: auto; max-width: none; justify-self: stretch; margin-bottom: 4px; }
-  html.xmas-season .xmas-scene__frame { aspect-ratio: 16 / 7; }
-  html.xmas-season .xmas-scene__cap { text-align: center; margin-right: 0; }
-  html.xmas-season .page-hero .xmas-scene { max-width: none; margin: 10px 0 0; justify-self: stretch; }
+@media (max-width: 760px) {
+  html.xmas-season .hero__inner { grid-template-columns: minmax(0, 1fr) 104px; column-gap: 10px; }
+  html.xmas-season .xmas-scene { max-width: 104px; justify-self: end; margin-bottom: 0; }
+  html.xmas-season .xmas-scene__frame { aspect-ratio: 5 / 4; border-radius: 8px; }
+  html.xmas-season .xmas-scene__cap { text-align: center; margin: 3px 0 0; font-size: 9.5px; letter-spacing: 0; }
+  html.xmas-season .page-hero .wrap { grid-template-columns: minmax(0, 1fr) 104px; column-gap: 10px; }
+  html.xmas-season .page-hero .xmas-scene { max-width: 104px; margin: 0; justify-self: end; }
 }
 @media (max-width: 560px) {
-  html.xmas-season .xmas-lights { height: 34px; }
-  html.xmas-season .xmas-lights__wire { height: 34px; }
-  .xmas-lights__bulb { width: 10px; height: 14px; }
-  html.xmas-season .xmas-badge { font-size: 12px; padding: 7px 12px; row-gap: .15rem; }
-  html.xmas-season .xmas-badge__sep { display: none; }
-  html.xmas-season .xmas-scene__cap { font-size: 10.5px; }
+  html.xmas-season .xmas-lights { height: 28px; }
+  html.xmas-season .xmas-lights__wire { height: 28px; }
+  .xmas-lights__bulb { width: 9px; height: 12px; }
+  html.xmas-season .xmas-badge { font-size: 11px; padding: 3px 10px; row-gap: .15rem; margin-bottom: 6px; }
+  html.xmas-season .xmas-badge__sep,
+  html.xmas-season .xmas-badge__sub { display: none; }
+  html.xmas-season .xmas-scene__cap { font-size: 9px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html.xmas-season .xmas-lights__bulb { animation: none; }
@@ -1905,12 +1933,12 @@ html.xmas-season .page-hero .xmas-lights { margin-bottom: 2px; }
 }
 .jumpbar__inner::-webkit-scrollbar { display: none; }
 .jumpbar__label {
-  flex: none; padding: 10px 14px 10px 0; margin-right: 4px;
+  flex: none; padding: 8px 13px 8px 0; margin-right: 4px;
   font-size: 11.5px; font-weight: 800; letter-spacing: .04em;
   color: var(--muted); border-right: 1px solid var(--line);
 }
 .jumpbar a {
-  flex: none; padding: 10px 14px; border-radius: 0;
+  flex: none; padding: 8px 13px; border-radius: 0;
   font-size: 13px; font-weight: 600; color: var(--ink-2);
   background: none; white-space: nowrap;
 }
@@ -2233,3 +2261,69 @@ html.xmas-season .page-hero .xmas-lights { margin-bottom: 2px; }
   word-break: keep-all;
 }
 .promo__disclosure a { color: inherit; }
+
+/* ================================================== 첫 화면 컴팩트 (390px)
+   들어가자마자 공항 선택·검색·운항표가 올라오도록 상단 여백과 컨트롤 높이를 줄입니다. */
+@media (max-width: 559px) {
+  .hero__inner { padding-block: 8px 10px; }
+  .hero h1, .page-hero h1, .hero__lead { word-break: keep-all; }
+  .hero h1 { font-size: 1.24rem; margin-bottom: .28em; }
+  .br-sm { display: inline; }
+  .hero__lead { font-size: .84rem; line-height: 1.45; }
+  .fuel-jump__inner { padding-block: 6px; font-size: 11.5px; }
+  .fuel-jump__tag { font-size: 11px; padding: 2px 8px; }
+  .fuel-jump__more { font-size: 11px; }
+  .board { padding: 12px 12px 14px; margin-top: -10px; border-radius: 16px; }
+  .board__head { margin-bottom: 8px; }
+  .airports { gap: 6px; padding-bottom: 4px; }
+  .airport { min-width: 78px; padding: 7px 10px 6px; }
+  .airport__name { font-size: 13px; }
+  .seg { margin: 2px 0 8px; padding: 3px; }
+  .seg__btn { padding: 6px 10px; font-size: 12.5px; }
+  .tabs { padding: 3px; margin-bottom: 8px; }
+  .tab { padding: 8px; font-size: 14px; }
+  .search { margin-bottom: 8px; }
+  .search input { height: 44px; font-size: 14px; padding: 0 42px 0 38px; }
+  .search__ico { left: 12px; }
+  .quick { padding: 7px 9px; gap: 6px; margin-bottom: 8px; }
+  .quick__label { min-width: 42px; font-size: 11px; }
+  .chips--quick .chip { padding: 5px 9px; font-size: 12px; }
+  /* 모바일에서는 9개 바로가기가 한 화면에 다 보이도록 두 줄로 접어 표시 */
+  .jumpbar { position: static; }
+  .jumpbar__inner { flex-wrap: wrap; overflow: visible; padding-block: 4px; row-gap: 0; column-gap: 2px; }
+  .jumpbar__label { display: none; }
+  .jumpbar a { font-size: 11.5px; padding: 6px 8px; }
+  /* 인기 취항지는 한 줄 가로 스크롤로 */
+  .quick--dest { margin-top: 6px; }
+  .quick__row { min-width: 0; }
+  #dest-chips { flex: 1 1 0; min-width: 0; flex-wrap: nowrap; overflow-x: auto; padding-bottom: 2px; }
+  #dest-chips .chip { flex: none; }
+  /* 조회 결과 요약은 한 줄 띠로 */
+  .bsum { padding: 5px 10px; gap: 2px 10px; }
+  .bsum__lead { display: none; }
+  .bsum__grid { flex-wrap: nowrap; gap: 0 10px; }
+  .bsum__k { font-size: 10px; }
+  .bsum__v { font-size: 13px; }
+  .bsum__u { font-size: 9.5px; }
+  .bsum__rate { font-size: 10px; margin-left: auto; }
+  /* 운항표 머리·갱신 줄 */
+  .board__head h2 { font-size: 1.02rem; }
+  .board__airport { display: none; }
+  .board__meta { margin: 8px 0 4px; gap: 4px 8px; }
+  .summary { font-size: 12px; }
+  .stamp { font-size: 10.5px; }
+  .ghost { padding: 5px 9px; font-size: 11.5px; }
+  /* 컨트롤 높이 미세 조정 */
+  .hero__lead { font-size: .8rem; line-height: 1.4; }
+  .hero__lead-more { display: none; }
+  .board { margin-top: -14px; }
+  .airports { padding-bottom: 2px; }
+  .airport { padding: 6px 9px 5px; min-width: 74px; }
+  .airport__code { font-size: 11px; }
+  .seg { margin: 2px 0 6px; }
+  .tabs { margin-bottom: 6px; }
+  .search { margin-bottom: 6px; }
+  .search input { height: 42px; }
+  .filters .chip, .chips--quick .chip { padding: 5px 9px; font-size: 12px; }
+  .filters .chips { padding-bottom: 0; }
+}

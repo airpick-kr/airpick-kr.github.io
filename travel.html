@@ -28,7 +28,7 @@
 
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
-<link rel="stylesheet" href="assets/style.css?v=20261218n" />
+<link rel="stylesheet" href="assets/style.css?v=20261218o" />
 
 <!-- Google AdSense -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2802554156227715" crossorigin="anonymous"></script>
@@ -189,6 +189,22 @@
   </div>
 </header>
 
+<!-- 🔎 상단 핵심 바로가기 1줄 바 (travel) — index·travel 모든 주요 기능으로 이동 -->
+<nav class="jumpbar" aria-label="화면 빠른 이동">
+  <div class="wrap jumpbar__inner">
+    <span class="jumpbar__label">바로가기</span>
+    <a href="index.html#board">운항표</a>
+    <a href="index.html#wx">공항 날씨</a>
+    <a href="index.html#skymap">하늘길 지도</a>
+    <a href="index.html#timeline">출국 타임라인</a>
+    <a href="#airline-baggage">수하물</a>
+    <a href="#bus-routes">공항버스</a>
+    <a href="#travel-cards">트래블카드</a>
+    <a href="#destinations">취항지</a>
+    <a href="#fuel">유류할증료</a>
+  </div>
+</nav>
+
 <main id="content">
   <section class="page-hero">
     <div class="xmas-lights" aria-hidden="true">
@@ -211,6 +227,7 @@
       <span class="xmas-lights__bulb" style="left:96.43%;top:8.7px;--bulb:#f6c453;--glow:rgba(246,196,83,.55)"></span>
     </div>
     <div class="wrap">
+      <div class="hero__text">
       <!-- 🎄 xmas-season: 연말·크리스마스 여행 시즌 배지 (2026-12-26까지) — 12/27 원복 시 이 블록 삭제 -->
       <p class="xmas-badge" role="note">
         <span class="xmas-badge__tag">🎄 연말·크리스마스 여행 시즌</span>
@@ -218,7 +235,8 @@
         <span class="xmas-badge__sub">겨울 성수기 출국/수하물/환율 한눈에</span>
       </p>
       <h1>수하물 규정 · 면세 계산기 · 공항버스 · 환전 비교</h1>
-      <p>기내·위탁 수하물 검색 · 항공사별 무료 수하물 비교 · 출국 D-day 체크리스트 · 귀국 면세 한도 · 인천·김포·김해 주차비 · 공항 리무진 노선 검색 · 트래블카드 vs 은행 환전 · 취항지 환율 · 유류할증료 · 기준일 2026년 12월 18일</p>
+      <p>수하물·면세·주차·환율·공항버스 계산기를 한 화면에 모았습니다 — 기준일 2026년 12월 18일.</p>
+      </div>
       <div class="xmas-scene" aria-hidden="true">
         <div class="xmas-scene__frame">
           <svg class="xmas-scene__svg" viewBox="0 0 560 320" preserveAspectRatio="xMidYMid slice" focusable="false" role="presentation">
@@ -365,28 +383,27 @@
   </section>
 
   <div class="wrap page-body page-body--tool">
-    <nav class="guide-toc" id="travel-toc" aria-labelledby="travel-toc-title">
+    <nav class="guide-toc guide-toc--compact" id="travel-toc" aria-labelledby="travel-toc-title">
       <h2 id="travel-toc-title">이 화면에서 확인할 수 있는 내용</h2>
       <ol>
-        <li><a href="#duty">면세 한도 계산기 (미화 800달러 + 별도 면세)</a></li>
-        <li><a href="#rules">간이세율·자진신고·가산세 규칙</a></li>
-        <li><a href="#baggage">기내·위탁 수하물 빠른 검색기</a></li>
-        <li><a href="#airline-baggage">항공사별 무료 수하물·초과 요금 비교</a></li>
+        <li><a href="#duty">면세 한도 계산기</a> <span class="muted">(미화 800달러 + 별도 면세)</span></li>
+        <li><a href="#rules">간이세율·자진신고 규칙</a></li>
+        <li><a href="#baggage">기내·위탁 수하물 검색기</a></li>
+        <li><a href="#airline-baggage">항공사별 무료 수하물 비교</a></li>
         <li><a href="#checklist">출국 D-day 체크리스트</a></li>
-        <li><a href="#parking">공항 주차비 예상 계산기</a></li>
-        <li><a href="#fx">취항지 환율 &amp; 원화 환산기</a></li>
-        <li><a href="#travel-cards">트래블카드 vs 은행 현금 환전 비교</a></li>
-        <li><a href="#destinations">주요 취항지 시차·비행시간·입국서류</a></li>
-        <li><a href="#fuel">항공 유류할증료 (2026년 12월·2027년 1월)</a></li>
-        <li><a href="#arex">인천공항 ↔ 서울역 공항철도</a></li>
-        <li><a href="#bus">리무진버스·심야버스 시간표</a></li>
-        <li><a href="#bus-routes">노선·정류장 검색 (동네로 찾기)</a></li>
+        <li><a href="#parking">공항 주차비 계산기</a></li>
+        <li><a href="#fx">취항지 환율&amp; 환산기</a></li>
+        <li><a href="#travel-cards">트래블카드 vs 은행 환전</a></li>
+        <li><a href="#destinations">취항지 시차·입국서류</a></li>
+        <li><a href="#fuel">항공 유류할증료</a></li>
+        <li><a href="#arex">인천공항 ↔ 서울역 철도</a></li>
+        <li><a href="#bus">리무진·심야버스 시간표</a></li>
+        <li><a href="#bus-routes">노선·정류장 검색</a></li>
         <li><a href="#gimpo">김포공항 철도 연결</a></li>
         <li><a href="#faq">자주 묻는 질문</a></li>
         <li><a href="#sources">자료 출처와 기준일</a></li>
       </ol>
-      <p class="muted">오늘의 실제 출발·도착 시각은 <a href="index.html#board">에어픽 실시간 운항표</a>에서 확인할 수 있습니다.</p>
-      <p class="muted">출발 시각에서 거꾸로 계산한 <strong>공항 도착·수속 마감·탑승 시각</strong>은 <a href="index.html#timeline">출국 타임라인 역산기</a>에서 확인하세요.</p>
+      <p class="muted guide-toc__more">오늘의 실제 출발·도착 시각은 <a href="index.html#board">에어픽 실시간 운항표</a>에서, 출발 시각에서 거꾸로 계산한 <strong>공항 도착·수속 마감·탑승 시각</strong>은 <a href="index.html#timeline">출국 타임라인 역산기</a>에서 확인하세요.</p>
     </nav>
 
     <section id="duty" class="travel-section" aria-labelledby="duty-title">
