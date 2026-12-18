@@ -903,7 +903,7 @@ strong { font-weight: 700; }
 }
 
 @media print {
-  .site-header, .banner, .ad-slot, .utility, .site-footer__nav { display: none !important; }
+  .site-header, .banner, .ad-slot, .utility, .site-footer__nav, .promo { display: none !important; }
   .board { box-shadow: none; border: 1px solid #ccc; }
 }
 
@@ -2187,6 +2187,7 @@ html.xmas-season .page-hero .xmas-lights { margin-bottom: 2px; }
 .tc__tips { margin: 12px 0 0; padding-left: 18px; display: grid; gap: 6px; }
 .tc__tips li { font-size: 11.5px; line-height: 1.6; color: var(--muted); word-break: keep-all; }
 
+
 @media (max-width: 480px) {
   .tc__table { display: block; min-width: 0; }
   .tc__table thead { display: none; }
@@ -2203,3 +2204,32 @@ html.xmas-season .page-hero .xmas-lights { margin-bottom: 2px; }
   .tc__table td::before { content: attr(data-label) " "; font-weight: 700; color: var(--muted); }
   .tc__table td strong { color: var(--ink); }
 }
+
+/* ---------------------------------------- 쿠팡 파트너스 배너(index·travel·guide)
+   680×140 다이나믹 배너를 카드 폭에 맞춰 비율 그대로 줄입니다(promo.js). */
+.promo {
+  margin-top: clamp(30px, 5vw, 48px);
+  padding: clamp(15px, 2.2vw, 22px);
+  background: #fff; border: 1px solid var(--line); border-radius: 18px;
+  box-shadow: var(--shadow);
+}
+.promo__head { display: grid; gap: 5px; margin-bottom: 12px; }
+.promo__head h2 { margin: 0; font-size: clamp(1.02rem, 2.9vw, 1.2rem); }
+.promo__sub {
+  margin: 0; font-size: 13px; line-height: 1.65; color: var(--muted);
+  max-width: 68ch; word-break: keep-all;
+}
+.coupang-banner {
+  position: relative; width: 100%; max-width: 680px; height: 140px;
+  margin: 0 auto; overflow: hidden;
+  border-radius: var(--radius-sm); background: var(--line-2);
+}
+.coupang-banner__frame {
+  display: block; width: 680px; height: 140px; border: 0;
+  transform-origin: top left;
+}
+.promo__disclosure {
+  margin: 10px 0 0; font-size: 12px; line-height: 1.6; color: var(--muted);
+  word-break: keep-all;
+}
+.promo__disclosure a { color: inherit; }
