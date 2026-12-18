@@ -2292,20 +2292,20 @@ html.xmas-season .page-hero .xmas-lights { margin-bottom: 2px; }
   .jumpbar { position: static; }
   .jumpbar__inner { flex-wrap: wrap; overflow: visible; padding-block: 4px; row-gap: 0; column-gap: 2px; }
   .jumpbar__label { display: none; }
-  .jumpbar a { font-size: 11.5px; padding: 6px 8px; }
+  .jumpbar a { font-size: 11px; padding: 5px 7px; }
   /* 인기 취항지는 한 줄 가로 스크롤로 */
   .quick--dest { margin-top: 6px; }
   .quick__row { min-width: 0; }
   #dest-chips { flex: 1 1 0; min-width: 0; flex-wrap: nowrap; overflow-x: auto; padding-bottom: 2px; }
   #dest-chips .chip { flex: none; }
   /* 조회 결과 요약은 한 줄 띠로 */
-  .bsum { padding: 5px 10px; gap: 2px 10px; }
+  .bsum { padding: 4px 9px; gap: 0 8px; flex-wrap: nowrap; overflow: hidden; }
   .bsum__lead { display: none; }
-  .bsum__grid { flex-wrap: nowrap; gap: 0 10px; }
-  .bsum__k { font-size: 10px; }
-  .bsum__v { font-size: 13px; }
-  .bsum__u { font-size: 9.5px; }
-  .bsum__rate { font-size: 10px; margin-left: auto; }
+  .bsum__grid { flex-wrap: nowrap; gap: 0 8px; min-width: 0; }
+  .bsum__k { font-size: 9.5px; white-space: nowrap; }
+  .bsum__v { font-size: 12px; }
+  .bsum__u { font-size: 9px; }
+  .bsum__rate { font-size: 9.5px; margin-left: auto; white-space: nowrap; }
   /* 운항표 머리·갱신 줄 */
   .board__head h2 { font-size: 1.02rem; }
   .board__airport { display: none; }
