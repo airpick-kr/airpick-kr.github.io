@@ -2327,3 +2327,17 @@ html.xmas-season .page-hero .xmas-lights { margin-bottom: 2px; }
   .filters .chip, .chips--quick .chip { padding: 5px 9px; font-size: 12px; }
   .filters .chips { padding-bottom: 0; }
 }
+
+/* 데스크톱에서도 첫 화면에 운항표 첫 줄이 올라오도록 컨트롤 높이를 조금 더 조입니다. */
+@media (min-width: 860px) {
+  .board__head { margin-bottom: 8px; }
+  .board__head h2 { font-size: 1.3rem; }
+  .airport { padding: 6px 10px 5px; }
+  .seg { margin-bottom: 6px; }
+  .tabs { margin-bottom: 8px; }
+  .tab { padding: 8px 10px; }
+  .search { margin-bottom: 6px; }
+  .quick { margin-bottom: 6px; padding: 6px 10px; }
+  .bsum { margin: 4px 0 0; }
+  .board__meta { margin: 4px 0 2px; }
+}
