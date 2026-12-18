@@ -2537,3 +2537,8 @@ html.xmas-season .page-hero .xmas-lights { margin-bottom: 2px; }
   .pk__chips .chip { padding: 5px 9px; font-size: 12px; }
   .lg__facts div { grid-template-columns: 36px minmax(0, 1fr); }
 }
+
+/* 상단 고정 헤더(약 57px)+바로가기 바(약 44px)에 가리지 않도록 앵커 여백 보정 */
+@media (min-width: 560px) {
+  .travel-section { scroll-margin-top: 112px; }
+}
