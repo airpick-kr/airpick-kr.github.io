@@ -2255,6 +2255,7 @@ html.xmas-season .page-hero .xmas-lights { margin-bottom: 2px; }
   padding: 8px 6px; text-align: right; border-bottom: 1px solid var(--line-2);
   font-variant-numeric: tabular-nums; white-space: nowrap;
 }
+.roam__table th { background: transparent; border-left: 0; border-right: 0; border-top: 0; }
 .roam__table thead th {
   font-size: 11px; font-weight: 800; color: var(--muted); border-bottom: 1px solid var(--line);
 }
