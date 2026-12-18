@@ -2123,8 +2123,8 @@ html.xmas-season .page-hero .xmas-lights { margin-bottom: 2px; }
   border-radius: 15px; box-shadow: var(--shadow);
 }
 .bus__card--night { border-left: 3px solid #4338ca; }
-.bus__head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-.bus__heading { min-width: 0; }
+.bus__head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; flex-wrap: nowrap; }
+.bus__heading { flex: 1 1 auto; min-width: 0; }
 .bus__title { margin: 0; font-size: 1rem; font-weight: 800; line-height: 1.35; color: var(--ink); word-break: keep-all; }
 .bus__no {
   display: inline-block; margin-right: 6px; padding: 1px 7px;
@@ -2134,7 +2134,7 @@ html.xmas-season .page-hero .xmas-lights { margin-bottom: 2px; }
 .bus__card--night .bus__no { background: #e0e7ff; color: #3730a3; }
 .bus__meta { margin: 4px 0 0; font-size: 11.5px; font-weight: 700; color: var(--muted); word-break: keep-all; }
 .bus__fare {
-  flex: none; display: flex; flex-direction: column; align-items: flex-end;
+  flex: 0 0 auto; display: flex; flex-direction: column; align-items: flex-end;
   font-size: 14.5px; font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums;
 }
 .bus__fare-unit { font-size: 10.5px; font-weight: 700; color: var(--muted); }
@@ -2180,7 +2180,7 @@ html.xmas-season .page-hero .xmas-lights { margin-bottom: 2px; }
   font-size: 11px; font-weight: 800; color: var(--muted);
   border-bottom: 1px solid var(--line);
 }
-.tc__table th[scope="row"] { text-align: left; font-weight: 800; color: var(--ink); white-space: normal; word-break: keep-all; }
+.tc__table th[scope="row"] { min-width: 96px; text-align: left; font-weight: 800; color: var(--ink); white-space: normal; word-break: keep-all; }
 .tc__note { display: block; margin-top: 2px; font-size: 10.5px; font-weight: 600; color: var(--muted); }
 .tc__row--best { background: #f0fdf4; }
 .tc__row--best th, .tc__row--best td { color: #166534; }
