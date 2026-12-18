@@ -2365,7 +2365,7 @@ html.xmas-season .page-hero .xmas-lights { margin-bottom: 2px; }
   .jumpbar { position: static; }
   .jumpbar__inner { flex-wrap: wrap; overflow: visible; padding-block: 4px; row-gap: 0; column-gap: 2px; }
   .jumpbar__label { display: none; }
-  .jumpbar a { font-size: 11px; padding: 5px 7px; }
+  .jumpbar a { font-size: 10.5px; padding: 5px 5.5px; letter-spacing: -.02em; }
   /* 인기 취항지는 한 줄 가로 스크롤로 */
   .quick--dest { margin-top: 6px; }
   .quick__row { min-width: 0; }
@@ -2413,4 +2413,127 @@ html.xmas-season .page-hero .xmas-lights { margin-bottom: 2px; }
   .quick { margin-bottom: 6px; padding: 6px 10px; }
   .bsum { margin: 4px 0 0; }
   .board__meta { margin: 4px 0 2px; }
+}
+
+/* =========================================================
+   🧳 스마트 패킹 & 기내·위탁 반입 판정 (travel §6)
+   ========================================================= */
+.pk { margin-top: 16px; }
+.pk__controls {
+  display: grid; gap: 10px; padding: 13px 14px;
+  background: #fff; border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow);
+}
+.pk__field { display: grid; gap: 6px; min-width: 0; }
+.pk__label { font-size: 12px; font-weight: 800; color: var(--accent-ink); }
+.pk__chips { flex-wrap: wrap; overflow: visible; padding-bottom: 0; }
+.pk__chips .chip { padding: 6px 11px; font-size: 12.5px; }
+.pk__top {
+  margin-top: 12px; display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; flex-wrap: wrap; padding: 12px 14px;
+  background: #fff; border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow);
+}
+.pk__prog { flex: 1 1 200px; min-width: 0; }
+.pk__bar { height: 8px; border-radius: 999px; background: var(--line-2); overflow: hidden; }
+.pk__bar-fill {
+  display: block; height: 100%; width: 0;
+  background: linear-gradient(90deg, #0284c7, #38bdf8); transition: width .25s ease;
+}
+.pk__progress { margin: 7px 0 0; font-size: 12.5px; font-weight: 800; color: var(--ink-2); }
+.pk__reset { padding: 8px 12px; border-radius: 10px; font-size: 12.5px; }
+.pk__reset:disabled { opacity: .45; cursor: default; }
+.pk__groups { margin-top: 14px; display: grid; gap: 12px; }
+.pk__group {
+  padding: 14px 14px 6px; background: #fff; border: 1px solid var(--line);
+  border-radius: 14px; box-shadow: var(--shadow); min-width: 0;
+}
+.pk__head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.pk__title { margin: 0; font-size: 13.5px; font-weight: 800; color: var(--accent-ink); }
+.pk__count { font-family: var(--mono); font-size: 11px; font-weight: 700; color: var(--muted); }
+.pk__caption { margin: 4px 0 8px; font-size: 12px; color: var(--muted); }
+.pk__list { list-style: none; margin: 0; padding: 0; }
+.pk__row { margin: 0; padding: 9px 0; border-top: 1px solid var(--line-2); }
+.pk__row .pk__label {
+  display: flex; align-items: flex-start; gap: 8px; cursor: pointer;
+  color: var(--ink); font-size: 13.5px; font-weight: 700; line-height: 1.5;
+}
+.pk__check { flex: none; width: 18px; height: 18px; margin: 1px 0 0; accent-color: var(--accent); }
+.pk__text { flex: 1 1 auto; min-width: 0; word-break: keep-all; }
+.pk__hint { margin: 4px 0 0 26px; font-size: 11.5px; line-height: 1.55; color: var(--muted); word-break: keep-all; }
+.pk__notice {
+  margin: 12px 0 0; padding: 10px 12px; font-size: 12px; line-height: 1.6; color: var(--ink-2);
+  background: #f8fafc; border: 1px solid var(--line); border-radius: 11px; word-break: keep-all;
+}
+.pk__sub { margin: 28px 0 0; font-size: 1.05rem; font-weight: 800; color: var(--ink); }
+.pk__verdictbox { margin-top: 10px; }
+.pk__verdictchips { margin-top: 10px; }
+.pk__vlist { margin-top: 12px; display: grid; gap: 16px; }
+.pk__vgroup { min-width: 0; }
+.pk__vtitle {
+  margin: 0 0 4px; font-size: 13px; font-weight: 800; color: var(--accent-ink);
+  display: flex; align-items: center; gap: 6px;
+}
+.pk__vnote { margin: 0 0 8px; font-size: 11.5px; line-height: 1.55; color: var(--muted); word-break: keep-all; }
+.pk__items { display: grid; gap: 8px; }
+.pk__item { min-width: 0; }
+.pk__badge {
+  flex: none; display: inline-flex; align-items: center; padding: 4px 9px;
+  border-radius: 999px; font-size: 11.5px; font-weight: 800; border: 1px solid transparent; white-space: nowrap;
+}
+.pk__badge.is-carry { background: var(--accent-soft); color: var(--accent-ink); border-color: #bae6fd; }
+.pk__badge.is-checked { background: var(--amber-soft); color: var(--amber); border-color: #fde68a; }
+.pk__badge.is-both { background: var(--green-soft); color: var(--green); border-color: #bbf7d0; }
+.pk__badge.is-banned { background: var(--red-soft); color: var(--red); border-color: #fecdd3; }
+
+/* =========================================================
+   🛋️ 공항 라운지 & 편의시설 (travel §7)
+   ========================================================= */
+.lg__notes {
+  margin: 14px 0 0; padding: 12px 14px 12px 30px; background: #fff;
+  border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow);
+  font-size: 12.5px; line-height: 1.65; color: var(--ink-2);
+}
+.lg__notes li { margin: .35em 0; word-break: keep-all; }
+.lg__notes strong { color: var(--ink); }
+.lg { margin-top: 14px; }
+.lg__chips { margin-top: 10px; }
+.lg__list { margin-top: 12px; display: grid; gap: 18px; }
+.lg__group { min-width: 0; }
+.lg__grouptitle {
+  margin: 0 0 8px; font-size: 13.5px; font-weight: 800; color: var(--accent-ink);
+  display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+}
+.lg__groupcap { font-weight: 600; font-size: 11.5px; color: var(--muted); }
+.lg__grid { display: grid; gap: 8px; }
+.lg__card {
+  background: #fff; border: 1px solid var(--line); border-radius: 13px;
+  padding: 12px 13px; box-shadow: var(--shadow); min-width: 0;
+}
+.lg__top { display: grid; gap: 6px; }
+.lg__tags { display: flex; flex-wrap: wrap; gap: 5px; }
+.lg__term, .lg__kind, .lg__cost {
+  display: inline-flex; align-items: center; padding: 2px 8px;
+  border-radius: 999px; font-size: 10.5px; font-weight: 800;
+}
+.lg__term { background: var(--slate-soft); color: var(--ink-2); }
+.lg__kind { background: var(--accent-soft); color: var(--accent-ink); }
+.lg__cost.is-free { background: var(--green-soft); color: var(--green); }
+.lg__cost.is-paid { background: var(--amber-soft); color: var(--amber); }
+.lg__name { margin: 0; font-size: 14.5px; font-weight: 800; color: var(--ink); word-break: keep-all; }
+.lg__facts { margin: 9px 0 0; display: grid; gap: 4px; }
+.lg__facts div { display: grid; grid-template-columns: 38px minmax(0, 1fr); gap: 6px; }
+.lg__facts dt { margin: 0; font-size: 11px; font-weight: 800; color: var(--muted); }
+.lg__facts dd { margin: 0; font-size: 12.5px; line-height: 1.55; color: var(--ink-2); word-break: keep-all; overflow-wrap: anywhere; }
+.lg__note {
+  margin: 9px 0 0; padding-top: 8px; border-top: 1px dashed var(--line);
+  font-size: 12px; line-height: 1.6; color: var(--muted); word-break: keep-all;
+}
+
+@media (min-width: 760px) {
+  .pk__controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pk__items { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lg__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 420px) {
+  .pk__chips .chip { padding: 5px 9px; font-size: 12px; }
+  .lg__facts div { grid-template-columns: 36px minmax(0, 1fr); }
 }
