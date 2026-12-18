@@ -2088,3 +2088,101 @@ html.xmas-season .page-hero .xmas-lights { margin-bottom: 2px; }
   .dest__time { font-size: 1.5rem; }
   .dest__diff { margin-left: 0; }
 }
+
+/* ------------------------------------- 공항 리무진 노선 검색(travel §13) */
+.bus { margin-top: 18px; }
+.bus__search {
+  position: relative; display: flex; align-items: center;
+  background: #fff; border: 1.5px solid var(--line); border-radius: 13px;
+  box-shadow: var(--shadow);
+}
+.bus__search:focus-within { border-color: var(--sky); box-shadow: 0 0 0 4px rgba(56, 189, 248, .18); }
+.bus__search input {
+  flex: 1 1 auto; min-width: 0; height: 48px; padding: 0 44px 0 16px;
+  border: 0; background: transparent; border-radius: 13px;
+  font: inherit; font-size: 15px; font-weight: 600; color: var(--ink);
+}
+.bus__search input:focus { outline: none; }
+.bus__search input::-webkit-search-cancel-button { -webkit-appearance: none; }
+.bus__clear {
+  position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+  width: 32px; height: 32px; border: 0; border-radius: 50%;
+  background: transparent; color: var(--muted); font-size: 13px; cursor: pointer;
+}
+.bus__clear:hover { background: var(--slate-soft); color: var(--ink); }
+.bus__chips { margin-top: 10px; flex-wrap: wrap; overflow: visible; }
+.bus__chips .chip { padding: 7px 12px; font-size: 12.5px; }
+.bus__count { margin: 12px 0 0; font-size: 12.5px; font-weight: 700; color: var(--muted); }
+.bus__list {
+  margin-top: 12px; display: grid; gap: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr));
+}
+.bus__card {
+  min-width: 0; display: flex; flex-direction: column; gap: 11px;
+  padding: 15px 16px; background: #fff; border: 1px solid var(--line);
+  border-radius: 15px; box-shadow: var(--shadow);
+}
+.bus__card--night { border-left: 3px solid #4338ca; }
+.bus__head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.bus__heading { min-width: 0; }
+.bus__title { margin: 0; font-size: 1rem; font-weight: 800; line-height: 1.35; color: var(--ink); word-break: keep-all; }
+.bus__no {
+  display: inline-block; margin-right: 6px; padding: 1px 7px;
+  border-radius: 7px; background: var(--accent-soft); color: var(--accent-ink);
+  font-family: var(--mono); font-size: .95rem; font-weight: 800; letter-spacing: -.01em;
+}
+.bus__card--night .bus__no { background: #e0e7ff; color: #3730a3; }
+.bus__meta { margin: 4px 0 0; font-size: 11.5px; font-weight: 700; color: var(--muted); word-break: keep-all; }
+.bus__fare {
+  flex: none; display: flex; flex-direction: column; align-items: flex-end;
+  font-size: 14.5px; font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums;
+}
+.bus__fare-unit { font-size: 10.5px; font-weight: 700; color: var(--muted); }
+.bus__facts { margin: 0; display: grid; gap: 8px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.bus__fact { min-width: 0; padding-top: 8px; border-top: 1px solid var(--line-2); }
+.bus__fact:first-child, .bus__fact:nth-child(2) { padding-top: 0; border-top: 0; }
+.bus__fact:last-child { grid-column: 1 / -1; padding-top: 8px; border-top: 1px solid var(--line-2); }
+.bus__fact dt { font-size: 10.5px; font-weight: 800; letter-spacing: .02em; color: var(--muted); }
+.bus__fact dd { margin: 3px 0 0; min-width: 0; font-size: 12.5px; line-height: 1.5; color: var(--ink-2); word-break: keep-all; overflow-wrap: anywhere; }
+.bus__fact dd strong {
+  display: block; font-family: var(--mono); font-size: 13px; font-weight: 800;
+  color: var(--ink); font-variant-numeric: tabular-nums;
+}
+.bus__sub { display: block; margin-top: 2px; font-size: 11.5px; line-height: 1.5; color: var(--muted); }
+.bus__stops { margin: 0; font-size: 12px; line-height: 1.6; color: var(--ink-2); word-break: keep-all; }
+.bus__stops-label {
+  display: inline-block; margin-right: 6px; padding: 1px 6px; border-radius: 6px;
+  background: var(--slate-soft); font-size: 10.5px; font-weight: 800; color: #475569;
+}
+.bus__note { margin: 0; font-size: 11.5px; line-height: 1.6; color: var(--muted); word-break: keep-all; }
+@media (max-width: 420px) {
+  .bus__card { padding: 14px 13px; }
+  .bus__facts { grid-template-columns: minmax(0, 1fr); }
+  .bus__fact { padding-top: 8px; border-top: 1px solid var(--line-2); }
+  .bus__fact:first-child { padding-top: 0; border-top: 0; }
+  .bus__fact:last-child { grid-column: auto; }
+}
+
+/* ---------------------------------- 트래블카드 vs 은행 환전(travel §8) */
+.tc__lead {
+  margin: 0 0 12px; padding-bottom: 12px; border-bottom: 1px dashed var(--line);
+  font-size: 13.5px; line-height: 1.65; color: var(--ink-2); word-break: keep-all;
+}
+.tc__lead strong { color: var(--accent-ink); font-size: 15px; }
+.tc__table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 0; }
+.tc__table { width: 100%; min-width: 380px; border-collapse: collapse; font-size: 12.5px; }
+.tc__table caption { caption-side: top; }
+.tc__table th, .tc__table td {
+  padding: 8px 6px; text-align: right; border-bottom: 1px solid var(--line-2);
+  font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.tc__table thead th {
+  font-size: 11px; font-weight: 800; color: var(--muted);
+  border-bottom: 1px solid var(--line);
+}
+.tc__table th[scope="row"] { text-align: left; font-weight: 800; color: var(--ink); white-space: normal; word-break: keep-all; }
+.tc__note { display: block; margin-top: 2px; font-size: 10.5px; font-weight: 600; color: var(--muted); }
+.tc__row--best { background: #f0fdf4; }
+.tc__row--best th, .tc__row--best td { color: #166534; }
+.tc__tips { margin: 12px 0 0; padding-left: 18px; display: grid; gap: 6px; }
+.tc__tips li { font-size: 11.5px; line-height: 1.6; color: var(--muted); word-break: keep-all; }
