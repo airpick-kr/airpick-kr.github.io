@@ -2576,3 +2576,6 @@ html.xmas-season .page-hero .xmas-lights { margin-bottom: 2px; }
   .dday__badge { font-size: 10.5px; padding: 2px 4px; }
 }
 @media (min-width: 560px) { .anchor-alias { scroll-margin-top: 112px; } }
+
+/* D-Day 귀국 일시 입력은 데스크톱에서도 2열(날짜·시각)을 유지 */
+.dday .calc__sep { grid-template-columns: repeat(2, minmax(0, 1fr)); }
