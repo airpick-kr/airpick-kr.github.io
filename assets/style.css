@@ -2186,3 +2186,20 @@ html.xmas-season .page-hero .xmas-lights { margin-bottom: 2px; }
 .tc__row--best th, .tc__row--best td { color: #166534; }
 .tc__tips { margin: 12px 0 0; padding-left: 18px; display: grid; gap: 6px; }
 .tc__tips li { font-size: 11.5px; line-height: 1.6; color: var(--muted); word-break: keep-all; }
+
+@media (max-width: 480px) {
+  .tc__table { display: block; min-width: 0; }
+  .tc__table thead { display: none; }
+  .tc__table tbody { display: block; }
+  .tc__table tr { display: block; padding: 9px 0; border-bottom: 1px solid var(--line-2); }
+  .tc__table tr:last-child { border-bottom: 0; padding-bottom: 0; }
+  .tc__table th[scope="row"], .tc__table td {
+    display: block; min-width: 0; padding: 1px 0; border: 0;
+    text-align: left; white-space: normal;
+  }
+  .tc__table th[scope="row"] { font-size: 13px; }
+  .tc__note { margin-top: 1px; }
+  .tc__table td { font-size: 12px; color: var(--ink-2); }
+  .tc__table td::before { content: attr(data-label) " "; font-weight: 700; color: var(--muted); }
+  .tc__table td strong { color: var(--ink); }
+}
