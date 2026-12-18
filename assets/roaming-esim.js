@@ -525,6 +525,11 @@
       '</table>' +
     '</div>';
 
+    var hasShort = result.rows.some(function (row) { return row.short; });
+    var legend = hasShort
+      ? '<p class="roam__legend">‘고속 부족’은 그 조합으로는 하루 사용량을 다 채우지 못해 데이터를 먼저 소진하고 저속으로 이어 쓰는 상품입니다. 최저 비교에서는 빼 두었습니다.</p>'
+      : '';
+
     var combo = '<div class="roam__combo">' +
       '<p class="roam__combo-title">추천 조합 — ' + esc(result.combo.title) + '</p>' +
       '<p class="roam__combo-body">' + esc(result.combo.detail) + '</p>' +
@@ -534,7 +539,7 @@
       return '<li>' + esc(tip) + '</li>';
     }).join('') + '</ul>';
 
-    return lead + table + combo + tips;
+    return lead + table + legend + combo + tips;
   }
 
   function update() {
