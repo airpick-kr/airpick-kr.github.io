@@ -427,6 +427,7 @@
 
   function render() {
     if (!doc()) return;
+    saveShared();
     var result = compute(currentInput());
     var summary = byId('tl-summary');
     var nowBox = byId('tl-now');
@@ -452,6 +453,22 @@
       }).join('');
       warnBox.hidden = !result.warnings.length;
     }
+  }
+
+  /* 여행자 도구(travel.html)의 출국 D-Day 캘린더(#dday-calendar)가 읽을 수 있도록
+     마지막 출발 시각·국내외 구분을 브라우저에만 저장합니다. 서버로 보내지 않습니다. */
+  var SHARED_KEY = 'airpick.timeline.v1';
+  function saveShared() {
+    try {
+      if (typeof localStorage === 'undefined' || !localStorage) return;
+      localStorage.setItem(SHARED_KEY, JSON.stringify({
+        v: 1,
+        time: view.time || '',
+        line: view.line || 'intl',
+        baggage: !!view.baggage,
+        savedAt: new Date().toISOString()
+      }));
+    } catch (err) { /* 저장할 수 없는 브라우저에서는 조용히 넘어갑니다. */ }
   }
 
   function syncFromForm() {
@@ -572,6 +589,7 @@
 
   var DepartureTimeline = {
     RULES: RULES,
+    SHARED_KEY: SHARED_KEY,
     compute: compute,
     progress: progress,
     headline: headline,

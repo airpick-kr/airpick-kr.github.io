@@ -318,6 +318,10 @@
     state.rates = { date: date || FALLBACK.date, krw: rates || FALLBACK.krw };
     state.live = !!live;
     renderAll();
+    /* 면세 계산기(assets/travel.js)처럼 이 환율을 쓰는 다른 도구에도 알려 줍니다. */
+    if (typeof g.AirpickOnFxRates === 'function') {
+      try { g.AirpickOnFxRates(state); } catch (e) { /* 다른 도구 오류가 환율 표시를 막지 않게 */ }
+    }
   }
 
   function load() {

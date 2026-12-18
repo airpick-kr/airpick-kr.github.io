@@ -2542,3 +2542,37 @@ html.xmas-season .page-hero .xmas-lights { margin-bottom: 2px; }
 @media (min-width: 560px) {
   .travel-section { scroll-margin-top: 112px; }
 }
+
+/* 앵커 별칭 (예: #duty ↔ #duty-free) */
+.anchor-alias { display: block; height: 0; margin: 0; scroll-margin-top: 78px; }
+
+/* 출국 D-Day 캘린더(.ics) 저장기 */
+.dday__download { border: 0; cursor: pointer; }
+.result__big--dday { font-size: clamp(1.45rem, 5.4vw, 2rem); letter-spacing: -.02em; word-break: keep-all; }
+.dday__events { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 7px; }
+.dday__event {
+  display: grid; grid-template-columns: 62px minmax(0, 1fr); gap: 9px; align-items: start;
+  padding: 9px 10px; background: #f8fafc; border: 1px solid var(--line-2); border-radius: 10px;
+}
+.dday__badge {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 24px;
+  padding: 2px 6px; border-radius: 8px; background: var(--accent-soft); color: var(--accent-ink);
+  font-size: 11px; font-weight: 800; white-space: nowrap;
+}
+.dday__event--docs .dday__badge,
+.dday__event--packing .dday__badge,
+.dday__event--checkin .dday__badge { background: var(--green-soft); color: var(--green); }
+.dday__event--depart .dday__badge { background: var(--navy); color: #fff; }
+.dday__event--return .dday__badge { background: var(--amber-soft); color: var(--amber); }
+.dday__body { min-width: 0; }
+.dday__body strong { display: block; font-size: 12.5px; line-height: 1.45; color: var(--ink); word-break: keep-all; overflow-wrap: anywhere; }
+.dday__when { margin: 2px 0 0; font-size: 11.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.dday__hint { margin: 10px 0 0; font-size: 11.5px; line-height: 1.55; color: var(--muted); word-break: keep-all; }
+.dday__direct { display: inline-block; text-decoration: none; }
+.dday__howto { margin: 10px 0 0; padding-left: 18px; display: grid; gap: 5px; font-size: 12.5px; color: var(--ink-2); line-height: 1.55; word-break: keep-all; }
+.dday__howto strong { color: var(--ink); }
+@media (max-width: 400px) {
+  .dday__event { grid-template-columns: 54px minmax(0, 1fr); gap: 7px; padding: 8px; }
+  .dday__badge { font-size: 10.5px; padding: 2px 4px; }
+}
+@media (min-width: 560px) { .anchor-alias { scroll-margin-top: 112px; } }

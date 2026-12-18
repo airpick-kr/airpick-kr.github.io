@@ -3,9 +3,12 @@
    -------------------------------------------------------------------------
    · 순수 계산 로직(DutyFree)과 화면 연결(TravelUI)을 나눠 둡니다.
      계산 로직만 tests/travel.test.js 에서 그대로 검증합니다.
-   · 기준(2026-12-17 확인)
-       - 관세법 시행규칙 제48조: 기본 면세 미화 800달러(1인), 주류 2L·$400,
-         담배 200개비, 향수 100ml 별도
+   · 기준(2026-12-19 확인 — 관세청 「여행자 휴대품 통관」, 「여행자 및 승무원
+     휴대품 통관에 관한 고시」(관세청고시 제2026-16호, 2026-04-01 시행),
+     관세법 시행규칙 제48조(2026-07-31 시행))
+       - 기본 면세 미화 800달러(1인), 주류는 총 용량 2L 이하이면서 총 가격
+         $400 이하(2025-03-21 병 수 제한 폐지 — 2병 제한 없음), 담배 200개비,
+         향수 100ml 별도
        - 여행자 및 승무원 휴대품 통관에 관한 고시 제25조: (신고금액 - $800)을
          원화로 환산한 뒤 해당 물품 세율 적용, 제18조②: 고세율 품목부터 공제
        - 관세법 제96조②: 자진신고 시 세액의 30% 경감(20만원 한도)
@@ -13,6 +16,9 @@
        - 관세법 시행령 제96조 별표2 간이세율: 일반 15%, 의류·신발 18%,
          모피 19%, 녹용 21%, 고급 시계·가방·보석은 정액 + 기준금액 초과분 45%
        - 2023-02-28 폐지된 '1,000달러 이하 일괄 20%' 단일세율은 쓰지 않습니다.
+       - 입력 통화: USD·JPY·EUR·KRW. USD 는 관세청 고시환율, JPY·EUR 는
+         assets/fx.js 환율 데이터(실시간 또는 2026-12-17 기준값)로 원화 환산 후
+         같은 고시환율로 달러 환산액을 구합니다.
    ========================================================================= */
 (function (g) {
   'use strict';
@@ -30,6 +36,9 @@
     highValueKrw: 10000000,
     defaultFx: 1317.78,
     fxPeriod: '2026-12-13 ~ 2026-12-19',
+    /* 입력할 수 있는 통화와 엔·유로 기준값(원/1단위, assets/fx.js 2026-12-17 확인값) */
+    currencies: ['USD', 'JPY', 'EUR', 'KRW'],
+    fallbackRates: { JPY: 8.3491, EUR: 1449.2754 },
     /* 간이세율(관세법 시행령 별표2). bracket 은 '정액 + 기준금액 초과분 45%' 구조입니다. */
     categories: [
       { id: 'general', label: '일반 물품 (대부분)', rate: 15 },
@@ -73,6 +82,27 @@
     return null;
   }
 
+  function currencyCode(value) {
+    var code = String(value || '').toUpperCase();
+    for (var i = 0; i < DUTY.currencies.length; i++) {
+      if (DUTY.currencies[i] === code) return code;
+    }
+    return 'USD';
+  }
+
+  /* 1단위당 원화. USD 는 관세청 고시환율(fx), KRW 는 1, JPY·EUR 는 환율 데이터. */
+  function krwPerUnit(code, fx, rates) {
+    if (code === 'KRW') return 1;
+    if (code === 'USD') return fx;
+    var table = rates && rates.krw ? rates.krw : rates;
+    var value = table ? Number(table[code]) : NaN;
+    if (!(isFinite(value) && value > 0) && g.Fx && g.Fx.FALLBACK && g.Fx.FALLBACK.krw) {
+      value = Number(g.Fx.FALLBACK.krw[code]);
+    }
+    if (!(isFinite(value) && value > 0)) value = Number(DUTY.fallbackRates[code]);
+    return isFinite(value) && value > 0 ? value : 0;
+  }
+
   /* 공제 순서를 정할 때 쓰는 세율: 고급 시계·가방·보석은 물품 가격이 기준금액을
      넘으면 45%, 넘지 않으면 15%(그 밖의 물품)로 봅니다. */
   function rankRate(category, fullKrw) {
@@ -91,7 +121,8 @@
   /**
    * @param {Object} input
    *   fx        {number|string} 1 USD 당 원화 (관세청 고시환율)
-   *   currency  'USD' | 'KRW'   물품 금액 입력 통화
+   *   currency  'USD' | 'JPY' | 'EUR' | 'KRW'  물품 금액 입력 통화
+   *   rates     {Object} 엔·유로 원화 환율 데이터(assets/fx.js). 없으면 내장 기준값
    *   items     [{ category, amount }]
    *   alcohol   { liters, usd }  주류(별도 면세 범위 확인용, $800 합계에 포함하지 않음)
    *   cigarettes{ sticks }       담배 개비
@@ -101,7 +132,8 @@
   function computeDutyFree(input) {
     input = input || {};
     var fx = toNumber(input.fx) || DUTY.defaultFx;
-    var currency = input.currency === 'KRW' ? 'KRW' : 'USD';
+    var currency = currencyCode(input.currency);
+    var unitKrw = krwPerUnit(currency, fx, input.rates);
     var rawItems = Object.prototype.toString.call(input.items) === '[object Array]' ? input.items : [];
     var items = [];
     var i;
@@ -111,11 +143,13 @@
       var amount = toNumber(raw.amount);
       if (!amount) continue;
       var category = findCategory(raw.category) || DUTY.categories[0];
-      var usd = currency === 'KRW' ? amount / fx : amount;
-      var krw = usd * fx;
+      var krw = amount * unitKrw;
+      var usd = krw / fx;
       items.push({
         category: category.id,
         label: category.label,
+        amount: amount,
+        currency: currency,
         usd: usd,
         krw: krw,
         allowanceUsd: 0,
@@ -213,6 +247,8 @@
       ok: true,
       fx: fx,
       currency: currency,
+      unitKrw: unitKrw,
+      totalAmount: sum(items, 'amount'),
       items: items,
       totalUsd: totalUsd,
       totalKrw: totalKrw,
@@ -257,14 +293,37 @@
     return (value < 0 ? '-' : '') + '$' + text;
   }
 
+  function formatMoney(number, currency) {
+    var code = currencyCode(currency);
+    var value = Number(number) || 0;
+    if (code === 'KRW') return formatKrw(value);
+    if (code === 'JPY') return '¥' + formatNumber(value);
+    if (code === 'EUR') {
+      var fixed = Math.abs(value).toFixed(2);
+      var parts = fixed.split('.');
+      return (value < 0 ? '-' : '') + '€' + groupDigits(parts[0]) + '.' + parts[1];
+    }
+    return formatUsd(value, 2);
+  }
+
+  function formatUnitRate(value) {
+    var n = Number(value) || 0;
+    var fixed = n < 10 ? n.toFixed(2) : n.toFixed(0);
+    var parts = fixed.split('.');
+    return groupDigits(parts[0]) + (parts[1] ? '.' + parts[1] : '') + '원';
+  }
+
   var api = {
     DUTY: DUTY,
     computeDutyFree: computeDutyFree,
     findCategory: findCategory,
+    currencyCode: currencyCode,
+    krwPerUnit: krwPerUnit,
     toNumber: toNumber,
     floor10: floor10,
     formatKrw: formatKrw,
     formatUsd: formatUsd,
+    formatMoney: formatMoney,
     formatNumber: formatNumber
   };
   g.DutyFree = api;
@@ -274,7 +333,44 @@
 
   var state = { currency: 'USD' };
 
+  var CURRENCY_HINTS = {
+    USD: '달러로 입력하면 위 고시환율로 원화 과세가격을 계산합니다.',
+    JPY: '엔으로 입력하면 에어픽 환율로 원화로 바꾼 뒤 위 달러 고시환율로 달러 환산액을 함께 계산합니다.',
+    EUR: '유로로 입력하면 에어픽 환율로 원화로 바꾼 뒤 위 달러 고시환율로 달러 환산액을 함께 계산합니다.',
+    KRW: '원으로 입력하면 위 고시환율로 달러 환산액을 함께 계산합니다.'
+  };
+
   function el(id) { return document.getElementById(id); }
+
+  /* assets/fx.js 가 불러온 환율(실시간 또는 내장 기준값). 없으면 null → 내장값 사용. */
+  function ratesTable() {
+    var ui = g.FxUI && g.FxUI.state;
+    if (ui && ui.rates && ui.rates.krw) return ui.rates.krw;
+    if (g.Fx && g.Fx.FALLBACK && g.Fx.FALLBACK.krw) return g.Fx.FALLBACK.krw;
+    return null;
+  }
+
+  function ratesStatus() {
+    var ui = g.FxUI && g.FxUI.state;
+    if (ui && ui.rates && ui.rates.krw && ui.live) return { live: true, date: ui.rates.date || '' };
+    if (g.Fx && g.Fx.FALLBACK) return { live: false, date: g.Fx.FALLBACK.date || '' };
+    return { live: false, date: '' };
+  }
+
+  function renderRateNote() {
+    var note = el('calc-rate-note');
+    if (!note) return;
+    var status = ratesStatus();
+    var table = ratesTable();
+    var fx = toNumber(el('calc-fx') ? el('calc-fx').value : DUTY.defaultFx) || DUTY.defaultFx;
+    var jpy = krwPerUnit('JPY', fx, table);
+    var eur = krwPerUnit('EUR', fx, table);
+    var label = status.live
+      ? '실시간 환율' + (status.date ? ' ' + status.date + ' 기준' : '') + ' (open.er-api.com)'
+      : '에어픽 기준 환율' + (status.date ? ' ' + status.date + ' 확인값' : '');
+    note.textContent = '엔 1 = ' + formatUnitRate(jpy) + ' · 유로 1 = ' + formatUnitRate(eur) + ' — ' + label +
+      '. 달러·원 입력과 세액 계산에는 위 관세청 고시환율을 씁니다.';
+  }
 
   function categoryOptions(select, selected) {
     for (var i = 0; i < DUTY.categories.length; i++) {
@@ -356,6 +452,7 @@
     return {
       fx: el('calc-fx') ? el('calc-fx').value : DUTY.defaultFx,
       currency: state.currency,
+      rates: ratesTable(),
       items: items,
       alcohol: {
         liters: el('calc-alcohol-l') ? el('calc-alcohol-l').value : '',
@@ -380,11 +477,12 @@
     if (!result.items.length) {
       box.innerHTML =
         '<p class="result__empty">물품 금액을 입력하면 예상 세액이 여기에 표시됩니다.<br />' +
-        '<span class="muted">입력한 내용은 서버로 전송되지 않고 이 브라우저 안에서만 계산됩니다.</span></p>' +
+        '<span class="muted">달러·엔·유로·원으로 입력할 수 있고, 입력한 내용은 서버로 전송되지 않고 이 브라우저 안에서만 계산됩니다.</span></p>' +
         '<ul class="result__lines">' +
         '<li><span>기본 면세 한도</span><strong>$800 · 1인</strong></li>' +
-        '<li><span>주류 별도 면세</span><strong>2L · $400 이하</strong></li>' +
+        '<li><span>주류 별도 면세</span><strong>총 2L · 총 $400 이하</strong></li>' +
         '<li><span>담배·향수 별도 면세</span><strong>200개비 · 100ml</strong></li>' +
+        '<li><span>자진신고 감면</span><strong>세액의 30% · 최대 20만원</strong></li>' +
         '</ul>';
       return;
     }
@@ -403,16 +501,25 @@
     if (result.overUsd === 0) {
       html += '<p class="result__pill result__pill--ok">기본 면세 한도 안 · 남은 한도 ' + formatUsd(result.remainingUsd, 2) + '</p>';
     } else {
-      html += '<p class="result__pill result__pill--warn">한도 초과 ' + formatUsd(result.overUsd, 2) + '</p>';
+      html += '<p class="result__pill result__pill--warn">면세 한도 초과 ' + formatUsd(result.overUsd, 2) + ' · ' + formatKrw(result.overUsd * result.fx) + '</p>';
+    }
+    if (result.declare && result.discount > 0) {
+      html += '<p class="result__pill result__pill--ok">자진신고 감면 절감 −' + formatKrw(result.discount) + '</p>';
     }
     html += '</div>';
 
     html += '<ul class="result__lines">';
-    html += '<li><span>총 취득가액</span><strong>' + formatUsd(result.totalUsd, 2) + ' · ' + formatKrw(result.totalKrw) + '</strong></li>';
+    if (result.currency === 'USD') {
+      html += '<li><span>총 취득가액</span><strong>' + formatUsd(result.totalUsd, 2) + ' · ' + formatKrw(result.totalKrw) + '</strong></li>';
+    } else {
+      html += '<li><span>총 취득가액</span><strong>' + formatMoney(result.totalAmount, result.currency) + ' ≈ ' + formatUsd(result.totalUsd, 2) + '</strong></li>';
+      html += '<li><span>원화 환산</span><strong>' + formatKrw(result.totalKrw) + '</strong></li>';
+    }
     html += '<li><span>기본 면세 공제</span><strong>-' + formatUsd(result.allowanceUsedUsd, 2) + '</strong></li>';
+    html += '<li><span>면세 한도 초과분</span><strong>' + formatUsd(result.overUsd, 2) + ' · ' + formatKrw(result.overUsd * result.fx) + '</strong></li>';
     html += '<li><span>과세 대상 금액</span><strong>' + formatKrw(result.taxableKrw) + '</strong></li>';
-    html += '<li><span>산출 세액 (간이세율)</span><strong>' + formatKrw(result.tax) + '</strong></li>';
-    html += '<li><span>자진신고 경감 (30%·최대 20만원)</span><strong>-' + formatKrw(result.discount) + '</strong></li>';
+    html += '<li><span>예상 관부가세 (간이세율)</span><strong>' + formatKrw(result.tax) + '</strong></li>';
+    html += '<li><span>자진신고 감면 (30%·최대 20만원)</span><strong>-' + formatKrw(result.discount) + '</strong></li>';
     html += '<li><span>자진신고 시 납부액</span><strong>' + formatKrw(result.payableDeclared) + '</strong></li>';
     html += '<li><span>미신고 가산세 (40%)</span><strong>+' + formatKrw(result.penalty) + '</strong></li>';
     html += '<li><span>미신고 적발 시 총액</span><strong>' + formatKrw(result.payableUndeclared) + '</strong></li>';
@@ -421,8 +528,11 @@
     html += '<h3 class="result__title">품목별 계산</h3><div class="result__items">';
     for (var i = 0; i < result.items.length; i++) {
       var item = result.items[i];
+      var amountText = item.currency === 'USD'
+        ? formatUsd(item.usd, 2)
+        : formatMoney(item.amount, item.currency) + ' (≈ ' + formatUsd(item.usd, 2) + ')';
       html += '<div class="result__item">' +
-        '<div class="result__item-head"><strong>' + item.label + '</strong><span>' + formatUsd(item.usd, 2) + '</span></div>' +
+        '<div class="result__item-head"><strong>' + item.label + '</strong><span>' + amountText + '</span></div>' +
         '<p class="result__item-meta">공제 ' + formatUsd(item.allowanceUsd, 2) +
         ' · 과세가격 <b>' + formatKrw(item.taxableKrw) + '</b>' +
         ' · 세율 <b>' + item.rate + '%</b>' +
@@ -431,7 +541,7 @@
     html += '</div>';
 
     html += '<h3 class="result__title">주류·담배·향수 별도 면세</h3><ul class="result__lines">';
-    html += separateStatus('주류 (2L 이하 · $400 이하)',
+    html += separateStatus('주류 (총 2L 이하 · 총 $400 이하)',
       result.separate.alcohol.empty ? 'empty' : (result.separate.alcohol.exempt ? 'ok' : 'over'),
       result.separate.alcohol.empty ? '' : formatDecimal(result.separate.alcohol.liters, 1) + 'L · ' + formatUsd(result.separate.alcohol.usd, 2));
     html += separateStatus('담배 (200개비)',
@@ -452,12 +562,13 @@
   }
 
   function update() {
+    renderRateNote();
     var result = computeDutyFree(readForm());
     render(result);
   }
 
   function setCurrency(currency) {
-    state.currency = currency === 'KRW' ? 'KRW' : 'USD';
+    state.currency = currencyCode(currency);
     var buttons = document.querySelectorAll('#calc-currency [data-currency]');
     for (var i = 0; i < buttons.length; i++) {
       var active = buttons[i].getAttribute('data-currency') === state.currency;
@@ -467,11 +578,7 @@
     var units = document.querySelectorAll('.crow__unit');
     for (var u = 0; u < units.length; u++) units[u].textContent = state.currency;
     var fxHint = el('calc-fx-hint');
-    if (fxHint) {
-      fxHint.textContent = state.currency === 'KRW'
-        ? '원으로 입력하면 위 환율로 달러 환산액을 함께 계산합니다.'
-        : '달러로 입력하면 위 환율로 원화 과세가격을 계산합니다.';
-    }
+    if (fxHint) fxHint.textContent = CURRENCY_HINTS[state.currency] || CURRENCY_HINTS.USD;
     update();
   }
 
@@ -531,6 +638,9 @@
     }
 
     setCurrency('USD');
+    g.AirpickOnFxRates = function () {
+      if (el('calc-form')) update();
+    };
   }
 
   g.TravelUI = { init: init, update: update, reset: reset, setCurrency: setCurrency };
