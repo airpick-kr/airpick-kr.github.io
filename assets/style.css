@@ -2579,3 +2579,45 @@ html.xmas-season .page-hero .xmas-lights { margin-bottom: 2px; }
 
 /* D-Day 귀국 일시 입력은 데스크톱에서도 2열(날짜·시각)을 유지 */
 .dday .calc__sep { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+
+/* ------------------------------------------------ 스마트패스·지연 보상(travel §10·§11) */
+.sp__grid { display: grid; gap: 12px; margin-top: 14px; }
+.sp__card {
+  padding: 15px 16px; background: #fff; border: 1px solid var(--line);
+  border-radius: 16px; box-shadow: var(--shadow); min-width: 0;
+}
+.sp__tag {
+  display: inline-block; margin-bottom: 8px; padding: 3px 9px; border-radius: 999px;
+  background: var(--accent-soft); color: var(--accent-ink);
+  font-size: 11px; font-weight: 800; letter-spacing: .01em;
+}
+.sp__tag--alt { background: var(--green-soft); color: var(--green); }
+.sp__card h3 { margin: 0 0 8px; font-size: 14.5px; line-height: 1.4; color: var(--ink); word-break: keep-all; }
+.sp__list { margin: 0; padding-left: 1.05em; display: grid; gap: 6px; }
+.sp__list li { font-size: 12.5px; line-height: 1.6; color: var(--ink-2); word-break: keep-all; }
+.sp__list strong { color: var(--ink); }
+.sp__check { margin-top: 10px; padding: 10px 12px; border: 1px solid var(--line-2); border-radius: 11px; background: #f8fafc; }
+.sp__compare { min-width: 720px; }
+.cmp__row { display: grid; gap: 10px; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 12px; }
+.cmp__row .field { margin: 0; }
+.result__big--comp { font-size: clamp(1.25rem, 5vw, 1.75rem); line-height: 1.25; word-break: keep-all; }
+.park-cmp__badge {
+  display: inline-block; margin-left: 4px; padding: 1px 6px; border-radius: 999px;
+  background: var(--accent-soft); color: var(--accent-ink); font-size: 10px; font-weight: 800;
+  vertical-align: 1px; white-space: nowrap;
+}
+.park-cmp--current { border-color: var(--sky); background: #f0f9ff; }
+.cmp__evidence.is-critical { border-left: 3px solid #f59e0b; }
+.cmp__checklist {
+  margin: 12px 0 0; padding-left: 1.15em; display: grid; gap: 6px;
+  font-size: 13px; line-height: 1.65; color: var(--ink-2); word-break: keep-all;
+}
+.cmp__checklist strong { color: var(--ink); }
+@media (min-width: 760px) {
+  .sp__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .cmp__row { grid-template-columns: minmax(0, 1fr); }
+  .sp__card { padding: 13px 13px; }
+}

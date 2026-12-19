@@ -3,18 +3,22 @@
    -------------------------------------------------------------------------
    · 순수 계산 로직(Parking)과 화면 연결(ParkingUI)을 나눠 둡니다.
      계산 로직만 tests/parking.test.js 에서 그대로 검증합니다.
-   · 기준(2026-12-17 확인, 소형 승용차)
+   · 기준(2026-12-19 재확인, 소형 승용차)
        - 인천국제공항공사 「주차요금」 (airport.kr/ap_ko/969)
            단기: 최초 10분 무료 · 기본 30분 1,200원 · 추가 15분 600원 · 24시간 최대 24,000원
-           장기(T1 주차타워 포함)·예약: 최초 10분 무료 · 1시간 1,000원 · 24시간 최대 9,000원
-           감면: 경차 50%, 다자녀 50%, 저공해 1·2종 50% / 3종 20% (중복 감면 불가)
+           장기(제1 여객터미널 주차타워 포함)·예약: 최초 10분 무료 · 1시간 1,000원 · 24시간 최대 9,000원
+           예약주차장: T1 P5·T2, 예약보증금 10,000원, 입차 예정 4시간 전~45일 전(화면 기준), 실제 입·출차 기준 정산, 카드 전용
+           감면: 경차·장애인/유공자·다자녀 50%, 저공해 1·2종 50% / 3종 20% (중복 감면 불가)
        - 한국공항공사 「주차요금」 (김포·김해)
            김포 국내선·국제선: 최초 10분 무료 · 기본 30분 1,000원 · 15분당 500원
              24시간 최대 월~목 20,000원 / 금~일·법정공휴일 30,000원
+           김포 예약주차장: 국내선 제2주차장 주차타워 2·3층(342면) · 일반 요금과 동일
+             출차 예정일 45일 전~ · 2시간 이상 30일 이하 · 입차 예정 ±2시간 · 보증금 10,000원
            김해 P1·P2: 최초 10분 무료 · 기본 30분 900원 · 10분당 300원
              24시간 최대 월~목 10,000원 / 금~일·법정공휴일 15,000원
            김해 P3: 최초 20분 무료, 단위 요금은 P1·P2와 같고 24시간 최대 7,000원 / 10,000원
-           감면: 경차·다자녀·저공해 1·2종 50%, 저공해 3종 20% (중복 감면 불가)
+           김해는 2026-01-01부터 예약주차제 종료 · P1·P2·P3 모두 선착순
+           감면: 경차·장애인/유공자·다자녀·저공해 1·2종 50%, 저공해 3종 20% (중복 감면 불가)
    · 하루 요금은 달력 날짜가 아니라 입차 시각부터 24시간 단위로 끊고,
      그 24시간이 시작한 요일(월~목 / 금~일·공휴일)의 상한을 적용합니다.
    ========================================================================= */
@@ -50,7 +54,7 @@
       id: 'ICN:T1:reserve', airport: 'ICN', label: '인천 T1 예약주차장 (P5)', short: 'T1 예약', kind: '예약',
       freeMinutes: 10, baseMinutes: 0, baseFee: 0, stepMinutes: 60, stepFee: 1000,
       cap: 9000, provider: 'iiac', reserved: true,
-      note: '입차 예정 4시간 전~45일 전에 미리 예약해야 합니다(예약금 10,000원, 출차 후 환급). 요금은 장기주차장과 같고 실제 입·출차 시간으로 부과됩니다.'
+      note: '제1여객터미널 P5 예약주차장입니다. 입차 예정 4시간 전~45일 전에 미리 예약해야 합니다(예약보증금 10,000원, 정상 출차 후 카드 승인 취소). 요금은 장기주차장과 같고 실제 입·출차 시간으로 부과됩니다. 2026-12-01 개정 약관은 48시간 전 마감·최소 72시간을 안내하므로 예약 화면의 실제 조건을 확인하세요.'
     },
     {
       id: 'ICN:T2:short', airport: 'ICN', label: '인천 T2 단기주차장', short: 'T2 단기', kind: '단기',
@@ -68,7 +72,7 @@
       id: 'ICN:T2:reserve', airport: 'ICN', label: '인천 T2 예약주차장', short: 'T2 예약', kind: '예약',
       freeMinutes: 10, baseMinutes: 0, baseFee: 0, stepMinutes: 60, stepFee: 1000,
       cap: 9000, provider: 'iiac', reserved: true,
-      note: '입차 예정 4시간 전~45일 전 예약제입니다(예약금 10,000원). 3.8m 이상 높이 차량은 이용할 수 없습니다.'
+      note: '제2여객터미널 예약주차장입니다. 입차 예정 4시간 전~45일 전 예약제(예약보증금 10,000원)이며 실제 입·출차 기준으로 정산합니다. 높이 2.8m 이상 차량은 이용할 수 없고 카드 결제만 됩니다.'
     },
     {
       id: 'GMP:dom', airport: 'GMP', label: '김포 국내선 주차장 (제1·2주차장)', short: '김포 국내선', kind: '국내선',
@@ -80,7 +84,13 @@
       id: 'GMP:intl', airport: 'GMP', label: '김포 국제선 주차장 (지하·주차빌딩)', short: '김포 국제선', kind: '국제선',
       freeMinutes: 10, baseMinutes: 30, baseFee: 1000, stepMinutes: 15, stepFee: 500,
       cap: { weekday: 20000, weekend: 30000 }, provider: 'kac',
-      note: '국제선 청사 지하주차장과 주차빌딩입니다. 요금은 국내선과 같습니다.'
+      note: '국제선 청사 지하주차장과 주차빌딩입니다. 요금은 국내선과 같고 공식 예약 대상은 아닙니다.'
+    },
+    {
+      id: 'GMP:reserve', airport: 'GMP', label: '김포 국내선 제2주차장 주차타워 예약존 (2·3층)', short: '김포 예약', kind: '예약',
+      freeMinutes: 10, baseMinutes: 30, baseFee: 1000, stepMinutes: 15, stepFee: 500,
+      cap: { weekday: 20000, weekend: 30000 }, provider: 'kac', reserved: true,
+      note: '국내선 제2주차장 주차타워 2·3층 예약존(342면)입니다. 출차 예정일 기준 45일 전부터 2시간 이상 30일 이하로 예약하고, 입차 예정 시각 앞뒤 2시간 안에 입차해야 합니다. 예약보증금 10,000원은 주차요금으로 정산되거나 전액 환불됩니다.'
     },
     {
       id: 'PUS:P1P2', airport: 'PUS', label: '김해 P1·P2 여객주차장', short: '김해 P1·P2', kind: '여객',
@@ -107,7 +117,8 @@
     { id: 'none', label: '해당 없음', rate: 0, desc: '감면을 적용하지 않습니다' },
     { id: 'compact', label: '경차 50%', rate: 50, desc: '경형자동차(배기량 1,000cc 미만 등)' },
     { id: 'eco12', label: '저공해 1·2종 50%', rate: 50, desc: '무공해차 통합누리집에서 확인된 저공해 1·2종' },
-    { id: 'family', label: '다자녀 50%', rate: 50, desc: '2자녀 이상·막내 만 18세 이하, 사전 등록 차량' },
+    { id: 'family', label: '다자녀 50%', rate: 50, desc: '2자녀 이상·막내 만 18세 이하, 인천공항은 사전 등록 차량' },
+    { id: 'disabled', label: '장애인·유공자 50%', rate: 50, desc: '장애인·국가유공자 (행정정보 연동 또는 증빙 확인)' },
     { id: 'eco3', label: '저공해 3종 20%', rate: 20, desc: '저공해 3종은 20%만 감면됩니다' }
   ];
 
@@ -235,7 +246,7 @@
       notes.push(discount.label + ' 감면을 적용했습니다. 감면 사유가 여러 개면 가장 유리한 1개만 적용되며, 다자녀 감면은 사전 등록이 필요합니다.');
     }
     if (lot.reserved) {
-      notes.push('예약주차장은 예약만으로 요금이 확정되지 않고 실제 입·출차 시간으로 부과됩니다.');
+      notes.push('예약주차장은 예약만으로 요금이 확정되지 않고 실제 입·출차 시간으로 부과됩니다. 예약 보증금 10,000원은 정상 출차 후 환급·승인 취소됩니다.');
     }
     notes.push('공항공사 공식 요금표를 기준으로 한 예상 금액입니다. 실제 요금은 출구 정산 금액이 우선이며, 공휴일·요금 개정에 따라 달라질 수 있습니다.');
 
@@ -257,6 +268,54 @@
       total: total,
       freeMinutes: lot.freeMinutes,
       notes: notes
+    };
+  }
+
+  /**
+   * 같은 공항의 다른 주차장(단기·장기·예약 등)과 같은 조건으로 비교합니다.
+   * @param {Object} input computeParking 과 같은 입력
+   * @returns {{airport:string, rows:Array, bestTotal:number, currentTotal:number, extraVsBest:number}}
+   */
+  function compareLots(input) {
+    input = input || {};
+    var current = computeParking(input);
+    var list = lotsFor(current.airport);
+    var rows = [];
+    for (var i = 0; i < list.length; i++) {
+      var item = list[i];
+      var r = computeParking({
+        lotId: item.id,
+        days: input.days,
+        hours: input.hours,
+        discount: input.discount,
+        entryWeekday: input.entryWeekday
+      });
+      rows.push({
+        lotId: item.id,
+        label: item.short,
+        name: item.label,
+        kind: item.kind,
+        reserved: !!item.reserved,
+        total: r.total,
+        current: item.id === current.lotId
+      });
+    }
+    rows.sort(function (a, b) {
+      if (a.total !== b.total) return a.total - b.total;
+      if (a.current !== b.current) return a.current ? -1 : 1;
+      return 0;
+    });
+    var bestTotal = rows.length ? rows[0].total : 0;
+    for (var j = 0; j < rows.length; j++) {
+      rows[j].best = rows[j].total === bestTotal;
+      rows[j].extra = rows[j].total - bestTotal;
+    }
+    return {
+      airport: current.airport,
+      rows: rows,
+      bestTotal: bestTotal,
+      currentTotal: current.total,
+      extraVsBest: current.total - bestTotal
     };
   }
 
@@ -294,6 +353,7 @@
     capFor: capFor,
     timeFee: timeFee,
     computeParking: computeParking,
+    compareLots: compareLots,
     formatKrw: formatKrw,
     formatDuration: formatDuration,
     floor10: floor10
@@ -401,6 +461,37 @@
           (block.capped ? ' · <b>상한 적용</b>' : '') + '</p></div>';
       }
       html += '</div>';
+    }
+
+    var comparison = compareLots({
+      lotId: result.lotId,
+      days: result.days,
+      hours: result.hours,
+      discount: result.discount,
+      entryWeekday: result.entryWeekday
+    });
+    if (result.totalMinutes > 0 && comparison.rows.length > 1) {
+      html += '<h3 class="result__title">같은 공항 주차장 요금 비교</h3>';
+      html += '<div class="result__items">';
+      for (var c = 0; c < comparison.rows.length; c++) {
+        var row = comparison.rows[c];
+        var badges = [];
+        if (row.current) badges.push('현재 선택');
+        if (row.best) badges.push('최저');
+        if (row.reserved) badges.push('예약제');
+        html += '<div class="result__item' + (row.current ? ' park-cmp--current' : '') + '">' +
+          '<div class="result__item-head"><strong>' + row.label +
+          (badges.length ? ' <span class="park-cmp__badge">' + badges.join(' · ') + '</span>' : '') +
+          '</strong><span>' + formatKrw(row.total) + '</span></div>' +
+          '<p class="result__item-meta">' + row.kind +
+          (row.extra > 0 ? ' · 최저가보다 +' + formatKrw(row.extra) : ' · 최저가') +
+          '</p></div>';
+      }
+      html += '</div>';
+      if (comparison.extraVsBest > 0) {
+        html += '<p class="result__sub" style="margin-top:8px">지금 고른 주차장은 같은 공항 최저가보다 ' +
+          formatKrw(comparison.extraVsBest) + ' 비쌉니다.</p>';
+      }
     }
 
     html += '<ul class="result__flags">';
