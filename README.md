@@ -10,7 +10,7 @@
 공항별 **권장 도착 시간**과 공항공사 공식 주차·출국장 혼잡도 페이지 바로가기를 함께 제공합니다.
 운항표 위에는 현재 조회 결과의 **총 편수·정시·정상·지연·결항 요약 배지**와 정시율이 표시되고,
 **도쿄·오사카·후쿠오카·방콕·다낭·타이베이·제주 인기 취항지 칩**을 누르면 해당 목적지 편만 즉시 걸러집니다.
-`travel.html` 에는 **기내·위탁 수하물 검색기(50여 개 품목)**, **인천 T1·T2·김포·김해 공항 주차비 계산기**,
+`travel.html` 에는 **기내 반입 vs 위탁 수하물 금지물품 검색기(56개 품목 · 주제별 필터 · 핵심 주의 배지)**, **국가별 입국서류·비자 빠른 체크리스트(15개국 · D-Day 체크)**, **인천 T1·T2·김포·김해 공항 주차비 계산기**,
 **취항지 환율·원화 환산기**, **최신 유류할증료 표(2026년 12월·2027년 1월)**, **주요 취항지 20곳의 실시간 현지 시각·시차·왕복 비행시간·비자/전자입국서류·전압·여권 유효기간 가이드** 가 함께 있습니다.
 
 - 문의: ksakist4@gmail.com
@@ -39,7 +39,7 @@
 airport-flight-site/
 ├─ index.html                  운항 조회 화면 (검색·필터·운항표·공항 이용 안내·FAQ)
 ├─ guide.html                  공항 이용 가이드 (T1·T2, 스마트패스, 국내선, 반입 규정, 지연 대처)
-├─ travel.html                 여행자 도구 (면세 계산기 · 수하물 검색 · 주차비 계산 · 환율 · 유류할증료 · 취항지 시차·입국서류 · 공항철도·심야버스)
+├─ travel.html                 여행자 도구 (면세 계산기 · 수하물 규정 검색 · 입국서류 체크리스트 · 주차비 계산 · 환율 · 유류할증료 · 취항지 시차·입국서류 · 공항철도·심야버스)
 ├─ about.html                  사이트 소개 / 데이터 출처 / 광고·운영 원칙
 ├─ privacy.html                개인정보처리방침 (쿠키·로컬 저장소·AdSense 고지 포함)
 ├─ 404.html                    오류 페이지 (스타일 내장, 어느 경로에서도 동작)
@@ -60,6 +60,7 @@ airport-flight-site/
 │  ├─ parking.js               ★ 공항 주차 요금 계산(순수 함수) + 계산기 화면 연결
 │  ├─ fx.js                    ★ 취항지 환율 파싱·환산(순수 함수) + open.er-api.com 연결
 │  ├─ destinations.js          ★ 주요 취항지 20곳 시차(Intl·IANA 시간대)·비행시간·비자·전압·여권 기준 데이터 + 검색·지역 필터
+│  ├─ entry-docs.js            ★ 국가별 입국서류·비자 체크리스트(15개국·필수 서류·D-Day 체크·럭키드로우) + 화면 연결
 │  ├─ weather.js               ★ 공항별 오늘 날씨(METAR) 해석·표시 + Iowa Environmental Mesonet 연결
 │  ├─ favicon.svg / og-image.png
 ├─ worker/
@@ -442,7 +443,8 @@ python3 tests/verify_site.py
 | 도구 | 위치 | 기준·출처 | 검증 |
 | --- | --- | --- | --- |
 | 인기 취항지 칩 · 운항 요약 배지 | `index.html`, `assets/app.js` (`DESTINATIONS`, `boardSummary`) | 현재 조회 조건(공항·방향·터미널·시간대·검색어) 기준 | `tests/board.test.js` |
-| 기내·위탁 수하물 검색기 | `travel.html#baggage`, `assets/baggage.js` (`ITEMS` 54개) | 인천공항 제한물품 안내, 국토부·ICAO 2026-04-20 시행 보조배터리 기준 | `tests/baggage.test.js` |
+| 기내 반입 vs 위탁 수하물 금지물품 검색기 | `travel.html#baggage-rules`(=`#baggage`), `assets/baggage.js` (`ITEMS` 56개 · 주제 필터 7개) | 인천공항 제한물품 안내, 국토부·ICAO 2026-04-20 시행 보조배터리 기준, 2026-12-19 재확인 | `tests/baggage.test.js` |
+| 국가별 입국서류·비자 빠른 체크리스트 | `travel.html#entry-docs`, `assets/entry-docs.js` (`COUNTRIES` 15개국) | 각국 정부·대사관 공식 안내 2026-12-19 확인(ESTA 40.62달러·중국 무비자 2028-12-31·대만 TWAC 7일·태국 TDAC 등) | `tests/entry-docs.test.js` |
 | 공항 주차비 계산기 | `travel.html#parking`, `assets/parking.js` (`LOTS`) | 인천국제공항공사 주차요금, 한국공항공사 주차요금(김포·김해), 2026-12-17 확인 | `tests/parking.test.js` |
 | 취항지 환율·원화 환산기 | `travel.html#fx`, `index.html` 환율 띠, `assets/fx.js` | open.er-api.com(무료·CORS 허용), 실패 시 2026-12-17 내장 기준환율 | `tests/fx.test.js` |
 | 항공사별 무료 수하물·초과 요금 비교 | `travel.html#airline-baggage`, `assets/airline-baggage.js` (`AIRLINES` 7곳) | 각 항공사 공식 수하물 안내, 2026-12-18 확인. 대한항공·진에어·트리니티(TW)·제주항공·에어부산·에어서울·이스타항공 | `tests/airline-baggage.test.js` |

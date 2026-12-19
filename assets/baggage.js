@@ -39,7 +39,7 @@
       id: 'powerbank-100', name: '보조배터리 (100Wh 이하)', category: 'battery',
       aliases: ['보조 배터리', '파워뱅크', 'power bank', '배터리', '충전기', '20000mAh', '10000mAh'],
       carry: YES, checked: NO,
-      note: '기내 휴대만 가능하고 1인 2개까지입니다(2026년 4월 20일 ICAO·국토부 기준). 용량은 개당 160Wh 이하만 반입할 수 있고, 100Wh를 넘으면 항공사 승인이 필요합니다. 단자를 절연테이프나 파우치로 막고, 머리 위 선반이 아니라 몸이나 좌석 앞주머니에 보관하세요. 기내에서 충전하거나 다른 기기를 충전하는 데 쓰면 안 됩니다.'
+      note: '기내 휴대만 가능하고 1인 2개까지입니다(2026년 4월 20일 ICAO·국토부 기준). 용량은 개당 160Wh 이하만 반입할 수 있고, 100Wh를 넘으면 항공사 승인이 필요합니다. 단락(합선) 방지를 위해 단자를 절연테이프나 개별 파우치로 막고, 머리 위 선반이 아니라 몸이나 좌석 앞주머니에 보관하세요. 기내에서 충전하거나 다른 기기를 충전하는 데 쓰면 안 됩니다.'
     },
     {
       id: 'powerbank-160', name: '보조배터리 (100Wh 초과~160Wh 이하)', category: 'battery',
@@ -158,6 +158,12 @@
       note: '면세점에서 산 액체류를 영수증과 함께 STEB 봉인봉투에 담아 밀봉하면 용량과 관계없이 기내 반입이 가능합니다. 최종 목적지 항공기 탑승 전까지 개봉하면 안 됩니다.'
     },
     {
+      id: 'dutyfree-liquid', name: '면세점 액체류·주류 (STEB 봉인봉투)', category: 'liquid',
+      aliases: ['면세점 액체류', 'steb', '봉인봉투', '면세 주류', '면세점 술', '면세 화장품', '탬퍼에비던트', '환승 액체류'],
+      carry: YES, checked: YES,
+      note: '면세점에서 산 100ml 초과 액체류(술·향수·화장품)는 영수증과 함께 STEB(Security Tamper-Evident Bag) 봉인봉투에 밀봉하면 용량과 관계없이 기내 반입이 가능합니다. 봉투는 보통 구매 면세점에서 무료로 주며, 한 번 열거나 찢어지면 환승·최종 목적지 탑승 때 압수될 수 있습니다. 영수증을 봉투 안에 넣고 최종 목적지까지 개봉하지 마세요.'
+    },
+    {
       id: 'spray', name: '헤어스프레이 (200ml)', category: 'liquid',
       aliases: ['스프레이', '헤어스프레이', '부탄 스프레이', '헤어 무스'],
       carry: NO, checked: COND,
@@ -188,6 +194,12 @@
       aliases: ['고추장', '된장', '장류', '쌈장', '양념'],
       carry: NO, checked: YES,
       note: '젤류로 분류됩니다. 기내는 100ml 이하 용기만 지퍼백에 담을 수 있고, 위탁은 가능합니다. 초피·액체류와 함께 비닐로 밀봉하세요.'
+    },
+    {
+      id: 'canned', name: '통조림 (참치·과일·스팸 등)', category: 'food',
+      aliases: ['통조림', '참치캔', '스팸', '캔', '병조림', '기내 통조림', '罐头'],
+      carry: YES, checked: YES,
+      note: '고체·밀봉 캔 제품은 항공 보안상 기내·위탁 모두 가능합니다. 다만 육류·가금류 통조림(스팸 등)은 호주·뉴질랜드·미국 등 도착 국가의 검역 규정에 따라 반입이 금지될 수 있으니 도착지 검역 안내를 확인하세요. 내용물이 많은 캔은 파손에 대비해 위탁을 권장합니다.'
     },
     {
       id: 'jeotgal', name: '젓갈·액젓', category: 'food',
@@ -373,6 +385,114 @@
     }
   ];
 
+  /* ------------------------------------------------- 주제별 빠른 필터 */
+  /* 브리프의 7개 주제(보조배터리·액체류·STEB·전자담배·고데기·김치/통조림·삼각대/우산).
+     품목은 기존 7개 카테고리에도 그대로 남아 있고, 주제 필터와 교차해서 쓸 수 있습니다. */
+  var TOPICS = [
+    { id: 'power', label: '보조배터리·리튬배터리', hint: '100Wh/160Wh · 단락방지', ids: [
+      'powerbank-100', 'powerbank-160', 'powerbank-over', 'laptop', 'tablet', 'camera', 'toothbrush', 'handwarmer', 'drone'
+    ] },
+    { id: 'liquid', label: '액체류 100ml·1L 지퍼백', hint: '1개 용기 100ml 이하 · 1인 1L 지퍼백', ids: [
+      'liquid-100', 'liquid-over', 'cosmetics-200', 'toothpaste', 'shampoo', 'perfume', 'spray', 'handsanitizer', 'sunscreen', 'icepack', 'liquid-medicine'
+    ] },
+    { id: 'steb', label: '면세점 액체류 STEB', hint: '봉인봉투 · 환승까지 개봉 금지', ids: [
+      'dutyfree-liquid', 'perfume-dutyfree'
+    ] },
+    { id: 'smoke', label: '전자담배·라이터', hint: '기내 휴대만 · 1인 1개', ids: [
+      'cigarette', 'ecig', 'ecig-liquid', 'lighter', 'matches', 'torch-lighter', 'butane'
+    ] },
+    { id: 'hairiron', label: '고데기 (무선 vs 유선)', hint: '배터리 일체형·분리형·유선 구분', ids: [
+      'hairiron-wireless-fixed', 'hairiron-wireless-detach', 'hairiron-wired'
+    ] },
+    { id: 'food', label: '김치·고추장·통조림', hint: '젤류는 위탁 · 통조림은 검역 확인', ids: [
+      'kimchi', 'gochujang', 'canned', 'jeotgal', 'cupramen'
+    ] },
+    { id: 'gear', label: '삼각대·우산', hint: '기내 조건부 · 위탁 가능', ids: [
+      'tripod', 'selfiestick', 'umbrella', 'trekkingpole'
+    ] }
+  ];
+
+  /* 품목별 핵심 주의사항 배지 (카드에 한 줄로 표시) */
+  var WARN_INFO = {
+    'powerbank-100': '1인 2개 · 단락방지 · 기내 휴대만',
+    'powerbank-160': '항공사 승인 · 1인 2개 · 단락방지',
+    'powerbank-over': '160Wh 초과 반입 금지',
+    'laptop': '기내 휴대 권장 · 전원 끄기',
+    'tablet': '기내 휴대 권장 · 전원 끄기',
+    'camera': '여분 배터리는 기내로',
+    'toothbrush': '배터리 분리형은 기내로',
+    'hairiron-wireless-fixed': '일체형 위탁 불가 · 차단장치 시 기내',
+    'hairiron-wireless-detach': '배터리 분리 시 본체 위탁 가능',
+    'hairiron-wired': '기내 사용 금지 · 전압 확인',
+    'drone': '배터리 기내 · 국가별 규정 확인',
+    'handwarmer': '충전식은 기내 휴대만',
+    'razor-electric': '기내·위탁 모두 가능',
+    'liquid-100': '100ml 이하 · 1L 지퍼백 1개',
+    'liquid-over': '표시 용량 100ml 초과 · 위탁',
+    'cosmetics-200': '100ml 초과 · 공병으로 덜어 담기',
+    'toothpaste': '100g(100ml) 초과 · 위탁',
+    'shampoo': '100ml 이하만 지퍼백',
+    'perfume': '100ml 이하 지퍼백 · 면세도 100ml',
+    'perfume-dutyfree': 'STEB 봉인봉투 밀봉 · 개봉 금지',
+    'dutyfree-liquid': 'STEB 봉인봉투 밀봉 · 개봉 금지',
+    'spray': '기내 100ml 이하 · 위탁 500ml 이내',
+    'handsanitizer': '알코올 70% 이하 · 100ml 이하',
+    'sunscreen': '100ml 이하 지퍼백',
+    'kimchi': '국제선 기내 불가 · 이중 포장 위탁',
+    'gochujang': '젤류 · 100ml 초과 기내 불가',
+    'canned': '육류 통조림은 도착국 검역 확인',
+    'jeotgal': '액체류 · 위탁 시 이중 밀봉',
+    'cupramen': '액체 스프 100ml 초과 주의',
+    'ginseng': '액상은 100ml 이하 지퍼백',
+    'snack': '도착국 검역 규정 확인',
+    'water': '보안검색 전 구매분 기내 불가',
+    'icepack': '100ml 초과 젤 기내 불가 · 위탁',
+    'cigarette': '기내 사용 금지 · 입국 면세 200개비',
+    'ecig': '기내 휴대만 · 사용·충전 금지',
+    'ecig-liquid': '100ml 이하 지퍼백',
+    'lighter': '1인 1개 몸에 소지 · 위탁 불가',
+    'matches': '1인 1개(1갑) · 위탁 불가',
+    'torch-lighter': '토치·제트라이터 반입 금지',
+    'butane': '인화성 가스 · 기내·위탁 금지',
+    'cutter': '기내 불가 · 위탁만',
+    'tools': '기내 불가 · 위탁만',
+    'scissors': '기내 제한 · 위탁 권장',
+    'tentpeg': '기내 불가 · 위탁만',
+    'golfclub': '위탁만 · 추가 요금 확인',
+    'fishhook': '기내 제한 · 위탁만',
+    'tripod': '접이식은 기내 가능 · 크면 위탁',
+    'selfiestick': '기내 사용 금지 · 배터리 차단',
+    'umbrella': '장우산은 위탁 권장',
+    'pills': '처방전·약 봉투 지참 권장',
+    'liquid-medicine': '처방전·소견서 시 기내 가능',
+    'insulin': '의료용 주사기 · 처방전 지참',
+    'stroller': '게이트 체크 · 접이 크기 확인',
+    'carseat': '기내 좌석은 항공사 승인',
+    'trekkingpole': '기내 불가 · 위탁만',
+    'bottle': '비어 있으면 기내 가능'
+  };
+
+  function topicById(id) {
+    for (var i = 0; i < TOPICS.length; i++) if (TOPICS[i].id === id) return TOPICS[i];
+    return null;
+  }
+
+  function topicIds(id) {
+    var topic = topicById(id);
+    return topic ? topic.ids : null;
+  }
+
+  function countByTopic() {
+    var counts = {};
+    for (var t = 0; t < TOPICS.length; t++) counts[TOPICS[t].id] = TOPICS[t].ids.length;
+    return counts;
+  }
+
+  function warnOf(item) {
+    if (!item) return '';
+    return item.warn || WARN_INFO[item.id] || '';
+  }
+
   function normalize(text) {
     return String(text || '').toLowerCase().replace(/[\s\-_·/]/g, '');
   }
@@ -401,11 +521,15 @@
   function search(options) {
     var opts = options || {};
     var category = opts.category && opts.category !== 'all' ? opts.category : '';
+    var topic = opts.topic && opts.topic !== 'all' ? opts.topic : '';
+    var ids = topic ? topicIds(topic) : null;
+    if (topic && !ids) return [];
     var tokens = normalize(opts.query).split(/\s+/).filter(function (token) { return !!token; });
     var list = [];
     for (var i = 0; i < ITEMS.length; i++) {
       var item = ITEMS[i];
       if (category && item.category !== category) continue;
+      if (ids && ids.indexOf(item.id) === -1) continue;
       if (tokens.length) {
         var hay = haystackOf(item);
         var matched = true;
@@ -455,6 +579,7 @@
 
   var api = {
     CATEGORIES: CATEGORIES,
+    TOPICS: TOPICS,
     ITEMS: ITEMS,
     YES: YES,
     NO: NO,
@@ -466,14 +591,17 @@
     groupByCategory: groupByCategory,
     statusLabel: statusLabel,
     statusClass: statusClass,
-    countByCategory: countByCategory
+    countByCategory: countByCategory,
+    topicById: topicById,
+    countByTopic: countByTopic,
+    warnOf: warnOf
   };
   g.Baggage = api;
 
   /* ============================================================ 화면 연결 */
   if (typeof document === 'undefined' || !document.getElementById) return;
 
-  var state = { query: '', category: 'all' };
+  var state = { query: '', category: 'all', topic: 'all' };
 
   function el(id) { return document.getElementById(id); }
 
@@ -484,12 +612,14 @@
 
   function itemHtml(item) {
     var category = categoryOf(item.category);
+    var warn = warnOf(item);
     return '<article class="bag__item" role="listitem" data-bag-id="' + item.id + '">' +
       '<div class="bag__head">' +
         '<h3 class="bag__name">' + item.name + '</h3>' +
         '<span class="bag__cat">' + (category ? category.label : '') + '</span>' +
       '</div>' +
-      '<div class="bag__badges">' + badge('기내', item.carry) + badge('위탁', item.checked) + '</div>' +
+      '<div class="bag__badges">' + badge('기내', item.carry) + badge('위탁', item.checked) +
+        (warn ? '<span class="bag__warn">⚠ ' + warn + '</span>' : '') + '</div>' +
       '<p class="bag__note">' + item.note + '</p>' +
       '</article>';
   }
@@ -508,14 +638,30 @@
     }).join('');
   }
 
+  function renderTopics() {
+    var wrap = el('bag-topic');
+    if (!wrap) return;
+    var counts = countByTopic();
+    var items = [{ id: 'all', label: '전체', hint: '' }].concat(TOPICS);
+    wrap.innerHTML = items.map(function (topic) {
+      var active = state.topic === topic.id;
+      return '<button type="button" class="chip chip--filter chip--topic' + (active ? ' is-active' : '') + '"' +
+        ' role="radio" aria-checked="' + active + '" data-bag-topic="' + topic.id + '"' +
+        ' title="' + topic.hint + '">' +
+        topic.label +
+        (topic.id === 'all' ? '' : '<span class="chip__n">' + (counts[topic.id] || 0) + '</span>') + '</button>';
+    }).join('');
+  }
+
   function renderList() {
     var list = el('bag-list');
     if (!list) return;
-    var found = search({ query: state.query, category: state.category });
+    var found = search({ query: state.query, category: state.category, topic: state.topic });
     var count = el('bag-count');
     if (count) {
+      var topic = state.topic !== 'all' ? topicById(state.topic) : null;
       count.textContent = found.length
-        ? '품목 ' + found.length + '개' + (state.query ? ' · “' + state.query + '” 검색' : '')
+        ? '품목 ' + found.length + '개' + (topic ? ' · ' + topic.label : '') + (state.query ? ' · “' + state.query + '” 검색' : '')
         : '검색 결과가 없습니다';
     }
     var empty = el('bag-empty');
@@ -539,6 +685,7 @@
 
   function render() {
     renderCats();
+    renderTopics();
     renderList();
   }
 
@@ -591,6 +738,22 @@
         while (target && target !== cats) {
           if (target.getAttribute && target.getAttribute('data-bag-cat')) {
             state.category = target.getAttribute('data-bag-cat');
+            state.topic = 'all';
+            render();
+            return;
+          }
+          target = target.parentNode;
+        }
+      });
+    }
+    var topics = el('bag-topic');
+    if (topics) {
+      topics.addEventListener('click', function (event) {
+        var target = event.target;
+        while (target && target !== topics) {
+          if (target.getAttribute && target.getAttribute('data-bag-topic')) {
+            state.topic = target.getAttribute('data-bag-topic');
+            state.category = 'all';
             render();
             return;
           }
@@ -607,6 +770,7 @@
             var word = target.getAttribute('data-bag-q');
             state.query = word;
             state.category = 'all';
+            state.topic = 'all';
             if (input) input.value = word;
             render();
             return;
