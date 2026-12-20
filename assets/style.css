@@ -3825,3 +3825,141 @@ body.pb-modal-open { overflow: hidden; }
   }
   .cl__actions, .pk__actions, .ed__actions { width: 100%; }
 }
+
+/* ===== 38. 해외 직구·면세 합산 관세 계산기 (oc) ===== */
+.oc__form { display: grid; gap: 14px; }
+.oc__chips { margin: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.oc__chips .chip { padding: 7px 11px; font-size: 12.5px; }
+.oc__rows { display: grid; gap: 10px; }
+.oc-row { border: 1px solid var(--line); border-radius: 12px; padding: 10px 11px; background: #f8fbff; min-width: 0; }
+.oc-row__head { display: grid; grid-template-columns: 118px minmax(0, 1fr) 32px; gap: 6px; align-items: center; }
+.oc-row__cat { font-size: 12px; padding: 7px 6px; min-width: 0; width: 100%; }
+.oc-row__name { font-size: 12px; padding: 7px 8px; min-width: 0; width: 100%; }
+.oc-row__del { width: 32px; height: 32px; border: 1px solid var(--line); border-radius: 9px; background: #fff; color: var(--muted); font-size: 13px; cursor: pointer; }
+.oc-row__del:hover { color: var(--red); border-color: #fecaca; }
+.oc-row__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
+.oc-row__field { display: grid; gap: 3px; min-width: 0; }
+.oc-row__field[hidden] { display: none; }
+.oc-row__k { font-size: 10.5px; font-weight: 800; color: var(--muted); word-break: keep-all; }
+.oc-row__cur { font-style: normal; font-weight: 700; color: var(--accent-ink); }
+.oc-row__field .input { font-size: 12px; padding: 7px 8px; min-width: 0; width: 100%; }
+.oc-row__combine { display: flex; align-items: flex-start; gap: 7px; margin-top: 9px; font-size: 11px; line-height: 1.55; color: var(--muted); word-break: keep-all; overflow-wrap: anywhere; cursor: pointer; }
+.oc-row__combine input { flex: none; width: 16px; height: 16px; margin: 1px 0 0; accent-color: var(--accent); }
+.oc__result { font-size: 13px; min-width: 0; }
+.oc__top { padding: 12px 13px; border-radius: 13px; border: 1px solid var(--line); background: #f8fafc; }
+.oc__top--ok { border-color: #bbf7d0; background: #f6fdf9; }
+.oc__top--over { border-color: #fde68a; background: #fffbf0; }
+.oc__top--empty { border-style: dashed; }
+.oc__badge { display: inline-block; padding: 4px 11px; border-radius: 999px; font-size: 12px; font-weight: 800; border: 1px solid transparent; word-break: keep-all; }
+.oc__badge--ok { background: var(--green-soft); color: var(--green); border-color: #bbf7d0; }
+.oc__badge--over { background: var(--amber-soft); color: var(--amber); border-color: #fde68a; }
+.oc__badge--none { background: var(--slate-soft); color: var(--muted); border-color: var(--line); }
+.oc__headline { margin: 8px 0 0; font-size: 13px; font-weight: 800; color: var(--ink); word-break: keep-all; overflow-wrap: anywhere; }
+.oc__desc { margin: 4px 0 0; font-size: 11.5px; line-height: 1.55; color: var(--muted); word-break: keep-all; overflow-wrap: anywhere; }
+.oc__numbers { list-style: none; margin: 10px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.oc__numbers li { border: 1px solid var(--line-2); border-radius: 11px; padding: 8px 10px; background: #fff; min-width: 0; }
+.oc__numbers span { display: block; font-size: 10.5px; font-weight: 800; color: var(--muted); word-break: keep-all; }
+.oc__numbers strong { display: block; margin-top: 2px; font-size: 14px; color: var(--ink); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.oc__numbers em { display: block; margin-top: 1px; font-style: normal; font-size: 10.5px; color: var(--muted); overflow-wrap: anywhere; }
+.oc__num--good strong { color: var(--green); }
+.oc__num--bad strong { color: var(--red); }
+.oc__sub { margin: 16px 0 6px; padding-top: 12px; border-top: 1px dashed var(--line); font-size: 12.5px; font-weight: 800; color: var(--accent-ink); word-break: keep-all; }
+.oc__rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
+.oc__rowitem { border: 1px solid var(--line-2); border-radius: 11px; padding: 8px 10px; background: #fff; min-width: 0; }
+.oc__rowitem--tax { border-color: #fde68a; background: #fffdf7; }
+.oc__rowitem-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 8px; }
+.oc__rowitem-head strong { font-size: 12.5px; color: var(--ink); word-break: keep-all; overflow-wrap: anywhere; }
+.oc__pill { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 800; border: 1px solid transparent; white-space: nowrap; }
+.oc__pill--ok { background: var(--green-soft); color: var(--green); border-color: #bbf7d0; }
+.oc__pill--over { background: var(--amber-soft); color: var(--amber); border-color: #fde68a; }
+.oc__rowitem-sub { margin: 3px 0 0; font-size: 10.5px; line-height: 1.5; color: var(--muted); word-break: keep-all; overflow-wrap: anywhere; }
+.oc__rowitem-line { margin: 4px 0 0; font-size: 11.5px; line-height: 1.55; color: var(--ink-2); word-break: keep-all; overflow-wrap: anywhere; }
+.oc__rowitem-tax { margin: 4px 0 0; font-size: 11.5px; line-height: 1.55; color: var(--ink); word-break: keep-all; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.oc__rowitem-tax strong { color: var(--red); }
+.oc__box { margin-top: 4px; }
+.oc__lines { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.oc__lines li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 8px; font-size: 12px; line-height: 1.5; color: var(--ink-2); }
+.oc__lines li strong { font-variant-numeric: tabular-nums; color: var(--ink); }
+.oc__lines .oc__line-good strong { color: var(--green); }
+.oc__lines .oc__line-bad strong { color: var(--red); }
+.oc__flags { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 6px; }
+.oc__flag { padding: 8px 10px; border-radius: 10px; font-size: 11.5px; line-height: 1.6; word-break: keep-all; overflow-wrap: anywhere; border: 1px solid var(--line-2); background: #f8fafc; color: var(--ink-2); }
+.oc__flag--ok { border-color: #bbf7d0; background: #f6fdf9; color: #166534; }
+.oc__flag--warn { border-color: #fde68a; background: #fffbeb; color: #78350f; }
+.oc__flag--info { color: var(--muted); }
+.oc__foot { margin: 12px 0 0; font-size: 10.5px; line-height: 1.6; color: var(--muted); word-break: keep-all; overflow-wrap: anywhere; }
+
+/* ===== 39. 공항 출국장·보안검색 혼잡도 예측 & 최소 도착 타임라인 (cf) ===== */
+.cf__form { display: grid; gap: 14px; }
+.cf__row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.cf__chips { margin: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.cf__chips .chip { padding: 7px 11px; font-size: 12.5px; }
+.cf__chips--quick { margin-top: 6px; }
+.cf__chips--quick .chip { padding: 5px 9px; font-size: 11.5px; }
+.cf__result { font-size: 13px; min-width: 0; }
+.cf__top { padding: 12px 13px; border-radius: 13px; border: 1px solid var(--line); background: #f8fafc; }
+.cf__top--low { border-color: #bbf7d0; background: #f6fdf9; }
+.cf__top--mid { border-color: #bae6fd; background: #f4fbff; }
+.cf__top--high { border-color: #fde68a; background: #fffbf0; }
+.cf__top--very { border-color: #fecaca; background: #fff6f6; }
+.cf__top--empty { border-style: dashed; }
+.cf__badge { display: inline-block; padding: 4px 11px; border-radius: 999px; font-size: 12px; font-weight: 800; border: 1px solid transparent; word-break: keep-all; }
+.cf__badge--low { background: var(--green-soft); color: var(--green); border-color: #bbf7d0; }
+.cf__badge--mid { background: var(--accent-soft); color: var(--accent-ink); border-color: #bae6fd; }
+.cf__badge--high { background: var(--amber-soft); color: var(--amber); border-color: #fde68a; }
+.cf__badge--very { background: var(--red-soft); color: var(--red); border-color: #fecaca; }
+.cf__badge--none { background: var(--slate-soft); color: var(--muted); border-color: var(--line); }
+.cf__headline { margin: 8px 0 0; font-size: 13px; font-weight: 800; color: var(--ink); word-break: keep-all; overflow-wrap: anywhere; }
+.cf__desc { margin: 4px 0 0; font-size: 11.5px; line-height: 1.55; color: var(--muted); word-break: keep-all; overflow-wrap: anywhere; }
+.cf__numbers { list-style: none; margin: 10px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.cf__numbers li { border: 1px solid var(--line-2); border-radius: 11px; padding: 8px 10px; background: #fff; min-width: 0; }
+.cf__numbers span { display: block; font-size: 10.5px; font-weight: 800; color: var(--muted); word-break: keep-all; }
+.cf__numbers strong { display: block; margin-top: 2px; font-size: 14px; color: var(--ink); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.cf__numbers em { display: block; margin-top: 1px; font-style: normal; font-size: 10.5px; color: var(--muted); overflow-wrap: anywhere; }
+.cf__num--go strong { color: var(--accent-ink); }
+.cf__sub { margin: 16px 0 6px; padding-top: 12px; border-top: 1px dashed var(--line); font-size: 12.5px; font-weight: 800; color: var(--accent-ink); word-break: keep-all; }
+.cf__steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; }
+.cf__step { display: grid; grid-template-columns: 58px minmax(0, 1fr); gap: 8px; align-items: start; border: 1px solid var(--line-2); border-radius: 10px; padding: 7px 9px; background: #fff; min-width: 0; }
+.cf__step--warn { border-color: #fde68a; background: #fffbf0; }
+.cf__step--go { border-color: #bae6fd; background: #f4fbff; }
+.cf__steptime { font-size: 12.5px; font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.cf__steptime em { font-style: normal; font-size: 9.5px; font-weight: 700; color: var(--muted); }
+.cf__stepbody { min-width: 0; }
+.cf__stepbody strong { display: block; font-size: 12px; color: var(--ink); word-break: keep-all; overflow-wrap: anywhere; }
+.cf__stepbody em { display: block; margin-top: 2px; font-style: normal; font-size: 10.5px; line-height: 1.5; color: var(--muted); word-break: keep-all; overflow-wrap: anywhere; }
+.cf__hours { display: grid; gap: 3px; }
+.cf__hour { display: grid; grid-template-columns: 72px minmax(0, 1fr) 40px 52px; gap: 6px; align-items: center; padding: 4px 6px; border-radius: 8px; font-size: 11px; min-width: 0; }
+.cf__hour--head { font-size: 10.5px; font-weight: 800; color: var(--muted); padding-bottom: 2px; }
+.cf__hour--head span:nth-child(2) { text-align: left; }
+.cf__hour--depart { background: #e0f2fe; outline: 1px solid #bae6fd; }
+.cf__hour--sec { background: #f1f5f9; }
+.cf__hourclock { font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.cf__hourclock b { font-size: 9px; font-weight: 800; padding: 1px 4px; border-radius: 5px; background: var(--accent); color: #fff; vertical-align: 1px; }
+.cf__hourbar { display: block; height: 8px; border-radius: 999px; background: #eef2f7; overflow: hidden; }
+.cf__hourbar i { display: block; height: 100%; border-radius: 999px; background: #94a3b8; }
+.cf__hour--low .cf__hourbar i { background: #4ade80; }
+.cf__hour--mid .cf__hourbar i { background: #38bdf8; }
+.cf__hour--high .cf__hourbar i { background: #f59e0b; }
+.cf__hour--very .cf__hourbar i { background: #ef4444; }
+.cf__hourwait { font-weight: 800; color: var(--ink); text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.cf__hourlevel { font-size: 10px; font-weight: 800; text-align: right; white-space: nowrap; color: var(--muted); }
+.cf__hour--low .cf__hourlevel { color: var(--green); }
+.cf__hour--mid .cf__hourlevel { color: var(--accent-ink); }
+.cf__hour--high .cf__hourlevel { color: var(--amber); }
+.cf__hour--very .cf__hourlevel { color: var(--red); }
+.cf__flags { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 6px; }
+.cf__flag { padding: 8px 10px; border-radius: 10px; font-size: 11.5px; line-height: 1.6; word-break: keep-all; overflow-wrap: anywhere; border: 1px solid var(--line-2); background: #f8fafc; color: var(--ink-2); }
+.cf__flag--ok { border-color: #bbf7d0; background: #f6fdf9; color: #166534; }
+.cf__flag--warn { border-color: #fde68a; background: #fffbeb; color: #78350f; }
+.cf__flag--info { color: var(--muted); }
+.cf__foot { margin: 12px 0 0; font-size: 10.5px; line-height: 1.6; color: var(--muted); word-break: keep-all; overflow-wrap: anywhere; }
+@media (min-width: 700px) {
+  .cf__row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+}
+@media (min-width: 940px) {
+  .cf__row--three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 400px) {
+  .oc-row__head { grid-template-columns: 96px minmax(0, 1fr) 32px; }
+  .cf__hour { grid-template-columns: 66px minmax(0, 1fr) 36px 46px; gap: 5px; }
+}
