@@ -593,7 +593,8 @@
       ' — 총 ' + formatWon(r.best.total) + ' · 1인 ' + formatWon(r.best.perPerson));
     for (var i = 0; i < r.rows.length; i++) {
       var row = r.rows[i];
-      var diff = row.isBest ? '최저' : (row.diff > 0 ? '+' + formatWon(row.diff) : '차이 없음');
+      var diff = row.isBest ? '최저' : (row.diff > 0 ? '+' + formatWon(row.diff) : formatWon(row.diff));
+      if (!row.isBest && !row.eligible) diff += ' (1순위 제외)';
       lines.push('· ' + row.label + ' (' + row.product + '): 총 ' + formatWon(row.total) +
         ' · 1인 ' + formatWon(row.perPerson) + ' · ' + diff + (row.eligible ? '' : ' · 인증 필요 시 제외'));
     }
@@ -622,7 +623,7 @@
     var rows = result.rows.map(function (row) {
       var cls = 'rwc__tr' + (row.isBest ? ' rwc__tr--best' : '') + (row.eligible ? '' : ' rwc__tr--muted') + (row.short ? ' rwc__tr--short' : '');
       var tag = row.isBest ? ' <span class="rwc__tag">1순위</span>' : '';
-      var diff = row.isBest ? '최저' : (row.diff > 0 ? '+' + formatWon(row.diff) : '0원');
+      var diff = row.isBest ? '최저' : (row.diff > 0 ? '+' + formatWon(row.diff) : formatWon(row.diff));
       return '<tr class="' + cls + '">' +
         '<th scope="row">' + esc(row.label) + tag +
           '<span class="rwc__note">' + esc(row.product) + '<br>' + esc(row.note) + '</span>' +

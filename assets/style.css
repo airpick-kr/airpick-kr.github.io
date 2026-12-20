@@ -3544,13 +3544,13 @@ body.pb-modal-open { overflow: hidden; }
 .rwc__table th, .rwc__table td { padding: 8px 4px; border-bottom: 1px solid var(--line-2); text-align: right; vertical-align: top; }
 .rwc__table thead th { font-size: 11px; font-weight: 800; color: var(--muted); white-space: nowrap; }
 .rwc__table thead th:first-child, .rwc__table th[scope="row"] { text-align: left; }
-.rwc__table th[scope="row"] { font-weight: 800; color: var(--ink); word-break: keep-all; }
+.rwc__table th[scope="row"] { font-weight: 800; color: var(--ink); white-space: normal; word-break: keep-all; overflow-wrap: anywhere; }
 .rwc__tr--best { background: #f0fdf4; }
 .rwc__tr--best th, .rwc__tr--best td { color: #166534; }
 .rwc__tr--muted th, .rwc__tr--muted td { color: var(--muted); }
 .rwc__tr--short { background: #fffbeb; }
 .rwc__tag { display: inline-block; margin-left: 4px; padding: 1px 6px; border-radius: 999px; background: var(--green); color: #fff; font-size: 10px; font-weight: 800; vertical-align: middle; }
-.rwc__note { display: block; margin-top: 3px; font-size: 10.5px; font-weight: 600; line-height: 1.5; color: var(--muted); word-break: keep-all; overflow-wrap: anywhere; }
+.rwc__note { display: block; margin-top: 3px; font-size: 10.5px; font-weight: 600; line-height: 1.5; color: var(--muted); white-space: normal; word-break: keep-all; overflow-wrap: anywhere; }
 .rwc__tr--best .rwc__note { color: #166534; }
 .rwc__legend { margin: 8px 0 0; font-size: 11.5px; line-height: 1.55; color: var(--muted); word-break: keep-all; }
 .rwc__pros { display: grid; gap: 8px; margin-top: 12px; }
