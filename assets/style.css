@@ -913,7 +913,7 @@ strong { font-weight: 700; }
 }
 
 @media print {
-  .site-header, .banner, .ad-slot, .utility, .site-footer__nav, .promo { display: none !important; }
+  .site-header, .banner, .ad-slot, .utility, .site-footer__nav, .promo, .shop-pick { display: none !important; }
   .board { box-shadow: none; border: 1px solid #ccc; }
 }
 
@@ -3778,4 +3778,50 @@ body.pb-modal-open { overflow: hidden; }
 .dfc__foot { margin: 12px 0 0; font-size: 10.5px; line-height: 1.6; color: var(--muted); word-break: keep-all; overflow-wrap: anywhere; }
 @media (min-width: 420px) {
   .dfc-row__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* =========================================================
+   도구별 맞춤 쿠팡 추천(결과 카드 아래) + 결과 복사·공유 버튼
+   ========================================================= */
+.shop-pick {
+  margin: 16px 0 0; padding: 14px 16px;
+  background: #fff; border: 1px solid var(--line); border-radius: 14px;
+  box-shadow: var(--shadow);
+}
+.shop-pick__head {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px;
+  margin: 0 0 9px;
+}
+.shop-pick__title { font-size: 13px; font-weight: 800; color: var(--ink); letter-spacing: -.01em; }
+.shop-pick__sub { font-size: 12px; line-height: 1.55; color: var(--muted); word-break: keep-all; }
+.shop-pick__list {
+  display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none;
+}
+.shop-pick__list li { min-width: 0; }
+.shop-pick__link {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 36px; padding: 7px 13px;
+  border: 1px solid var(--line); border-radius: 999px; background: #f8fafc;
+  color: var(--ink-2); font-size: 12.5px; font-weight: 700; line-height: 1.3;
+  text-decoration: none; word-break: keep-all;
+}
+.shop-pick__link::after { content: '↗'; margin-left: 4px; font-size: 11px; color: var(--muted); }
+.shop-pick__link:hover, .shop-pick__link:focus-visible { border-color: #bae6fd; color: var(--accent-ink); background: #f0f9ff; }
+.shop-pick__link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.shop-pick__disclosure { margin: 9px 0 0; font-size: 11.5px; line-height: 1.55; color: var(--muted); word-break: keep-all; }
+
+.cl__actions, .pk__actions, .ed__actions {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+}
+.cl__actions .ghost, .pk__actions .ghost, .ed__actions .ghost { padding: 8px 12px; border-radius: 10px; font-size: 12.5px; }
+.cl__share-status, .pk__share-status, .ed__share-status { margin: 8px 0 0; }
+
+@media (max-width: 640px) {
+  .shop-pick { padding: 13px 13px; }
+  .shop-pick__list li { flex: 1 1 auto; }
+  .shop-pick__link { flex: 1 1 auto; min-height: 44px; padding: 10px 13px; font-size: 13px; }
+  .calc__actions .ghost, .cl__actions .ghost, .pk__actions .ghost, .ed__actions .ghost {
+    flex: 1 1 auto; min-height: 44px; padding: 11px 14px; font-size: 13px; text-align: center;
+  }
+  .cl__actions, .pk__actions, .ed__actions { width: 100%; }
 }

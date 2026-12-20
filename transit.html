@@ -28,7 +28,7 @@
 
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
-<link rel="stylesheet" href="assets/style.css?v=20261221b" />
+<link rel="stylesheet" href="assets/style.css?v=20261221c" />
 
 <!-- Google AdSense -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2802554156227715" crossorigin="anonymous"></script>
@@ -429,6 +429,7 @@
 
           <div class="calc__actions">
             <button type="button" id="tl-copy" class="ghost">결과 복사</button>
+            <button type="button" id="tl-share" class="ghost">결과 공유</button>
             <button type="button" id="tl-reset" class="ghost">입력 초기화</button>
           </div>
           <p class="field__hint" id="tl-copy-status" role="status" aria-live="polite"></p>
@@ -436,6 +437,16 @@
 
         <aside id="tl-result" class="calc__result tl__result" aria-live="polite" aria-label="환승 시간 안전도 판정"></aside>
       </div>
+
+      <aside class="shop-pick" aria-label="상황별 쿠팡 추천 상품">
+        <p class="shop-pick__head"><strong class="shop-pick__title">쿠팡 추천 상품</strong> <span class="shop-pick__sub">장거리 환승·기내 수면 준비</span></p>
+        <ul class="shop-pick__list">
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EB%AA%A9%EB%B2%A0%EA%B0%9C" target="_blank" rel="sponsored noopener">목베개</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%88%98%EB%A9%B4%EC%95%88%EB%8C%80" target="_blank" rel="sponsored noopener">수면안대</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%9D%B4%EC%96%B4%ED%94%8C%EB%9F%AC%EA%B7%B8" target="_blank" rel="sponsored noopener">이어플러그</a></li>
+        </ul>
+        <p class="shop-pick__disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+      </aside>
 
       <noscript>
         <p class="notice">환승 판정기는 자바스크립트로 동작합니다. 자바스크립트를 허용하면 공항별 환승 판정과 시내 나들이 가능 시간이 표시됩니다.</p>
@@ -571,7 +582,8 @@
   </div>
 </footer>
 
-<script src="assets/transit-layover.js?v=20261220f" defer></script>
+<script src="assets/share-result.js?v=20261221a" defer></script>
+<script src="assets/transit-layover.js?v=20261221c" defer></script>
 <script src="assets/promo.js?v=20261218a" defer></script>
 </body>
 </html>

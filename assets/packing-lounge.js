@@ -781,6 +781,31 @@
     return counts;
   }
 
+  /* 카톡·메모 공유용 체크리스트 요약 (화면과 분리한 순수 함수) */
+  function summaryText(profileId, days, done) {
+    var p = profileById(profileId) || PROFILES[0];
+    var d = normalizeDays(days);
+    var items = buildChecklist(p.id, d);
+    var map = done || {};
+    var total = items.length;
+    var n = countDone(items, map);
+    var pct = percent(items, map);
+    var lines = ['[에어픽 스마트 패킹 체크리스트]'];
+    lines.push(p.label + ' · ' + d + '일 · ' + n + ' / ' + total + ' 완료 (' + pct + '%)');
+    var groups = groupChecklist(items);
+    for (var i = 0; i < groups.length; i++) {
+      lines.push('');
+      lines.push('[' + groups[i].group.label + ']');
+      for (var j = 0; j < groups[i].items.length; j++) {
+        var item = groups[i].items[j];
+        lines.push((map[item.id] ? '☑ ' : '☐ ') + item.text);
+      }
+    }
+    lines.push('');
+    lines.push('airpick-kr.github.io/travel.html#packing');
+    return lines.join('\n');
+  }
+
   var api = {
     KEY: KEY,
     PROFILES: PROFILES,
@@ -804,6 +829,7 @@
     toggle: toggle,
     parseState: parseState,
     serializeState: serializeState,
+    summaryText: summaryText,
     verdictOf: verdictOf,
     isConditional: isConditional,
     searchPacking: searchPacking,
@@ -971,6 +997,56 @@
     list.innerHTML = html.join('');
   }
 
+  function setShareStatus(msg) {
+    var node = el('pack-copy-status');
+    if (node) node.textContent = msg || '';
+  }
+
+  function legacyCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      if (ta.setSelectionRange) ta.setSelectionRange(0, text.length);
+      var ok = !!document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) { return false; }
+  }
+
+  function copyChecklist() {
+    var text = summaryText(state.profile, state.days, state.done);
+    function done(ok) {
+      setShareStatus(ok
+        ? '체크리스트를 복사했습니다. 카톡·메모에 붙여넣어 보세요.'
+        : '복사가 막혔습니다. 체크리스트를 길게 눌러 직접 복사하세요.');
+    }
+    if (g.AirPickShare && g.AirPickShare.copyText) g.AirPickShare.copyText(text, done);
+    else done(legacyCopy(text));
+  }
+
+  function shareChecklist() {
+    var text = summaryText(state.profile, state.days, state.done);
+    function done(result) {
+      setShareStatus(result === 'shared' ? '공유 창을 열었습니다.'
+        : result === 'cancel' ? '공유를 취소했습니다.'
+        : result === 'copied' ? '공유 기능이 없는 브라우저라 체크리스트를 복사했습니다. 카톡·메모에 붙여넣어 보세요.'
+        : '복사가 막혔습니다. 체크리스트를 길게 눌러 직접 복사하세요.');
+    }
+    if (g.AirPickShare && g.AirPickShare.shareResult) {
+      g.AirPickShare.shareResult({ title: '에어픽 스마트 패킹 체크리스트', text: text }, done);
+    } else {
+      var ok = legacyCopy(text);
+      done(ok ? 'copied' : 'failed');
+    }
+  }
+
   function initPacking() {
     if (!el('pack-groups') && !el('pack-list')) return;
     load();
@@ -1028,9 +1104,14 @@
       reset.addEventListener('click', function () {
         state.done = {};
         save();
+        setShareStatus('');
         renderPacking();
       });
     }
+    var copyBtn = el('pack-copy');
+    if (copyBtn) copyBtn.addEventListener('click', copyChecklist);
+    var shareBtn = el('pack-share');
+    if (shareBtn) shareBtn.addEventListener('click', shareChecklist);
 
     var input = el('pack-search');
     if (input) {

@@ -554,13 +554,19 @@
         area.style.top = '-1000px';
         area.style.opacity = '0';
         document.body.appendChild(area);
+        area.focus();
         area.select();
+        if (area.setSelectionRange) area.setSelectionRange(0, text.length);
         var ok = !!(document.execCommand && document.execCommand('copy'));
         document.body.removeChild(area);
         done(ok);
       } catch (e) {
         done(false);
       }
+    }
+    if (g.AirPickShare && g.AirPickShare.copyText) {
+      g.AirPickShare.copyText(text, done);
+      return;
     }
     if (typeof navigator !== 'undefined' && navigator.clipboard && navigator.clipboard.writeText) {
       try {
@@ -569,6 +575,23 @@
       } catch (e) { /* fallback */ }
     }
     fallback();
+  }
+
+  function shareSummary() {
+    var status = el('tb-copy-status');
+    var text = summaryText(lastResult);
+    function done(result) {
+      if (!status) return;
+      status.textContent = result === 'shared' ? '공유 창을 열었습니다.'
+        : result === 'cancel' ? '공유를 취소했습니다.'
+        : result === 'copied' ? '공유 기능이 없는 브라우저라 요약을 복사했습니다. 카톡·메모에 붙여 넣어 보세요.'
+        : '복사가 안 되면 결과의 금액을 직접 선택해 복사하세요.';
+    }
+    if (g.AirPickShare && g.AirPickShare.shareResult) {
+      g.AirPickShare.shareResult({ title: '에어픽 여행 예산 요약', text: text }, done);
+    } else {
+      copySummary();
+    }
   }
 
   function reset() {
@@ -620,6 +643,8 @@
 
     var copy = el('tb-copy');
     if (copy) copy.addEventListener('click', copySummary);
+    var shareBtn = el('tb-share');
+    if (shareBtn) shareBtn.addEventListener('click', shareSummary);
     var resetBtn = el('tb-reset');
     if (resetBtn) resetBtn.addEventListener('click', reset);
 
@@ -635,7 +660,7 @@
     update();
   }
 
-  g.TripBudgetUI = { init: init, update: update, reset: reset, state: state };
+  g.TripBudgetUI = { init: init, update: update, reset: reset, state: state, copySummary: copySummary, shareSummary: shareSummary };
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', init);

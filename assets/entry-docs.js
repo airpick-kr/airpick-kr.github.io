@@ -694,6 +694,33 @@
     } catch (err) { /* 무시 */ }
   }
 
+  /* 카톡·메모 공유용 입국서류 체크리스트 요약 (화면과 분리한 순수 함수) */
+  function summaryText(country, done, dateText) {
+    var c = typeof country === 'string' ? countryById(country) : country;
+    if (!c) return '';
+    var map = done || {};
+    var steps = stepsFor(c);
+    var prog = progress(c, map);
+    var lines = ['[에어픽 입국서류 체크리스트] ' + c.full];
+    lines.push('비자·체류: ' + c.visa + (c.visaNote ? ' — ' + c.visaNote : ''));
+    lines.push('여권 유효기간: ' + c.passport + (c.passportNote ? ' — ' + c.passportNote : ''));
+    lines.push('전자 허가·입국신고: ' + c.entryName + ' · ' + c.entryCost + ' · ' + c.entryWhen);
+    if (parseISODate(dateText)) lines.push('출발일: ' + dateText + ' (' + formatDate(dateText) + ')');
+    lines.push('');
+    lines.push('[출발 전 D-Day 체크리스트] ' + prog.done + ' / ' + prog.total + ' 완료 (' + prog.percent + '%)');
+    for (var i = 0; i < steps.length; i++) {
+      var s = steps[i];
+      var when = parseISODate(dateText) ? ' (' + formatDate(dateFor(dateText, s.offset)) + ')' : '';
+      lines.push((map[s.id] ? '☑ ' : '☐ ') + ddayLabel(s.offset) + ' · ' + s.label + when);
+    }
+    lines.push('');
+    for (var k = 0; k < (c.links || []).length; k++) {
+      lines.push('- ' + c.links[k].label + ': ' + c.links[k].url);
+    }
+    lines.push('기준일 ' + UPDATED + ' · airpick-kr.github.io/entry-docs.html');
+    return lines.join('\n');
+  }
+
   var api = {
     UPDATED: UPDATED,
     STORAGE_KEY: STORAGE_KEY,
@@ -719,6 +746,7 @@
     dateFor: dateFor,
     formatDate: formatDate,
     progress: progress,
+    summaryText: summaryText,
     emptyDone: emptyDone,
     loadSaved: loadSaved,
     saveSaved: saveSaved,
@@ -863,12 +891,17 @@
         '<div class="ed__block ed__plan">' +
           '<div class="ed__plan-head">' +
             '<h4 class="ed__sub">출발 전 D-Day 체크리스트</h4>' +
-            '<button type="button" class="ghost ed__reset" id="ed-reset" data-ed-reset="' + esc(c.id) + '"' + (prog.done ? '' : ' disabled') + '>체크 초기화</button>' +
+            '<div class="ed__actions">' +
+              '<button type="button" class="ghost ed__copy" id="ed-copy" data-ed-copy="' + esc(c.id) + '">체크리스트 복사</button>' +
+              '<button type="button" class="ghost ed__share" id="ed-share" data-ed-share="' + esc(c.id) + '">공유</button>' +
+              '<button type="button" class="ghost ed__reset" id="ed-reset" data-ed-reset="' + esc(c.id) + '"' + (prog.done ? '' : ' disabled') + '>체크 초기화</button>' +
+            '</div>' +
           '</div>' +
           '<div class="ed__progress" role="group" aria-label="체크 진행률">' +
             '<span class="ed__bar"><span class="ed__bar-fill" id="ed-bar" style="width:' + prog.percent + '%"></span></span>' +
             '<span class="ed__progress-text" id="ed-progress" aria-live="polite">' + prog.done + ' / ' + prog.total + ' 완료</span>' +
           '</div>' +
+          '<p class="field__hint ed__share-status" id="ed-copy-status" role="status" aria-live="polite"></p>' +
           '<ol class="ed__steps">' + stepsHtml + '</ol>' +
           '<p class="ed__hint">체크 상태는 이 브라우저에만 저장됩니다(서버 전송 없음).' +
             (state.date ? ' 출발일 ' + esc(formatDate(state.date)) + ' 기준 날짜를 표시합니다.' : ' 출발일을 넣으면 단계별 날짜를 계산해 줍니다.') + '</p>' +
@@ -902,6 +935,56 @@
     renderRegions();
     var found = renderCountries();
     if (found) renderPanel();
+  }
+
+  function setShareStatus(msg) {
+    var node = el('ed-copy-status');
+    if (node) node.textContent = msg || '';
+  }
+
+  function legacyCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      if (ta.setSelectionRange) ta.setSelectionRange(0, text.length);
+      var ok = !!document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) { return false; }
+  }
+
+  function copyEntryDocs(country, done) {
+    var text = api.summaryText(country, done, state.date);
+    function finish(ok) {
+      setShareStatus(ok
+        ? '입국서류 체크리스트를 복사했습니다. 카톡·메모에 붙여넣어 보세요.'
+        : '복사가 막혔습니다. 결과를 길게 눌러 직접 복사하세요.');
+    }
+    if (g.AirPickShare && g.AirPickShare.copyText) g.AirPickShare.copyText(text, finish);
+    else finish(legacyCopy(text));
+  }
+
+  function shareEntryDocs(country, done) {
+    var text = api.summaryText(country, done, state.date);
+    function finish(result) {
+      setShareStatus(result === 'shared' ? '공유 창을 열었습니다.'
+        : result === 'cancel' ? '공유를 취소했습니다.'
+        : result === 'copied' ? '공유 기능이 없는 브라우저라 체크리스트를 복사했습니다. 카톡·메모에 붙여넣어 보세요.'
+        : '복사가 막혔습니다. 결과를 길게 눌러 직접 복사하세요.');
+    }
+    if (g.AirPickShare && g.AirPickShare.shareResult) {
+      g.AirPickShare.shareResult({ title: '에어픽 입국서류 체크리스트', text: text }, finish);
+    } else {
+      var ok = legacyCopy(text);
+      finish(ok ? 'copied' : 'failed');
+    }
   }
 
   function init() {
@@ -998,8 +1081,20 @@
 
     panel.addEventListener('click', function (event) {
       var target = event.target;
-      while (target && target !== panel && !(target.getAttribute && target.getAttribute('data-ed-reset'))) target = target.parentNode;
+      while (target && target !== panel && !(target.getAttribute &&
+        (target.getAttribute('data-ed-reset') || target.getAttribute('data-ed-copy') || target.getAttribute('data-ed-share')))) {
+        target = target.parentNode;
+      }
       if (!target || target === panel) return;
+      var copyId = target.getAttribute('data-ed-copy');
+      var shareId = target.getAttribute('data-ed-share');
+      if (copyId || shareId) {
+        var cc = countryById(copyId || shareId);
+        if (!cc) return;
+        if (copyId) copyEntryDocs(cc, doneFor(cc.id));
+        else shareEntryDocs(cc, doneFor(cc.id));
+        return;
+      }
       var id = target.getAttribute('data-ed-reset');
       state.saved[id] = {};
       saveSaved(state.saved);
@@ -1007,7 +1102,7 @@
     });
   }
 
-  g.EntryDocsUI = { init: init, render: renderAll, state: state };
+  g.EntryDocsUI = { init: init, render: renderAll, state: state, copyEntryDocs: copyEntryDocs, shareEntryDocs: shareEntryDocs };
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', init);

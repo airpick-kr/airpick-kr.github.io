@@ -1245,10 +1245,29 @@
         ? '심야버스·철도·택시 검색 결과를 복사했습니다. 카톡·메모에 붙여넣어 보세요.'
         : '복사가 막혔습니다. 결과를 길게 눌러 직접 복사하세요.';
     }
+    if (g.AirPickShare && g.AirPickShare.copyText) { g.AirPickShare.copyText(text, done); return; }
     if (g.navigator && g.navigator.clipboard && g.navigator.clipboard.writeText) {
       g.navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(legacyCopy(text)); });
     } else {
       done(legacyCopy(text));
+    }
+  }
+
+  function shareSummary() {
+    var text = summaryText(evaluate(state));
+    function done(result) {
+      var node = el('nb-copy-status');
+      if (node) node.textContent = result === 'shared' ? '공유 창을 열었습니다.'
+        : result === 'cancel' ? '공유를 취소했습니다.'
+        : result === 'copied' ? '공유 기능이 없는 브라우저라 검색 결과를 복사했습니다. 카톡·메모에 붙여넣어 보세요.'
+        : '복사가 막혔습니다. 결과를 길게 눌러 직접 복사하세요.';
+    }
+    if (g.AirPickShare && g.AirPickShare.shareResult) {
+      g.AirPickShare.shareResult({ title: '에어픽 심야버스·공항철도 검색 결과', text: text }, done);
+    } else if (g.navigator && g.navigator.clipboard && g.navigator.clipboard.writeText) {
+      g.navigator.clipboard.writeText(text).then(function () { done('copied'); }, function () { done(legacyCopy(text) ? 'copied' : 'failed'); });
+    } else {
+      done(legacyCopy(text) ? 'copied' : 'failed');
     }
   }
 
@@ -1311,6 +1330,8 @@
 
     var copyBtn = el('nb-copy');
     if (copyBtn) copyBtn.addEventListener('click', copySummary);
+    var shareBtn = el('nb-share');
+    if (shareBtn) shareBtn.addEventListener('click', shareSummary);
 
     var resetBtn = el('nb-reset');
     if (resetBtn) {
@@ -1337,8 +1358,9 @@
   api.init = init;
   api.render = update;
   api.copySummary = copySummary;
+  api.shareSummary = shareSummary;
   g.NightBus = api;
-  g.NightBusUI = { init: init, render: update, state: state, copySummary: copySummary };
+  g.NightBusUI = { init: init, render: update, state: state, copySummary: copySummary, shareSummary: shareSummary };
 
   if (typeof document !== 'undefined' && document.getElementById) {
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

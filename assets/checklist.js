@@ -114,6 +114,27 @@
     });
   }
 
+  /* 카톡·메모 공유용 출국 체크리스트 요약 (화면과 분리한 순수 함수) */
+  function summaryText(done) {
+    var map = done || {};
+    var total = ITEMS.length;
+    var n = countDone(map);
+    var pct = percent(map);
+    var lines = ['[에어픽 출국 D-day 체크리스트]'];
+    lines.push(n + ' / ' + total + ' 완료 (' + pct + '%)');
+    for (var g = 0; g < GROUPS.length; g++) {
+      var items = itemsOf(GROUPS[g].id);
+      lines.push('');
+      lines.push('[' + GROUPS[g].label + ']');
+      for (var i = 0; i < items.length; i++) {
+        lines.push((map[items[i].id] ? '☑ ' : '☐ ') + items[i].text);
+      }
+    }
+    lines.push('');
+    lines.push('airpick-kr.github.io/travel.html#checklist');
+    return lines.join('\n');
+  }
+
   g.Checklist = {
     KEY: KEY,
     VERSION: VERSION,
@@ -125,7 +146,8 @@
     percent: percent,
     toggle: toggle,
     parse: parse,
-    serialize: serialize
+    serialize: serialize,
+    summaryText: summaryText
   };
 
   /* --------------------------------------------------------------- 화면 연결 */
@@ -215,6 +237,56 @@
     renderProgress();
   }
 
+  function setShareStatus(msg) {
+    var node = el('cl-copy-status');
+    if (node) node.textContent = msg || '';
+  }
+
+  function legacyCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      if (ta.setSelectionRange) ta.setSelectionRange(0, text.length);
+      var ok = !!document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) { return false; }
+  }
+
+  function copyChecklist() {
+    var text = summaryText(state.done);
+    function done(ok) {
+      setShareStatus(ok
+        ? '출국 체크리스트를 복사했습니다. 카톡·메모에 붙여넣어 보세요.'
+        : '복사가 막혔습니다. 체크리스트를 길게 눌러 직접 복사하세요.');
+    }
+    if (g.AirPickShare && g.AirPickShare.copyText) g.AirPickShare.copyText(text, done);
+    else done(legacyCopy(text));
+  }
+
+  function shareChecklist() {
+    var text = summaryText(state.done);
+    function done(result) {
+      setShareStatus(result === 'shared' ? '공유 창을 열었습니다.'
+        : result === 'cancel' ? '공유를 취소했습니다.'
+        : result === 'copied' ? '공유 기능이 없는 브라우저라 체크리스트를 복사했습니다. 카톡·메모에 붙여넣어 보세요.'
+        : '복사가 막혔습니다. 체크리스트를 길게 눌러 직접 복사하세요.');
+    }
+    if (g.AirPickShare && g.AirPickShare.shareResult) {
+      g.AirPickShare.shareResult({ title: '에어픽 출국 D-day 체크리스트', text: text }, done);
+    } else {
+      var ok = legacyCopy(text);
+      done(ok ? 'copied' : 'failed');
+    }
+  }
+
   function init() {
     var box = el('cl-groups');
     if (!box) return;
@@ -234,12 +306,17 @@
       reset.addEventListener('click', function () {
         state.done = {};
         save();
+        setShareStatus('');
         render();
       });
     }
+    var copyBtn = el('cl-copy');
+    if (copyBtn) copyBtn.addEventListener('click', copyChecklist);
+    var shareBtn = el('cl-share');
+    if (shareBtn) shareBtn.addEventListener('click', shareChecklist);
   }
 
-  g.ChecklistUI = { init: init, render: render, state: state };
+  g.ChecklistUI = { init: init, render: render, state: state, copyChecklist: copyChecklist, shareChecklist: shareChecklist };
 
   if (typeof document !== 'undefined') {
     if (document.readyState === 'loading') {
