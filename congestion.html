@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>인천·김포공항 출국장 혼잡도 예측·도착 타임라인 | 에어픽</title>
+<meta name="description" content="인천공항 T1·T2·김포공항의 출발 시각·요일·성수기, 수하물 위탁·자동출국심사(SES)·스마트패스 여부를 고르면 시간대별 예상 보안검색 대기 시간과 체크인·보안검색·출국심사·탑승구를 거꾸로 계산한 최소 공항 도착 권장 시각을 보여 줍니다." />
+<meta name="keywords" content="인천공항 혼잡도, 공항 출국장 혼잡, 보안검색 대기시간, 인천공항 도착 시간, 김포공항 혼잡도, 스마트패스, 자동출국심사 SES, 출국 타임라인, 공항 예상 혼잡도" />
+<meta name="author" content="에어픽(AirPick)" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="theme-color" content="#0b1a2b" />
+<link rel="canonical" href="https://airpick-kr.github.io/congestion.html" />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="에어픽(AirPick)" />
+<meta property="og:locale" content="ko_KR" />
+<meta property="og:title" content="인천·김포공항 출국장 혼잡도 예측·도착 타임라인 | 에어픽" />
+<meta property="og:description" content="인천공항 T1·T2·김포공항의 출발 시각·요일·성수기, 수하물 위탁·자동출국심사(SES)·스마트패스 여부를 고르면 시간대별 예상 보안검색 대기 시간과 체크인·보안검색·출국심사·탑승구를 거꾸로 계산한 최소 공항 도착 권장 시각을 보여 줍니다." />
+<meta property="og:url" content="https://airpick-kr.github.io/congestion.html" />
+<meta property="og:image" content="https://airpick-kr.github.io/assets/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="공항 출국장·보안검색 혼잡도 예측 & 최소 도착 타임라인 — 에어픽" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="인천·김포공항 출국장 혼잡도 예측·도착 타임라인 | 에어픽" />
+<meta name="twitter:description" content="인천공항 T1·T2·김포공항의 출발 시각·요일·성수기, 수하물 위탁·자동출국심사(SES)·스마트패스 여부를 고르면 시간대별 예상 보안검색 대기 시간과 체크인·보안검색·출국심사·탑승구를 거꾸로 계산한 최소 공항 도착 권장 시각을 보여 줍니다." />
+<meta name="twitter:image" content="https://airpick-kr.github.io/assets/og-image.png" />
+
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+<link rel="stylesheet" href="assets/style.css?v=20261221e" />
+
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2802554156227715" crossorigin="anonymous"></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "에어픽 공항 출국장·보안검색 혼잡도 예측·최소 도착 타임라인",
+      "url": "https://airpick-kr.github.io/congestion.html",
+      "applicationCategory": "TravelApplication",
+      "operatingSystem": "All",
+      "inLanguage": "ko",
+      "isAccessibleForFree": true,
+      "description": "공항(인천 T1·T2·김포 국제선), 출발 시각, 요일, 성수기, 수하물 위탁·기내만, 자동출국심사(SES)·스마트패스 여부를 넣으면 시간대별 예상 보안검색 대기와 혼잡도 등급, 공항 도착·체크인·보안검색·출국심사·탑승구 역산 타임라인, 최소 공항 도착 권장 시각을 계산합니다.",
+      "featureList": [
+        "인천 T1·T2·김포공항 국제선 24시간 시간대별 예상 보안검색 대기",
+        "출발 시각·요일(월~일)·성수기(주말·공휴일, 연말·크리스마스, 명절 연휴, 여름 휴가철) 반영",
+        "위탁 수하물·기내만, 자동출국심사(SES)·스마트패스 여부에 따른 대기 보정",
+        "공항 도착 → 체크인·수하물 위탁 → 보안검색 → 출국심사 → 면세구역·탑승구 → 탑승 시작 → 탑승구 마감 → 출발 역산 타임라인",
+        "혼잡도 한산·보통·혼잡·매우 혼잡 등급과 일반 권장 3시간 전 병기",
+        "결과 복사·공유(카톡·메모 저장)"
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "에어픽(AirPick)",
+        "email": "ksakist4@gmail.com"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "에어픽 운항 조회",
+          "item": "https://airpick-kr.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "면세·교통",
+          "item": "https://airpick-kr.github.io/travel.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "공항 출국장 혼잡도 예측·도착 타임라인",
+          "item": "https://airpick-kr.github.io/congestion.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "인천공항 출국장·보안검색은 몇 시가 가장 붐비나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "인천공항공사 예상 혼잡도 기준으로 제1터미널은 오전 8~10시, 제2터미널은 오전 6~8시에 출국 승객이 가장 많고, 오전 11시대와 저녁에도 대기가 길어질 수 있습니다. 출국 승객 예고는 D+2일까지 매일 17시에 갱신되며, 당일에는 출국장 실시간 대기 시간을 따로 확인해야 합니다. 공항 혼잡도 예측기에서 공항·출발 시각·요일·성수기·수하물 위탁·자동출국심사(SES)·스마트패스 여부를 고르면 시간대별 예상 대기와 공항 도착·체크인·보안검색·탑승구 역산 타임라인을 볼 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "공항에는 출발 몇 시간 전에 도착해야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "국제선은 출발 3시간 전 도착이 공항공사의 일반 권장 시각입니다. 다만 예상 대기 시간과 여유를 반영하면 최소 도착 시각이 달라집니다. 공항 혼잡도 예측기는 출발 시각에서 탑승구 마감·탑승 시작·면세구역 이동·출국심사·보안검색·체크인·공항 도착을 거꾸로 계산해 최소 도착 권장 시각을 보여 주고, 일반 권장 시각(출발 3시간 전)도 함께 표시합니다. 성수기나 혼잡 시간대에는 3시간 전 도착을 권합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "스마트패스와 자동출국심사(SES)를 쓰면 도착 시각이 얼마나 당겨지나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "스마트패스는 인천 전용 출국장에서 보안검색 대기를 15% 줄여 잡고, 자동출국심사(SES)는 출국심사 대기를 약 70% 줄여 잡습니다. 두 제도는 서로 별개라 스마트패스를 써도 출국심사는 SES나 일반 심사대를 따로 거칩니다. 계산기에서 둘 다 켜면 달라진 최소 도착 권장 시각을 볼 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "김포공항 국제선에도 스마트패스가 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "없습니다. 김포공항 국제선 청사는 스마트패스 대상이 아니라 보안검색 대기가 15% 줄지 않습니다. 국토교통부 항공보안정보통 보안검색 예상 소요시간은 대부분 시간대 10분 이내, 07~08시 보통(11~20분)으로 안내됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "인천공항 예상 혼잡도는 언제 갱신되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "인천국제공항공사는 시간대별 출국 예상 승객을 D+2일까지 매일 17시에 공개합니다. 이 계산기의 시간대별 대기는 공개된 혼잡도와 실시간 대기 기록을 바탕으로 한 참고용 추정치라 당일 공식 실시간 대기 시간과 다를 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "주말이나 명절 연휴에는 대기가 얼마나 더 길어지나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "계산기는 요일 효과(월 1.00, 화·수 0.95, 목 1.00, 금 1.10, 토 1.12, 일 1.15)에 성수기 효과(주말·공휴일 1.15, 연말·크리스마스 1.20, 명절 연휴 1.30, 여름 휴가철 1.20)를 곱해 대기를 계산합니다. 성수기 효과는 요일 효과에 더해집니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<!-- 🎄 xmas-season: 2026 연말·크리스마스 여행 시즌 (2026-12-26까지 노출 / 2026-12-27 00:00 KST 자동 해제) -->
+<script>
+/* 🎄 xmas-season — 시즌 배지 자동 원복: 2026-12-27 00:00 KST 이후에는 클래스를 붙이지 않습니다. */
+(function () {
+  if (Date.now() < Date.UTC(2026, 11, 26, 15, 0, 0)) {
+    document.documentElement.classList.add("xmas-season");
+  }
+})();
+</script>
+</head>
+<body>
+<a class="skip-link" href="#content">본문으로 바로 가기</a>
+
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="index.html" aria-label="에어픽 홈">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="26" height="26" fill="none" aria-hidden="true">
+          <path d="M4 19.2 15.1 15 8.4 6.2l3.1-1.1 11 7.1 5.9-1.9a2.4 2.4 0 0 1 1.5 4.6l-5.6 1.8-2.6 12-3 1 .4-9.8-8.2 2.7z" fill="currentColor"/>
+        </svg>
+        <svg class="xmas-hat" viewBox="0 0 32 26" focusable="false" aria-hidden="true"><path d="M4 20C6 11.2 12 4.8 20 3.8c2.5-.3 4.3 1 5.1 3.4.6 1.8 1.1 4.9 1.5 9.2.2 1.6.3 2.7.5 3.6z" fill="#d92b2b"/><path d="M4.2 18.2c4.6-1.1 9.3-1.1 14 .1 2.7.7 5.5 1.3 8.4 1.7.9.1 1.3.7 1.2 1.5l-.4 2.5c-.1.8-.6 1.2-1.4 1.2H4.6c-.8 0-1.3-.5-1.3-1.3l.1-2.6c0-.9.4-2.8.8-3.1z" fill="#ffffff"/><circle cx="20.4" cy="3.6" r="3.8" fill="#ffffff"/></svg>
+      </span>
+      <span class="brand__text">
+        <strong class="brand__name">에어픽</strong>
+        <span class="brand__tag">AirPick · 국내공항 운항조회</span>
+      </span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="index.html">운항 조회</a>
+      <a href="guide.html">이용 가이드</a>
+      <a href="travel.html">면세·교통</a>
+      <a href="about.html">소개</a>
+      <a href="privacy.html">개인정보</a>
+    </nav>
+  </div>
+</header>
+
+<nav class="jumpbar" aria-label="화면 빠른 이동">
+  <div class="wrap jumpbar__inner">
+    <span class="jumpbar__label">바로가기</span>
+    <a href="#congestion-forecast">이 계산기</a>
+    <a href="lounge.html">라운지 손익</a>
+    <a href="dutyfree.html">면세·텍스리펀</a>
+    <a href="budget.html">여행 예산</a>
+    <a href="transit.html">환승 판정</a>
+    <a href="entry-docs.html">입국서류</a>
+    <a href="night-bus.html">심야버스</a>
+    <a href="overseas-customs.html">직구 관세</a>
+    <a href="congestion.html" aria-current="page">공항 혼잡</a>
+    <a href="dutyfree-compare.html">면세 비교</a>
+    <a href="roaming.html">로밍 비교</a>
+    <a href="checkin.html">도착 계산</a>
+    <a href="travel.html">면세·교통 전체</a>
+    <a href="index.html">운항 조회</a>
+  </div>
+</nav>
+
+<main id="content">
+  <section class="page-hero">
+    <div class="xmas-lights" aria-hidden="true">
+      <svg class="xmas-lights__wire" viewBox="0 0 1200 42" preserveAspectRatio="none" focusable="false">
+        <path d="M0 6Q600 30 1200 6" fill="none" stroke="#2f6b57" stroke-width="2.4" vector-effect="non-scaling-stroke" stroke-linecap="round"/>
+      </svg>
+      <span class="xmas-lights__bulb" style="left:3.57%;top:8.7px;--bulb:#ef5350;--glow:rgba(239,83,80,.55)"></span>
+      <span class="xmas-lights__bulb" style="left:10.71%;top:11.6px;--bulb:#f6c453;--glow:rgba(246,196,83,.55)"></span>
+      <span class="xmas-lights__bulb" style="left:17.86%;top:14.0px;--bulb:#4ade80;--glow:rgba(74,222,128,.5)"></span>
+      <span class="xmas-lights__bulb" style="left:25.00%;top:16.0px;--bulb:#60a5fa;--glow:rgba(96,165,250,.5)"></span>
+      <span class="xmas-lights__bulb" style="left:32.14%;top:17.5px;--bulb:#ef5350;--glow:rgba(239,83,80,.55)"></span>
+      <span class="xmas-lights__bulb" style="left:39.29%;top:18.4px;--bulb:#f6c453;--glow:rgba(246,196,83,.55)"></span>
+      <span class="xmas-lights__bulb" style="left:46.43%;top:18.9px;--bulb:#4ade80;--glow:rgba(74,222,128,.5)"></span>
+      <span class="xmas-lights__bulb" style="left:53.57%;top:18.9px;--bulb:#60a5fa;--glow:rgba(96,165,250,.5)"></span>
+      <span class="xmas-lights__bulb" style="left:60.71%;top:18.4px;--bulb:#ef5350;--glow:rgba(239,83,80,.55)"></span>
+      <span class="xmas-lights__bulb" style="left:67.86%;top:17.5px;--bulb:#f6c453;--glow:rgba(246,196,83,.55)"></span>
+      <span class="xmas-lights__bulb" style="left:75.00%;top:16.0px;--bulb:#4ade80;--glow:rgba(74,222,128,.5)"></span>
+      <span class="xmas-lights__bulb" style="left:82.14%;top:14.0px;--bulb:#60a5fa;--glow:rgba(96,165,250,.5)"></span>
+      <span class="xmas-lights__bulb" style="left:89.29%;top:11.6px;--bulb:#ef5350;--glow:rgba(239,83,80,.55)"></span>
+      <span class="xmas-lights__bulb" style="left:96.43%;top:8.7px;--bulb:#f6c453;--glow:rgba(246,196,83,.55)"></span>
+    </div>
+    <div class="wrap">
+      <div class="hero__text">
+      <!-- 🎄 xmas-season: 연말·크리스마스 여행 시즌 배지 (2026-12-26까지) — 12/27 원복 시 이 블록 삭제 -->
+      <p class="xmas-badge" role="note">
+        <span class="xmas-badge__tag">🎄 연말·크리스마스 여행 시즌</span>
+        <span class="xmas-badge__sep" aria-hidden="true">·</span>
+        <span class="xmas-badge__sub">연말 여행 준비 한 번에</span>
+      </p>
+      <h1>공항 출국장·보안검색 혼잡도 예측 & 최소 도착 타임라인</h1>
+      <p>인천 T1·T2와 김포공항의 출발 시각·요일·성수기, 수하물 위탁·자동출국심사(SES)·스마트패스 여부를 넣으면 시간대별 예상 보안검색 대기와 공항 도착·탑승구 역산 타임라인을 보여 줍니다.</p>
+      </div>
+      <div class="xmas-scene" aria-hidden="true">
+        <div class="xmas-scene__frame">
+          <svg class="xmas-scene__svg" viewBox="0 0 560 320" preserveAspectRatio="xMidYMid slice" focusable="false" role="presentation">
+          <defs>
+          <radialGradient id="xmmoon" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#fffbe8" stop-opacity=".9"/><stop offset="52%" stop-color="#fdf3cf" stop-opacity=".28"/><stop offset="100%" stop-color="#fdf3cf" stop-opacity="0"/></radialGradient>
+          <linearGradient id="xmsleigh" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ef5350"/><stop offset="60%" stop-color="#d92b2b"/><stop offset="100%" stop-color="#a51d24"/></linearGradient>
+          <radialGradient id="xmnose" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#ffb3b3" stop-opacity=".95"/><stop offset="60%" stop-color="#ff6b6b" stop-opacity=".45"/><stop offset="100%" stop-color="#ff6b6b" stop-opacity="0"/></radialGradient>
+          </defs>
+          <circle cx="62" cy="56" r="46" fill="url(#xmmoon)"/>
+          <circle cx="62" cy="56" r="21" fill="#fdf5da"/>
+          <circle cx="55" cy="50" r="4" fill="#f2e6bd" opacity=".8"/>
+          <circle cx="69" cy="63" r="5.4" fill="#f2e6bd" opacity=".7"/>
+          <circle cx="66" cy="46" r="2.6" fill="#f2e6bd" opacity=".8"/>
+          <path d="M126 28L127.56 32.44L132 34L127.56 35.56L126 40L124.44 35.56L120 34L124.44 32.44Z" fill="#ffffff" opacity=".75"/>
+          <path d="M196 61.4L197.196 64.804L200.6 66L197.196 67.196L196 70.6L194.804 67.196L191.4 66L194.804 64.804Z" fill="#ffffff" opacity=".55"/>
+          <path d="M262 24.6L263.404 28.596L267.4 30L263.404 31.404L262 35.4L260.596 31.404L256.6 30L260.596 28.596Z" fill="#ffffff" opacity=".7"/>
+          <path d="M338 53.8L339.092 56.908L342.2 58L339.092 59.092L338 62.2L336.908 59.092L333.8 58L336.908 56.908Z" fill="#ffffff" opacity=".5"/>
+          <path d="M404 20.2L405.508 24.492L409.8 26L405.508 27.508L404 31.8L402.492 27.508L398.2 26L402.492 24.492Z" fill="#ffffff" opacity=".7"/>
+          <path d="M486 91.4L487.196 94.804L490.6 96L487.196 97.196L486 100.6L484.804 97.196L481.4 96L484.804 94.804Z" fill="#ffffff" opacity=".5"/>
+          <path d="M528 35L529.3 38.7L533 40L529.3 41.3L528 45L526.7 41.3L523 40L526.7 38.7Z" fill="#ffffff" opacity=".6"/>
+          <path d="M300 92.6L300.884 95.116L303.4 96L300.884 96.884L300 99.4L299.116 96.884L296.6 96L299.116 95.116Z" fill="#ffffff" opacity=".4"/>
+          <path d="M24 124L25.04 126.96L28 128L25.04 129.04L24 132L22.96 129.04L20 128L22.96 126.96Z" fill="#ffffff" opacity=".45"/>
+          <g fill="#ffffff"><circle cx="160" cy="18" r="1.6" opacity=".55"/><circle cx="224" cy="110" r="1.4" opacity=".45"/><circle cx="372" cy="112" r="1.6" opacity=".5"/><circle cx="452" cy="150" r="1.4" opacity=".4"/><circle cx="100" cy="90" r="1.4" opacity=".45"/><circle cx="540" cy="150" r="1.6" opacity=".45"/></g>
+          <g fill="#ffffff"><circle cx="18" cy="200" r="2" opacity=".55"/><circle cx="548" cy="232" r="2" opacity=".45"/></g>
+          <g stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" opacity=".5" transform="translate(148 132)"><path d="M0 -5.5 V5.5"/><path d="M-5.5 0 H5.5"/><path d="M-3.41 -3.41 L3.41 3.41"/><path d="M3.41 -3.41 L-3.41 3.41"/><path d="M0 -3.96 l1.21 1.65 M0 -3.96 l-1.21 1.65"/></g>
+          <g stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" opacity=".42" transform="translate(300 72)"><path d="M0 -4.5 V4.5"/><path d="M-4.5 0 H4.5"/><path d="M-2.79 -2.79 L2.79 2.79"/><path d="M2.79 -2.79 L-2.79 2.79"/><path d="M0 -3.24 l0.99 1.35 M0 -3.24 l-0.99 1.35"/></g>
+          <g stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" opacity=".45" transform="translate(516 196)"><path d="M0 -5 V5"/><path d="M-5 0 H5"/><path d="M-3.1 -3.1 L3.1 3.1"/><path d="M3.1 -3.1 L-3.1 3.1"/><path d="M0 -3.6 l1.1 1.5 M0 -3.6 l-1.1 1.5"/></g>
+          <g stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" opacity=".4" transform="translate(238 232)"><path d="M0 -4.4 V4.4"/><path d="M-4.4 0 H4.4"/><path d="M-2.728 -2.728 L2.728 2.728"/><path d="M2.728 -2.728 L-2.728 2.728"/><path d="M0 -3.168 l0.968 1.32 M0 -3.168 l-0.968 1.32"/></g>
+          <g fill="#ffffff"><circle cx="88" cy="158" r="1.8" opacity=".6"/><circle cx="206" cy="176" r="1.6" opacity=".45"/><circle cx="268" cy="146" r="1.4" opacity=".4"/><circle cx="352" cy="196" r="1.8" opacity=".45"/><circle cx="462" cy="240" r="1.6" opacity=".4"/><circle cx="40" cy="246" r="1.6" opacity=".45"/><circle cx="396" cy="130" r="1.4" opacity=".4"/><circle cx="126" cy="226" r="1.4" opacity=".4"/></g>
+          <g fill="#ffffff" opacity=".16"><ellipse cx="56" cy="304" rx="46" ry="9"/><ellipse cx="92" cy="316" rx="30" ry="7"/><ellipse cx="146" cy="314" rx="44" ry="8"/><ellipse cx="500" cy="308" rx="42" ry="9"/></g>
+          <g fill="#ffffff" opacity=".08"><path d="M0 318c120-10 240 4 360-4 80-5 140 2 200-2v12H0z"/></g>
+          <g transform="translate(46 246) scale(1.05)">
+            <rect x="-3" y="26" width="6" height="16" rx="2.4" fill="#7c5233"/>
+            <path d="M0 0 L17 26 H-17 Z" fill="#146b43"/>
+            <path d="M0 -14 L13 8 H-13 Z" fill="#1a8a56"/>
+            <path d="M0 -26 L9 -6 H-9 Z" fill="#22a468"/>
+            <path d="M-17 26 Q-9 21 0 26 Q9 21 17 26 Q9 30 0 27 Q-9 30 -17 26Z" fill="#ffffff" opacity=".9"/>
+            <path d="M-13 8 Q-7 4 0 8 Q7 4 13 8 Q7 12 0 9 Q-7 12 -13 8Z" fill="#ffffff" opacity=".75"/>
+            <circle cx="0" cy="-26" r="2.6" fill="#f6c453"/>
+          </g>
+          <g transform="translate(86 262) scale(0.78)">
+            <rect x="-3" y="26" width="6" height="16" rx="2.4" fill="#7c5233"/>
+            <path d="M0 0 L17 26 H-17 Z" fill="#146b43"/>
+            <path d="M0 -14 L13 8 H-13 Z" fill="#1a8a56"/>
+            <path d="M0 -26 L9 -6 H-9 Z" fill="#22a468"/>
+            <path d="M-17 26 Q-9 21 0 26 Q9 21 17 26 Q9 30 0 27 Q-9 30 -17 26Z" fill="#ffffff" opacity=".9"/>
+            <path d="M-13 8 Q-7 4 0 8 Q7 4 13 8 Q7 12 0 9 Q-7 12 -13 8Z" fill="#ffffff" opacity=".75"/>
+            <circle cx="0" cy="-26" r="2.6" fill="#f6c453"/>
+          </g>
+          <g transform="translate(498 250) scale(0.95)">
+            <rect x="-3" y="26" width="6" height="16" rx="2.4" fill="#7c5233"/>
+            <path d="M0 0 L17 26 H-17 Z" fill="#146b43"/>
+            <path d="M0 -14 L13 8 H-13 Z" fill="#1a8a56"/>
+            <path d="M0 -26 L9 -6 H-9 Z" fill="#22a468"/>
+            <path d="M-17 26 Q-9 21 0 26 Q9 21 17 26 Q9 30 0 27 Q-9 30 -17 26Z" fill="#ffffff" opacity=".9"/>
+            <path d="M-13 8 Q-7 4 0 8 Q7 4 13 8 Q7 12 0 9 Q-7 12 -13 8Z" fill="#ffffff" opacity=".75"/>
+            <circle cx="0" cy="-26" r="2.6" fill="#f6c453"/>
+          </g>
+          <g transform="translate(128 300)">
+            <rect x="-12" y="-16" width="24" height="16" rx="2" fill="#d92b2b"/>
+            <rect x="-13" y="-21" width="26" height="6" rx="2" fill="#ef5350"/>
+            <rect x="-2.6" y="-21" width="5.2" height="21" fill="#fff6e6"/>
+            <ellipse cx="-5" cy="-22" rx="4" ry="2.6" fill="#fff6e6" transform="rotate(-22 -5 -22)"/>
+            <ellipse cx="5" cy="-22" rx="4" ry="2.6" fill="#fff6e6" transform="rotate(22 5 -22)"/>
+          </g>
+          <g transform="translate(156 306)">
+            <rect x="-12" y="-16" width="24" height="16" rx="2" fill="#2f7d5d"/>
+            <rect x="-13" y="-21" width="26" height="6" rx="2" fill="#3f9d6f"/>
+            <rect x="-2.6" y="-21" width="5.2" height="21" fill="#fff6e6"/>
+            <ellipse cx="-5" cy="-22" rx="4" ry="2.6" fill="#fff6e6" transform="rotate(-22 -5 -22)"/>
+            <ellipse cx="5" cy="-22" rx="4" ry="2.6" fill="#fff6e6" transform="rotate(22 5 -22)"/>
+          </g>
+          <g transform="translate(446 300)">
+            <rect x="-12" y="-16" width="24" height="16" rx="2" fill="#e4b23f"/>
+            <rect x="-13" y="-21" width="26" height="6" rx="2" fill="#f0c65c"/>
+            <rect x="-2.6" y="-21" width="5.2" height="21" fill="#fff6e6"/>
+            <ellipse cx="-5" cy="-22" rx="4" ry="2.6" fill="#fff6e6" transform="rotate(-22 -5 -22)"/>
+            <ellipse cx="5" cy="-22" rx="4" ry="2.6" fill="#fff6e6" transform="rotate(22 5 -22)"/>
+          </g>
+          <path d="M14 236c34-18 62-6 96-18 22-8 44-6 62 0" fill="none" stroke="#cfe6f7" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="1 11" opacity=".55"/>
+          <g stroke="#dbeafe" stroke-width="2.4" stroke-linecap="round" opacity=".3"><path d="M58 214h34"/><path d="M76 232h44"/><path d="M42 246h26"/></g>
+          <g fill="#fde68a"><circle cx="114" cy="200" r="2.2" opacity=".8"/><circle cx="142" cy="212" r="1.6" opacity=".6"/><circle cx="94" cy="222" r="1.4" opacity=".5"/></g>
+          <g stroke="#e9d3a8" stroke-width="2.6" fill="none" stroke-linecap="round"><path d="M312 186c22-10 44-16 66-14"/><path d="M308 208c26-4 52-2 74 4"/></g>
+          <g transform="rotate(-5 448 182)">
+          <path d="M392 198c-16 14-28 28-34 44" stroke="#8f5f3b" stroke-width="9" fill="none" stroke-linecap="round"/>
+          <path d="M358 242l-3 8" stroke="#5d4028" stroke-width="9" fill="none" stroke-linecap="round"/>
+          <path d="M412 202c-10 14-16 28-18 42" stroke="#a9744a" stroke-width="9" fill="none" stroke-linecap="round"/>
+          <path d="M394 244l-1 8" stroke="#5d4028" stroke-width="9" fill="none" stroke-linecap="round"/>
+          <path d="M466 190c10 14 18 28 22 46" stroke="#8f5f3b" stroke-width="9" fill="none" stroke-linecap="round"/>
+          <path d="M488 236l1 8" stroke="#5d4028" stroke-width="9" fill="none" stroke-linecap="round"/>
+          <path d="M480 186c14 10 26 24 34 42" stroke="#a9744a" stroke-width="9" fill="none" stroke-linecap="round"/>
+          <path d="M514 228l2 8" stroke="#5d4028" stroke-width="9" fill="none" stroke-linecap="round"/>
+          <ellipse cx="424" cy="182" rx="56" ry="27" fill="#b57f52" transform="rotate(-7 424 182)"/>
+          <ellipse cx="430" cy="194" rx="44" ry="13" fill="#c79a72" opacity=".5"/>
+          <path d="M368 172c-9-4-16-1-18 7 7 4 13 5 19 3z" fill="#a9744a"/>
+          <circle cx="464" cy="174" r="22" fill="#b57f52"/>
+          <path d="M466 168c4-22 16-38 32-48l12 18c-14 10-24 24-28 40z" fill="#b57f52"/>
+          <ellipse cx="506" cy="122" rx="23" ry="14" fill="#b57f52" transform="rotate(-22 506 122)"/>
+          <ellipse cx="520" cy="132" rx="12" ry="9" fill="#e9c9a9" transform="rotate(-22 520 132)"/>
+          <ellipse cx="492" cy="108" rx="9" ry="5" fill="#a9744a" transform="rotate(-58 492 108)"/>
+          <circle cx="507" cy="116" r="3.4" fill="#3a2a28"/><circle cx="508" cy="115" r="1.1" fill="#ffffff"/>
+          <circle cx="532" cy="134" r="13" fill="url(#xmnose)"/>
+          <circle cx="530" cy="133" r="5.2" fill="#ff5252"/><circle cx="528.4" cy="131.4" r="1.7" fill="#ffd1d1"/>
+          <g stroke="#8a5a34" stroke-width="4" fill="none" stroke-linecap="round"><path d="M496 106c-3-13-1-24 5-33"/><path d="M500 78c-7-4-10-10-11-16"/><path d="M499 90c8-4 15-2 19 4"/><path d="M497 74c6-6 13-8 19-6"/><path d="M512 108c3-12 8-20 16-25"/><path d="M526 84c3-6 9-9 15-9"/><path d="M518 96c8-2 15 1 19 7"/></g>
+          <path d="M452 186c14 4 26 2 36-6" stroke="#7a4a2a" stroke-width="6" fill="none" stroke-linecap="round"/>
+          <circle cx="470" cy="190" r="4" fill="#f6c453"/>
+          </g>
+          <g>
+          <path d="M132 254h150c14 0 24-8 26-20 1-6-4-9-8-6-3 2-3 6 0 8" fill="none" stroke="#8a5a34" stroke-width="6" stroke-linecap="round"/>
+          <path d="M132 254c-8 0-12-6-9-12 3-5 10-4 10 1" fill="none" stroke="#8a5a34" stroke-width="6" stroke-linecap="round"/>
+          <g stroke="#a9744a" stroke-width="5" stroke-linecap="round"><path d="M164 230v22"/><path d="M248 230v22"/><path d="M286 228v22"/></g>
+          <path d="M152 196h130c13 0 22 8 21 20l-3 15c-2 10-9 16-19 16H158c-10 0-17-6-19-16l-3-15c-1-12 6-20 16-20z" fill="url(#xmsleigh)"/>
+          <path d="M152 196h130c13 0 22 8 21 20l-.5 3c-30 7-150 7-171 0l-.5-3c-1-12 6-20 16-20z" fill="#ef5350" opacity=".5"/>
+          <path d="M139 226h178" stroke="#f6c453" stroke-width="4" stroke-linecap="round"/>
+          <path d="M300 199c11 3 17 10 16 20l-2 12" fill="none" stroke="#f6c453" stroke-width="4" stroke-linecap="round"/>
+          <path d="M158 206c-14 4-22 16-20 28 1 8 8 12 18 12 12 0 20-6 20-15 0-12-8-23-18-25z" fill="#c79a72"/>
+          <path d="M156 206c-3-4-2-8 2-9 4-1 7 2 7 6" fill="none" stroke="#8d6743" stroke-width="3.4" stroke-linecap="round"/>
+          <path d="M142 224c10 4 24 4 34 0" stroke="#8d6743" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <circle cx="160" cy="234" r="3.2" fill="#f6c453" opacity=".9"/>
+          <path d="M214 158c-16 0-26 10-27 24l-2 18c-1 7 4 11 11 11h36c7 0 12-4 11-11l-2-18c-1-14-11-24-27-24z" fill="#d92b2b"/>
+          <path d="M188 182h52l1 8h-54z" fill="#33251f" opacity=".85"/>
+          <rect x="210" y="180" width="9" height="12" rx="2" fill="#f6c453"/>
+          <path d="M243 168c12 2 20 10 24 20" stroke="#d92b2b" stroke-width="11" fill="none" stroke-linecap="round"/>
+          <circle cx="269" cy="190" r="7.5" fill="#ffffff"/><circle cx="272" cy="192" r="6.4" fill="#c02424"/>
+          <circle cx="228" cy="140" r="17" fill="#f7c9a3"/>
+          <path d="M228 148c-11 0-18 7-18 15 0 9 8 15 18 15s18-6 18-15c0-8-7-15-18-15z" fill="#ffffff"/>
+          <circle cx="214" cy="171" r="6.6" fill="#ffffff"/><circle cx="228" cy="176" r="7" fill="#ffffff"/><circle cx="242" cy="171" r="6.6" fill="#ffffff"/>
+          <circle cx="220" cy="146" r="4.4" fill="#f2a0a0" opacity=".55"/>
+          <circle cx="236" cy="146" r="4.4" fill="#f2a0a0" opacity=".55"/>
+          <circle cx="222" cy="136" r="2.2" fill="#33251f"/><circle cx="234" cy="136" r="2.2" fill="#33251f"/>
+          <circle cx="228" cy="143" r="4.4" fill="#ef8f7a"/>
+          <ellipse cx="222" cy="153" rx="7" ry="4.2" fill="#ffffff" transform="rotate(-12 222 153)"/>
+          <ellipse cx="234" cy="153" rx="7" ry="4.2" fill="#ffffff" transform="rotate(12 234 153)"/>
+          <path d="M228 108c9-2 16 1 19 7" stroke="#d92b2b" stroke-width="8" fill="none" stroke-linecap="round"/>
+          <circle cx="250" cy="116" r="6.4" fill="#ffffff"/>
+          <path d="M210 126c0-14 8-24 18-24s18 10 18 24z" fill="#d92b2b"/>
+          <rect x="207" y="120" width="42" height="10" rx="5" fill="#ffffff"/>
+          </g>
+          </svg>
+        </div>
+        <p class="xmas-scene__cap">🎅 산타 1편 · 북극 → 서울 · 정시 출발</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap page-body page-body--tool">
+    <section id="congestion-forecast" class="travel-section" aria-labelledby="cf-title">
+      <h2 id="cf-title">공항 출국장·보안검색 혼잡 시간대 예측 &amp; 최소 도착 타임라인</h2>
+      <p class="section-lead">
+        인천공항 <strong>T1·T2</strong>와 <strong>김포공항</strong>의 출발 시각·요일·성수기, 수하물 위탁·자동출국심사(SES)·스마트패스 여부를 고르면
+        <strong>시간대별 예상 보안검색 대기 시간</strong>과 <strong>공항 도착 → 체크인 → 보안검색 → 출국심사 → 탑승구</strong>를 거꾸로 계산한
+        <strong>최소 공항 도착 권장 시각</strong>을 한눈에 보여 줍니다.
+      </p>
+
+      <div class="calc cf">
+        <form id="cf-form" class="calc__form cf__form" novalidate>
+          <div class="cf__row">
+            <div class="field">
+              <span class="field__label" id="cf-airport-label">공항 · 터미널</span>
+              <div id="cf-airport" class="chips cf__chips" role="radiogroup" aria-labelledby="cf-airport-label">
+                <button type="button" class="chip chip--filter is-active" role="radio" aria-checked="true" data-cf-airport="ICN_T1">인천 T1</button>
+                <button type="button" class="chip chip--filter" role="radio" aria-checked="false" data-cf-airport="ICN_T2">인천 T2</button>
+                <button type="button" class="chip chip--filter" role="radio" aria-checked="false" data-cf-airport="GMP">김포공항</button>
+              </div>
+            </div>
+            <div class="field">
+              <label class="field__label" for="cf-time">출발 시각 (24시간)</label>
+              <div class="field__inline">
+                <input id="cf-time" class="input" type="time" value="09:00" step="60" />
+              </div>
+              <div id="cf-time-quick" class="chips cf__chips cf__chips--quick" role="group" aria-label="출발 시각 빠른 선택">
+                <button type="button" class="chip chip--filter" data-cf-time="06:30">06:30</button>
+                <button type="button" class="chip chip--filter" data-cf-time="08:00">08:00</button>
+                <button type="button" class="chip chip--filter" data-cf-time="09:00">09:00</button>
+                <button type="button" class="chip chip--filter" data-cf-time="12:00">12:00</button>
+                <button type="button" class="chip chip--filter" data-cf-time="14:00">14:00</button>
+                <button type="button" class="chip chip--filter" data-cf-time="17:30">17:30</button>
+                <button type="button" class="chip chip--filter" data-cf-time="19:30">19:30</button>
+                <button type="button" class="chip chip--filter" data-cf-time="22:00">22:00</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="cf__row">
+            <div class="field">
+              <span class="field__label" id="cf-weekday-label">출발 요일</span>
+              <div id="cf-weekday" class="chips cf__chips" role="radiogroup" aria-labelledby="cf-weekday-label">
+                <button type="button" class="chip chip--filter is-active" role="radio" aria-checked="true" data-cf-weekday="mon">월</button>
+                <button type="button" class="chip chip--filter" role="radio" aria-checked="false" data-cf-weekday="tue">화</button>
+                <button type="button" class="chip chip--filter" role="radio" aria-checked="false" data-cf-weekday="wed">수</button>
+                <button type="button" class="chip chip--filter" role="radio" aria-checked="false" data-cf-weekday="thu">목</button>
+                <button type="button" class="chip chip--filter" role="radio" aria-checked="false" data-cf-weekday="fri">금</button>
+                <button type="button" class="chip chip--filter" role="radio" aria-checked="false" data-cf-weekday="sat">토</button>
+                <button type="button" class="chip chip--filter" role="radio" aria-checked="false" data-cf-weekday="sun">일</button>
+              </div>
+            </div>
+            <div class="field">
+              <span class="field__label" id="cf-season-label">성수기</span>
+              <div id="cf-season" class="chips cf__chips" role="radiogroup" aria-labelledby="cf-season-label">
+                <button type="button" class="chip chip--filter is-active" role="radio" aria-checked="true" data-cf-season="normal">평시</button>
+                <button type="button" class="chip chip--filter" role="radio" aria-checked="false" data-cf-season="weekend">주말·공휴일</button>
+                <button type="button" class="chip chip--filter" role="radio" aria-checked="false" data-cf-season="yearend">연말·크리스마스</button>
+                <button type="button" class="chip chip--filter" role="radio" aria-checked="false" data-cf-season="holiday">명절 연휴</button>
+                <button type="button" class="chip chip--filter" role="radio" aria-checked="false" data-cf-season="summer">여름 휴가철</button>
+              </div>
+              <p class="field__hint">성수기 효과는 요일 효과에 더해집니다.</p>
+            </div>
+          </div>
+
+          <div class="cf__row cf__row--three">
+            <div class="field">
+              <span class="field__label" id="cf-baggage-label">수하물</span>
+              <div id="cf-baggage" class="chips cf__chips" role="radiogroup" aria-labelledby="cf-baggage-label">
+                <button type="button" class="chip chip--filter is-active" role="radio" aria-checked="true" data-cf-baggage="checked">위탁 수하물 있음</button>
+                <button type="button" class="chip chip--filter" role="radio" aria-checked="false" data-cf-baggage="carry">기내 수하물만</button>
+              </div>
+            </div>
+            <div class="field">
+              <span class="field__label" id="cf-ses-label">자동출국심사(SES)</span>
+              <div id="cf-ses" class="chips cf__chips" role="radiogroup" aria-labelledby="cf-ses-label">
+                <button type="button" class="chip chip--filter is-active" role="radio" aria-checked="true" data-cf-ses="yes">사용</button>
+                <button type="button" class="chip chip--filter" role="radio" aria-checked="false" data-cf-ses="no">미사용</button>
+              </div>
+            </div>
+            <div class="field">
+              <span class="field__label" id="cf-smartpass-label">스마트패스</span>
+              <div id="cf-smartpass" class="chips cf__chips" role="radiogroup" aria-labelledby="cf-smartpass-label">
+                <button type="button" class="chip chip--filter" role="radio" aria-checked="false" data-cf-smartpass="yes">사용</button>
+                <button type="button" class="chip chip--filter is-active" role="radio" aria-checked="true" data-cf-smartpass="no">미사용</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="calc__actions">
+            <button type="button" id="cf-copy" class="ghost">결과 복사</button>
+            <button type="button" id="cf-share" class="ghost">결과 공유</button>
+            <button type="button" id="cf-reset" class="ghost">입력 초기화</button>
+          </div>
+          <p class="field__hint" id="cf-copy-status" role="status" aria-live="polite"></p>
+        </form>
+
+        <aside id="cf-result" class="calc__result cf__result" aria-live="polite" aria-label="공항 혼잡도·도착 타임라인 결과"></aside>
+      </div>
+
+      <aside class="shop-pick" aria-label="상황별 쿠팡 추천 상품">
+        <p class="shop-pick__head"><strong class="shop-pick__title">쿠팡 추천 상품</strong> <span class="shop-pick__sub">공항 대기·이동 준비</span></p>
+        <ul class="shop-pick__list">
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%97%AC%ED%96%89%EC%9A%A9%20%EB%84%A5%ED%95%84%EB%A1%9C%EC%9A%B0" target="_blank" rel="sponsored noopener">여행용 넥필로우</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EB%85%B8%EC%9D%B4%EC%A6%88%20%EC%BA%94%EC%8A%AC%EB%A7%81%20%EC%9D%B4%EC%96%B4%ED%8F%B0" target="_blank" rel="sponsored noopener">노이즈 캔슬링 이어폰</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%97%AC%ED%96%89%EC%9A%A9%20%EB%B3%B4%EC%A1%B0%EB%B0%B0%ED%84%B0%EB%A6%AC" target="_blank" rel="sponsored noopener">여행용 보조배터리</a></li>
+        </ul>
+        <p class="shop-pick__disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+      </aside>
+
+      <noscript>
+        <p class="notice">공항 혼잡도 예측기는 자바스크립트로 동작합니다. 자바스크립트를 허용하면 시간대별 예상 대기와 최소 도착 타임라인이 표시되며, 공식 자료는 <a href="https://www.airport.kr/ap_ko/883/subview.do" target="_blank" rel="noopener">인천공항 공항 예상 혼잡도</a>에서 확인할 수 있습니다.</p>
+      </noscript>
+
+      <div class="notice">
+        <p><strong>인천공항 예상 혼잡도</strong> — 인천국제공항공사는 시간대별 출국 예상 승객을 D+2일까지 매일 17시에 공개합니다. T1은 오전 8~10시, T2는 오전 6~8시에 출국 승객이 가장 많고, 오전 11시대와 저녁에도 대기가 길어질 수 있습니다.</p>
+        <p><strong>예상과 실시간은 다릅니다</strong> — 출국 1~2일 전에는 공항공사의 예상 혼잡도, 당일에는 출국장 실시간 대기 시간을 확인하세요. 보안검색 뒤에 출국심사(자동출국심사 SES 또는 일반)가 따로 있어 두 줄을 모두 기다려야 합니다.</p>
+        <p><strong>스마트패스·SES</strong> — 스마트패스는 인천 전용 출국장 5곳(T1 2B·5A, T2 1D·2C·2D)에서 여권·탑승권 확인을 줄여 주고, 자동출국심사(SES)는 법무부 출국심사대를 기계로 통과합니다. 국민은 주민등록증이 있으면 사전등록 없이 SES를 쓸 수 있습니다.</p>
+        <p><strong>김포공항</strong> — 국제선 청사는 스마트패스 대상이 아니고, 국토교통부 항공보안정보통의 보안검색 예상 소요시간은 대부분 시간대 10분 이내, 07~08시 보통(11~20분)으로 안내됩니다.</p>
+      </div>
+
+      <p class="travel-note">
+        기준일 2026-12-21 · 인천국제공항공사 <a href="https://www.airport.kr/ap_ko/883/subview.do" target="_blank" rel="noopener">공항 예상 혼잡도</a>(D+2일 출국 예고, 매일 17시 갱신)와 출국장 실시간 대기 기록, 국토교통부 항공보안정보통 보안검색 예상 소요시간, 한국공항공사 김포공항 예상 승객을 바탕으로 한 <strong>참고용 추정치</strong>입니다.
+        실제 대기 시간은 당일 항공편·검색대 운영에 따라 달라지므로 출국 당일 공식 실시간 대기 시간을 확인하세요.
+      </p>
+    </section>
+
+<section class="travel-section prose" id="guide" aria-labelledby="guide-title">
+      <h2 id="guide-title">'3시간 전 도착'은 평균값입니다 — 내 출발 시각으로 다시 계산하세요</h2>
+      <p>국제선은 출발 3시간 전 도착이 공항공사의 일반 권장 시각이지만, 같은 3시간이어도 시각과 요일에 따라 출국장 대기가 크게 달라집니다. 인천공항공사 예상 혼잡도 기준으로 T1은 오전 8~10시, T2는 오전 6~8시에 출국 승객이 가장 많고, 오전 11시대와 저녁에도 대기가 길어질 수 있습니다. 이 계산기는 선택한 출발 시각에서 탑승구 마감, 탑승 시작, 면세구역 이동, 출국심사, 보안검색, 체크인을 차례로 거꾸로 계산해 최소한 몇 시에 공항에 도착해야 하는지 알려 줍니다.</p>
+      <p>예상 대기는 시각별 곡선에 요일과 성수기 효과를 곱해 만듭니다. 주말·공휴일은 15%, 연말·크리스마스와 여름 휴가철은 20%, 명절 연휴는 30%가 더 붙습니다. 수하물을 위탁하면 체크인 대기까지 계산에 넣고, 기내 수하물만 있으면 카운터 대기 없이 보안검색으로 바로 갑니다.</p>
+      <h3>스마트패스와 자동출국심사(SES)는 줄이는 곳이 다릅니다</h3>
+      <p>스마트패스는 인천 전용 출국장 5곳(T1 2B·5A, T2 1D·2C·2D)에서 여권·탑승권 확인을 줄여 보안검색 대기를 15% 줄여 잡습니다. 스마트패스는 출국장 확인만 줄일 뿐 출국심사는 따로 거칩니다. 자동출국심사(SES)는 법무부 출국심사대를 기계로 통과해 출국심사 대기를 약 70% 줄입니다. 김포공항 국제선 청사에는 스마트패스가 없습니다.</p>
+      <h3>실사용 팁 — 혼잡 시간대를 피할 수 없다면</h3>
+      <ul>
+        <li><strong>인천공항 예상 혼잡도는 D+2일까지 매일 17시에 갱신</strong>됩니다. 출국 1~2일 전에는 공항공사 예상 혼잡도를, 당일에는 출국장 실시간 대기 시간을 확인하세요.</li>
+        <li><strong>혼잡 시간대에는 30분 이상 일찍</strong> 도착하세요. 계산기가 출발 시간대가 혼잡·매우 혼잡이면 경고를 띄우고 최소 도착 시각을 앞당겨 계산합니다.</li>
+        <li><strong>기내 수하물만 있으면 모바일 체크인을 마치세요.</strong> 카운터 대기를 빼고 계산 결과가 짧아집니다.</li>
+        <li><strong>김포공항 국제선은 07~08시가 가장 붐빕니다.</strong> 국토교통부 항공보안정보통 기준 대부분 시간대 10분 이내이지만 07~08시는 11~20분으로 안내됩니다.</li>
+      </ul>
+      <p class="travel-note">기준일 2026-12-21 · 인천국제공항공사 공항 예상 혼잡도(D+2일 출국 예고, 매일 17시 갱신)와 출국장 실시간 대기 기록, 국토교통부 항공보안정보통 보안검색 예상 소요시간, 한국공항공사 김포공항 예상 승객을 바탕으로 한 참고용 추정치입니다. 실제 대기 시간은 당일 항공편·검색대 운영에 따라 달라지므로 출국 당일 공식 실시간 대기 시간을 확인하세요. 같은 계산기를 <a href="travel.html#congestion-forecast">면세·교통 페이지의 공항 혼잡도 예측(39번)</a>에서도 볼 수 있습니다.</p>
+    </section>
+
+    <section class="travel-section" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">자주 묻는 질문</h2>
+      <details class="faq">
+        <summary>인천공항 출국장·보안검색은 몇 시가 가장 붐비나요?</summary>
+        <p>인천공항공사 예상 혼잡도 기준으로 제1터미널은 오전 8~10시, 제2터미널은 오전 6~8시에 출국 승객이 가장 많고, 오전 11시대와 저녁에도 대기가 길어질 수 있습니다. 출국 승객 예고는 D+2일까지 매일 17시에 갱신되며, 당일에는 출국장 실시간 대기 시간을 따로 확인해야 합니다. 공항 혼잡도 예측기에서 공항·출발 시각·요일·성수기·수하물 위탁·자동출국심사(SES)·스마트패스 여부를 고르면 시간대별 예상 대기와 공항 도착·체크인·보안검색·탑승구 역산 타임라인을 볼 수 있습니다.</p>
+      </details>
+      <details class="faq">
+        <summary>공항에는 출발 몇 시간 전에 도착해야 하나요?</summary>
+        <p>국제선은 출발 3시간 전 도착이 공항공사의 일반 권장 시각입니다. 다만 예상 대기 시간과 여유를 반영하면 최소 도착 시각이 달라집니다. 공항 혼잡도 예측기는 출발 시각에서 탑승구 마감·탑승 시작·면세구역 이동·출국심사·보안검색·체크인·공항 도착을 거꾸로 계산해 최소 도착 권장 시각을 보여 주고, 일반 권장 시각(출발 3시간 전)도 함께 표시합니다. 성수기나 혼잡 시간대에는 3시간 전 도착을 권합니다.</p>
+      </details>
+      <details class="faq">
+        <summary>스마트패스와 자동출국심사(SES)를 쓰면 도착 시각이 얼마나 당겨지나요?</summary>
+        <p>스마트패스는 인천 전용 출국장에서 보안검색 대기를 15% 줄여 잡고, 자동출국심사(SES)는 출국심사 대기를 약 70% 줄여 잡습니다. 두 제도는 서로 별개라 스마트패스를 써도 출국심사는 SES나 일반 심사대를 따로 거칩니다. 계산기에서 둘 다 켜면 달라진 최소 도착 권장 시각을 볼 수 있습니다.</p>
+      </details>
+      <details class="faq">
+        <summary>김포공항 국제선에도 스마트패스가 있나요?</summary>
+        <p>없습니다. 김포공항 국제선 청사는 스마트패스 대상이 아니라 보안검색 대기가 15% 줄지 않습니다. 국토교통부 항공보안정보통 보안검색 예상 소요시간은 대부분 시간대 10분 이내, 07~08시 보통(11~20분)으로 안내됩니다.</p>
+      </details>
+      <details class="faq">
+        <summary>인천공항 예상 혼잡도는 언제 갱신되나요?</summary>
+        <p>인천국제공항공사는 시간대별 출국 예상 승객을 D+2일까지 매일 17시에 공개합니다. 이 계산기의 시간대별 대기는 공개된 혼잡도와 실시간 대기 기록을 바탕으로 한 참고용 추정치라 당일 공식 실시간 대기 시간과 다를 수 있습니다.</p>
+      </details>
+      <details class="faq">
+        <summary>주말이나 명절 연휴에는 대기가 얼마나 더 길어지나요?</summary>
+        <p>계산기는 요일 효과(월 1.00, 화·수 0.95, 목 1.00, 금 1.10, 토 1.12, 일 1.15)에 성수기 효과(주말·공휴일 1.15, 연말·크리스마스 1.20, 명절 연휴 1.30, 여름 휴가철 1.20)를 곱해 대기를 계산합니다. 성수기 효과는 요일 효과에 더해집니다.</p>
+      </details>
+    </section>
+
+<section class="promo" aria-labelledby="promo-title">
+      <div class="promo__head">
+        <h2 id="promo-title">쿠팡 추천 상품</h2>
+        <p class="promo__sub">쿠팡에서 지금 많이 찾는 상품을 모아 두었습니다.</p>
+      </div>
+      <div class="coupang-banner">
+        <iframe class="coupang-banner__frame"
+                src="https://ads-partners.coupang.com/widgets.html?id=1068092&amp;template=carousel&amp;trackingCode=AF5533407&amp;subId=&amp;width=680&amp;height=140&amp;tsource="
+                width="680" height="140" frameborder="0" scrolling="no"
+                referrerpolicy="unsafe-url" loading="lazy"
+                title="쿠팡 추천 상품 배너"></iframe>
+      </div>
+      <p class="promo__disclosure">
+        이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
+        배너로 상품을 구매하셔도 이용자에게 추가 비용은 없습니다.
+      </p>
+    </section>
+
+<aside class="ad-slot ad-slot--footer" aria-label="광고 영역">
+      <!-- 광고 슬롯 (계산기·교통 안내 아래, 반응형) — AdSense 승인 후 주석 해제
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-2802554156227715"
+           data-ad-slot="2222222222"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+      -->
+    </aside>
+
+    <nav class="guide-toc guide-toc--compact seo-pages" id="seo-pages" aria-labelledby="seo-pages-title">
+      <h2 id="seo-pages-title">에어픽의 다른 여행 도구</h2>
+      <ol>
+        <li><a href="lounge.html">공항 라운지 카드·PP 손익 계산기</a> <span class="muted">연회비 본전 · 인천·김포·김해 제휴 라운지 14곳</span></li>
+        <li><a href="dutyfree.html">면세 한도 $800 초과 관세·텍스리펀 계산기</a> <span class="muted">자진신고 30% · 일본·유럽·태국·싱가포르 VAT 환급</span></li>
+        <li><a href="budget.html">해외여행 일별 예산·환전·트래블카드 배분 계산기</a> <span class="muted">여행지 10곳 · 1인 1일 경비 · 현금 vs 카드</span></li>
+        <li><a href="transit.html">경유·환승 시간 안전도 &amp; 시내 나들이 판정기</a> <span class="muted">경유 공항 12곳 · 무료 환승투어 · 시내 왕복</span></li>
+        <li><a href="entry-docs.html">국가별 입국서류·전자여행허가 D-Day 체크리스트</a> <span class="muted">ESTA·Visit Japan Web·ETIAS·TDAC 15개국</span></li>
+        <li><a href="night-bus.html">심야·새벽 공항버스·공항철도 첫차·막차 찾기</a> <span class="muted">인천 T1·T2·김포 · 심야버스 14개 노선 · 택시 심야 할증</span></li>
+        <li><a href="overseas-customs.html">해외 직구·면세 합산 관세 계산기</a> <span class="muted">목록통관 $150 · 미국 $200 · 합산과세 · 영양제 6병</span></li>
+        <li><a href="congestion.html" aria-current="page">공항 출국장·보안검색 혼잡도 예측·도착 타임라인</a> <span class="muted">인천 T1·T2·김포 · 시간대별 대기 · SES·스마트패스</span></li>
+        <li><a href="dutyfree-compare.html">면세점 주류·향수·담배 한도 &amp; 시중가 비교 체크기</a> <span class="muted">술 2L·$400 · 향수 100ml · 담배 200개비 · 세후 절약액</span></li>
+        <li><a href="roaming.html">로밍 vs eSIM vs 포켓와이파이 3종 손익 비교기</a> <span class="muted">여행지 9개국 · 1~30일 · 1~5명 · 1인/전체 비용</span></li>
+        <li><a href="checkin.html">항공사별 터미널·셀프백드랍·공항 도착 시각 계산기</a> <span class="muted">인천 T1·T2·김포 52개 항공사 · 카운터 · 집 출발 역산</span></li>
+        <li><a href="travel.html">면세·교통 도구 전체</a> <span class="muted">수하물·주차·환율·로밍·보험·세관·버스</span></li>
+        <li><a href="index.html">국내공항 실시간 운항 조회</a> <span class="muted">인천·김포·김해 등 8개 공항 출발·도착</span></li>
+      </ol>
+    </nav>
+
+    <p><a class="back-link" href="travel.html">← 면세·교통 전체 도구로 돌아가기</a></p>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <div class="site-footer__brand">
+      <strong>에어픽 · AirPick</strong>
+      <p>국내공항 출발·도착 운항 조회</p>
+      <p class="muted">문의 <a href="mailto:ksakist4@gmail.com">ksakist4@gmail.com</a></p>
+    </div>
+    <nav class="site-footer__nav" aria-label="바닥글 메뉴">
+      <a href="index.html">운항 조회</a>
+      <a href="guide.html">이용 가이드</a>
+      <a href="travel.html">면세·교통</a>
+      <a href="lounge.html">라운지 손익</a>
+      <a href="dutyfree.html">면세·텍스리펀</a>
+      <a href="budget.html">여행 예산</a>
+      <a href="transit.html">환승 판정</a>
+      <a href="entry-docs.html">입국서류</a>
+      <a href="night-bus.html">심야버스</a>
+      <a href="overseas-customs.html">직구 관세</a>
+      <a href="congestion.html">공항 혼잡</a>
+      <a href="dutyfree-compare.html">면세 비교</a>
+      <a href="roaming.html">로밍 비교</a>
+      <a href="checkin.html">도착 계산</a>
+      <a href="about.html">사이트 소개</a>
+      <a href="privacy.html">개인정보처리방침</a>
+    </nav>
+  </div>
+  <div class="wrap site-footer__bottom">
+    <p>© 2026 에어픽(AirPick). 운항정보 출처: 인천국제공항공사 · 한국공항공사 · 공공데이터포털.</p>
+  </div>
+</footer>
+
+<script src="assets/share-result.js?v=20261221a" defer></script>
+<script src="assets/congestion-forecast.js?v=20261221d" defer></script>
+<script src="assets/promo.js?v=20261218a" defer></script>
+</body>
+</html>

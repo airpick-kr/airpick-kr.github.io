@@ -761,3 +761,25 @@ AdSense(`pub-2802554156227715`)·`ads.txt`·쿠팡 배너, FAQ·출처·안내 �
 - FAQ 5문항을 `travel.html` 화면과 `FAQPage` JSON-LD에 같은 문구로 추가했고, `tests/verify_site.py`의 `check_overseas_congestion()`이 섹션·요소·문구·모듈·스타일·점프 바·캐시 버전(`style.css?v=20261221d`, 새 스크립트 `?v=20261221d`)을 검사합니다.
 - 라이브 1280/390에서 가로 넘침 0·JS 오류 0을 확인했습니다.
 
+
+---
+
+## 26. 검색 전용 페이지 2차 6종 (2026-12-21)
+
+22장의 전용 페이지 5종에 이어, 7~9차에 `travel.html` 해시 탭으로만 있던 도구 6종을 각각 독립된 검색용 URL(`.html`)로 분리했습니다. 기존 5종과 같은 골격(공통 머리말·산타 히어로·점프 바·가이드 글·실사용 팁·FAQ 6문항·쿠팡 배너·'에어픽의 다른 여행 도구' 목록·바닥글)을 따르며, 2차 6종을 포함해 **전용 페이지 11종**이 `nav.jumpbar`와 `nav.site-footer__nav`에서 서로 연결됩니다.
+
+| 페이지 | 도구 | 섹션 id | 스크립트 |
+| --- | --- | --- | --- |
+| `night-bus.html` | 심야·새벽 공항버스 & 공항철도 첫차·막차 찾기 (14개 노선·N6002 통합) | `#night-bus` | `assets/night-bus.js` |
+| `overseas-customs.html` | 해외 직구·면세 합산 관세 계산기 (미국 $200·영양제 6병·합산과세) | `#overseas-customs` | `assets/overseas-customs.js` |
+| `congestion.html` | 공항 출국장·보안검색 혼잡도 예측 & 최소 도착 타임라인 (인천 T1·T2·김포) | `#congestion-forecast` | `assets/congestion-forecast.js` |
+| `dutyfree-compare.html` | 면세점 주류·향수·담배 한도 & 시중가 비교 체크기 (술 2L·$400·자진신고 30%) | `#dutyfree-compare` | `assets/dutyfree-compare.js` |
+| `roaming.html` | 통신사 로밍 vs 해외 eSIM vs 포켓와이파이 3종 손익 비교기 (9개국) | `#roaming-wifi-compare` | `assets/roaming-wifi-compare.js` |
+| `checkin.html` | 항공사별 터미널·셀프백드랍·공항 도착 시각 계산기 (3개 터미널·52개 항공사) | `#checkin-guide` | `assets/checkin-guide.js` |
+
+- 각 페이지 도구 본문은 `travel.html`의 해당 섹션을 번호 접두사(`36.` 등)만 빼서 옮긴 것입니다. 계산 로직·문구를 고칠 때는 `travel.html`과 전용 페이지의 섹션 **둘 다** 맞춰야 합니다.
+- `roaming-wifi-compare.js`와 `checkin-guide.js`에 결과 요약(`summaryText`)·`AirPickShare` 복사·공유(`rwc-share`·`cg-share`)를 추가했고, 그에 맞춰 `travel.html`의 두 섹션에도 같은 버튼과 도구별 쿠팡 추천(`.shop-pick`)을 넣었습니다(`travel.html` 추천 블록 16 → 18개).
+- `index.html` 기능 목록·바닥글, `travel.html` 목차 문단·바닥글과 기존 전용 페이지 5종의 점프 바·바닥글·'다른 여행 도구' 목록에 새 6종 링크를 추가했습니다.
+- `sitemap.xml`에 6개 URL(`lastmod 2026-12-21`, `priority 0.8`)을 더해 전용 페이지 11종을 포함한 전체 16개 URL을 수록했습니다.
+- 캐시 버스팅: `style.css?v=20261221e`(전 페이지), `roaming-wifi-compare.js?v=20261221e`, `checkin-guide.js?v=20261221e`.
+- 검증: `tests/verify_site.py`의 `check_seo_pages()`(11종 메타·JSON-LD·도구 요소·상호 연결·사이트맵), `check_seo_pages2()`(2차 6종 도구→가이드→FAQ 순서·travel.html 연결·FAQ 6문항·캐시 버전), `check_promo()`(18개 추천 블록), `check_share_ux()`, `check_faq_consistency()`가 확인합니다. JS 테스트에 `RoamingWifiCompare.summaryText`와 `CheckinGuide.summaryText` 검증을 더했습니다.

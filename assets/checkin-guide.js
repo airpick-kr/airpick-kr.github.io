@@ -778,6 +778,36 @@
     } catch (err) { /* 무시 */ }
   }
 
+  function dayOffsetText(offset) {
+    if (offset === -1) return '전날 ';
+    if (offset === 1) return '다음 날 ';
+    if (offset < -1) return Math.abs(offset) + '일 전 ';
+    if (offset > 1) return offset + '일 후 ';
+    return '';
+  }
+
+  function summaryText(plan, airline) {
+    if (!plan || !plan.ok) {
+      return '[에어픽] 항공사별 터미널·공항 도착 시각 계산기 — 출발 시각을 넣으면 공항 도착·집 출발 시각을 계산합니다.\nairpick-kr.github.io/travel.html#checkin-guide';
+    }
+    var lines = [];
+    lines.push('[에어픽] 공항 도착·집 출발 시각 — ' + (airline ? airline.name + ' (' + airline.code + ') · ' : '') +
+      plan.departClock + ' ' + plan.lineLabel + ' 출발');
+    lines.push('공항 도착 권장: ' + dayOffsetText(plan.airportArriveDayOffset) + plan.airportArriveClock +
+      ' (출발 ' + plan.totalLeadText + ' 전)');
+    lines.push('집 출발 권장: ' + dayOffsetText(plan.homeDepartDayOffset) + plan.homeDepartClock +
+      ' (집→공항 이동 ' + formatDuration(plan.travelMin) + ' 기준)');
+    for (var i = 0; i < plan.checkpoints.length; i++) {
+      var c = plan.checkpoints[i];
+      lines.push('· ' + c.label + ': ' + dayOffsetText(c.dayOffset) + c.clock + (c.note ? ' (' + c.note + ')' : ''));
+    }
+    if (airline && airline.sbd) {
+      lines.push('셀프백드랍: ' + SBD_LABEL[airline.sbd.level] + (airline.sbd.where ? ' · ' + airline.sbd.where : ''));
+    }
+    lines.push('기준일 ' + UPDATED + ' · airpick-kr.github.io/travel.html#checkin-guide');
+    return lines.join('\n');
+  }
+
   var api = {
     UPDATED: UPDATED,
     STORAGE_KEY: STORAGE_KEY,
@@ -800,6 +830,7 @@
     selfBagDropLabel: selfBagDropLabel,
     counterFor: counterFor,
     computePlan: computePlan,
+    summaryText: summaryText,
     loadState: loadState,
     saveState: saveState
   };
@@ -812,6 +843,68 @@
   var selectedAirline = airlineByCode(state.selected) || AIRLINES[0];
 
   function el(id) { return document.getElementById(id); }
+
+  function currentSummaryText() {
+    var a = selectedAirline;
+    var cutoff = state.line === 'dom' ? (a && a.cutoffDomMin ? a.cutoffDomMin : 30) : (a && a.cutoffIntlMin ? a.cutoffIntlMin : 60);
+    var plan = computePlan({
+      time: state.time, line: state.line, baggage: state.baggage,
+      mobileCheckin: state.mobileCheckin, smartpass: state.smartpass,
+      pickupMin: state.pickupMin, mealMin: state.mealMin,
+      travelMin: state.travelMin, cutoffMin: cutoff
+    });
+    return summaryText(plan, a);
+  }
+
+  function copySummary() {
+    var text = currentSummaryText();
+    function done(ok) {
+      var node = el('cg-copy-status');
+      if (node) node.textContent = ok
+        ? '공항 도착·집 출발 시각을 복사했습니다. 카톡·메모에 붙여넣어 보세요.'
+        : '복사가 막혔습니다. 결과를 길게 눌러 직접 복사하세요.';
+    }
+    if (g.AirPickShare && g.AirPickShare.copyText) { g.AirPickShare.copyText(text, done); return; }
+    if (g.navigator && g.navigator.clipboard && g.navigator.clipboard.writeText) {
+      g.navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(legacyCopy(text)); });
+    } else {
+      done(legacyCopy(text));
+    }
+  }
+
+  function shareSummary() {
+    var text = currentSummaryText();
+    function done(result) {
+      var node = el('cg-copy-status');
+      if (!node) return;
+      node.textContent = result === 'shared' ? '공유 창을 열었습니다.'
+        : result === 'cancel' ? '공유를 취소했습니다.'
+        : result === 'copied' ? '공유 기능이 없는 브라우저라 시각을 복사했습니다. 카톡·메모에 붙여넣어 보세요.'
+        : '복사가 막혔습니다. 결과를 길게 눌러 직접 복사하세요.';
+    }
+    if (g.AirPickShare && g.AirPickShare.shareResult) {
+      g.AirPickShare.shareResult({ title: '에어픽 공항 도착·집 출발 시각', text: text }, done);
+    } else if (g.navigator && g.navigator.clipboard && g.navigator.clipboard.writeText) {
+      g.navigator.clipboard.writeText(text).then(function () { done('copied'); }, function () { done(legacyCopy(text) ? 'copied' : 'failed'); });
+    } else {
+      done(legacyCopy(text) ? 'copied' : 'failed');
+    }
+  }
+
+  function legacyCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) { return false; }
+  }
 
   function esc(text) {
     return String(text == null ? '' : text)
@@ -1175,6 +1268,11 @@
         renderAll();
       });
     }
+
+    var copyBtn = el('cg-copy');
+    if (copyBtn) copyBtn.addEventListener('click', copySummary);
+    var shareBtn = el('cg-share');
+    if (shareBtn) shareBtn.addEventListener('click', shareSummary);
   }
 
   if (document.readyState === 'loading') {
