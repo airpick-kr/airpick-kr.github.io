@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>사이트 소개 | 에어픽 국내공항 운항조회</title>
 <meta name="description" content="에어픽(AirPick)은 인천·김포·김해·제주·청주·대구·광주·무안공항의 출발·도착 시간과 편명을 한 화면에서 보여 주는 무료 운항정보 서비스입니다. 데이터 출처와 운영 원칙을 안내합니다." />
-<meta name="robots" content="index, follow" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
 <meta name="theme-color" content="#0b1a2b" />
 <link rel="canonical" href="https://airpick-kr.github.io/about.html" />
 <meta property="og:type" content="article" />
@@ -15,22 +15,69 @@
 <meta property="og:description" content="국내 8개 공항의 출발·도착 시간과 편명을 무료로 보여 주는 운항정보 서비스, 에어픽의 데이터 출처와 운영 원칙입니다." />
 <meta property="og:url" content="https://airpick-kr.github.io/about.html" />
 <meta property="og:image" content="https://airpick-kr.github.io/assets/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="에어픽 사이트 소개 — 국내공항 운항조회" />
 <meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="사이트 소개 | 에어픽 국내공항 운항조회" />
+<meta name="twitter:description" content="국내 8개 공항의 출발·도착 시간과 편명을 무료로 보여 주는 운항정보 서비스, 에어픽의 데이터 출처와 운영 원칙입니다." />
+<meta name="twitter:image" content="https://airpick-kr.github.io/assets/og-image.png" />
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
-<link rel="stylesheet" href="assets/style.css?v=20261219c" />
+<link rel="stylesheet" href="assets/style.css?v=20261221a" />
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "AboutPage",
-  "name": "에어픽 사이트 소개",
-  "url": "https://airpick-kr.github.io/about.html",
-  "inLanguage": "ko",
-  "mainEntity": {
-    "@type": "Organization",
-    "name": "에어픽(AirPick)",
-    "email": "ksakist4@gmail.com",
-    "description": "국내 공항 출발·도착 운항정보를 정리해 보여 주는 무료 정보 서비스"
-  }
+  "@graph": [
+    {
+      "@type": "AboutPage",
+      "name": "에어픽 사이트 소개",
+      "url": "https://airpick-kr.github.io/about.html",
+      "inLanguage": "ko",
+      "mainEntity": {
+        "@type": "Organization",
+        "name": "에어픽(AirPick)",
+        "email": "ksakist4@gmail.com",
+        "description": "국내 공항 출발·도착 운항정보를 정리해 보여 주는 무료 정보 서비스"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "에어픽은 무료인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "무료입니다. 회원가입 없이 이용할 수 있고, 운영 비용은 화면에 게재되는 Google AdSense 광고와 쿠팡 파트너스 배너로 충당합니다. 광고가 있어도 운항정보 조회와 여행 도구는 그대로 무료입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "샘플 시간표와 실시간 정보는 어떻게 구분하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "실시간 연동 전이거나 데이터를 불러오지 못하면 화면 상단에 안내 배너를 띄우고 각 항공편에 ‘샘플’ 표시를 붙입니다. 샘플 시간표를 실제 운항정보처럼 보여 주지 않습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "운항정보는 언제 다시 불러오나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "화면을 열 때와 새로고침할 때 데이터를 다시 요청합니다. 원본 데이터의 갱신 주기는 제공기관(인천국제공항공사·한국공항공사)의 운영 정책을 따릅니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "에어픽은 공항공사의 공식 서비스인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아닙니다. 에어픽은 공공데이터포털(data.go.kr)의 공개 데이터를 정리해 제공하는 민간 정보 서비스이며, 인천국제공항공사·한국공항공사의 공식 서비스가 아닙니다. 탑승구·시각·지연 여부는 공항 전광판과 항공사 앱·문자 안내가 우선입니다."
+          }
+        }
+      ]
+    }
+  ]
 }
 </script>
 <!-- Google AdSense -->
@@ -135,13 +182,31 @@
       쿠팡 파트너스 고지 — 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
     </p>
 
+    <h2 id="faq">자주 묻는 질문</h2>
+    <details class="faq">
+      <summary>에어픽은 무료인가요?</summary>
+      <p>무료입니다. 회원가입 없이 이용할 수 있고, 운영 비용은 화면에 게재되는 Google AdSense 광고와 쿠팡 파트너스 배너로 충당합니다. 광고가 있어도 운항정보 조회와 여행 도구는 그대로 무료입니다.</p>
+    </details>
+    <details class="faq">
+      <summary>샘플 시간표와 실시간 정보는 어떻게 구분하나요?</summary>
+      <p>실시간 연동 전이거나 데이터를 불러오지 못하면 화면 상단에 안내 배너를 띄우고 각 항공편에 ‘샘플’ 표시를 붙입니다. 샘플 시간표를 실제 운항정보처럼 보여 주지 않습니다.</p>
+    </details>
+    <details class="faq">
+      <summary>운항정보는 언제 다시 불러오나요?</summary>
+      <p>화면을 열 때와 새로고침할 때 데이터를 다시 요청합니다. 원본 데이터의 갱신 주기는 제공기관(인천국제공항공사·한국공항공사)의 운영 정책을 따릅니다.</p>
+    </details>
+    <details class="faq">
+      <summary>에어픽은 공항공사의 공식 서비스인가요?</summary>
+      <p>아닙니다. 에어픽은 공공데이터포털(data.go.kr)의 공개 데이터를 정리해 제공하는 민간 정보 서비스이며, 인천국제공항공사·한국공항공사의 공식 서비스가 아닙니다. 탑승구·시각·지연 여부는 공항 전광판과 항공사 앱·문자 안내가 우선입니다.</p>
+    </details>
+
     <h2>운영 및 문의</h2>
     <p>
       에어픽은 공공데이터를 정리해 제공하는 민간 정보 서비스이며, 인천국제공항공사·한국공항공사의 공식 서비스가 아닙니다.
       서비스 운영과 관련한 문의, 오류 제보, 데이터 정정 요청은
       <a href="mailto:ksakist4@gmail.com">ksakist4@gmail.com</a> 으로 보내 주세요.
     </p>
-    <p class="muted">최종 개정일: 2026년 12월 18일</p>
+    <p class="muted">최종 개정일: 2026년 12월 21일</p>
 
     <p><a class="back-link" href="index.html">← 운항 조회로 돌아가기</a></p>
   </div>
