@@ -659,10 +659,28 @@
     function done(ok) {
       setCopyStatus(ok ? '라운지 카드 손익 결과를 복사했습니다. 카톡·메모에 붙여넣어 보세요.' : '복사가 막혔습니다. 결과를 길게 눌러 직접 복사하세요.');
     }
+    if (g.AirPickShare && g.AirPickShare.copyText) { g.AirPickShare.copyText(text, done); return; }
     if (g.navigator && g.navigator.clipboard && g.navigator.clipboard.writeText) {
       g.navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(legacyCopy(text)); });
     } else {
       done(legacyCopy(text));
+    }
+  }
+
+  function shareSummary() {
+    var text = api.summaryText(currentResult());
+    function done(result) {
+      setCopyStatus(result === 'shared' ? '공유 창을 열었습니다.'
+        : result === 'cancel' ? '공유를 취소했습니다.'
+        : result === 'copied' ? '공유 기능이 없는 브라우저라 결과를 복사했습니다. 카톡·메모에 붙여넣어 보세요.'
+        : '복사가 막혔습니다. 결과를 길게 눌러 직접 복사하세요.');
+    }
+    if (g.AirPickShare && g.AirPickShare.shareResult) {
+      g.AirPickShare.shareResult({ title: '에어픽 라운지 카드·PP 손익 계산 결과', text: text }, done);
+    } else if (g.navigator && g.navigator.clipboard && g.navigator.clipboard.writeText) {
+      g.navigator.clipboard.writeText(text).then(function () { done('copied'); }, function () { done(legacyCopy(text) ? 'copied' : 'failed'); });
+    } else {
+      done(legacyCopy(text) ? 'copied' : 'failed');
     }
   }
 
@@ -745,6 +763,8 @@
 
     var copyBtn = el('lc-copy');
     if (copyBtn) copyBtn.addEventListener('click', copySummary);
+    var shareBtn = el('lc-share');
+    if (shareBtn) shareBtn.addEventListener('click', shareSummary);
     var resetBtn = el('lc-reset');
     if (resetBtn) {
       resetBtn.addEventListener('click', function () {
@@ -766,7 +786,8 @@
 
   g.LoungeCardUI = {
     init: init, state: state, render: render, renderResult: renderResult, renderLounges: renderLounges,
-    copySummary: copySummary
+    copySummary: copySummary,
+    shareSummary: shareSummary
   };
 
   if (document.readyState === 'loading') {

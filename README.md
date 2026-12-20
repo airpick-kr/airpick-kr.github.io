@@ -742,7 +742,7 @@ AdSense(`pub-2802554156227715`)·`ads.txt`·쿠팡 배너, FAQ·출처·안내 �
 - **결과 복사·공유 UX**: `assets/share-result.js`(`AirPickShare`)를 추가했습니다. `navigator.share`(iOS·Android 네이티브 공유 시트)를 먼저 쓰고, 없거나 실패하면 클립보드 복사 → textarea + `execCommand('copy')` 순서로 넘어갑니다.
   - 스마트 패킹(`#packing`)과 출국 D-day 체크리스트(`#checklist`)에 `체크리스트 복사`·`공유` 버튼과 요약 문구(`summaryText`)를 새로 넣었습니다.
   - 입국서류(`#entry-docs`, `entry-docs.html`)의 국가 카드에도 `체크리스트 복사`·`공유` 버튼을 넣었습니다.
-  - 여행 예산(`#trip-budget`, `budget.html`), 경유·환승(`#transit-layover`, `transit.html`), 심야버스(`#night-bus`), 면세 비교(`#dutyfree-compare`)의 기존 결과 복사 옆에 `공유` 버튼을 추가했습니다.
+  - 여행 예산(`#trip-budget`, `budget.html`), 경유·환승(`#transit-layover`, `transit.html`), 심야버스(`#night-bus`), 면세 비교(`#dutyfree-compare`), 라운지 카드(`#airport-lounge-card`, `lounge.html`)의 기존 결과 복사 옆에 `공유` 버튼을 추가했습니다.
   - 모바일(≤640px)에서 복사·공유 버튼은 최소 높이 44px로 키웠습니다.
   - 캐시 버전: `style.css?v=20261221c`, `share-result.js?v=20261221a`, 수정된 도구 스크립트 `?v=20261221c`.
 - **검증**: `tests/verify_site.py`의 `check_promo()`(추천 블록·제목·고지·추천 링크·결과 아래 배치)와 `check_share_ux()`, `tests/share-result.test.js`가 확인합니다. 라이브 1280/390에서 가로 넘침 0·JS 오류 0을 확인했습니다.
