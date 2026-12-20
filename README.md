@@ -688,7 +688,7 @@ AdSense(`pub-2802554156227715`)·`ads.txt`·쿠팡 배너, FAQ·출처·안내 �
 
 ---
 
-## 22. 검색 전용 페이지 5종 (2026-12-20)
+## 22. 검색 전용 페이지 5종 (2026-12-20, 2026-12-21 FAQ·OG 보강)
 
 `travel.html`에 모아 두었던 도구 중 검색 수요가 높은 다섯 가지를 **구글·네이버 검색 유입용 개별 URL(.html)**로 분리했습니다.
 리다이렉트가 아니라 각각 독립된 SEO 페이지이며, 페이지 안에서 실제 계산기·판정기가 바로 동작합니다.
@@ -703,8 +703,9 @@ AdSense(`pub-2802554156227715`)·`ads.txt`·쿠팡 배너, FAQ·출처·안내 �
 
 ### 공통 구성
 
-- 고유 `<title>`·`<meta name="description">`·`<link rel="canonical">`·Open Graph/Twitter 메타, JSON-LD(`WebApplication` + `BreadcrumbList` + `FAQPage` 4문항).
-- 히어로 아래에 **이 도구만의 안내 글(prose)** 과 **자주 묻는 질문 4개**(`details.faq`, JSON-LD와 같은 문항·답변)를 두었습니다. 기준일·출처를 각 글 끝에 표시합니다.
+- 고유 `<title>`·`<meta name="description">`·`<link rel="canonical">`·Open Graph/Twitter 메타, JSON-LD(`WebApplication` + `BreadcrumbList` + `FAQPage` 6문항).
+- 히어로 아래에 **이 도구만의 안내 글(prose)**, **실사용 팁 목록**, **자주 묻는 질문 6개**(`details.faq`, JSON-LD와 질문·답변 글자까지 일치)를 두었습니다. 기준일·출처를 각 글 끝에 표시합니다.
+- 2026-12-21 보강: 전용 페이지 5종에 실사용 팁과 FAQ 2문항씩을 더하고, `index.html`(17문항)·`travel.html`(38문항)·`guide.html`(10문항)·`about.html`(4문항, FAQPage 신규)의 JSON-LD를 화면 FAQ와 글자까지 같게 맞췄습니다. `about.html`·`privacy.html`에도 OG 이미지 크기·alt와 Twitter 메타를 채웠습니다.
 - 상단 헤더 아래 `nav.jumpbar`와 바닥글 `nav.site-footer__nav`에서 홈(`index.html`), `travel.html`, 나머지 전용 페이지 4개로 서로 이동합니다. 본문 아래 "에어픽의 다른 여행 도구" 목록도 같은 역할을 합니다.
 - `index.html` 기능 목록·바닥글, `travel.html` 목차·바닥글에서도 다섯 페이지로 연결합니다.
 - 크리스마스·연말 시즌 배지·가랜드·산타 장면(2026-12-27 00:00 KST 자동 원복), 쿠팡 파트너스 배너(`AF5533407`, "쿠팡 추천 상품"), AdSense(`ca-pub-2802554156227715`) 스크립트를 다른 페이지와 같은 형태로 넣었습니다.
@@ -713,5 +714,5 @@ AdSense(`pub-2802554156227715`)·`ads.txt`·쿠팡 배너, FAQ·출처·안내 �
 
 - 도구 본문은 `travel.html`의 해당 섹션을 그대로 옮겨 온 뒤 번호 접두사(`23.` 등)만 뺀 것입니다. 계산 로직·문구를 고칠 때는 `travel.html`과 전용 페이지의 섹션 **둘 다** 맞춰야 합니다(테스트는 모듈과 travel.html을 기준으로 검사).
 - 전용 페이지 안에서 `travel.html#…` 앵커(예: `#travel-cards`, `#lounges`, `#terminal-guide`)로 나가는 링크는 travel.html 쪽 섹션을 가리킵니다.
-- `sitemap.xml`에 다섯 URL(`lastmod 2026-12-20`)이 들어 있고, `tests/verify_site.py`의 `check_seo_pages()`가 메타·JSON-LD·FAQ 일치·도구 요소·상호 연결·사이트맵을 확인합니다.
+- `sitemap.xml`에 다섯 URL(`lastmod 2026-12-21`)이 들어 있고, `tests/verify_site.py`의 `check_seo_pages()`가 메타·JSON-LD·실사용 팁·도구 요소·상호 연결·사이트맵을, `check_faq_consistency()`가 전 페이지 화면 FAQ와 JSON-LD FAQPage의 질문·답변 글자 일치를 확인합니다.
 - 검색엔진 색인 요청(구글 서치 콘솔·네이버 서치어드바이저)은 새 페이지 배포 뒤 별도로 진행합니다.
