@@ -685,3 +685,33 @@ AdSense(`pub-2802554156227715`)·`ads.txt`·쿠팡 배너, FAQ·출처·안내 �
 - 만 34세 이하 전용 요금(baro YT·Y 함께 쓰는 로밍)은 계산에서 빼고 안내 문구로만 다룹니다.
 - 화면에는 방법별 조건 비교표, 출국 전 4단계(컨트리락·eSIM 지원·QR 사전 설치·회선 전환), 듀얼심 설정 6항목, 공항 유심 수령 vs QR 비교, 통신 3사 요금 표가 함께 있습니다.
 - 요금·프로모션은 수시로 바뀌므로 `roaming-esim.js` 상단 주석의 출처와 함께 갱신하세요.
+
+---
+
+## 22. 검색 전용 페이지 5종 (2026-12-20)
+
+`travel.html`에 모아 두었던 도구 중 검색 수요가 높은 다섯 가지를 **구글·네이버 검색 유입용 개별 URL(.html)**로 분리했습니다.
+리다이렉트가 아니라 각각 독립된 SEO 페이지이며, 페이지 안에서 실제 계산기·판정기가 바로 동작합니다.
+
+| 페이지 | 도구 | 섹션 id | 스크립트 |
+| --- | --- | --- | --- |
+| `lounge.html` | 공항 라운지 카드·PP 손익 계산기 & 인천·김포·김해 제휴 라운지 | `#airport-lounge-card` | `assets/lounge-card.js` |
+| `dutyfree.html` | 면세 한도 $800 초과 관세·텍스리펀(VAT 환급) 계산기 | `#dutyfree-taxrefund` | `assets/dutyfree-taxrefund.js` (+ `assets/fx.js`) |
+| `budget.html` | 해외여행 일별 예산·환전·트래블카드 배분 계산기 | `#trip-budget` | `assets/trip-budget.js` (+ `assets/fx.js`) |
+| `transit.html` | 경유·환승 시간 안전도 & 공항 밖 시내 나들이 판정기 | `#transit-layover` | `assets/transit-layover.js` |
+| `entry-docs.html` | 국가별 입국서류·전자여행허가 D-Day 체크리스트 | `#entry-docs` | `assets/entry-docs.js` |
+
+### 공통 구성
+
+- 고유 `<title>`·`<meta name="description">`·`<link rel="canonical">`·Open Graph/Twitter 메타, JSON-LD(`WebApplication` + `BreadcrumbList` + `FAQPage` 4문항).
+- 히어로 아래에 **이 도구만의 안내 글(prose)** 과 **자주 묻는 질문 4개**(`details.faq`, JSON-LD와 같은 문항·답변)를 두었습니다. 기준일·출처를 각 글 끝에 표시합니다.
+- 상단 헤더 아래 `nav.jumpbar`와 바닥글 `nav.site-footer__nav`에서 홈(`index.html`), `travel.html`, 나머지 전용 페이지 4개로 서로 이동합니다. 본문 아래 "에어픽의 다른 여행 도구" 목록도 같은 역할을 합니다.
+- `index.html` 기능 목록·바닥글, `travel.html` 목차·바닥글에서도 다섯 페이지로 연결합니다.
+- 크리스마스·연말 시즌 배지·가랜드·산타 장면(2026-12-27 00:00 KST 자동 원복), 쿠팡 파트너스 배너(`AF5533407`, "쿠팡 추천 상품"), AdSense(`ca-pub-2802554156227715`) 스크립트를 다른 페이지와 같은 형태로 넣었습니다.
+
+### 고칠 때 볼 거리
+
+- 도구 본문은 `travel.html`의 해당 섹션을 그대로 옮겨 온 뒤 번호 접두사(`23.` 등)만 뺀 것입니다. 계산 로직·문구를 고칠 때는 `travel.html`과 전용 페이지의 섹션 **둘 다** 맞춰야 합니다(테스트는 모듈과 travel.html을 기준으로 검사).
+- 전용 페이지 안에서 `travel.html#…` 앵커(예: `#travel-cards`, `#lounges`, `#terminal-guide`)로 나가는 링크는 travel.html 쪽 섹션을 가리킵니다.
+- `sitemap.xml`에 다섯 URL(`lastmod 2026-12-20`)이 들어 있고, `tests/verify_site.py`의 `check_seo_pages()`가 메타·JSON-LD·FAQ 일치·도구 요소·상호 연결·사이트맵을 확인합니다.
+- 검색엔진 색인 요청(구글 서치 콘솔·네이버 서치어드바이저)은 새 페이지 배포 뒤 별도로 진행합니다.

@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>경유·환승 시간 안전도 &amp; 시내 나들이 판정기 | 에어픽</title>
+<meta name="description" content="경유 공항 12곳(인천·나리타·하네다·타이베이·홍콩·싱가포르·방콕·두바이·이스탄불·파리·프랑크푸르트·런던)의 환승 대기 시간을 넣으면 최소 환승 시간 대비 여유·적정·빠듯·위험을 판정하고, 공항 밖 시내 나들이 가능 시간과 무료 환승투어를 알려 줍니다." />
+<meta name="keywords" content="경유, 환승, 최소 환승 시간, MCT, 스톱오버, 환승투어, 시내 나들이, 인천공항 환승, 나리타 환승, 창이 환승, 타이베이 환승, 이스탄불 환승투어, 수하물 재위탁, 환승 시간 계산" />
+<meta name="author" content="에어픽(AirPick)" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="theme-color" content="#0b1a2b" />
+<link rel="canonical" href="https://airpick-kr.github.io/transit.html" />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="에어픽(AirPick)" />
+<meta property="og:locale" content="ko_KR" />
+<meta property="og:title" content="경유·환승 시간 안전도 &amp; 시내 나들이 판정기 | 에어픽" />
+<meta property="og:description" content="경유 공항 12곳(인천·나리타·하네다·타이베이·홍콩·싱가포르·방콕·두바이·이스탄불·파리·프랑크푸르트·런던)의 환승 대기 시간을 넣으면 최소 환승 시간 대비 여유·적정·빠듯·위험을 판정하고, 공항 밖 시내 나들이 가능 시간과 무료 환승투어를 알려 줍니다." />
+<meta property="og:url" content="https://airpick-kr.github.io/transit.html" />
+<meta property="og:image" content="https://airpick-kr.github.io/assets/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="경유·환승 시간 안전도 & 시내 나들이 판정기 — 에어픽" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="경유·환승 시간 안전도 &amp; 시내 나들이 판정기 | 에어픽" />
+<meta name="twitter:description" content="경유 공항 12곳(인천·나리타·하네다·타이베이·홍콩·싱가포르·방콕·두바이·이스탄불·파리·프랑크푸르트·런던)의 환승 대기 시간을 넣으면 최소 환승 시간 대비 여유·적정·빠듯·위험을 판정하고, 공항 밖 시내 나들이 가능 시간과 무료 환승투어를 알려 줍니다." />
+<meta name="twitter:image" content="https://airpick-kr.github.io/assets/og-image.png" />
+
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+<link rel="stylesheet" href="assets/style.css?v=20261220f" />
+
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2802554156227715" crossorigin="anonymous"></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "에어픽 경유·환승 시간 안전도 & 공항 밖 시내 나들이 판정기",
+      "url": "https://airpick-kr.github.io/transit.html",
+      "applicationCategory": "TravelApplication",
+      "operatingSystem": "All",
+      "inLanguage": "ko",
+      "isAccessibleForFree": true,
+      "description": "경유 공항 12곳(ICN·NRT·HND·TPE·HKG·SIN·BKK·DXB·IST·CDG·FRA·LHR)의 최소 권장 환승 시간과 환승 대기 시간을 비교해 여유·적정·빠듯·주의·위험을 판정하고, 수하물 자동 연결·재위탁과 터미널 이동을 반영해 공항 밖 시내 나들이 가능 시간과 무료 환승투어·공항 안 즐길거리를 안내합니다.",
+      "featureList": [
+        "경유 공항 12곳의 최소 환승 시간(MCT)과 터미널 이동·수하물 재위탁 가산 시간",
+        "환승 대기 시간 대비 여유 시간과 여유·적정·빠듯·주의·위험 배지",
+        "입국심사·세관 45분, 출국심사·보안·탑승구 90분을 뺀 공항 밖 시내 체류 가능 시간",
+        "공항별 시내 왕복 소요 시간과 교통편 안내",
+        "무료 환승투어 5곳(인천·나리타·싱가포르·타이베이·이스탄불)과 공항 안 즐길거리",
+        "결과 복사"
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "에어픽(AirPick)",
+        "email": "ksakist4@gmail.com"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "에어픽 운항 조회",
+          "item": "https://airpick-kr.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "면세·교통",
+          "item": "https://airpick-kr.github.io/travel.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "경유·환승 시간 안전도·시내 나들이 판정기",
+          "item": "https://airpick-kr.github.io/transit.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "최소 환승 시간(MCT)이란 무엇인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "같은 공항에서 환승객이 다음 비행기를 타기 위해 최소한 확보해야 한다고 항공사·공항이 정한 시간입니다. 인천공항은 공항이 정한 단일 기준 없이 항공사·터미널 조합마다 다르고(45~70분), 나리타·창이·타이베이·이스탄불 등은 국제선 환승 90분을 기준으로 안내합니다. 항공권을 따로 산 셀프 환승에는 이 기준이 적용되지 않습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "수하물을 찾아서 다시 부치면 얼마나 더 필요한가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "입국심사·수하물 수취·체크인·보안을 다시 거쳐야 해서 계산기에서는 90분을 더합니다. 입국심사가 붐비면 더 걸릴 수 있어 셀프 환승은 3시간 이상을 잡는 것을 권합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "환승 대기 중에 공항 밖으로 나가도 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "입국심사와 세관을 통과할 수 있는 여권·비자(무비자) 조건이 되면 나갈 수 있습니다. 계산기는 입국심사·세관 45분과 다시 공항으로 돌아와 출국심사·보안·탑승구까지 90분, 시내 왕복 시간을 빼고 남는 시간으로 가능 여부를 판정합니다. 수하물이 자동 연결되지 않으면 들고 나가거나 공항 보관소에 맡겨야 합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "무료 환승투어는 어떤 공항에 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "계산기 기준으로 인천공항(체류 24시간 이하), 나리타(Narita Transit & Stay Program), 싱가포르 창이(Free Singapore Tour, 5.5~24시간), 타이베이(Free Half-Day Tour, 7~24시간), 이스탄불(Touristanbul, 터키항공 승객 6~24시간)에 있습니다. 공항마다 최소 대기 시간·예약 방식·입국 조건이 다르니 결과 카드의 안내를 확인하세요."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- 🎄 xmas-season: 2026 연말·크리스마스 여행 시즌 (2026-12-26까지 노출 / 2026-12-27 00:00 KST 자동 해제) -->
+<script>
+/* 🎄 xmas-season — 시즌 배지 자동 원복: 2026-12-27 00:00 KST 이후에는 클래스를 붙이지 않습니다. */
+(function () {
+  if (Date.now() < Date.UTC(2026, 11, 26, 15, 0, 0)) {
+    document.documentElement.classList.add("xmas-season");
+  }
+})();
+</script>
+</head>
+<body>
+<a class="skip-link" href="#content">본문으로 바로 가기</a>
+
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="index.html" aria-label="에어픽 홈">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="26" height="26" fill="none" aria-hidden="true">
+          <path d="M4 19.2 15.1 15 8.4 6.2l3.1-1.1 11 7.1 5.9-1.9a2.4 2.4 0 0 1 1.5 4.6l-5.6 1.8-2.6 12-3 1 .4-9.8-8.2 2.7z" fill="currentColor"/>
+        </svg>
+        <svg class="xmas-hat" viewBox="0 0 32 26" focusable="false" aria-hidden="true"><path d="M4 20C6 11.2 12 4.8 20 3.8c2.5-.3 4.3 1 5.1 3.4.6 1.8 1.1 4.9 1.5 9.2.2 1.6.3 2.7.5 3.6z" fill="#d92b2b"/><path d="M4.2 18.2c4.6-1.1 9.3-1.1 14 .1 2.7.7 5.5 1.3 8.4 1.7.9.1 1.3.7 1.2 1.5l-.4 2.5c-.1.8-.6 1.2-1.4 1.2H4.6c-.8 0-1.3-.5-1.3-1.3l.1-2.6c0-.9.4-2.8.8-3.1z" fill="#ffffff"/><circle cx="20.4" cy="3.6" r="3.8" fill="#ffffff"/></svg>
+      </span>
+      <span class="brand__text">
+        <strong class="brand__name">에어픽</strong>
+        <span class="brand__tag">AirPick · 국내공항 운항조회</span>
+      </span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="index.html">운항 조회</a>
+      <a href="guide.html">이용 가이드</a>
+      <a href="travel.html">면세·교통</a>
+      <a href="about.html">소개</a>
+      <a href="privacy.html">개인정보</a>
+    </nav>
+  </div>
+</header>
+
+<nav class="jumpbar" aria-label="화면 빠른 이동">
+  <div class="wrap jumpbar__inner">
+    <span class="jumpbar__label">바로가기</span>
+    <a href="#transit-layover">이 판정기</a>
+    <a href="lounge.html">라운지 손익</a>
+    <a href="dutyfree.html">면세·텍스리펀</a>
+    <a href="budget.html">여행 예산</a>
+    <a href="transit.html" aria-current="page">환승 판정</a>
+    <a href="entry-docs.html">입국서류</a>
+    <a href="travel.html">면세·교통 전체</a>
+    <a href="index.html">운항 조회</a>
+  </div>
+</nav>
+
+<main id="content">
+  <section class="page-hero">
+    <div class="xmas-lights" aria-hidden="true">
+      <svg class="xmas-lights__wire" viewBox="0 0 1200 42" preserveAspectRatio="none" focusable="false">
+        <path d="M0 6Q600 30 1200 6" fill="none" stroke="#2f6b57" stroke-width="2.4" vector-effect="non-scaling-stroke" stroke-linecap="round"/>
+      </svg>
+      <span class="xmas-lights__bulb" style="left:3.57%;top:8.7px;--bulb:#ef5350;--glow:rgba(239,83,80,.55)"></span>
+      <span class="xmas-lights__bulb" style="left:10.71%;top:11.6px;--bulb:#f6c453;--glow:rgba(246,196,83,.55)"></span>
+      <span class="xmas-lights__bulb" style="left:17.86%;top:14.0px;--bulb:#4ade80;--glow:rgba(74,222,128,.5)"></span>
+      <span class="xmas-lights__bulb" style="left:25.00%;top:16.0px;--bulb:#60a5fa;--glow:rgba(96,165,250,.5)"></span>
+      <span class="xmas-lights__bulb" style="left:32.14%;top:17.5px;--bulb:#ef5350;--glow:rgba(239,83,80,.55)"></span>
+      <span class="xmas-lights__bulb" style="left:39.29%;top:18.4px;--bulb:#f6c453;--glow:rgba(246,196,83,.55)"></span>
+      <span class="xmas-lights__bulb" style="left:46.43%;top:18.9px;--bulb:#4ade80;--glow:rgba(74,222,128,.5)"></span>
+      <span class="xmas-lights__bulb" style="left:53.57%;top:18.9px;--bulb:#60a5fa;--glow:rgba(96,165,250,.5)"></span>
+      <span class="xmas-lights__bulb" style="left:60.71%;top:18.4px;--bulb:#ef5350;--glow:rgba(239,83,80,.55)"></span>
+      <span class="xmas-lights__bulb" style="left:67.86%;top:17.5px;--bulb:#f6c453;--glow:rgba(246,196,83,.55)"></span>
+      <span class="xmas-lights__bulb" style="left:75.00%;top:16.0px;--bulb:#4ade80;--glow:rgba(74,222,128,.5)"></span>
+      <span class="xmas-lights__bulb" style="left:82.14%;top:14.0px;--bulb:#60a5fa;--glow:rgba(96,165,250,.5)"></span>
+      <span class="xmas-lights__bulb" style="left:89.29%;top:11.6px;--bulb:#ef5350;--glow:rgba(239,83,80,.55)"></span>
+      <span class="xmas-lights__bulb" style="left:96.43%;top:8.7px;--bulb:#f6c453;--glow:rgba(246,196,83,.55)"></span>
+    </div>
+    <div class="wrap">
+      <div class="hero__text">
+      <!-- 🎄 xmas-season: 연말·크리스마스 여행 시즌 배지 (2026-12-26까지) — 12/27 원복 시 이 블록 삭제 -->
+      <p class="xmas-badge" role="note">
+        <span class="xmas-badge__tag">🎄 연말·크리스마스 여행 시즌</span>
+        <span class="xmas-badge__sep" aria-hidden="true">·</span>
+        <span class="xmas-badge__sub">연말 여행 준비 한 번에</span>
+      </p>
+      <h1>경유·환승 시간 안전도 & 시내 나들이 판정기</h1>
+      <p>환승 시간이 3시간이면 충분한지, 5시간이면 시내를 다녀올 수 있는지 공항마다 다릅니다. 대기 시간과 수하물 연결, 터미널 이동 여부를 넣어 판정해 보세요.</p>
+      </div>
+      <div class="xmas-scene" aria-hidden="true">
+        <div class="xmas-scene__frame">
+          <svg class="xmas-scene__svg" viewBox="0 0 560 320" preserveAspectRatio="xMidYMid slice" focusable="false" role="presentation">
+          <defs>
+          <radialGradient id="xmmoon" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#fffbe8" stop-opacity=".9"/><stop offset="52%" stop-color="#fdf3cf" stop-opacity=".28"/><stop offset="100%" stop-color="#fdf3cf" stop-opacity="0"/></radialGradient>
+          <linearGradient id="xmsleigh" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ef5350"/><stop offset="60%" stop-color="#d92b2b"/><stop offset="100%" stop-color="#a51d24"/></linearGradient>
+          <radialGradient id="xmnose" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#ffb3b3" stop-opacity=".95"/><stop offset="60%" stop-color="#ff6b6b" stop-opacity=".45"/><stop offset="100%" stop-color="#ff6b6b" stop-opacity="0"/></radialGradient>
+          </defs>
+          <circle cx="62" cy="56" r="46" fill="url(#xmmoon)"/>
+          <circle cx="62" cy="56" r="21" fill="#fdf5da"/>
+          <circle cx="55" cy="50" r="4" fill="#f2e6bd" opacity=".8"/>
+          <circle cx="69" cy="63" r="5.4" fill="#f2e6bd" opacity=".7"/>
+          <circle cx="66" cy="46" r="2.6" fill="#f2e6bd" opacity=".8"/>
+          <path d="M126 28L127.56 32.44L132 34L127.56 35.56L126 40L124.44 35.56L120 34L124.44 32.44Z" fill="#ffffff" opacity=".75"/>
+          <path d="M196 61.4L197.196 64.804L200.6 66L197.196 67.196L196 70.6L194.804 67.196L191.4 66L194.804 64.804Z" fill="#ffffff" opacity=".55"/>
+          <path d="M262 24.6L263.404 28.596L267.4 30L263.404 31.404L262 35.4L260.596 31.404L256.6 30L260.596 28.596Z" fill="#ffffff" opacity=".7"/>
+          <path d="M338 53.8L339.092 56.908L342.2 58L339.092 59.092L338 62.2L336.908 59.092L333.8 58L336.908 56.908Z" fill="#ffffff" opacity=".5"/>
+          <path d="M404 20.2L405.508 24.492L409.8 26L405.508 27.508L404 31.8L402.492 27.508L398.2 26L402.492 24.492Z" fill="#ffffff" opacity=".7"/>
+          <path d="M486 91.4L487.196 94.804L490.6 96L487.196 97.196L486 100.6L484.804 97.196L481.4 96L484.804 94.804Z" fill="#ffffff" opacity=".5"/>
+          <path d="M528 35L529.3 38.7L533 40L529.3 41.3L528 45L526.7 41.3L523 40L526.7 38.7Z" fill="#ffffff" opacity=".6"/>
+          <path d="M300 92.6L300.884 95.116L303.4 96L300.884 96.884L300 99.4L299.116 96.884L296.6 96L299.116 95.116Z" fill="#ffffff" opacity=".4"/>
+          <path d="M24 124L25.04 126.96L28 128L25.04 129.04L24 132L22.96 129.04L20 128L22.96 126.96Z" fill="#ffffff" opacity=".45"/>
+          <g fill="#ffffff"><circle cx="160" cy="18" r="1.6" opacity=".55"/><circle cx="224" cy="110" r="1.4" opacity=".45"/><circle cx="372" cy="112" r="1.6" opacity=".5"/><circle cx="452" cy="150" r="1.4" opacity=".4"/><circle cx="100" cy="90" r="1.4" opacity=".45"/><circle cx="540" cy="150" r="1.6" opacity=".45"/></g>
+          <g fill="#ffffff"><circle cx="18" cy="200" r="2" opacity=".55"/><circle cx="548" cy="232" r="2" opacity=".45"/></g>
+          <g stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" opacity=".5" transform="translate(148 132)"><path d="M0 -5.5 V5.5"/><path d="M-5.5 0 H5.5"/><path d="M-3.41 -3.41 L3.41 3.41"/><path d="M3.41 -3.41 L-3.41 3.41"/><path d="M0 -3.96 l1.21 1.65 M0 -3.96 l-1.21 1.65"/></g>
+          <g stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" opacity=".42" transform="translate(300 72)"><path d="M0 -4.5 V4.5"/><path d="M-4.5 0 H4.5"/><path d="M-2.79 -2.79 L2.79 2.79"/><path d="M2.79 -2.79 L-2.79 2.79"/><path d="M0 -3.24 l0.99 1.35 M0 -3.24 l-0.99 1.35"/></g>
+          <g stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" opacity=".45" transform="translate(516 196)"><path d="M0 -5 V5"/><path d="M-5 0 H5"/><path d="M-3.1 -3.1 L3.1 3.1"/><path d="M3.1 -3.1 L-3.1 3.1"/><path d="M0 -3.6 l1.1 1.5 M0 -3.6 l-1.1 1.5"/></g>
+          <g stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" opacity=".4" transform="translate(238 232)"><path d="M0 -4.4 V4.4"/><path d="M-4.4 0 H4.4"/><path d="M-2.728 -2.728 L2.728 2.728"/><path d="M2.728 -2.728 L-2.728 2.728"/><path d="M0 -3.168 l0.968 1.32 M0 -3.168 l-0.968 1.32"/></g>
+          <g fill="#ffffff"><circle cx="88" cy="158" r="1.8" opacity=".6"/><circle cx="206" cy="176" r="1.6" opacity=".45"/><circle cx="268" cy="146" r="1.4" opacity=".4"/><circle cx="352" cy="196" r="1.8" opacity=".45"/><circle cx="462" cy="240" r="1.6" opacity=".4"/><circle cx="40" cy="246" r="1.6" opacity=".45"/><circle cx="396" cy="130" r="1.4" opacity=".4"/><circle cx="126" cy="226" r="1.4" opacity=".4"/></g>
+          <g fill="#ffffff" opacity=".16"><ellipse cx="56" cy="304" rx="46" ry="9"/><ellipse cx="92" cy="316" rx="30" ry="7"/><ellipse cx="146" cy="314" rx="44" ry="8"/><ellipse cx="500" cy="308" rx="42" ry="9"/></g>
+          <g fill="#ffffff" opacity=".08"><path d="M0 318c120-10 240 4 360-4 80-5 140 2 200-2v12H0z"/></g>
+          <g transform="translate(46 246) scale(1.05)">
+            <rect x="-3" y="26" width="6" height="16" rx="2.4" fill="#7c5233"/>
+            <path d="M0 0 L17 26 H-17 Z" fill="#146b43"/>
+            <path d="M0 -14 L13 8 H-13 Z" fill="#1a8a56"/>
+            <path d="M0 -26 L9 -6 H-9 Z" fill="#22a468"/>
+            <path d="M-17 26 Q-9 21 0 26 Q9 21 17 26 Q9 30 0 27 Q-9 30 -17 26Z" fill="#ffffff" opacity=".9"/>
+            <path d="M-13 8 Q-7 4 0 8 Q7 4 13 8 Q7 12 0 9 Q-7 12 -13 8Z" fill="#ffffff" opacity=".75"/>
+            <circle cx="0" cy="-26" r="2.6" fill="#f6c453"/>
+          </g>
+          <g transform="translate(86 262) scale(0.78)">
+            <rect x="-3" y="26" width="6" height="16" rx="2.4" fill="#7c5233"/>
+            <path d="M0 0 L17 26 H-17 Z" fill="#146b43"/>
+            <path d="M0 -14 L13 8 H-13 Z" fill="#1a8a56"/>
+            <path d="M0 -26 L9 -6 H-9 Z" fill="#22a468"/>
+            <path d="M-17 26 Q-9 21 0 26 Q9 21 17 26 Q9 30 0 27 Q-9 30 -17 26Z" fill="#ffffff" opacity=".9"/>
+            <path d="M-13 8 Q-7 4 0 8 Q7 4 13 8 Q7 12 0 9 Q-7 12 -13 8Z" fill="#ffffff" opacity=".75"/>
+            <circle cx="0" cy="-26" r="2.6" fill="#f6c453"/>
+          </g>
+          <g transform="translate(498 250) scale(0.95)">
+            <rect x="-3" y="26" width="6" height="16" rx="2.4" fill="#7c5233"/>
+            <path d="M0 0 L17 26 H-17 Z" fill="#146b43"/>
+            <path d="M0 -14 L13 8 H-13 Z" fill="#1a8a56"/>
+            <path d="M0 -26 L9 -6 H-9 Z" fill="#22a468"/>
+            <path d="M-17 26 Q-9 21 0 26 Q9 21 17 26 Q9 30 0 27 Q-9 30 -17 26Z" fill="#ffffff" opacity=".9"/>
+            <path d="M-13 8 Q-7 4 0 8 Q7 4 13 8 Q7 12 0 9 Q-7 12 -13 8Z" fill="#ffffff" opacity=".75"/>
+            <circle cx="0" cy="-26" r="2.6" fill="#f6c453"/>
+          </g>
+          <g transform="translate(128 300)">
+            <rect x="-12" y="-16" width="24" height="16" rx="2" fill="#d92b2b"/>
+            <rect x="-13" y="-21" width="26" height="6" rx="2" fill="#ef5350"/>
+            <rect x="-2.6" y="-21" width="5.2" height="21" fill="#fff6e6"/>
+            <ellipse cx="-5" cy="-22" rx="4" ry="2.6" fill="#fff6e6" transform="rotate(-22 -5 -22)"/>
+            <ellipse cx="5" cy="-22" rx="4" ry="2.6" fill="#fff6e6" transform="rotate(22 5 -22)"/>
+          </g>
+          <g transform="translate(156 306)">
+            <rect x="-12" y="-16" width="24" height="16" rx="2" fill="#2f7d5d"/>
+            <rect x="-13" y="-21" width="26" height="6" rx="2" fill="#3f9d6f"/>
+            <rect x="-2.6" y="-21" width="5.2" height="21" fill="#fff6e6"/>
+            <ellipse cx="-5" cy="-22" rx="4" ry="2.6" fill="#fff6e6" transform="rotate(-22 -5 -22)"/>
+            <ellipse cx="5" cy="-22" rx="4" ry="2.6" fill="#fff6e6" transform="rotate(22 5 -22)"/>
+          </g>
+          <g transform="translate(446 300)">
+            <rect x="-12" y="-16" width="24" height="16" rx="2" fill="#e4b23f"/>
+            <rect x="-13" y="-21" width="26" height="6" rx="2" fill="#f0c65c"/>
+            <rect x="-2.6" y="-21" width="5.2" height="21" fill="#fff6e6"/>
+            <ellipse cx="-5" cy="-22" rx="4" ry="2.6" fill="#fff6e6" transform="rotate(-22 -5 -22)"/>
+            <ellipse cx="5" cy="-22" rx="4" ry="2.6" fill="#fff6e6" transform="rotate(22 5 -22)"/>
+          </g>
+          <path d="M14 236c34-18 62-6 96-18 22-8 44-6 62 0" fill="none" stroke="#cfe6f7" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="1 11" opacity=".55"/>
+          <g stroke="#dbeafe" stroke-width="2.4" stroke-linecap="round" opacity=".3"><path d="M58 214h34"/><path d="M76 232h44"/><path d="M42 246h26"/></g>
+          <g fill="#fde68a"><circle cx="114" cy="200" r="2.2" opacity=".8"/><circle cx="142" cy="212" r="1.6" opacity=".6"/><circle cx="94" cy="222" r="1.4" opacity=".5"/></g>
+          <g stroke="#e9d3a8" stroke-width="2.6" fill="none" stroke-linecap="round"><path d="M312 186c22-10 44-16 66-14"/><path d="M308 208c26-4 52-2 74 4"/></g>
+          <g transform="rotate(-5 448 182)">
+          <path d="M392 198c-16 14-28 28-34 44" stroke="#8f5f3b" stroke-width="9" fill="none" stroke-linecap="round"/>
+          <path d="M358 242l-3 8" stroke="#5d4028" stroke-width="9" fill="none" stroke-linecap="round"/>
+          <path d="M412 202c-10 14-16 28-18 42" stroke="#a9744a" stroke-width="9" fill="none" stroke-linecap="round"/>
+          <path d="M394 244l-1 8" stroke="#5d4028" stroke-width="9" fill="none" stroke-linecap="round"/>
+          <path d="M466 190c10 14 18 28 22 46" stroke="#8f5f3b" stroke-width="9" fill="none" stroke-linecap="round"/>
+          <path d="M488 236l1 8" stroke="#5d4028" stroke-width="9" fill="none" stroke-linecap="round"/>
+          <path d="M480 186c14 10 26 24 34 42" stroke="#a9744a" stroke-width="9" fill="none" stroke-linecap="round"/>
+          <path d="M514 228l2 8" stroke="#5d4028" stroke-width="9" fill="none" stroke-linecap="round"/>
+          <ellipse cx="424" cy="182" rx="56" ry="27" fill="#b57f52" transform="rotate(-7 424 182)"/>
+          <ellipse cx="430" cy="194" rx="44" ry="13" fill="#c79a72" opacity=".5"/>
+          <path d="M368 172c-9-4-16-1-18 7 7 4 13 5 19 3z" fill="#a9744a"/>
+          <circle cx="464" cy="174" r="22" fill="#b57f52"/>
+          <path d="M466 168c4-22 16-38 32-48l12 18c-14 10-24 24-28 40z" fill="#b57f52"/>
+          <ellipse cx="506" cy="122" rx="23" ry="14" fill="#b57f52" transform="rotate(-22 506 122)"/>
+          <ellipse cx="520" cy="132" rx="12" ry="9" fill="#e9c9a9" transform="rotate(-22 520 132)"/>
+          <ellipse cx="492" cy="108" rx="9" ry="5" fill="#a9744a" transform="rotate(-58 492 108)"/>
+          <circle cx="507" cy="116" r="3.4" fill="#3a2a28"/><circle cx="508" cy="115" r="1.1" fill="#ffffff"/>
+          <circle cx="532" cy="134" r="13" fill="url(#xmnose)"/>
+          <circle cx="530" cy="133" r="5.2" fill="#ff5252"/><circle cx="528.4" cy="131.4" r="1.7" fill="#ffd1d1"/>
+          <g stroke="#8a5a34" stroke-width="4" fill="none" stroke-linecap="round"><path d="M496 106c-3-13-1-24 5-33"/><path d="M500 78c-7-4-10-10-11-16"/><path d="M499 90c8-4 15-2 19 4"/><path d="M497 74c6-6 13-8 19-6"/><path d="M512 108c3-12 8-20 16-25"/><path d="M526 84c3-6 9-9 15-9"/><path d="M518 96c8-2 15 1 19 7"/></g>
+          <path d="M452 186c14 4 26 2 36-6" stroke="#7a4a2a" stroke-width="6" fill="none" stroke-linecap="round"/>
+          <circle cx="470" cy="190" r="4" fill="#f6c453"/>
+          </g>
+          <g>
+          <path d="M132 254h150c14 0 24-8 26-20 1-6-4-9-8-6-3 2-3 6 0 8" fill="none" stroke="#8a5a34" stroke-width="6" stroke-linecap="round"/>
+          <path d="M132 254c-8 0-12-6-9-12 3-5 10-4 10 1" fill="none" stroke="#8a5a34" stroke-width="6" stroke-linecap="round"/>
+          <g stroke="#a9744a" stroke-width="5" stroke-linecap="round"><path d="M164 230v22"/><path d="M248 230v22"/><path d="M286 228v22"/></g>
+          <path d="M152 196h130c13 0 22 8 21 20l-3 15c-2 10-9 16-19 16H158c-10 0-17-6-19-16l-3-15c-1-12 6-20 16-20z" fill="url(#xmsleigh)"/>
+          <path d="M152 196h130c13 0 22 8 21 20l-.5 3c-30 7-150 7-171 0l-.5-3c-1-12 6-20 16-20z" fill="#ef5350" opacity=".5"/>
+          <path d="M139 226h178" stroke="#f6c453" stroke-width="4" stroke-linecap="round"/>
+          <path d="M300 199c11 3 17 10 16 20l-2 12" fill="none" stroke="#f6c453" stroke-width="4" stroke-linecap="round"/>
+          <path d="M158 206c-14 4-22 16-20 28 1 8 8 12 18 12 12 0 20-6 20-15 0-12-8-23-18-25z" fill="#c79a72"/>
+          <path d="M156 206c-3-4-2-8 2-9 4-1 7 2 7 6" fill="none" stroke="#8d6743" stroke-width="3.4" stroke-linecap="round"/>
+          <path d="M142 224c10 4 24 4 34 0" stroke="#8d6743" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <circle cx="160" cy="234" r="3.2" fill="#f6c453" opacity=".9"/>
+          <path d="M214 158c-16 0-26 10-27 24l-2 18c-1 7 4 11 11 11h36c7 0 12-4 11-11l-2-18c-1-14-11-24-27-24z" fill="#d92b2b"/>
+          <path d="M188 182h52l1 8h-54z" fill="#33251f" opacity=".85"/>
+          <rect x="210" y="180" width="9" height="12" rx="2" fill="#f6c453"/>
+          <path d="M243 168c12 2 20 10 24 20" stroke="#d92b2b" stroke-width="11" fill="none" stroke-linecap="round"/>
+          <circle cx="269" cy="190" r="7.5" fill="#ffffff"/><circle cx="272" cy="192" r="6.4" fill="#c02424"/>
+          <circle cx="228" cy="140" r="17" fill="#f7c9a3"/>
+          <path d="M228 148c-11 0-18 7-18 15 0 9 8 15 18 15s18-6 18-15c0-8-7-15-18-15z" fill="#ffffff"/>
+          <circle cx="214" cy="171" r="6.6" fill="#ffffff"/><circle cx="228" cy="176" r="7" fill="#ffffff"/><circle cx="242" cy="171" r="6.6" fill="#ffffff"/>
+          <circle cx="220" cy="146" r="4.4" fill="#f2a0a0" opacity=".55"/>
+          <circle cx="236" cy="146" r="4.4" fill="#f2a0a0" opacity=".55"/>
+          <circle cx="222" cy="136" r="2.2" fill="#33251f"/><circle cx="234" cy="136" r="2.2" fill="#33251f"/>
+          <circle cx="228" cy="143" r="4.4" fill="#ef8f7a"/>
+          <ellipse cx="222" cy="153" rx="7" ry="4.2" fill="#ffffff" transform="rotate(-12 222 153)"/>
+          <ellipse cx="234" cy="153" rx="7" ry="4.2" fill="#ffffff" transform="rotate(12 234 153)"/>
+          <path d="M228 108c9-2 16 1 19 7" stroke="#d92b2b" stroke-width="8" fill="none" stroke-linecap="round"/>
+          <circle cx="250" cy="116" r="6.4" fill="#ffffff"/>
+          <path d="M210 126c0-14 8-24 18-24s18 10 18 24z" fill="#d92b2b"/>
+          <rect x="207" y="120" width="42" height="10" rx="5" fill="#ffffff"/>
+          </g>
+          </svg>
+        </div>
+        <p class="xmas-scene__cap">🎅 산타 1편 · 북극 → 서울 · 정시 출발</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap page-body page-body--tool">
+    <section id="transit-layover" class="travel-section" aria-labelledby="tl-title">
+      <h2 id="tl-title">경유·환승 시간 안전도 &amp; 공항 밖 시내 나들이 판정기</h2>
+      <p class="section-lead">
+        경유 공항과 환승 대기 시간, 수하물 연결 방식(자동 연결 vs 수하물 찾아 재위탁), 다른 터미널 이동 여부를 고르면
+        <strong>최소 권장 환승 시간 대비 여유 시간</strong>과 <strong>환승 판정 배지(여유·적정·빠듯·주의·위험)</strong>를 계산하고,
+        <strong>공항 밖 시내 나들이(스톱오버)가 가능한지</strong>와 공항별 시내 왕복 소요시간·무료 환승투어·공항 안에서 즐길거리를 함께 안내합니다.
+      </p>
+
+      <div class="calc tl">
+        <form id="tl-form" class="calc__form" novalidate>
+          <div class="field">
+            <label class="field__label" for="tl-airport">경유 공항 (12곳)</label>
+            <select id="tl-airport" class="input"></select>
+            <p class="field__hint" id="tl-airport-hint">공항을 고르면 최소 권장 환승 시간과 시내 왕복 안내가 바뀝니다.</p>
+          </div>
+
+          <div class="tl__grid">
+            <div class="field">
+              <label class="field__label" for="tl-hours">환승 대기 시간 (시간)</label>
+              <div class="field__inline">
+                <input id="tl-hours" class="input" type="number" inputmode="numeric" min="0" max="47" step="1" value="4" />
+                <span class="field__unit">시간</span>
+              </div>
+            </div>
+            <div class="field">
+              <label class="field__label" for="tl-minutes">환승 대기 시간 (분)</label>
+              <div class="field__inline">
+                <input id="tl-minutes" class="input" type="number" inputmode="numeric" min="0" max="59" step="5" value="0" />
+                <span class="field__unit">분</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="field__label" id="tl-quick-label">빠른 대기 시간</span>
+            <div id="tl-quick" class="chips tl__chips" role="group" aria-labelledby="tl-quick-label"></div>
+          </div>
+
+          <div class="field">
+            <span class="field__label" id="tl-baggage-label">수하물 연결 (동일 항공사·연결 탑승권 여부)</span>
+            <div id="tl-baggage" class="seg seg--calc" role="radiogroup" aria-labelledby="tl-baggage-label">
+              <button type="button" class="chip chip--filter is-active" role="radio" aria-checked="true" data-tl-baggage="through">자동 연결 (최종 목적지까지 직송)</button>
+              <button type="button" class="chip chip--filter" role="radio" aria-checked="false" data-tl-baggage="recheck">수하물 찾아 재위탁</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="field__label" id="tl-terminal-label">터미널 이동</span>
+            <div id="tl-terminal" class="seg seg--calc" role="radiogroup" aria-labelledby="tl-terminal-label">
+              <button type="button" class="chip chip--filter is-active" role="radio" aria-checked="true" data-tl-terminal="same">같은 터미널</button>
+              <button type="button" class="chip chip--filter" role="radio" aria-checked="false" data-tl-terminal="change">다른 터미널로 이동</button>
+            </div>
+          </div>
+
+          <div class="calc__actions">
+            <button type="button" id="tl-copy" class="ghost">결과 복사</button>
+            <button type="button" id="tl-reset" class="ghost">입력 초기화</button>
+          </div>
+          <p class="field__hint" id="tl-copy-status" role="status" aria-live="polite"></p>
+        </form>
+
+        <aside id="tl-result" class="calc__result tl__result" aria-live="polite" aria-label="환승 시간 안전도 판정"></aside>
+      </div>
+
+      <noscript>
+        <p class="notice">환승 판정기는 자바스크립트로 동작합니다. 자바스크립트를 허용하면 공항별 환승 판정과 시내 나들이 가능 시간이 표시됩니다.</p>
+      </noscript>
+
+      <div class="notice">
+        <p><strong>최소 환승 시간은 항공사가 발권하는 기준입니다</strong> — 같은 공항이라도 항공사·터미널·탑승권 발권 방식(한 장 vs 따로 산 두 장)에 따라 달라집니다. 항공권을 따로 산 셀프 환승은 입국·수하물 수취·재체크인이 필요해 어느 공항이든 최소 3시간을 잡으세요. 이 계산기는 공항별 공개 안내를 참고한 일반 권장값입니다.</p>
+        <p><strong>시내 나들이는 입국 가능 여부가 먼저입니다</strong> — 공항 밖으로 나가려면 입국심사·세관을 통과해야 하고, 여권·비자(무비자) 조건을 충족해야 합니다. 한국 여권은 이 화면의 경유 12개국 모두 무비자로 단기 체류할 수 있지만, 제3국 국적·경유 비자 조건은 국가별로 다르니 출발 전 공식 안내를 확인하세요.</p>
+      </div>
+
+      <p class="travel-note">
+        기준일 2026-12-20 · 최소 환승 시간은 인천국제공항·대한항공·아시아나항공 안내, 나리타국제공항 환승 안내, JAL·ANA 환승 안내, 창이공항·타오위안공항·터키항공 환승·투어 안내, 각 공항·항공사 공개 자료를 참고했습니다.
+        시내 왕복 시간은 AREX·스카이라이너·나리타 익스프레스·모노레일·공항 MRT·공항 익스프레스·창이 MRT·ARL·두바이 메트로·M11·RER B·S-Bahn·히스로 익스프레스의 2026년 12월 공개 시각표 기준 최단 편도 시간×2에 대기 15분을 더한 참고값입니다.
+        무료 환승투어는 인천공항 환승투어(체류 24시간 이하), Narita Transit &amp; Stay Program, Free Singapore Tour(5.5~24시간), 타이베이 Free Half-Day Tour(7~24시간), Touristanbul(터키항공 승객 6~24시간) 안내를 따랐습니다.
+      </p>
+    </section>
+
+    <section class="travel-section prose" id="guide" aria-labelledby="guide-title">
+      <h2 id="guide-title">환승 시간은 '최소 환승 시간'보다 얼마나 남는지가 기준입니다</h2>
+      <p>같은 인천공항이라도 항공사와 터미널 조합에 따라 최소 환승 시간이 45~70분으로 다릅니다. 이 계산기는 공항별 공개 안내를 참고한 최소 권장 시간에 터미널 이동이 있으면 30분, 수하물을 찾아 재위탁하면 90분을 더합니다. 남는 시간이 1시간 이상이면 <strong>여유</strong>, 20분 이상이면 <strong>적정</strong>, 겨우 맞으면 <strong>빠듯·주의</strong>, 부족하면 <strong>위험</strong>으로 표시합니다.</p>
+      <p>항공권을 한 장으로 발권했고 수하물이 최종 목적지까지 자동 연결되면 터미널만 확인하면 됩니다. 반대로 저가항공끼리 따로 산 표라면 입국·수하물 수취·재체크인·보안을 다시 거쳐야 해서 어느 공항이든 최소 3시간을 잡는 게 안전합니다. 항공권을 따로 산 셀프 환승은 항공사가 발권하는 최소 환승 시간 기준이 적용되지 않습니다.</p>
+      <h3>공항 밖으로 나갈 수 있는지 계산하는 법</h3>
+      <p>시내에 나가려면 입국심사와 세관에 45분, 돌아와서 출국심사·보안·탑승구까지 90분을 남겨 둡니다. 여기에 시내 왕복 시간(편도 최단 시간×2 + 대기 15분)을 빼고 남는 시간이 시내 체류 가능 시간입니다. 인천공항은 서울역까지 공항철도 직통열차로 43분, 타이베이는 공항 MRT로 35분, 하네다는 모노레일로 13분이면 시내라 5시간 안팎만 있어도 나들이가 가능합니다.</p>
+      <p>환승만으로 공항을 못 벗어나는 일정이라면 무료 환승투어를 보세요. 인천공항(체류 24시간 이하), 나리타(Narita Transit &amp; Stay Program), 싱가포르 창이(5.5~24시간), 타이베이(7~24시간), 이스탄불 터키항공(Touristanbul, 6~24시간)에 있습니다. 공항마다 최소 대기 시간과 예약·입국 조건이 달라 결과 카드의 안내를 확인해야 합니다.</p>
+      <p>한국 여권은 이 화면의 경유 12개국 모두 무비자로 단기 체류할 수 있지만, 제3국 국적이거나 경유 비자 조건이 있는 경우에는 출발 전 해당국 공식 안내를 확인하세요. 시내 나들이 가능 시간은 참고용 추정입니다.</p>
+      <p class="travel-note">기준일 2026-12-20 · 최소 환승 시간은 인천국제공항·대한항공·아시아나항공 안내, 나리타국제공항 환승 안내, JAL·ANA 환승 안내, 창이공항·타오위안공항·터키항공 환승·투어 안내를 참고했습니다. 시내 왕복 시간은 2026년 12월 공개 시각표 기준 최단 편도×2 + 대기 15분입니다.</p>
+    </section>
+
+    <section class="travel-section" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">자주 묻는 질문</h2>
+      <details class="faq">
+        <summary>최소 환승 시간(MCT)이란 무엇인가요?</summary>
+        <p>같은 공항에서 환승객이 다음 비행기를 타기 위해 최소한 확보해야 한다고 항공사·공항이 정한 시간입니다. 인천공항은 공항이 정한 단일 기준 없이 항공사·터미널 조합마다 다르고(45~70분), 나리타·창이·타이베이·이스탄불 등은 국제선 환승 90분을 기준으로 안내합니다. 항공권을 따로 산 셀프 환승에는 이 기준이 적용되지 않습니다.</p>
+      </details>
+      <details class="faq">
+        <summary>수하물을 찾아서 다시 부치면 얼마나 더 필요한가요?</summary>
+        <p>입국심사·수하물 수취·체크인·보안을 다시 거쳐야 해서 계산기에서는 <strong>90분</strong>을 더합니다. 입국심사가 붐비면 더 걸릴 수 있어 셀프 환승은 3시간 이상을 잡는 것을 권합니다.</p>
+      </details>
+      <details class="faq">
+        <summary>환승 대기 중에 공항 밖으로 나가도 되나요?</summary>
+        <p>입국심사와 세관을 통과할 수 있는 여권·비자(무비자) 조건이 되면 나갈 수 있습니다. 계산기는 입국심사·세관 45분과 다시 공항으로 돌아와 출국심사·보안·탑승구까지 90분, 시내 왕복 시간을 빼고 남는 시간으로 가능 여부를 판정합니다. 수하물이 자동 연결되지 않으면 들고 나가거나 공항 보관소에 맡겨야 합니다.</p>
+      </details>
+      <details class="faq">
+        <summary>무료 환승투어는 어떤 공항에 있나요?</summary>
+        <p>계산기 기준으로 인천공항(체류 24시간 이하), 나리타(Narita Transit &amp; Stay Program), 싱가포르 창이(Free Singapore Tour, 5.5~24시간), 타이베이(Free Half-Day Tour, 7~24시간), 이스탄불(Touristanbul, 터키항공 승객 6~24시간)에 있습니다. 공항마다 최소 대기 시간·예약 방식·입국 조건이 다르니 결과 카드의 안내를 확인하세요.</p>
+      </details>
+    </section>
+
+    <section class="promo" aria-labelledby="promo-title">
+      <div class="promo__head">
+        <h2 id="promo-title">쿠팡 추천 상품</h2>
+        <p class="promo__sub">쿠팡에서 지금 많이 찾는 상품을 모아 두었습니다.</p>
+      </div>
+      <div class="coupang-banner">
+        <iframe class="coupang-banner__frame"
+                src="https://ads-partners.coupang.com/widgets.html?id=1068092&amp;template=carousel&amp;trackingCode=AF5533407&amp;subId=&amp;width=680&amp;height=140&amp;tsource="
+                width="680" height="140" frameborder="0" scrolling="no"
+                referrerpolicy="unsafe-url" loading="lazy"
+                title="쿠팡 추천 상품 배너"></iframe>
+      </div>
+      <p class="promo__disclosure">
+        이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
+        배너로 상품을 구매하셔도 이용자에게 추가 비용은 없습니다.
+      </p>
+    </section>
+
+    <aside class="ad-slot ad-slot--footer" aria-label="광고 영역">
+      <!-- 광고 슬롯 (계산기·교통 안내 아래, 반응형) — AdSense 승인 후 주석 해제
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-2802554156227715"
+           data-ad-slot="2222222222"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+      -->
+    </aside>
+
+    <nav class="guide-toc guide-toc--compact seo-pages" id="seo-pages" aria-labelledby="seo-pages-title">
+      <h2 id="seo-pages-title">에어픽의 다른 여행 도구</h2>
+      <ol>
+        <li><a href="lounge.html">공항 라운지 카드·PP 손익 계산기</a> <span class="muted">연회비 본전 · 인천·김포·김해 제휴 라운지 14곳</span></li>
+        <li><a href="dutyfree.html">면세 한도 $800 초과 관세·텍스리펀 계산기</a> <span class="muted">자진신고 30% · 일본·유럽·태국·싱가포르 VAT 환급</span></li>
+        <li><a href="budget.html">해외여행 일별 예산·환전·트래블카드 배분 계산기</a> <span class="muted">여행지 10곳 · 1인 1일 경비 · 현금 vs 카드</span></li>
+        <li><a href="transit.html" aria-current="page">경유·환승 시간 안전도 &amp; 시내 나들이 판정기</a> <span class="muted">경유 공항 12곳 · 무료 환승투어 · 시내 왕복</span></li>
+        <li><a href="entry-docs.html">국가별 입국서류·전자여행허가 D-Day 체크리스트</a> <span class="muted">ESTA·Visit Japan Web·ETIAS·TDAC 15개국</span></li>
+        <li><a href="travel.html">면세·교통 도구 전체</a> <span class="muted">수하물·주차·환율·로밍·보험·세관·버스</span></li>
+        <li><a href="index.html">국내공항 실시간 운항 조회</a> <span class="muted">인천·김포·김해 등 8개 공항 출발·도착</span></li>
+      </ol>
+    </nav>
+
+    <p><a class="back-link" href="travel.html">← 면세·교통 전체 도구로 돌아가기</a></p>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <div class="site-footer__brand">
+      <strong>에어픽 · AirPick</strong>
+      <p>국내공항 출발·도착 운항 조회</p>
+      <p class="muted">문의 <a href="mailto:ksakist4@gmail.com">ksakist4@gmail.com</a></p>
+    </div>
+    <nav class="site-footer__nav" aria-label="바닥글 메뉴">
+      <a href="index.html">운항 조회</a>
+      <a href="guide.html">이용 가이드</a>
+      <a href="travel.html">면세·교통</a>
+      <a href="lounge.html">라운지 손익</a>
+      <a href="dutyfree.html">면세·텍스리펀</a>
+      <a href="budget.html">여행 예산</a>
+      <a href="transit.html">환승 판정</a>
+      <a href="entry-docs.html">입국서류</a>
+      <a href="about.html">사이트 소개</a>
+      <a href="privacy.html">개인정보처리방침</a>
+    </nav>
+  </div>
+  <div class="wrap site-footer__bottom">
+    <p>© 2026 에어픽(AirPick). 운항정보 출처: 인천국제공항공사 · 한국공항공사 · 공공데이터포털.</p>
+  </div>
+</footer>
+
+<script src="assets/transit-layover.js?v=20261220f" defer></script>
+<script src="assets/promo.js?v=20261218a" defer></script>
+</body>
+</html>
