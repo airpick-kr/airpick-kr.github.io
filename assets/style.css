@@ -3517,3 +3517,113 @@ body.pb-modal-open { overflow: hidden; }
 .lc .calc__form > .lc__grid + .lc__grid,
 .lc .calc__form > .field + .lc__grid { margin-top: 12px; }
 .lc__table thead th:first-child { text-align: left; }
+
+/* ===== 34. 통신사 로밍 vs eSIM vs 포켓와이파이 3종 손익 비교기 (rwc) ===== */
+.rwc__form { display: grid; gap: 14px; }
+.rwc__row { display: grid; gap: 14px; }
+.rwc__chips { margin: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.rwc__chips .chip { padding: 7px 11px; font-size: 12.5px; }
+.rwc__chips--wrap { flex-wrap: wrap; }
+.rwc__chips--quick { margin-top: 6px; }
+.rwc__chips--quick .chip { padding: 5px 10px; font-size: 11.5px; }
+.rwc__chip-sub { display: block; margin-top: 1px; font-size: 10.5px; font-weight: 600; color: var(--muted); }
+.rwc__chips .chip[aria-checked="true"] .rwc__chip-sub { color: #cfe9fb; }
+.rwc .seg--calc { display: flex; }
+.rwc .seg--calc .chip { flex: 1 1 auto; justify-content: center; font-size: 12px; }
+.rwc__result { font-size: 13px; min-width: 0; }
+.rwc__top { padding: 12px 13px; border: 1px solid #bae6fd; background: #f0f9ff; border-radius: 13px; }
+.rwc__badge { display: inline-block; padding: 4px 11px; border-radius: 999px; background: var(--green-soft); color: var(--green); border: 1px solid #bbf7d0; font-size: 12px; font-weight: 800; word-break: keep-all; }
+.rwc__combo { margin: 8px 0 0; font-size: 13px; font-weight: 800; color: var(--ink); word-break: keep-all; overflow-wrap: anywhere; }
+.rwc__detail { margin: 4px 0 0; font-size: 12px; line-height: 1.6; color: var(--ink-2); word-break: keep-all; overflow-wrap: anywhere; }
+.rwc__table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.rwc__table { width: 100%; min-width: 300px; table-layout: fixed; border-collapse: collapse; font-size: 12px; }
+.rwc__table thead th:first-child, .rwc__table tbody th { width: 43%; }
+.rwc__table thead th:nth-child(2), .rwc__table tbody td:nth-child(2),
+.rwc__table thead th:nth-child(3), .rwc__table tbody td:nth-child(3),
+.rwc__table thead th:nth-child(4), .rwc__table tbody td:nth-child(4) { width: 19%; white-space: nowrap; }
+.rwc__table th, .rwc__table td { padding: 8px 4px; border-bottom: 1px solid var(--line-2); text-align: right; vertical-align: top; }
+.rwc__table thead th { font-size: 11px; font-weight: 800; color: var(--muted); white-space: nowrap; }
+.rwc__table thead th:first-child, .rwc__table th[scope="row"] { text-align: left; }
+.rwc__table th[scope="row"] { font-weight: 800; color: var(--ink); word-break: keep-all; }
+.rwc__tr--best { background: #f0fdf4; }
+.rwc__tr--best th, .rwc__tr--best td { color: #166534; }
+.rwc__tr--muted th, .rwc__tr--muted td { color: var(--muted); }
+.rwc__tr--short { background: #fffbeb; }
+.rwc__tag { display: inline-block; margin-left: 4px; padding: 1px 6px; border-radius: 999px; background: var(--green); color: #fff; font-size: 10px; font-weight: 800; vertical-align: middle; }
+.rwc__note { display: block; margin-top: 3px; font-size: 10.5px; font-weight: 600; line-height: 1.5; color: var(--muted); word-break: keep-all; overflow-wrap: anywhere; }
+.rwc__tr--best .rwc__note { color: #166534; }
+.rwc__legend { margin: 8px 0 0; font-size: 11.5px; line-height: 1.55; color: var(--muted); word-break: keep-all; }
+.rwc__pros { display: grid; gap: 8px; margin-top: 12px; }
+.rwc__card { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; background: #f8fafc; min-width: 0; }
+.rwc__card--best { border-color: #bbf7d0; background: #f6fdf9; }
+.rwc__card-title { margin: 0 0 6px; font-size: 12.5px; font-weight: 800; color: var(--accent-ink); }
+.rwc__items { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.rwc__items li { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 6px; font-size: 11.5px; line-height: 1.5; }
+.rwc__k { font-weight: 800; color: var(--muted); word-break: keep-all; }
+.rwc__v { color: var(--ink-2); word-break: keep-all; overflow-wrap: anywhere; }
+.rwc__tips { margin: 12px 0 0; padding-left: 18px; display: grid; gap: 6px; }
+.rwc__tips li { font-size: 11.5px; line-height: 1.6; color: var(--muted); word-break: keep-all; overflow-wrap: anywhere; }
+/* 결과 패널이 좁아 장단점 카드는 항상 세로로 쌓습니다 */
+@media (min-width: 700px) {
+  .rwc__row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+}
+@media (max-width: 560px) {
+  .rwc__table { display: block; min-width: 0; }
+  .rwc__table thead { display: none; }
+  .rwc__table tbody { display: block; }
+  .rwc__table tr { display: block; padding: 9px 0; border-bottom: 1px solid var(--line-2); }
+  .rwc__table tr:last-child { border-bottom: 0; padding-bottom: 0; }
+  .rwc__table th[scope="row"], .rwc__table td { display: block; width: auto; padding: 2px 0; border: 0; text-align: left; }
+  .rwc__table th[scope="row"] { font-size: 13px; }
+  .rwc__table td { font-size: 12px; color: var(--ink-2); }
+  .rwc__table td::before { content: attr(data-label) " "; font-weight: 700; color: var(--muted); }
+  .rwc__table td strong { color: var(--ink); }
+}
+
+/* ===== 35. 해외 렌터카·국제운전면허·국가별 운전 규칙 체크기 (ric) ===== */
+.ric__form { display: grid; gap: 14px; }
+.ric__chips { margin: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.ric__chips .chip { padding: 7px 11px; font-size: 12.5px; }
+.ric__result { font-size: 13px; min-width: 0; }
+.ric__top { padding: 12px 13px; border-radius: 13px; border: 1px solid var(--line); background: #f8fafc; }
+.ric__verdict { display: inline-block; padding: 5px 13px; border-radius: 999px; font-size: 13px; font-weight: 800; border: 1px solid transparent; word-break: keep-all; }
+.ric__verdict--ok { background: var(--green-soft); color: var(--green); border-color: #bbf7d0; }
+.ric__verdict--caution { background: var(--amber-soft); color: var(--amber); border-color: #fde68a; }
+.ric__verdict--no { background: var(--red-soft); color: var(--red); border-color: #fecaca; }
+.ric__headline { margin: 8px 0 0; font-size: 13px; font-weight: 800; color: var(--ink); word-break: keep-all; }
+.ric__desc { margin: 4px 0 0; font-size: 12px; line-height: 1.6; color: var(--ink-2); word-break: keep-all; overflow-wrap: anywhere; }
+.ric__info { display: grid; gap: 8px; margin-top: 10px; }
+.ric__info-item { border: 1px solid var(--line-2); border-radius: 12px; padding: 9px 11px; background: #fff; min-width: 0; }
+.ric__info-k { display: block; font-size: 11px; font-weight: 800; color: var(--muted); }
+.ric__info-item strong { display: block; margin-top: 2px; font-size: 12.5px; color: var(--ink); word-break: keep-all; }
+.ric__info-n { display: block; margin-top: 2px; font-size: 11px; line-height: 1.5; color: var(--muted); word-break: keep-all; overflow-wrap: anywhere; }
+.ric__idpnote { margin: 10px 0 0; padding: 10px 12px; border-radius: 12px; border: 1px solid #bae6fd; background: #f0f9ff; font-size: 11.5px; line-height: 1.6; color: var(--ink-2); word-break: keep-all; overflow-wrap: anywhere; }
+.ric__sub { margin: 18px 0 6px; font-size: 12.5px; font-weight: 800; color: var(--accent-ink); word-break: keep-all; }
+.ric__docs, .ric__ins { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
+.ric__doc, .ric__ins-item { border: 1px solid var(--line-2); border-radius: 11px; padding: 8px 10px; background: #fff; min-width: 0; }
+.ric__check { display: flex; gap: 8px; align-items: flex-start; cursor: pointer; }
+.ric__check input { flex: none; width: 16px; height: 16px; margin: 2px 0 0; accent-color: var(--accent); }
+.ric__doc-body { display: block; min-width: 0; }
+.ric__doc-body strong { display: inline; font-size: 12.5px; color: var(--ink); word-break: keep-all; }
+.ric__doc-head { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+.ric__st { display: inline-block; padding: 1px 7px; border-radius: 999px; font-size: 10px; font-weight: 800; white-space: nowrap; border: 1px solid transparent; }
+.ric__st--req { background: var(--red-soft); color: var(--red); border-color: #fecaca; }
+.ric__st--rec { background: var(--accent-soft); color: var(--accent-ink); border-color: #bae6fd; }
+.ric__st--cond { background: var(--amber-soft); color: var(--amber); border-color: #fde68a; }
+.ric__st--no { background: var(--slate-soft); color: var(--muted); border-color: var(--line); }
+.ric__doc-note { display: block; margin-top: 3px; font-size: 11px; line-height: 1.55; color: var(--muted); word-break: keep-all; overflow-wrap: anywhere; }
+.ric__doc input:checked ~ .ric__doc-body strong, .ric__ins-item input:checked ~ .ric__doc-body strong { color: var(--muted); text-decoration: line-through; }
+.ric__rules { margin: 0; padding-left: 18px; display: grid; gap: 5px; }
+.ric__rules li { font-size: 11.5px; line-height: 1.6; color: var(--ink-2); word-break: keep-all; overflow-wrap: anywhere; }
+.ric__muted { margin: 8px 0 0; font-size: 11px; line-height: 1.55; color: var(--muted); word-break: keep-all; }
+.ric__roads { display: grid; gap: 7px; }
+.ric__road { border: 1px solid var(--line-2); border-radius: 11px; padding: 8px 10px; background: #f8fafc; }
+.ric__road-k { display: block; font-size: 11px; font-weight: 800; color: var(--accent-ink); }
+.ric__road p { margin: 3px 0 0; font-size: 11.5px; line-height: 1.6; color: var(--ink-2); word-break: keep-all; overflow-wrap: anywhere; }
+.ric__cautions { margin-top: 12px; padding: 10px 12px; border-radius: 12px; border: 1px solid #fde68a; background: #fffbeb; }
+.ric__cautions strong { display: block; font-size: 12px; color: var(--amber); }
+.ric__cautions ul { margin: 6px 0 0; padding-left: 18px; display: grid; gap: 5px; }
+.ric__cautions li { font-size: 11.5px; line-height: 1.6; color: #78350f; word-break: keep-all; overflow-wrap: anywhere; }
+@media (min-width: 560px) {
+  .ric__info { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
