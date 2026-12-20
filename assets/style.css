@@ -3345,3 +3345,73 @@ body.pb-modal-open { overflow: hidden; }
   .dr__sep { grid-template-columns: 1fr; }
   .dr__tab { flex: 1 1 100%; }
 }
+
+/* ================================================= 시차 적응·수면 스케줄 플래너(travel §25) */
+.jl__grid { display: grid; gap: 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 12px; }
+.jl .seg--calc { display: flex; }
+.jl .seg--calc .chip { flex: 1 1 auto; justify-content: center; }
+.jl__result .result__big { font-size: clamp(1.3rem, 4.6vw, 1.75rem); line-height: 1.3; word-break: keep-all; }
+.jl__badge { display: inline-flex; align-items: center; margin: 10px 0 0; padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 800; border: 1px solid transparent; word-break: keep-all; }
+.jl__badge--east { background: #fff8ed; color: var(--amber); border-color: #f2d6a2; }
+.jl__badge--west { background: #f0f9ff; color: var(--accent-ink); border-color: #bae6fd; }
+.jl__badge--none { background: var(--green-soft); color: var(--green); border-color: #bbf7d0; }
+.jl__result .result__lines { margin-top: 10px; }
+.jl__days { display: grid; gap: 9px; margin-top: 10px; }
+.jl__day { border: 1px solid var(--line); border-radius: 13px; background: #fff; padding: 11px 12px 10px; min-width: 0; }
+.jl__day--inflight { background: #f8fbff; border-color: #cfe3f3; }
+.jl__day--arrival { background: #f6fdf9; border-color: #bbf7d0; }
+.jl__dayhead { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; padding-bottom: 7px; border-bottom: 1px dashed var(--line-2); }
+.jl__daybadge { margin: 0; font-size: 12.5px; font-weight: 800; color: var(--accent-ink); word-break: keep-all; }
+.jl__date { font-size: 12px; font-weight: 700; color: var(--ink); white-space: nowrap; }
+.jl__zone { font-size: 10.5px; font-weight: 700; color: var(--muted); word-break: keep-all; }
+.jl__items { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 7px; }
+.jl__item { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 8px; align-items: start; }
+.jl__k { display: inline-block; padding: 3px 5px; border-radius: 7px; background: var(--slate-soft); color: var(--ink-2); font-size: 10.5px; font-weight: 800; text-align: center; word-break: keep-all; line-height: 1.35; }
+.jl__item--sleep .jl__k { background: var(--navy); color: #fff; }
+.jl__item--wake .jl__k { background: #fff8ed; color: var(--amber); }
+.jl__item--caffeine .jl__k { background: #fff1f2; color: var(--red); }
+.jl__item--light .jl__k { background: #fefce8; color: #a16207; }
+.jl__item--flight .jl__k { background: var(--green-soft); color: var(--green); }
+.jl__body { display: block; min-width: 0; }
+.jl__time { display: block; font-size: 13px; line-height: 1.45; font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.jl__note { display: block; margin-top: 1px; font-size: 11.5px; line-height: 1.55; color: var(--muted); word-break: keep-all; overflow-wrap: anywhere; }
+.jl__tips { margin: 8px 0 0; padding-left: 1.1em; display: grid; gap: 5px; }
+.jl__tips li { margin: 0; font-size: 12px; line-height: 1.6; color: var(--ink-2); word-break: keep-all; overflow-wrap: anywhere; }
+@media (max-width: 640px) {
+  .jl__grid { grid-template-columns: 1fr; }
+  .jl__item { grid-template-columns: 64px minmax(0, 1fr); gap: 7px; }
+}
+
+/* ================================================= 현장 대처 & 보상 청구 문구(travel §26) */
+.ep { margin-top: 18px; }
+.ep__bar { display: flex; align-items: flex-start; gap: 8px; margin-top: 8px; }
+.ep__label { flex: none; min-width: 46px; padding-top: 8px; font-size: 11.5px; font-weight: 800; letter-spacing: .03em; color: var(--muted); }
+.ep__chips { flex: 1 1 auto; min-width: 0; flex-wrap: wrap; overflow: visible; gap: 6px; }
+.ep__chips .chip { padding: 7px 12px; font-size: 12.5px; }
+.ep__intro { margin: 14px 0 0; padding: 11px 13px; border-radius: 12px; background: #f8fbff; border: 1px solid var(--line-2); font-size: 12.5px; line-height: 1.65; font-weight: 600; color: var(--ink-2); word-break: keep-all; overflow-wrap: anywhere; }
+.ep__count { margin: 12px 0 0; font-size: 12.5px; font-weight: 700; color: var(--muted); }
+.ep__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-top: 10px; }
+.ep__actions .field__hint { margin: 0; }
+.ep__phrases { margin-top: 10px; display: grid; gap: 8px; }
+.ep__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+.ep__block { padding: 14px 15px; border: 1px solid var(--line); border-radius: 14px; background: #fff; box-shadow: var(--shadow); min-width: 0; }
+.ep__sub { margin: 0 0 8px; font-size: 13px; font-weight: 800; color: var(--accent-ink); word-break: keep-all; }
+.ep__steps { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; }
+.ep__steps li { font-size: 12.5px; line-height: 1.65; color: var(--ink-2); word-break: keep-all; overflow-wrap: anywhere; margin: 0; }
+.ep__checklist { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.ep__check { display: grid; grid-template-columns: 16px minmax(0, 1fr); column-gap: 7px; margin: 0; }
+.ep__check::before { content: "□"; grid-row: span 2; font-size: 14px; line-height: 1.35; color: var(--accent); }
+.ep__check strong { font-size: 12.5px; line-height: 1.5; font-weight: 800; color: var(--ink); word-break: keep-all; overflow-wrap: anywhere; }
+.ep__check span { grid-column: 2; font-size: 11.5px; line-height: 1.55; color: var(--muted); word-break: keep-all; overflow-wrap: anywhere; }
+.ep__help { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px 14px; margin-top: 14px; padding: 14px 15px; border-radius: 14px; background: #fff8ed; border: 1px solid #f2d6a2; min-width: 0; }
+.ep__help-text { min-width: 0; }
+.ep__help-text strong { display: block; font-size: 13px; font-weight: 800; color: var(--ink); word-break: keep-all; }
+.ep__help-text span { display: block; margin-top: 2px; font-size: 11.5px; line-height: 1.55; color: var(--ink-2); word-break: keep-all; overflow-wrap: anywhere; }
+.ep__tel { display: inline-flex; align-items: center; justify-content: center; padding: 11px 16px; border-radius: 11px; background: var(--navy); color: #fff; font-size: 13.5px; font-weight: 800; text-decoration: none; white-space: nowrap; }
+.ep__tel:hover { background: var(--navy-3); color: #fff; }
+.ep__localnum { grid-column: 1 / -1; margin: 0; font-size: 11.5px; line-height: 1.55; color: var(--ink-2); word-break: keep-all; overflow-wrap: anywhere; }
+@media (max-width: 640px) {
+  .ep__grid { grid-template-columns: 1fr; }
+  .ep__help { grid-template-columns: 1fr; }
+  .ep__tel { width: 100%; white-space: normal; text-align: center; }
+}

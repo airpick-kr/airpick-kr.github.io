@@ -11,7 +11,7 @@
 운항표 위에는 현재 조회 결과의 **총 편수·정시·정상·지연·결항 요약 배지**와 정시율이 표시되고,
 **도쿄·오사카·후쿠오카·방콕·다낭·타이베이·제주 인기 취항지 칩**을 누르면 해당 목적지 편만 즉시 걸러집니다.
 `travel.html` 에는 **기내 반입 vs 위탁 수하물 금지물품 검색기(56개 품목 · 주제별 필터 · 핵심 주의 배지)**, **국가별 입국서류·비자 빠른 체크리스트(15개국 · D-Day 체크)**, **인천 T1·T2·김포·김해 공항 주차비 계산기**,
-**취항지 환율·원화 환산기**, **최신 유류할증료 표(2026년 12월·2027년 1월)**, **주요 취항지 20곳의 실시간 현지 시각·시차·왕복 비행시간·비자/전자입국서류·전압·여권 유효기간 가이드**, **인천 T1·T2·김포 국내·국제선·김해 공항 편의시설 위치 가이드(73곳)**, **여행자보험 보장·항공권 취소수수료 체크기**, **세관·검역·상비약 체크(해외 7개국·한국 귀국 Q-CODE)**, **항공사별 터미널·셀프백드랍·공항 도착 시각 계산기(인천 T1·T2·김포 국제선 52곳)**, **해외여행 일별 예산·환전·트래블카드 배분 계산기**, **면세 한도 초과 관세·텍스리펀(VAT 환급) 계산기** 가 함께 있습니다.
+**취항지 환율·원화 환산기**, **최신 유류할증료 표(2026년 12월·2027년 1월)**, **주요 취항지 20곳의 실시간 현지 시각·시차·왕복 비행시간·비자/전자입국서류·전압·여권 유효기간 가이드**, **인천 T1·T2·김포 국내·국제선·김해 공항 편의시설 위치 가이드(73곳)**, **여행자보험 보장·항공권 취소수수료 체크기**, **세관·검역·상비약 체크(해외 7개국·한국 귀국 Q-CODE)**, **항공사별 터미널·셀프백드랍·공항 도착 시각 계산기(인천 T1·T2·김포 국제선 52곳)**, **해외여행 일별 예산·환전·트래블카드 배분 계산기**, **면세 한도 초과 관세·텍스리펀(VAT 환급) 계산기**, **시차 적응·수면 스케줄 플래너(도착지 21곳)**, **현장 대처·보상 청구 5개국어 문구 생성기(5상황 × 5개국어 · 증빙 체크리스트 · 영사콜센터)** 가 함께 있습니다.
 
 - 문의: ksakist4@gmail.com
 - 기술: 순수 HTML/CSS/JavaScript(빌드 도구 없음) + Cloudflare Worker 프록시 + 공공데이터포털(data.go.kr) 오픈API
@@ -67,6 +67,8 @@ airport-flight-site/
 │  ├─ checkin-guide.js         ★ 항공사별 터미널·체크인 카운터·모바일 체크인·셀프백드랍·공항 도착·집 출발 시각 계산기 + 화면 연결
 │  ├─ trip-budget.js           ★ 해외여행 일별 예산·환전·트래블카드 배분 계산기(여행지 10곳·스타일 3종·현금 비중) + 화면 연결
 │  ├─ dutyfree-taxrefund.js    ★ 면세 한도($800) 초과 관세·텍스리펀(VAT 환급) 계산기(탭 A·B · 국가 9곳) + 화면 연결
+│  ├─ jetlag-planner.js        ★ 시차 적응·수면 스케줄 플래너(출발지 5곳·도착지 21곳 · 동향/서향 판별 · 출발 2일 전~기내 수면~도착 후 3일 · 요약 복사) + 화면 연결
+│  ├─ emergency-phrase.js      ★ 현장 대처·보상 청구 문구 생성기(수하물·여권·병원·카드·결항 5상황 × 5개국어 · 한글 발음·음성·크게 보기 · 증빙 체크리스트 · 영사콜센터) + 화면 연결
 │  ├─ weather.js               ★ 공항별 오늘 날씨(METAR) 해석·표시 + Iowa Environmental Mesonet 연결
 │  ├─ favicon.svg / og-image.png
 ├─ worker/
@@ -457,6 +459,8 @@ python3 tests/verify_site.py
 | 항공사별 터미널·셀프백드랍·공항 도착 시각 계산기 | `travel.html#checkin-guide`, `assets/checkin-guide.js` (`TERMINALS` 3 · `AIRLINES` 52) | 인천국제공항공사 셀프체크인/백드랍(891)·체크인(894)·T2 카운터 개편(2026-12-17 시행), guide.html 출국 시간표, 항공사 온라인 체크인 안내, 한국공항공사 스마트공항서비스, 2026-12-20 확인. 입력값은 `airpick.checkin.v1` 에만 저장 | `tests/checkin-guide.test.js` |
 | 해외여행 일별 예산·환전·트래블카드 배분 계산기 | `travel.html#trip-budget`, `assets/trip-budget.js` (`DESTINATIONS` 10곳 · `STYLES` 3종) | 공개 여행경비 시세를 참고한 참고용 추정치, 나라별 현금 사용 관행, 에어픽 환율(open.er-api.com / 2026-12-17 기준값), 2026-12-20 | `tests/trip-budget.test.js` |
 | 면세 한도 초과 관세·텍스리펀(VAT 환급) 계산기 | `travel.html#dutyfree-taxrefund`, `assets/dutyfree-taxrefund.js` (`REFUND_COUNTRIES` 9곳 · `IMPORT_RULES`) | 관세청 여행자 휴대품 통관·관세청고시 제2026-16호·관세법 시행규칙 제48조, 일본(2026-11-01 환급 전환)·프랑스·이탈리아·스페인·독일·태국·싱가포르·호주·대만 공식 안내, 2026-12-20 확인 | `tests/dutyfree-taxrefund.test.js` |
+| 시차 적응·수면 스케줄 플래너 | `travel.html#jetlag-planner`, `assets/jetlag-planner.js` (`ORIGINS` 5곳 · `DESTINATIONS` 21곳) | IANA 시간대(Intl.DateTimeFormat, 서머타임 자동 반영), 국적 항공사 2026년 12월 직항 대표 비행시간, 수면의학 일반 권고(동향 앞당김·서향 늦춤, 아침/저녁 빛 노출, 카페인 반감기 5~6시간) — 일반 참고용, 2026-12-20. 출발지·도착지 선택은 `airpick.jetlag.*` 에만 저장 | `tests/jetlag-planner.test.js` |
+| 현장 대처·보상 청구 문구 생성기 | `travel.html#emergency-phrase`, `assets/emergency-phrase.js` (`SITUATIONS` 5종 × 문장 25개 · `LANGUAGES` 5개국어) | 외교부 영사콜센터(+82-2-3210-0404)·각국 대사관 영사 안내, 몬트리올협약 제31조(파손 7일·지연 21일), EU 규정(EC) 261/2004, 소비자분쟁해결기준, 각국 긴급번호, 2026-12-20 확인. 상황·언어 선택은 `airpick.emergency.*` 에만 저장 | `tests/emergency-phrase.test.js` |
 | 공항 주차비 계산기 | `travel.html#parking`, `assets/parking.js` (`LOTS`) | 인천국제공항공사 주차요금, 한국공항공사 주차요금(김포·김해), 2026-12-17 확인 | `tests/parking.test.js` |
 | 취항지 환율·원화 환산기 | `travel.html#fx`, `index.html` 환율 띠, `assets/fx.js` | open.er-api.com(무료·CORS 허용), 실패 시 2026-12-17 내장 기준환율 | `tests/fx.test.js` |
 | 항공사별 무료 수하물·초과 요금 비교 | `travel.html#airline-baggage`, `assets/airline-baggage.js` (`AIRLINES` 7곳) | 각 항공사 공식 수하물 안내, 2026-12-18 확인. 대한항공·진에어·트리니티(TW)·제주항공·에어부산·에어서울·이스타항공 | `tests/airline-baggage.test.js` |
