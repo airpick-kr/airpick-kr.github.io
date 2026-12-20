@@ -441,7 +441,7 @@
           '<span class="ic__badge ic__badge--' + esc(c.level) + '">' + esc(c.levelLabel) + '</span>' +
         '</header>' +
         '<p class="ic__cov-reason">' + esc(c.reason) + '</p>' +
-        '<p class="ic__cov-tip"><strong>꿀팁</strong> ' + esc(c.tip) + '</p>' +
+        '<p class="ic__cov-tip"><strong>팁</strong> ' + esc(c.tip) + '</p>' +
       '</article>';
   }
 
