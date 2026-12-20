@@ -510,7 +510,8 @@
     else if (bestRow.id === 'wifi') detail += ' · ' + bestRow.product;
     else detail += ' · ' + bestRow.product;
     if (secondRow) {
-      detail += '. 2순위 ' + secondRow.label + '(' + formatWon(secondRow.total) + ')보다 ';
+      var secondName = secondRow.label.charAt(secondRow.label.length - 1) === ')' ? secondRow.label + ' ' : secondRow.label + '(';
+      detail += '. 2순위 ' + secondName + formatWon(secondRow.total) + (secondName.charAt(secondName.length - 1) === '(' ? ')' : '') + '보다 ';
       detail += secondRow.total > bestRow.total ? formatWon(secondRow.total - bestRow.total) + ' 아낍니다.' : '같은 금액입니다.';
     }
     detail += ' ' + bestRow.note + '.';
