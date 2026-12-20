@@ -2670,5 +2670,29 @@
 <script src="assets/roaming-esim.js?v=20261218s" defer></script>
 <script src="assets/bus-routes.js?v=20261218l" defer></script>
 <script src="assets/promo.js?v=20261218a" defer></script>
+<script>
+/* 해시 직접 이동 보강 — defer 스크립트가 위쪽 섹션(입국서류·회화·현지 가이드·편의시설 등)을 그리며
+   페이지 높이가 바뀌어도 주소창의 #앵커 위치로 다시 맞춰 줍니다. */
+(function () {
+  function realign() {
+    if (!location.hash) return;
+    var id;
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) { id = location.hash.slice(1); }
+    var target = document.getElementById(id);
+    if (!target || !target.scrollIntoView) return;
+    var root = document.documentElement;
+    var prev = root.style.scrollBehavior;
+    root.style.scrollBehavior = 'auto';
+    target.scrollIntoView({ block: 'start' });
+    root.style.scrollBehavior = prev;
+  }
+  window.addEventListener('load', function () {
+    realign();
+    setTimeout(realign, 100);
+    setTimeout(realign, 400);
+  });
+  window.addEventListener('hashchange', function () { setTimeout(realign, 0); });
+})();
+</script>
 </body>
 </html>
