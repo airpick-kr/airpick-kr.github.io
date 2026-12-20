@@ -2955,3 +2955,148 @@ body.pb-modal-open { overflow: hidden; }
   .lg__summary { gap: 6px; }
   .lg__fact { padding: 9px 10px; }
 }
+
+/* ================================================= 공항 편의시설 위치 가이드(travel §19) */
+.tg { margin-top: 18px; }
+.tg__search {
+  position: relative; display: flex; align-items: center; margin-bottom: 10px;
+  background: #fff; border: 1.5px solid var(--line); border-radius: 13px;
+  box-shadow: var(--shadow);
+}
+.tg__search:focus-within { border-color: var(--sky); box-shadow: 0 0 0 4px rgba(56, 189, 248, .18); }
+.tg__search input {
+  flex: 1 1 auto; min-width: 0; width: 100%; border: 0; background: transparent;
+  padding: 12px 44px 12px 14px; font-family: var(--font); font-size: 14px; font-weight: 600; color: var(--ink);
+}
+.tg__search input:focus { outline: none; }
+.tg__search input::-webkit-search-cancel-button { -webkit-appearance: none; }
+.tg__clear {
+  position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+  width: 30px; height: 30px; border: 0; border-radius: 50%;
+  background: var(--slate-soft); color: var(--muted); font-size: 13px; font-weight: 800; cursor: pointer;
+}
+.tg__clear:hover { background: #dfe7f1; color: var(--ink); }
+.tg__bar { display: flex; align-items: flex-start; gap: 8px; margin-top: 8px; }
+.tg__label { flex: none; min-width: 58px; padding-top: 8px; font-size: 11.5px; font-weight: 800; letter-spacing: .03em; color: var(--muted); }
+.tg__chips { flex: 1 1 auto; min-width: 0; flex-wrap: wrap; overflow: visible; gap: 6px; }
+.tg__chips .chip { padding: 7px 11px; font-size: 12.5px; }
+.tg__chips .chip[aria-checked="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
+.tg__count { margin: 12px 0 0; font-size: 12.5px; font-weight: 700; color: var(--muted); }
+.tg__list { margin-top: 10px; display: grid; gap: 10px; }
+.tg__card {
+  padding: 16px 17px 15px; background: #fff; border: 1px solid var(--line); border-radius: 15px;
+  box-shadow: var(--shadow); display: grid; gap: 11px; min-width: 0;
+}
+.tg__head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.tg__heading { min-width: 0; }
+.tg__title { margin: 0; font-size: 1.08rem; line-height: 1.35; font-weight: 800; color: var(--ink); word-break: keep-all; overflow-wrap: anywhere; }
+.tg__meta { margin: 4px 0 0; font-size: 11.5px; font-weight: 700; color: var(--muted); }
+.tg__badges { display: flex; flex-wrap: wrap; gap: 5px; }
+.tg__badge {
+  flex: none; display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px;
+  font-size: 11.5px; font-weight: 800; white-space: nowrap; border: 1px solid transparent;
+}
+.tg__badge--zone { background: #f1f6fc; color: var(--ink-2); border-color: var(--line-2); }
+.tg__badge--ok { background: var(--green-soft); color: var(--green); border-color: #bbf7d0; }
+.tg__badge--need { background: var(--red-soft); color: var(--red); border-color: #fecaca; }
+.tg__badge--caution { background: var(--amber-soft); color: var(--amber); border-color: #fde68a; }
+.tg__facts { margin: 0; display: grid; gap: 6px; }
+.tg__row { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 10px; }
+.tg__row dt { font-size: 12px; font-weight: 800; color: var(--accent-ink); word-break: keep-all; }
+.tg__row dd { margin: 0; font-size: 12.5px; line-height: 1.6; color: var(--ink-2); word-break: keep-all; overflow-wrap: anywhere; }
+.tg__tip {
+  margin: 0; padding: 10px 12px; border-radius: 10px; background: #f8fbff; border: 1px solid var(--line-2);
+  font-size: 12.5px; line-height: 1.6; color: var(--ink-2); word-break: keep-all; overflow-wrap: anywhere;
+}
+.tg__tip strong { margin-right: 4px; color: var(--accent-ink); font-weight: 800; }
+
+/* ================================================= 여행자보험·취소수수료 체크기(travel §20) */
+.ic { margin-top: 18px; }
+.ic__bar { display: flex; align-items: flex-start; gap: 8px; margin-top: 8px; }
+.ic__label { flex: none; min-width: 58px; padding-top: 8px; font-size: 11.5px; font-weight: 800; letter-spacing: .03em; color: var(--muted); }
+.ic__chips { flex: 1 1 auto; min-width: 0; flex-wrap: wrap; overflow: visible; gap: 6px; }
+.ic__chips .chip { padding: 7px 12px; font-size: 12.5px; }
+.ic__chips .chip[aria-checked="true"],
+.ic__chips .chip[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
+.ic__daysrow {
+  display: flex; align-items: center; gap: 10px; margin-top: 12px;
+  padding: 10px 12px; border-radius: 12px; background: #f8fbff; border: 1px solid var(--line-2);
+}
+.ic__daysrow label { font-size: 12.5px; font-weight: 800; color: var(--ink-2); white-space: nowrap; }
+.ic__daysinput { width: 86px; text-align: center; font-weight: 800; }
+.ic__daysunit { font-size: 12.5px; font-weight: 700; color: var(--muted); }
+.ic__dayshint { margin-left: auto; font-size: 11.5px; color: var(--muted); word-break: keep-all; }
+.ic__summary {
+  margin: 14px 0 0; padding: 12px 13px; border-radius: 12px; background: #f2f9ff; border: 1px solid #cfe3f3;
+  display: grid; gap: 3px;
+}
+.ic__summary strong { font-size: 13.5px; font-weight: 800; color: var(--ink); word-break: keep-all; overflow-wrap: anywhere; }
+.ic__summary span { font-size: 12px; font-weight: 700; color: var(--muted); }
+.ic__notes { margin: 10px 0 0; padding-left: 1.1em; display: grid; gap: 4px; }
+.ic__notes li { margin: 0; font-size: 12px; line-height: 1.6; color: var(--ink-2); word-break: keep-all; overflow-wrap: anywhere; }
+.ic__covs { margin-top: 12px; display: grid; gap: 9px; }
+.ic__cov {
+  padding: 14px 15px 13px; background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--line);
+  border-radius: 13px; box-shadow: var(--shadow); display: grid; gap: 7px; min-width: 0;
+}
+.ic__cov--must { border-left-color: var(--red); }
+.ic__cov--recommend { border-left-color: var(--amber); }
+.ic__cov--check { border-left-color: var(--sky); }
+.ic__cov-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.ic__cov-name { margin: 0; font-size: 1.02rem; line-height: 1.35; font-weight: 800; color: var(--ink); word-break: keep-all; overflow-wrap: anywhere; }
+.ic__badge {
+  flex: none; display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px;
+  font-size: 11.5px; font-weight: 800; white-space: nowrap; border: 1px solid transparent;
+}
+.ic__badge--must { background: var(--red-soft); color: var(--red); border-color: #fecaca; }
+.ic__badge--recommend { background: var(--amber-soft); color: var(--amber); border-color: #fde68a; }
+.ic__badge--check { background: #e0f2fe; color: #0369a1; border-color: #bae6fd; }
+.ic__cov-reason { margin: 0; font-size: 13px; line-height: 1.6; font-weight: 700; color: var(--ink); word-break: keep-all; overflow-wrap: anywhere; }
+.ic__cov-tip { margin: 0; font-size: 12px; line-height: 1.6; color: var(--ink-2); word-break: keep-all; overflow-wrap: anywhere; }
+.ic__cov-tip strong { margin-right: 4px; color: var(--accent-ink); font-weight: 800; }
+.ic__sub {
+  margin: 22px 0 0; padding-top: 16px; border-top: 1px dashed var(--line);
+  font-size: 1.02rem; line-height: 1.4; font-weight: 800; color: var(--ink); word-break: keep-all;
+}
+.ic__progressrow { display: flex; align-items: center; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
+.ic__bar-track { flex: 1 1 140px; height: 8px; border-radius: 999px; background: var(--slate-soft); overflow: hidden; min-width: 100px; }
+.ic__bar-fill { display: block; height: 100%; width: 0; border-radius: 999px; background: var(--sky); transition: width .2s ease; }
+.ic__progress { margin: 0; font-size: 12px; font-weight: 800; color: var(--muted); white-space: nowrap; }
+.ic__reset { padding: 6px 12px; font-size: 12px; }
+.ic__checklist { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 7px; }
+.ic__checkitem { margin: 0; min-width: 0; }
+.ic__checklabel {
+  display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; border-radius: 11px;
+  background: #fff; border: 1px solid var(--line); font-size: 12.5px; line-height: 1.55; color: var(--ink-2);
+  word-break: keep-all; overflow-wrap: anywhere; cursor: pointer;
+}
+.ic__checklabel:hover { border-color: #bae6fd; background: #f8fcff; }
+.ic__checkbox { flex: none; width: 17px; height: 17px; margin: 1px 0 0; accent-color: var(--navy); }
+.ic__checklabel input:checked + span { color: var(--muted); text-decoration: line-through; }
+.ic__cancel { list-style: none; counter-reset: icpoint; margin: 10px 0 0; padding: 0; display: grid; gap: 9px; }
+.ic__cpoint {
+  counter-increment: icpoint; position: relative; margin: 0; padding: 13px 15px 13px 46px;
+  background: #fff; border: 1px solid var(--line); border-radius: 13px; box-shadow: var(--shadow); min-width: 0;
+}
+.ic__cpoint::before {
+  content: counter(icpoint); position: absolute; left: 14px; top: 13px;
+  width: 22px; height: 22px; border-radius: 50%; background: var(--navy); color: #fff;
+  display: flex; align-items: center; justify-content: center; font-size: 11.5px; font-weight: 800;
+}
+.ic__cpoint-title { margin: 0; font-size: 13px; line-height: 1.45; font-weight: 800; color: var(--ink); word-break: keep-all; overflow-wrap: anywhere; }
+.ic__cpoint-body { margin: 5px 0 0; font-size: 12.5px; line-height: 1.65; color: var(--ink-2); word-break: keep-all; overflow-wrap: anywhere; }
+
+@media (max-width: 640px) {
+  .tg__label, .ic__label { min-width: 46px; font-size: 11px; padding-top: 9px; }
+  .tg__chips .chip, .ic__chips .chip { padding: 7px 10px; font-size: 12px; }
+  .tg__card { padding: 14px 13px 13px; }
+  .tg__row { grid-template-columns: 56px minmax(0, 1fr); gap: 8px; }
+  .ic__dayshint { flex: 1 1 100%; margin-left: 0; }
+  .ic__cov { padding: 13px 13px 12px; }
+  .ic__cpoint { padding: 12px 13px 12px 42px; }
+  .ic__cpoint::before { left: 11px; top: 12px; }
+}
+@media (max-width: 420px) {
+  .tg__row { grid-template-columns: minmax(0, 1fr); gap: 1px; }
+  .tg__badges { width: 100%; }
+}
