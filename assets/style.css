@@ -3292,3 +3292,56 @@ body.pb-modal-open { overflow: hidden; }
   .cg__flabel { flex: 1 1 100%; padding-top: 0; }
   .cg__chips { flex: 1 1 100%; }
 }
+
+
+/* ================================================= 여행 예산·환전 배분 계산기(travel §23) */
+.tb__grid { display: grid; gap: 14px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.tb__chips { flex-wrap: wrap; gap: 6px; }
+.tb__chips .chip { padding: 7px 12px; font-size: 12.5px; }
+.tb__result .result__big { font-size: clamp(1.6rem, 5vw, 2.05rem); }
+.tb__split { display: grid; gap: 9px; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 12px; }
+.tb__splitcard { padding: 12px 13px; border-radius: 12px; background: #f8fafc; border: 1px solid var(--line-2); border-left: 4px solid var(--line); min-width: 0; }
+.tb__splitcard--cash { border-left-color: var(--green); }
+.tb__splitcard--card { border-left-color: var(--sky); }
+.tb__splitlabel { margin: 0; font-size: 11.5px; font-weight: 800; color: var(--muted); word-break: keep-all; }
+.tb__splitbig { margin: 3px 0 1px; font-size: 1.15rem; line-height: 1.25; font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; }
+.tb__splitsub { margin: 0; font-size: 11px; line-height: 1.5; color: var(--ink-2); word-break: keep-all; overflow-wrap: anywhere; }
+.tb__cats { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 8px; }
+.tb__cat { display: grid; grid-template-columns: 98px minmax(0, 1fr) auto; align-items: center; gap: 8px; margin: 0; font-size: 12px; color: var(--ink-2); }
+.tb__catlabel { font-weight: 700; word-break: keep-all; white-space: nowrap; }
+.tb__catlabel b { color: var(--accent-ink); }
+.tb__bar { display: block; height: 7px; border-radius: 999px; background: var(--slate-soft); overflow: hidden; min-width: 30px; }
+.tb__bar > span { display: block; height: 100%; border-radius: 999px; background: var(--sky); }
+.tb__catamount { font-variant-numeric: tabular-nums; font-weight: 800; color: var(--ink); white-space: nowrap; font-size: 11.5px; }
+.tb__share { margin: 8px 0 0; font-size: 13px; font-weight: 700; color: var(--ink-2); }
+.tb .result__lines strong, .dr .result__lines strong { flex: 0 1 auto; min-width: 0; white-space: normal; text-align: right; overflow-wrap: anywhere; }
+.tb__share strong { font-size: 1.05rem; font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; }
+.tb__share span { font-size: 11.5px; font-weight: 700; color: var(--muted); }
+
+/* ================================================= 면세 초과 관세·텍스리펀 계산기(travel §24) */
+.dr__tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.dr__tab {
+  flex: 1 1 200px; padding: 11px 14px; border-radius: 12px; border: 1.5px solid var(--line);
+  background: #fff; font-family: var(--font); font-size: 13px; font-weight: 800; color: var(--ink-2);
+  cursor: pointer; text-align: center; word-break: keep-all;
+}
+.dr__tab:hover { border-color: #bae6fd; background: #f8fcff; }
+.dr__tab.is-active { background: var(--navy); border-color: var(--navy); color: #fff; }
+.dr__panel { margin-top: 12px; }
+.dr__panel[hidden] { display: none; }
+.dr__sep { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.dr__sub { margin: 22px 0 0; padding-top: 16px; border-top: 1px dashed var(--line); font-size: 1.02rem; line-height: 1.4; font-weight: 800; color: var(--ink); word-break: keep-all; }
+.dr__cautions { margin: 10px 0 0; padding-left: 1.1em; display: grid; gap: 6px; }
+.dr__cautions li, .dr__notes li { font-size: 12.5px; line-height: 1.65; color: var(--ink-2); word-break: keep-all; overflow-wrap: anywhere; margin: 0; }
+.dr__cautions li strong { color: var(--accent-ink); font-weight: 800; }
+.dr__steps { margin: 8px 0 0; padding-left: 1.25em; display: grid; gap: 5px; }
+.dr__steps li { font-size: 12.5px; line-height: 1.65; color: var(--ink-2); word-break: keep-all; overflow-wrap: anywhere; }
+.dr__notes { margin: 8px 0 0; padding-left: 1.1em; display: grid; gap: 4px; }
+.dr__link-more { margin-top: 10px; }
+@media (max-width: 640px) {
+  .tb__grid { grid-template-columns: 1fr; }
+  .tb__split { grid-template-columns: 1fr; }
+  .tb__cat { grid-template-columns: 86px minmax(0, 1fr) auto; gap: 6px; }
+  .dr__sep { grid-template-columns: 1fr; }
+  .dr__tab { flex: 1 1 100%; }
+}
