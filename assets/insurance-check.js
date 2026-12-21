@@ -335,6 +335,25 @@
     };
   }
 
+  function summaryText(result) {
+    var r = result && result.coverages ? result : recommend({});
+    var lines = [];
+    lines.push('[에어픽 여행자보험 체크] ' + r.regionLabel + ' · ' + r.days + '일 · ' + r.partyLabels.join(' + '));
+    lines.push('꼭 챙길 특약 ' + r.counts.must + '개 · 전체 ' + r.counts.total + '개');
+    for (var i = 0; i < r.coverages.length; i++) {
+      var c = r.coverages[i];
+      lines.push('· [' + c.levelLabel + '] ' + c.name + ' — ' + c.reason);
+    }
+    lines.push('');
+    lines.push('출발 전 체크리스트 ' + r.checklist.length + '개');
+    for (var j = 0; j < r.checklist.length; j++) lines.push('  □ ' + r.checklist[j].text);
+    lines.push('');
+    lines.push('항공권 취소·변경 확인 포인트');
+    for (var k = 0; k < r.cancelPoints.length && k < 4; k++) lines.push('· ' + r.cancelPoints[k].title);
+    lines.push('기준일 ' + UPDATED + ' · airpick-kr.github.io/travel.html#insurance-check');
+    return lines.join('\n');
+  }
+
   function loadState() {
     var empty = { region: 'asia', days: DEFAULT_DAYS, party: ['solo'], checked: {} };
     try {
@@ -387,14 +406,13 @@
     normalizeParty: normalizeParty,
     cancelPoints: cancelPoints,
     recommend: recommend,
+    summaryText: summaryText,
     loadState: loadState,
     saveState: saveState
   };
   g.InsuranceCheck = api;
 
   /* ================================================================ 화면 연결 */
-  if (typeof document === 'undefined' || !document.getElementById) return;
-
   var state = { region: 'asia', days: DEFAULT_DAYS, party: ['solo'], checked: {} };
   var current = null;
 
@@ -518,6 +536,49 @@
     renderCancel();
   }
 
+  function currentSummaryText() {
+    var r = current || recommend({ region: state.region, days: state.days, party: state.party });
+    return summaryText(r);
+  }
+
+  function setCopyStatus(message) {
+    var box = el('ic-copy-status');
+    if (box) box.textContent = message || '';
+  }
+
+  function copySummary() {
+    var text = currentSummaryText();
+    function done(ok) {
+      setCopyStatus(ok ? '특약·체크리스트·취소 포인트를 복사했습니다. 카톡·메모에 붙여넣어 보세요.'
+        : '복사가 막혔습니다. 화면의 내용을 길게 눌러 직접 복사하세요.');
+    }
+    if (g.AirPickShare && g.AirPickShare.copyText) { g.AirPickShare.copyText(text, done); return; }
+    if (navigator && navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); });
+    } else {
+      done(false);
+    }
+  }
+
+  function shareSummary() {
+    var text = currentSummaryText();
+    function done(result) {
+      setCopyStatus(result === 'shared' ? '공유 창을 열었습니다.'
+        : result === 'cancel' ? '공유를 취소했습니다.'
+        : result === 'copied' ? '공유 기능이 없는 브라우저라 내용을 복사했습니다. 카톡·메모에 붙여넣어 보세요.'
+        : '복사가 막혔습니다. 화면의 내용을 길게 눌러 직접 복사하세요.');
+    }
+    if (g.AirPickShare && g.AirPickShare.shareResult) {
+      g.AirPickShare.shareResult({ title: '에어픽 여행자보험·취소수수료 체크', text: text }, done);
+    } else if (g.AirPickShare && g.AirPickShare.copyText) {
+      g.AirPickShare.copyText(text, function (ok) { done(ok ? 'copied' : 'failed'); });
+    } else if (navigator && navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done('copied'); }, function () { done('failed'); });
+    } else {
+      done('failed');
+    }
+  }
+
   function toggleParty(id) {
     if (id === 'solo') {
       state.party = ['solo'];
@@ -599,11 +660,20 @@
         renderChecklist();
       });
     }
+
+    var copyBtn = el('ic-copy');
+    if (copyBtn) copyBtn.addEventListener('click', copySummary);
+    var shareBtn = el('ic-share');
+    if (shareBtn) shareBtn.addEventListener('click', shareSummary);
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', init);
-  } else {
-    init();
+  api.copySummary = copySummary;
+  api.shareSummary = shareSummary;
+  if (typeof document !== 'undefined' && document.getElementById) {
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
   }
 })(typeof globalThis !== 'undefined' ? globalThis : this);

@@ -493,8 +493,6 @@
   g.EmergencyPhrase = api;
 
   /* ============================================================ 화면 연결 */
-  if (typeof document === 'undefined' || !document.getElementById) return;
-
   var state = { situation: 'baggage', lang: 'en' };
   var modalId = '';
   var lastFocus = null;
@@ -687,6 +685,26 @@
     }
   }
 
+  function shareAll() {
+    var text = copyText(state.situation, state.lang);
+    if (!text) return;
+    function done(result) {
+      setCopyStatus(result === 'shared' ? '공유 창을 열었습니다.'
+        : result === 'cancel' ? '공유를 취소했습니다.'
+        : result === 'copied' ? '현재 상황의 문구·체크리스트를 복사했습니다.'
+        : '복사하지 못했습니다. 문장을 길게 눌러 직접 복사해 주세요.');
+    }
+    if (g.AirPickShare && g.AirPickShare.shareResult) {
+      g.AirPickShare.shareResult({ title: '에어픽 해외 현장 대처 문구', text: text }, done);
+    } else if (g.AirPickShare && g.AirPickShare.copyText) {
+      g.AirPickShare.copyText(text, function (ok) { done(ok ? 'copied' : 'failed'); });
+    } else if (navigator && navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done('copied'); }, function () { done('failed'); });
+    } else {
+      done('failed');
+    }
+  }
+
   function init() {
     var list = el('ep-phrases');
     if (!list) return;
@@ -762,17 +780,23 @@
 
     var copyBtn = el('ep-copy');
     if (copyBtn) copyBtn.addEventListener('click', copyAll);
+    var shareBtn = el('ep-share');
+    if (shareBtn) shareBtn.addEventListener('click', shareAll);
 
     document.addEventListener('keydown', function (event) {
       if (event.key === 'Escape' && modalId) closeModal();
     });
   }
 
-  g.EmergencyPhraseUI = { init: init, state: state, speak: speak, openModal: openModal, closeModal: closeModal, copyAll: copyAll };
+  api.copyAll = copyAll;
+  api.shareAll = shareAll;
+  g.EmergencyPhraseUI = { init: init, state: state, speak: speak, openModal: openModal, closeModal: closeModal, copyAll: copyAll, shareAll: shareAll };
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', init);
-  } else {
-    init();
+  if (typeof document !== 'undefined' && document.getElementById) {
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
   }
 })(typeof globalThis !== 'undefined' ? globalThis : this);

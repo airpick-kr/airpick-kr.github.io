@@ -783,3 +783,24 @@ AdSense(`pub-2802554156227715`)·`ads.txt`·쿠팡 배너, FAQ·출처·안내 �
 - `sitemap.xml`에 6개 URL(`lastmod 2026-12-21`, `priority 0.8`)을 더해 전용 페이지 11종을 포함한 전체 16개 URL을 수록했습니다.
 - 캐시 버스팅: `style.css?v=20261221e`(전 페이지), `roaming-wifi-compare.js?v=20261221e`, `checkin-guide.js?v=20261221e`.
 - 검증: `tests/verify_site.py`의 `check_seo_pages()`(11종 메타·JSON-LD·도구 요소·상호 연결·사이트맵), `check_seo_pages2()`(2차 6종 도구→가이드→FAQ 순서·travel.html 연결·FAQ 6문항·캐시 버전), `check_promo()`(18개 추천 블록), `check_share_ux()`, `check_faq_consistency()`가 확인합니다. JS 테스트에 `RoamingWifiCompare.summaryText`와 `CheckinGuide.summaryText` 검증을 더했습니다.
+
+
+---
+
+## 27. 검색 전용 페이지 3차 4종 (2026-12-21)
+
+2차 6종에 이어, `travel.html` 섹션으로만 있던 도구 4종을 각각 독립된 검색용 URL(`.html`)로 분리했습니다. 기존과 같은 골격(공통 머리말·산타 히어로·점프 바·도구 바로 동작·가이드 글·실사용 팁·FAQ 6문항·쿠팡 배너·'에어픽의 다른 여행 도구' 목록·바닥글)을 따르며, 3차 4종을 포함해 **전용 페이지 15종**이 `nav.jumpbar`와 `nav.site-footer__nav`에서 서로 연결됩니다.
+
+| 페이지 | 도구 | 섹션 id | 스크립트 |
+| --- | --- | --- | --- |
+| `jetlag.html` | 시차 적응·수면 스케줄 플래너 (도착 도시 21곳·동향/서향·출발 2일 전~도착 후 3일) | `#jetlag-planner` | `assets/jetlag-planner.js` |
+| `emergency.html` | 여권 분실·질병·수하물 지연 현장 대처 & 보상 청구 문구 생성기 (5상황·5개국어 25문장) | `#emergency-phrase` | `assets/emergency-phrase.js` |
+| `insurance.html` | 여행자보험 보장·항공권 취소수수료 체크기 (권역 3·동반자 4·취소 포인트) | `#insurance-check` | `assets/insurance-check.js` |
+| `terminal.html` | 인천·김포·김해 공항 편의시설 위치 가이드 (5개 터미널·73개 시설) | `#terminal-guide` | `assets/terminal-guide.js` |
+
+- 각 페이지 도구 본문은 `travel.html`의 해당 섹션을 번호 접두사(`19.`·`20.`·`25.`·`26.`)만 빼서 옮긴 것입니다. 계산 로직·문구를 고칠 때는 `travel.html`과 전용 페이지의 섹션 **둘 다** 맞춰야 합니다.
+- 4개 모듈에 결과 요약·복사·공유(`AirPickShare`)를 붙였습니다: `jetlag-planner.js`(`jl-share`), `emergency-phrase.js`(`ep-share`, `shareAll`), `insurance-check.js`(`summaryText`·`ic-copy`·`ic-share`), `terminal-guide.js`(`summaryText`·`tg-copy`·`tg-share`). 그에 맞춰 `travel.html`의 네 섹션에도 같은 버튼과 도구별 쿠팡 추천(`.shop-pick` — 시차는 기존 블록, 현장 대처·보험·편의시설은 신규)을 넣었습니다(`travel.html` 추천 블록 18 → 21개).
+- `index.html` 기능 목록·바닥글, `travel.html` 목차 문단("열다섯 가지")·바닥글과 기존 전용 페이지 11종의 점프 바·바닥글·'다른 여행 도구' 목록에 새 4종 링크를 추가했습니다.
+- `sitemap.xml`에 4개 URL(`lastmod 2026-12-21`, `priority 0.8`)을 더해 전용 페이지 15종을 포함한 전체 20개 URL을 수록했습니다. 구글 서치 콘솔 색인 요청은 하지 않았습니다.
+- 캐시 버스팅: `style.css?v=20261221f`(전 페이지), `jetlag-planner.js?v=20261221f`, `emergency-phrase.js?v=20261221f`, `insurance-check.js?v=20261221f`, `terminal-guide.js?v=20261221f`.
+- 검증: `tests/verify_site.py`의 `check_seo_pages()`(15종 메타·JSON-LD·도구 요소·상호 연결·사이트맵), `check_seo_pages3()`(3차 4종 도구→가이드→FAQ 순서·travel.html 연결·FAQ 6문항·캐시 버전), `check_promo()`(21개 추천 블록), `check_share_ux()`, `check_faq_consistency()`가 확인합니다. JS 테스트에 `JetLag.summaryText`, `InsuranceCheck.summaryText`, `TerminalFacilities.summaryText`와 복사·공유 함수 노출 검증을 더했습니다.

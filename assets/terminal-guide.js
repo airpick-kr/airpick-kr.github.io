@@ -581,6 +581,26 @@
     return n;
   }
 
+  function summaryText(options) {
+    var opts = options || {};
+    var terminal = opts.terminal && terminalById(opts.terminal) ? opts.terminal : 'ICN:T1';
+    var cat = opts.cat && catById(opts.cat) ? opts.cat : 'all';
+    var query = opts.query ? String(opts.query) : '';
+    var t = terminalById(terminal);
+    var found = search({ terminal: terminal, cat: cat, query: query });
+    var lines = [];
+    lines.push('[에어픽 공항 편의시설] ' + (t ? t.label : terminal) + ' · ' + (cat === 'all' ? '전체 시설' : catLabel(cat)) +
+      (query ? ' · 검색어 “' + query + '”' : '') + ' ' + found.length + '곳');
+    for (var i = 0; i < found.length && i < 10; i++) {
+      var it = found[i];
+      lines.push('· ' + it.name + ' (' + it.zone + ') — ' + it.place + ' · ' + it.hours + (it.cost ? ' · ' + it.cost : ''));
+    }
+    if (found.length > 10) lines.push('  외 ' + (found.length - 10) + '곳');
+    if (!found.length) lines.push('조건에 맞는 시설이 없습니다. ‘전체’를 누르거나 짧게 다시 검색해 보세요.');
+    lines.push('기준일 ' + UPDATED + ' · airpick-kr.github.io/travel.html#terminal-guide');
+    return lines.join('\n');
+  }
+
   function loadState() {
     var empty = { terminal: 'ICN:T1', cat: 'all', query: '' };
     try {
@@ -625,14 +645,13 @@
     countForTerminal: countForTerminal,
     countForCat: countForCat,
     countForAirport: countForAirport,
+    summaryText: summaryText,
     loadState: loadState,
     saveState: saveState
   };
   g.TerminalFacilities = api;
 
   /* ================================================================ 화면 연결 */
-  if (typeof document === 'undefined' || !document.getElementById) return;
-
   var state = { terminal: 'ICN:T1', cat: 'all', query: '' };
 
   function el(id) { return document.getElementById(id); }
@@ -714,6 +733,48 @@
     return found;
   }
 
+  function currentSummaryText() {
+    return summaryText({ terminal: state.terminal, cat: state.cat, query: state.query });
+  }
+
+  function setCopyStatus(message) {
+    var box = el('tg-copy-status');
+    if (box) box.textContent = message || '';
+  }
+
+  function copySummary() {
+    var text = currentSummaryText();
+    function done(ok) {
+      setCopyStatus(ok ? '시설 목록을 복사했습니다. 카톡·메모에 붙여넣어 보세요.'
+        : '복사가 막혔습니다. 화면의 시설을 길게 눌러 직접 복사하세요.');
+    }
+    if (g.AirPickShare && g.AirPickShare.copyText) { g.AirPickShare.copyText(text, done); return; }
+    if (navigator && navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); });
+    } else {
+      done(false);
+    }
+  }
+
+  function shareSummary() {
+    var text = currentSummaryText();
+    function done(result) {
+      setCopyStatus(result === 'shared' ? '공유 창을 열었습니다.'
+        : result === 'cancel' ? '공유를 취소했습니다.'
+        : result === 'copied' ? '공유 기능이 없는 브라우저라 시설 목록을 복사했습니다. 카톡·메모에 붙여넣어 보세요.'
+        : '복사가 막혔습니다. 화면의 시설을 길게 눌러 직접 복사하세요.');
+    }
+    if (g.AirPickShare && g.AirPickShare.shareResult) {
+      g.AirPickShare.shareResult({ title: '에어픽 공항 편의시설 위치', text: text }, done);
+    } else if (g.AirPickShare && g.AirPickShare.copyText) {
+      g.AirPickShare.copyText(text, function (ok) { done(ok ? 'copied' : 'failed'); });
+    } else if (navigator && navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done('copied'); }, function () { done('failed'); });
+    } else {
+      done('failed');
+    }
+  }
+
   function syncClear() {
     var input = el('tg-search');
     var clear = el('tg-clear');
@@ -790,11 +851,20 @@
         syncClear();
       });
     }
+
+    var copyBtn = el('tg-copy');
+    if (copyBtn) copyBtn.addEventListener('click', copySummary);
+    var shareBtn = el('tg-share');
+    if (shareBtn) shareBtn.addEventListener('click', shareSummary);
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', init);
-  } else {
-    init();
+  api.copySummary = copySummary;
+  api.shareSummary = shareSummary;
+  if (typeof document !== 'undefined' && document.getElementById) {
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
   }
 })(typeof globalThis !== 'undefined' ? globalThis : this);

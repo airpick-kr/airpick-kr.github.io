@@ -28,7 +28,7 @@
 
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
-<link rel="stylesheet" href="assets/style.css?v=20261221e" />
+<link rel="stylesheet" href="assets/style.css?v=20261221f" />
 
 <!-- Google AdSense -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2802554156227715" crossorigin="anonymous"></script>
@@ -815,7 +815,7 @@
         <li><a href="#sources">자료 출처와 기준일</a></li>
       </ol>
       <p class="muted guide-toc__more">오늘의 실제 출발·도착 시각은 <a href="index.html#board">에어픽 실시간 운항표</a>에서, 출발 시각에서 거꾸로 계산한 <strong>공항 도착·수속 마감·탑승 시각</strong>은 <a href="index.html#timeline">출국 타임라인 역산기</a>에서, 항공사별 카운터·셀프백드랍과 집 출발 시각까지는 이 화면의 <a href="#checkin-guide">항공사 도착 계산기(22)</a>에서 확인하세요.</p>
-      <p class="muted guide-toc__more">이 화면의 도구 중 자주 찾는 열한 가지는 검색용 전용 페이지로도 볼 수 있습니다 — <a href="lounge.html">공항 라운지 카드·PP 손익 계산기</a> · <a href="dutyfree.html">면세 한도 $800 초과 관세·텍스리펀 계산기</a> · <a href="budget.html">해외여행 일별 예산·환전·트래블카드 배분 계산기</a> · <a href="transit.html">경유·환승 시간 안전도 &amp; 시내 나들이 판정기</a> · <a href="entry-docs.html">국가별 입국서류·전자여행허가 D-Day 체크리스트</a> · <a href="night-bus.html">심야·새벽 공항버스·공항철도 첫차·막차 찾기</a> · <a href="overseas-customs.html">해외 직구·면세 합산 관세 계산기</a> · <a href="congestion.html">공항 출국장 혼잡도 예측·도착 타임라인</a> · <a href="dutyfree-compare.html">면세점 주류·향수·담배 한도 &amp; 시중가 비교 체크기</a> · <a href="roaming.html">로밍 vs eSIM vs 포켓와이파이 3종 손익 비교기</a> · <a href="checkin.html">항공사별 터미널·셀프백드랍·공항 도착 시각 계산기</a>.</p>
+      <p class="muted guide-toc__more">이 화면의 도구 중 자주 찾는 열다섯 가지는 검색용 전용 페이지로도 볼 수 있습니다 — <a href="lounge.html">공항 라운지 카드·PP 손익 계산기</a> · <a href="dutyfree.html">면세 한도 $800 초과 관세·텍스리펀 계산기</a> · <a href="budget.html">해외여행 일별 예산·환전·트래블카드 배분 계산기</a> · <a href="transit.html">경유·환승 시간 안전도 &amp; 시내 나들이 판정기</a> · <a href="entry-docs.html">국가별 입국서류·전자여행허가 D-Day 체크리스트</a> · <a href="night-bus.html">심야·새벽 공항버스·공항철도 첫차·막차 찾기</a> · <a href="overseas-customs.html">해외 직구·면세 합산 관세 계산기</a> · <a href="congestion.html">공항 출국장 혼잡도 예측·도착 타임라인</a> · <a href="dutyfree-compare.html">면세점 주류·향수·담배 한도 &amp; 시중가 비교 체크기</a> · <a href="roaming.html">로밍 vs eSIM vs 포켓와이파이 3종 손익 비교기</a> · <a href="checkin.html">항공사별 터미널·셀프백드랍·공항 도착 시각 계산기</a> · <a href="jetlag.html">시차 적응·수면 스케줄 플래너</a> · <a href="emergency.html">여권 분실·질병·수하물 지연 현장 대처 5개국어 문구</a> · <a href="insurance.html">여행자보험 보장·항공권 취소수수료 체크기</a> · <a href="terminal.html">인천·김포·김해 공항 편의시설 위치 가이드</a>.</p>
     </nav>
 
     <section id="duty-free" class="travel-section" aria-labelledby="duty-title">
@@ -2423,7 +2423,23 @@
         <p id="tg-count" class="tg__count" aria-live="polite">시설을 불러오는 중입니다…</p>
         <div id="tg-list" class="tg__list" role="list"></div>
         <p id="tg-empty" class="state" hidden>조건에 맞는 시설이 없습니다. ‘전체’를 누르거나 ‘수유실’, ‘24시간’, ‘충전’처럼 짧게 다시 검색해 보세요.</p>
+
+        <div class="calc__actions tg__actions">
+          <button type="button" id="tg-copy" class="ghost">시설 목록 복사</button>
+          <button type="button" id="tg-share" class="ghost">결과 공유</button>
+        </div>
+        <p class="field__hint" id="tg-copy-status" role="status" aria-live="polite"></p>
       </div>
+
+      <aside class="shop-pick" aria-label="상황별 쿠팡 추천 상품">
+        <p class="shop-pick__head"><strong class="shop-pick__title">쿠팡 추천 상품</strong> <span class="shop-pick__sub">공항에서 오래 머물 때</span></p>
+        <ul class="shop-pick__list">
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EB%AA%A9%EB%B2%A0%EA%B0%9C" target="_blank" rel="sponsored noopener">목베개</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EA%B8%80%EB%A1%9C%EB%B2%8C%20%EB%A9%80%ED%8B%B0%EC%96%B4%EB%8C%91%ED%84%B0" target="_blank" rel="sponsored noopener">글로벌 멀티어댑터</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EB%B3%B4%EC%A1%B0%EB%B0%B0%ED%84%B0%EB%A6%AC" target="_blank" rel="sponsored noopener">보조배터리</a></li>
+        </ul>
+        <p class="shop-pick__disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+      </aside>
 
       <div class="notice">
         <p><strong>샤워실은 유료입니다</strong> — 인천공항 공용 샤워실은 공식 시설 분류상 ‘유료 샤워실’(일반 15,000원·환승객 7,000원, 30분, 05:00~23:00)입니다. 무료인 곳은 냅존·퍼블릭 라운지·릴렉스존 같은 수면·휴식 공간입니다.</p>
@@ -2477,11 +2493,27 @@
         <h3 class="ic__sub">항공권 취소·변경 수수료 확인 포인트</h3>
         <ol id="ic-cancel" class="ic__cancel"></ol>
 
+        <div class="calc__actions ic__actions">
+          <button type="button" id="ic-copy" class="ghost">특약·체크리스트 복사</button>
+          <button type="button" id="ic-share" class="ghost">결과 공유</button>
+        </div>
+        <p class="field__hint" id="ic-copy-status" role="status" aria-live="polite"></p>
+
         <p class="bag__notice">
           항공권 취소수수료는 항공사·발권일·운임 종류와 구매처(항공사 직접 / 여행사·OTA)에 따라 달라집니다. 정부 고시(소비자분쟁해결기준)는 “구입금액에서 취소수수료를 공제한 차액 환급”만 정하고 구체 금액은 운임 규정을 따릅니다.
           결제 전에 예약 화면의 운임 규정(Fare Rules)과 취소·환불 규정을 꼭 열어 확인하세요.
         </p>
       </div>
+
+      <aside class="shop-pick" aria-label="상황별 쿠팡 추천 상품">
+        <p class="shop-pick__head"><strong class="shop-pick__title">쿠팡 추천 상품</strong> <span class="shop-pick__sub">출국 전 보험·서류 준비</span></p>
+        <ul class="shop-pick__list">
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%97%AC%EA%B6%8C%20%EC%BC%80%EC%9D%B4%EC%8A%A4" target="_blank" rel="sponsored noopener">여권 케이스</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%97%AC%ED%96%89%EC%9A%A9%20%EC%95%95%EC%B6%95%20%ED%8C%8C%EC%9A%B0%EC%B9%98" target="_blank" rel="sponsored noopener">여행용 압축 파우치</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EB%B3%B4%EC%A1%B0%EB%B0%B0%ED%84%B0%EB%A6%AC" target="_blank" rel="sponsored noopener">보조배터리</a></li>
+        </ul>
+        <p class="shop-pick__disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+      </aside>
 
       <div class="notice">
         <p><strong>보험은 출국 전에</strong> — 상품 대부분이 출국 전에만 신규 가입을 받습니다(상품별 상이). 기존 질환·직업 등 고지 사항을 정확히 적어야 하며, 실제 내지 않은 비용이나 간접손해(일정 변경 수수료, 입장권 등)는 보상되지 않습니다.</p>
@@ -2986,6 +3018,7 @@
 
           <div class="calc__actions">
             <button type="button" id="jl-copy" class="ghost">요약 복사</button>
+            <button type="button" id="jl-share" class="ghost">결과 공유</button>
             <button type="button" id="jl-reset" class="ghost">입력 초기화</button>
           </div>
           <p class="field__hint" id="jl-copy-status" role="status" aria-live="polite"></p>
@@ -3044,6 +3077,7 @@
 
         <div class="ep__actions">
           <button type="button" id="ep-copy" class="ghost">문구·체크리스트 복사</button>
+          <button type="button" id="ep-share" class="ghost">결과 공유</button>
           <span class="field__hint" id="ep-copy-status" role="status" aria-live="polite"></span>
         </div>
 
@@ -3070,6 +3104,16 @@
           <p id="ep-local-num" class="ep__localnum"></p>
         </div>
       </div>
+
+      <aside class="shop-pick" aria-label="상황별 쿠팡 추천 상품">
+        <p class="shop-pick__head"><strong class="shop-pick__title">쿠팡 추천 상품</strong> <span class="shop-pick__sub">해외에서 문제가 생겼을 때</span></p>
+        <ul class="shop-pick__list">
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%97%AC%EA%B6%8C%20%EC%BC%80%EC%9D%B4%EC%8A%A4" target="_blank" rel="sponsored noopener">여권 케이스</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%88%98%ED%95%98%EB%AC%BC%20%EB%84%A4%EC%9E%84%ED%83%9C%EA%B7%B8" target="_blank" rel="sponsored noopener">수하물 네임태그</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EB%B3%B4%EC%A1%B0%EB%B0%B0%ED%84%B0%EB%A6%AC" target="_blank" rel="sponsored noopener">보조배터리</a></li>
+        </ul>
+        <p class="shop-pick__disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+      </aside>
 
       <div class="notice">
         <p><strong>들려주기 안내</strong> — 소리는 브라우저 음성 합성(Web Speech API)으로 재생합니다. 기기에 해당 언어 음성 엔진이 없으면 소리가 나지 않을 수 있고, 그때는 화면의 한글 발음을 참고하세요. ‘전화 걸기’ 버튼은 휴대폰에서 전화 앱으로 연결됩니다(PC에서는 전화 앱이 없으면 연결되지 않습니다).</p>
@@ -4497,6 +4541,10 @@
       <a href="dutyfree-compare.html">면세 비교</a>
       <a href="roaming.html">로밍 비교</a>
       <a href="checkin.html">도착 계산</a>
+      <a href="jetlag.html">시차 적응</a>
+      <a href="emergency.html">현장 대처</a>
+      <a href="insurance.html">보험·취소</a>
+      <a href="terminal.html">공항 시설</a>
       <a href="about.html">사이트 소개</a>
       <a href="privacy.html">개인정보처리방침</a>
     </nav>
@@ -4521,14 +4569,14 @@
 <script src="assets/entry-docs.js?v=20261221c" defer></script>
 <script src="assets/phrasebook.js?v=20261220a" defer></script>
 <script src="assets/local-guide.js?v=20261220a" defer></script>
-<script src="assets/terminal-guide.js?v=20261220b" defer></script>
-<script src="assets/insurance-check.js?v=20261220b" defer></script>
+<script src="assets/terminal-guide.js?v=20261221f" defer></script>
+<script src="assets/insurance-check.js?v=20261221f" defer></script>
 <script src="assets/customs-quarantine.js?v=20261220c" defer></script>
 <script src="assets/checkin-guide.js?v=20261221e" defer></script>
 <script src="assets/trip-budget.js?v=20261221c" defer></script>
 <script src="assets/dutyfree-taxrefund.js?v=20261220d" defer></script>
-<script src="assets/jetlag-planner.js?v=20261220e" defer></script>
-<script src="assets/emergency-phrase.js?v=20261220e" defer></script>
+<script src="assets/jetlag-planner.js?v=20261221f" defer></script>
+<script src="assets/emergency-phrase.js?v=20261221f" defer></script>
 <script src="assets/transit-layover.js?v=20261221c" defer></script>
 <script src="assets/lounge-card.js?v=20261221c" defer></script>
 <script src="assets/roaming-wifi-compare.js?v=20261221e" defer></script>

@@ -573,8 +573,6 @@
   g.JetLag = api;
 
   /* ============================================================ 화면 연결 */
-  if (typeof document === 'undefined' || !document.getElementById) return;
-
   var state = { arrivalMode: 'arrival', arrTouched: false, plan: null, modalId: '' };
   var lastFocus = null;
   var statusTimer = null;
@@ -751,6 +749,27 @@
     }
   }
 
+  function shareSummary() {
+    var plan = state.plan;
+    if (!plan || !plan.ok) { setCopyStatus('공유할 스케줄이 없습니다. 입력값을 확인해 주세요.'); return; }
+    var text = plan.summary;
+    function done(result) {
+      setCopyStatus(result === 'shared' ? '공유 창을 열었습니다.'
+        : result === 'cancel' ? '공유를 취소했습니다.'
+        : result === 'copied' ? '요약을 복사했습니다. 카톡·메모에 붙여넣으세요.'
+        : '복사하지 못했습니다. 스케줄을 길게 눌러 직접 복사해 주세요.');
+    }
+    if (g.AirPickShare && g.AirPickShare.shareResult) {
+      g.AirPickShare.shareResult({ title: '에어픽 시차 적응·수면 스케줄', text: text }, done);
+    } else if (g.AirPickShare && g.AirPickShare.copyText) {
+      g.AirPickShare.copyText(text, function (ok) { done(ok ? 'copied' : 'failed'); });
+    } else if (navigator && navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done('copied'); }, function () { done('failed'); });
+    } else {
+      done('failed');
+    }
+  }
+
   function fillSelect(select, items, labelFn) {
     if (!select) return;
     select.innerHTML = items.map(function (it) {
@@ -850,6 +869,8 @@
 
     var copyBtn = el('jl-copy');
     if (copyBtn) copyBtn.addEventListener('click', copySummary);
+    var shareBtn = el('jl-share');
+    if (shareBtn) shareBtn.addEventListener('click', shareSummary);
 
     var resetBtn = el('jl-reset');
     if (resetBtn) {
@@ -870,11 +891,15 @@
     }
   }
 
-  g.JetLagUI = { init: init, state: state, render: render, setMode: setMode, copySummary: copySummary };
+  api.copySummary = copySummary;
+  api.shareSummary = shareSummary;
+  g.JetLagUI = { init: init, state: state, render: render, setMode: setMode, copySummary: copySummary, shareSummary: shareSummary };
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', init);
-  } else {
-    init();
+  if (typeof document !== 'undefined' && document.getElementById) {
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
   }
 })(typeof globalThis !== 'undefined' ? globalThis : this);
