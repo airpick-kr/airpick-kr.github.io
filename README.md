@@ -75,6 +75,8 @@ airport-flight-site/
 │  ├─ safety-medical-guide.js  ★ 해외 소매치기·분실·응급 병원/약국 대처 가이드(여행지 16곳 · 긴급 전화·대사관·영사안전콜센터 · 소매치기 수법 · 증상별 5개국어 · 보험 청구 서류) + 화면 연결
 │  ├─ dcc-card-compare.js      ★ 해외 카드 결제 DCC(원화결제) vs 현지통화·트래블카드 비교기(통화 12종 · DCC 3~8% · 국제브랜드 1~1.4% · 해외이용 0.18~0.3% · 환전 스프레드 · 손실액 비교) + 화면 연결
 │  ├─ dutyfree-discount-calc.js ★ 면세점·백화점 적립금·쿠폰·카드할인 실구매가 계산기(등급할인 · 적립금 30% 한도 · 카드 청구할인 · 국내 최저가 비교 · 손익분기 환율) + 화면 연결
+│  ├─ flight-delay-comp.js     ★ 항공 지연·결항 보상금·대응 계산기(국내선·국제선 한국 출발·도착 · EU261 €250/€400/€600 · 식음료·숙박 지원 · 준비 증빙) + 화면 연결
+│  ├─ baggage-fee-calc.js      ★ 항공사 초과 수하물 요금 & 캐리어 분배 계산기(대표 항공사 8곳 · 무료 위탁 기준 · 노선별 초과 요금 · 가방 무게 재분배 제안) + 화면 연결
 │  ├─ weather.js               ★ 공항별 오늘 날씨(METAR) 해석·표시 + Iowa Environmental Mesonet 연결
 │  ├─ favicon.svg / og-image.png
 ├─ worker/
@@ -467,6 +469,8 @@ python3 tests/verify_site.py
 | 면세 한도 초과 관세·텍스리펀(VAT 환급) 계산기 | `travel.html#dutyfree-taxrefund`, `assets/dutyfree-taxrefund.js` (`REFUND_COUNTRIES` 9곳 · `IMPORT_RULES`) | 관세청 여행자 휴대품 통관·관세청고시 제2026-16호·관세법 시행규칙 제48조, 일본(2026-11-01 환급 전환)·프랑스·이탈리아·스페인·독일·태국·싱가포르·호주·대만 공식 안내, 2026-12-20 확인 | `tests/dutyfree-taxrefund.test.js` |
 | 해외 카드 결제 DCC vs 현지통화·트래블카드 비교기 | `travel.html#dcc-card-compare`, `assets/dcc-card-compare.js` (`RULES` · `CURRENCIES` 12종 · `PRESETS` 6종) | 금융감독원 소비자 유의사항(2024-08-01, DCC 3~8%), KB국민카드·하나카드 해외이용 수수료 안내(비자 1.0~1.1%·마스터 1.0%·아멕스 1.4%·해외서비스 0.25%), IM뱅크 원화결제서비스 안내, open.er-api.com 2026-12-17 기준 환율, 2026-12-21 | `tests/dcc-card-compare.test.js` |
 | 면세점·백화점 적립금·쿠폰·카드할인 실구매가 계산기 | `travel.html#dutyfree-discount-calc`, `assets/dutyfree-discount-calc.js` (`RULES` · `PRESETS` 4종) | 신라면세점·롯데면세점·신세계면세점 이용 안내(적립금 총 주문금액의 30% 이하 사용, 일부 브랜드 제한), 카드사 청구할인 프로모션 일반 조건, 관세청 고시환율 1,317.78원/USD(2026-12-13~12-19), 2026-12-21 | `tests/dutyfree-discount-calc.test.js` |
+| 항공 지연·결항 보상금·대응 계산기 | `travel.html#flight-delay-comp`, `assets/flight-delay-comp.js` (`RULES` · `ROUTES` 3 · `DISTANCES` 3 · `REASONS` 6 · `PRESETS` 6) | 공정거래위원회 소비자분쟁해결기준(고시 제2025-14호, 2025-12-18 개정) 별표 2 항공(국내·국제 여객), EU 규정 (EC) 261/2004(개정 (EU) 2026/2202는 2027-10-23 시행 예정), 국토교통부 항공교통이용자 보호기준(고시 제2026-116호)·항공사업법 제61조의2, 1372 소비자상담센터, open.er-api.com 2026-12-17 기준 환율(EUR 1,449.28원·USD 1,353.18원 참고), 2026-12-22 | `tests/flight-delay-comp.test.js` |
+| 항공사 초과 수하물 요금 & 캐리어 분배 계산기 | `travel.html#baggage-fee-calc`, `assets/baggage-fee-calc.js` (`AIRLINES` 8곳 · `REGIONS` 5종 · `PRESETS` 5종 · `MAX_BAG_KG` 32) | 대한항공·아시아나항공·제주항공·진에어·트리니티항공(옛 티웨이)·에어부산·에어서울·이스타항공 공식 수하물 안내(2026-10~12 확인). 제주항공 공항 초과 요금 2026-10-15부터, 에어부산 2025-09-08 발권분부터, 트리니티항공 일부 노선 2026-10-25 탑승분부터 반영, 2026-12-22 | `tests/baggage-fee-calc.test.js` |
 | 시차 적응·수면 스케줄 플래너 | `travel.html#jetlag-planner`, `assets/jetlag-planner.js` (`ORIGINS` 5곳 · `DESTINATIONS` 21곳) | IANA 시간대(Intl.DateTimeFormat, 서머타임 자동 반영), 국적 항공사 2026년 12월 직항 대표 비행시간, 수면의학 일반 권고(동향 앞당김·서향 늦춤, 아침/저녁 빛 노출, 카페인 반감기 5~6시간) — 일반 참고용, 2026-12-20. 출발지·도착지 선택은 `airpick.jetlag.*` 에만 저장 | `tests/jetlag-planner.test.js` |
 | 현장 대처·보상 청구 문구 생성기 | `travel.html#emergency-phrase`, `assets/emergency-phrase.js` (`SITUATIONS` 5종 × 문장 25개 · `LANGUAGES` 5개국어) | 외교부 영사콜센터(+82-2-3210-0404)·각국 대사관 영사 안내, 몬트리올협약 제31조(파손 7일·지연 21일), EU 규정(EC) 261/2004, 소비자분쟁해결기준, 각국 긴급번호, 2026-12-20 확인. 상황·언어 선택은 `airpick.emergency.*` 에만 저장 | `tests/emergency-phrase.test.js` |
 | 경유·환승 시간 안전도 & 시내 나들이 판정기 | `travel.html#transit-layover`, `assets/transit-layover.js` (`AIRPORTS` 12곳 · `mct`·`terminalChange`·`cityOneWayMin`·`transitTour`) | 인천국제공항·대한항공·아시아나항공·나리타공항·JAL·ANA 환승 안내, 창이공항 Free Singapore Tour(5.5~24시간), 타이베이 Free Half-Day Tour(7~24시간), Touristanbul(6~24시간), 인천공항 환승투어(체류 24시간 이하), 각 도시 공항철도 시각표, 2026-12-20 확인. 수하물 재위탁 +90분·입국 45분·출국 90분 기준의 참고용 추정, 선택은 `airpick.transit.*` 에만 저장 | `tests/transit-layover.test.js` |
@@ -877,4 +881,20 @@ AdSense(`pub-2802554156227715`)·`ads.txt`·쿠팡 배너, FAQ·출처·안내 �
 - `sitemap.xml`에 2개 URL(`lastmod 2026-12-21`, `priority 0.8`)을 더해 전용 페이지 19종을 포함한 전체 24개 URL을 수록했습니다. 구글 서치 콘솔 색인 요청은 하지 않았습니다.
 - 캐시 버스팅: `style.css?v=20261221h`(전 페이지 유지), `dcc-card-compare.js?v=20261221h`, `dutyfree-discount-calc.js?v=20261221i`.
 - 검증: `tests/verify_site.py`의 `check_seo_pages()`(19종 메타·JSON-LD·도구 요소·상호 연결·사이트맵), `check_seo_pages5()`(5차 2종 도구→가이드→FAQ 순서·travel.html 연결·FAQ 6문항·캐시 버전), `check_promo()`(44개 추천 블록), `check_share_ux()`, `check_faq_consistency()`가 확인합니다. 통과 1959 · 실패 0, JS 단위 테스트 619건 모두 통과.
+- 라이브 1280/390에서 가로 넘침 0·JS 오류 0을 확인했습니다.
+
+---
+
+## 32. 항공 지연·결항 보상금·대응 계산기 · 초과 수하물 요금 & 캐리어 분배 계산기 (2026-12-22, 12차 도구)
+
+| 도구 | 섹션·모듈 | 주요 내용 | 검증 |
+| --- | --- | --- | --- |
+| 항공 지연·결항 보상금·대응 계산기 | `travel.html#flight-delay-comp`, `assets/flight-delay-comp.js` (`RULES` · `ROUTES` 3 · `DISTANCES` 3 · `REASONS` 6 · `PRESETS` 6) | 노선 구분(국내선 / 국제선 한국 출발·도착 / EU261 EU 출발·항공사), 비행 거리(단거리 1,500km 이하·중거리 1,500~3,500km·장거리 3,500km 초과), 상황(지연·결항), 목적지 도착 지연(분), 사유(항공사 귀책·항공기 정비·기상악화·공항/ATC/보안·앞 편 지연·미확인)를 넣어 소비자분쟁해결기준(국내선 1~2시간 10%·2~3시간 20%·3시간 이상 30%, 국제선 2~4시간 10%·4~12시간 20%·12시간 초과 30%, 결항 시 대체편 시점별 운임 20~30% 또는 국제선 USD 200~600·환급)과 EU261(€250·€400·€600, 장거리 3~4시간 €300, 결항 14일 전 통보·7~13일 전 4시간 이내·7일 미만 2시간 이내 면제) 예상 보상금 계산. 식음료·숙박 지원 여부(EU261 거리별 2·3·4시간 기준, 음료·식사·무료 연락 2회·1박 필요 시 호텔·교통·5시간 지연 환급 선택, 소비자분쟁해결기준 체재 필요 시 숙식비, 항공사업법 제61조의2 기내 대기 음식물·3·4시간 상한), 준비할 증빙(탑승권·지연확인서·안내 캡처·영수증·대체편 내역 등), 대응 순서, 결과 복사·공유 | `tests/flight-delay-comp.test.js` (15건) |
+| 항공사 초과 수하물 요금 & 캐리어 분배 계산기 | `travel.html#baggage-fee-calc`, `assets/baggage-fee-calc.js` (`AIRLINES` 8곳 · `REGIONS` 5종 · `PRESETS` 5종 · `MAX_BAG_KG` 32) | 대한항공·아시아나항공·제주항공·진에어·트리니티항공(옛 티웨이)·에어부산·에어서울·이스타항공의 노선(국내선·일본·중국·동북아·동남아·아시아·유럽·중동·대양주·미주)별 무료 위탁 기준(무게 15·20kg 또는 개수 23kg 1~2개)과 초과 요금(kg당 2,000~30,000원, 추가 가방 50,000~200,000원, 24~32kg 구간 40,000~100,000원). 인원수·캐리어별 무게를 넣으면 무게 모드(무료 무게 합·한도 배분)와 개수 모드(무료 가방 수·가방당 23kg·구간 요금 DP)로 “지금 그대로” 예상 요금과 최소 배분 요금을 비교, 어느 가방에서 어느 가방으로 몇 kg 옮기면 되는지 이동 제안, 결과 복사·공유. 운임별 무료 위탁 무게·가방 수 직접 수정 가능 | `tests/baggage-fee-calc.test.js` (16건) |
+
+- 기준일 2026-12-22. 출처: 공정거래위원회 「소비자분쟁해결기준」(고시 제2025-14호, 2025-12-18 개정) 별표 2 항공(국내·국제 여객), EU 규정 (EC) 261/2004(Your Europe·EUR-Lex, 2026-12-19 확인), 국토교통부 「항공교통이용자 보호기준」(고시 제2026-116호, 2026-03-18 시행)·「항공사업법」 제61조의2, 1372 소비자상담센터; 대한항공·아시아나항공·제주항공·진에어·트리니티항공·에어부산·에어서울·이스타항공 공식 수하물 안내(2026-10~12 확인). 유로·달러 원화 환산은 open.er-api.com 2026-12-17 기준값(EUR 1,449.28원·USD 1,353.18원)을 참고용으로 씁니다.
+- 지연·결항 보상은 지연 여부·사유를 항공사가 입증하는지에 따라 달라지므로 참고용이며, 소비자분쟁해결기준은 합의·권고 기준(법적 강제력 없음)입니다. 초과 수하물 요금·허용량은 운임 등급·노선·발권일·공항 현장 계산 방식에 따라 달라질 수 있어 참고 기준입니다.
+- 스타일 캐시 버전 `style.css?v=20261222a`(전 페이지), 새 스크립트 `flight-delay-comp.js?v=20261222a`, `baggage-fee-calc.js?v=20261222a`.
+- `travel.html` 목차·점프 바, `index.html` 점프 바·기능 목록에 두 도구 링크를 추가했고, 화면 FAQ와 `FAQPage` JSON-LD에 2문항씩(51→53문항) 같은 문구로 추가했습니다. 섹션 번호는 44·45(FAQ 46·출처 47)으로, 쿠팡 추천 블록은 `travel.html` 25→27개입니다.
+- 검증: `tests/verify_site.py`의 `check_flight_delay_baggage_fee()`(섹션·요소·문구·모듈·스타일·점프 바·캐시 버전), `check_promo()`(27개 추천 블록), `check_share_ux()`, `check_faq_consistency()`가 확인합니다. 통과 2004 · 실패 0, JS 단위 테스트 650건 모두 통과.
 - 라이브 1280/390에서 가로 넘침 0·JS 오류 0을 확인했습니다.
