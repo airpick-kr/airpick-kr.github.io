@@ -822,3 +822,21 @@ AdSense(`pub-2802554156227715`)·`ads.txt`·쿠팡 배너, FAQ·출처·안내 �
 - `travel.html` 목차·점프 바, `index.html` 점프 바·기능 목록에 두 도구 링크를 추가했고, 화면 FAQ와 `FAQPage` JSON-LD에 2문항씩(41→49문항) 같은 문구로 추가했습니다. 쿠팡 추천 블록은 `travel.html` 21→23개입니다.
 - 검증: `tests/verify_site.py`의 `check_carryon_safety()`(섹션·요소·문구·모듈·스타일·점프 바·캐시 버전), `check_promo()`(23개 추천 블록), `check_share_ux()`, `check_faq_consistency()`가 확인합니다.
 - 라이브 1280/390에서 가로 넘침 0·JS 오류 0을 확인했습니다.
+
+---
+
+## 29. 검색 전용 페이지 4차 2종 (2026-12-21)
+
+10차 도구 2종을 각각 독립된 검색용 URL(`.html`)로 분리했습니다. 기존과 같은 골격(공통 머리말·산타 히어로·점프 바·도구 바로 동작·가이드 글·실사용 팁·FAQ 6문항·쿠팡 배너·'에어픽의 다른 여행 도구' 목록·바닥글)을 따르며, 4차 2종을 포함해 **전용 페이지 17종**이 `nav.jumpbar`와 `nav.site-footer__nav`에서 서로 연결됩니다.
+
+| 페이지 | 도구 | 섹션 id | 스크립트 |
+| --- | --- | --- | --- |
+| `carryon.html` | 기내 수하물·보조배터리 항공사별 규격 체크기 (항공사 21곳·Wh 계산 100Wh/160Wh·1인 2개) | `#carryon-battery-check` | `assets/carryon-battery-check.js` |
+| `safety.html` | 해외 소매치기·분실·응급 병원/약국 대처 가이드 (여행지 16곳·5개국어 증상 문구·보험 청구 서류) | `#safety-medical-guide` | `assets/safety-medical-guide.js` |
+
+- 각 페이지 도구 본문은 `travel.html`의 해당 섹션을 번호 접두사(`40.`·`41.`)만 빼서 옮긴 것입니다. 계산 로직·문구를 고칠 때는 `travel.html`과 전용 페이지의 섹션 **둘 다** 맞춰야 합니다.
+- `index.html` 기능 목록·바닥글, `travel.html` 목차 문단("열일곱 가지")·바닥글과 기존 전용 페이지 15종의 점프 바·바닥글·'다른 여행 도구' 목록에 새 2종 링크를 추가했습니다.
+- `sitemap.xml`에 2개 URL(`lastmod 2026-12-21`, `priority 0.8`)을 더해 전용 페이지 17종을 포함한 전체 22개 URL을 수록했습니다. 구글 서치 콘솔 색인 요청은 하지 않았습니다.
+- 캐시 버스팅: `style.css?v=20261221g`(전 페이지), `carryon-battery-check.js?v=20261221g`, `safety-medical-guide.js?v=20261221g`.
+- 검증: `tests/verify_site.py`의 `check_seo_pages()`(17종 메타·JSON-LD·도구 요소·상호 연결·사이트맵), `check_seo_pages4()`(4차 2종 도구→가이드→FAQ 순서·travel.html 연결·FAQ 6문항·캐시 버전), `check_promo()`(40개 추천 블록), `check_share_ux()`, `check_faq_consistency()`가 확인합니다. JS 단위 테스트 599건이 모두 통과했습니다.
+- 라이브 1280/390에서 가로 넘침 0·JS 오류 0을 확인했습니다.
