@@ -118,6 +118,16 @@
       .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   }
 
+  /* 전용 페이지(dutyfree-calc.html)에는 #dutyfree-taxrefund 섹션이 없으므로 travel.html 의 같은 섹션으로 보냅니다. */
+  function taxRefundHref() {
+    try {
+      if (typeof document !== 'undefined' && document.getElementById && document.getElementById('dutyfree-taxrefund')) {
+        return '#dutyfree-taxrefund';
+      }
+    } catch (e) { /* 기본 경로 사용 */ }
+    return 'travel.html#dutyfree-taxrefund';
+  }
+
   /* ------------------------------------------------------------- 계산 */
   function evaluate(input) {
     var src = input || {};
@@ -299,7 +309,7 @@
     }
     var dutyFreeTotal = result.priceUsd;
     if (dutyFreeTotal > RULES.dutyFreeAllowanceUsd) {
-      html += '<li class="dfd__flag dfd__flag--warn">면세 정가가 1인 면세 한도 $800을 넘습니다. 입국 시 초과분에는 관세·부가세가 붙을 수 있으니 <a href="#dutyfree-taxrefund">24번 면세 한도·텍스리펀 계산기</a>에서 세액을 함께 확인하세요.</li>';
+      html += '<li class="dfd__flag dfd__flag--warn">면세 정가가 1인 면세 한도 $800을 넘습니다. 입국 시 초과분에는 관세·부가세가 붙을 수 있으니 <a href="' + taxRefundHref() + '">24번 면세 한도·텍스리펀 계산기</a>에서 세액을 함께 확인하세요.</li>';
     }
     html += '<li class="dfd__flag dfd__flag--info">등급·적립금·카드 청구할인은 브랜드·상품·카드 전월실적·행사 기간에 따라 적용되지 않을 수 있습니다. 럭셔리 브랜드는 적립금 사용이 5% 이하로 제한되거나 불가한 경우가 있으니 결제 직전 장바구니에서 확인하세요.</li>';
     html += '</ul>';

@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>면세점 적립금·카드할인 실구매가 계산기 | 에어픽</title>
+<meta name="description" content="면세 정가 $에 등급할인·제휴 적립금(사용 한도 30%)·카드 청구할인을 차례로 적용한 면세점 최종 실구매가를 계산하고 국내 백화점·온라인 최저가와 비교합니다. 한도 초과 적립금, 실효 할인율, 손익분기 환율(원/$), 면세 한도 $800 경고까지 한 화면에 정리했습니다." />
+<meta name="keywords" content="면세점 실구매가, 면세점 적립금, 면세점 등급할인, 면세점 카드 청구할인, 적립금 30% 한도, 신라면세점 적립금, 롯데면세점 적립금, 신세계면세점 할인, 면세점 국내가 비교, 손익분기 환율, 면세 한도 800달러" />
+<meta name="author" content="에어픽(AirPick)" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="theme-color" content="#0b1a2b" />
+<link rel="canonical" href="https://airpick-kr.github.io/dutyfree-calc.html" />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="에어픽(AirPick)" />
+<meta property="og:locale" content="ko_KR" />
+<meta property="og:title" content="면세점 적립금·카드할인 실구매가 계산기 | 에어픽" />
+<meta property="og:description" content="면세 정가 $에 등급할인·제휴 적립금(사용 한도 30%)·카드 청구할인을 차례로 적용한 면세점 최종 실구매가를 계산하고 국내 백화점·온라인 최저가와 비교합니다. 한도 초과 적립금, 실효 할인율, 손익분기 환율(원/$), 면세 한도 $800 경고까지 한 화면에 정리했습니다." />
+<meta property="og:url" content="https://airpick-kr.github.io/dutyfree-calc.html" />
+<meta property="og:image" content="https://airpick-kr.github.io/assets/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="면세점·백화점 적립금·쿠폰·카드할인 실구매가 계산기 — 에어픽" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="면세점 적립금·카드할인 실구매가 계산기 | 에어픽" />
+<meta name="twitter:description" content="면세 정가 $에 등급할인·제휴 적립금(사용 한도 30%)·카드 청구할인을 차례로 적용한 면세점 최종 실구매가를 계산하고 국내 백화점·온라인 최저가와 비교합니다. 한도 초과 적립금, 실효 할인율, 손익분기 환율(원/$), 면세 한도 $800 경고까지 한 화면에 정리했습니다." />
+<meta name="twitter:image" content="https://airpick-kr.github.io/assets/og-image.png" />
+
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+<link rel="stylesheet" href="assets/style.css?v=20261221h" />
+
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2802554156227715" crossorigin="anonymous"></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "에어픽 면세점·백화점 적립금·쿠폰·카드할인 실구매가 계산기",
+      "url": "https://airpick-kr.github.io/dutyfree-calc.html",
+      "applicationCategory": "TravelApplication",
+      "operatingSystem": "All",
+      "inLanguage": "ko",
+      "isAccessibleForFree": true,
+      "description": "면세 정가($)와 환율(관세청 고시환율 기본 1,317.78원/USD), 등급할인(기본 10%), 제휴 적립금·포인트와 사용 한도(기본 30%), 카드 청구할인(기본 5%), 국내 백화점·온라인 최저가(원)를 넣어 등급할인 → 제휴 적립금(한도 적용) → 카드 청구할인 → 원화 환산 순으로 면세점 최종 실구매가를 계산합니다. 한도 초과 적립금의 미사용 금액, 실효 할인율, 국내 최저가와의 차액, 손익분기 환율(원/$), 면세 한도 $800 경고를 보여 줍니다.",
+      "featureList": [
+        "면세 정가($)와 환율(관세청 고시환율 기본 1,317.78원/USD)로 면세 정가 원화 금액 계산",
+        "① 등급할인(기본 10%) → ② 제휴 적립금·포인트(등급할인 후 결제금액의 사용 한도 30% 안에서 차감) → ③ 카드 청구할인(기본 5%) → ④ 원화 환산 순으로 최종 실구매가 계산",
+        "적립금 사용 한도 초과 시 미사용 금액 안내, 할인 차례대로 계산한 단계별 금액",
+        "국내 백화점·온라인 최저가(원)와 비교한 차액·우열 판정(1만원 안팎은 비슷함)과 실효 할인율",
+        "손익분기 환율(원/$)과 현재 환율의 유리·불리 안내, 면세 정가 $800 초과 시 면세 한도 경고",
+        "품목 예시 4종(향수·화장품·선글라스·가방·시계), 결과 복사·공유(카톡·메모 저장)"
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "에어픽(AirPick)",
+        "email": "ksakist4@gmail.com"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "에어픽 운항 조회",
+          "item": "https://airpick-kr.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "면세·교통",
+          "item": "https://airpick-kr.github.io/travel.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "면세점·백화점 적립금·쿠폰·카드할인 실구매가 계산기",
+          "item": "https://airpick-kr.github.io/dutyfree-calc.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "면세점 실구매가는 어떤 순서로 계산하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "면세 정가($)에 ① 등급할인(정가 × 등급할인%) ② 제휴 적립금·포인트(등급할인 후 결제금액의 사용 한도% 안에서만 차감) ③ 카드 청구할인(적립금 차감 후 금액 × 카드 청구할인%) ④ 원화 환산(최종 달러 금액 × 환율) 순으로 적용합니다. 기본 예시인 정가 $300·환율 1,317.78원·등급 10%·적립금 $100·한도 30%·카드 5%면 395,334원 → 등급할인 후 $270 → 적립금 한도 $81 사용(나머지 $19 미사용) → 카드 할인 $9.45 → 최종 $179.55, 236,607원입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "적립금 사용 한도 30%는 어떻게 적용되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "신라·롯데·신세계 면세점 모두 적립금 사용에 상품별 한도(보통 주문금액의 30%)를 둡니다. 이 계산기는 등급할인 후 결제금액의 한도%(기본 30%)까지만 적립금을 차감하고, 넘는 금액은 이번 결제에 쓰지 못하는 미사용 적립금으로 표시합니다. 기본 예시에서는 $270의 30%인 $81까지만 쓸 수 있어 요청한 $100 중 $19가 남습니다. 럭셔리 브랜드는 적립금 사용이 5% 이하로 제한되거나 불가한 경우가 있으니 장바구니에서 확인하세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "국내 최저가와 비교하면 어느 쪽이 싼가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "국내 백화점·온라인 최저가(원)를 넣으면 면세점 최종 실구매가와 나란히 비교해 어느 쪽이 얼마나 싼지 보여 줍니다. 기본 예시(면세 실구매가 236,607원, 국내 최저가 420,000원)에서는 면세점이 183,393원 저렴합니다. 차이가 1만원 이하이면 ‘비슷함’으로 표시합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "손익분기 환율은 무엇인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "면세점 최종 달러 금액과 국내 최저가가 같아지는 환율(원/$)입니다. 기본 예시에서는 $179.55가 420,000원과 같아지는 2,339.18원입니다. 이보다 환율이 낮으면 면세점이, 높으면 국내 최저가가 유리합니다. 환율 칸에 카드 청구 환율을 넣으면 내 결제 조건으로 다시 계산할 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "면세 정가가 800달러를 넘으면 어떻게 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "면세점에서 산 물품은 입국 시 1인 미화 800달러까지 면세입니다. 면세 정가가 $800을 넘으면 결과에 경고가 뜨고, 초과분에는 관세·부가세가 붙을 수 있습니다. 초과 세액은 면세 한도·텍스리펀 계산기에서 함께 확인하세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "등급할인·적립금·카드 할인은 누구나 받을 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아닙니다. 등급할인은 면세점 VIP 등급(보통 5~20%)에 따라, 적립금은 보유 포인트와 상품별 사용 한도에 따라, 카드 청구할인은 카드사 프로모션·전월실적·한도 조건에 따라 달라집니다. 브랜드·상품·행사 기간에 따라 적용되지 않을 수 있으니 결제 직전 면세점·카드사 공식 안내와 장바구니에서 확인하세요. 이 계산기는 참고용 추정입니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<!-- 🎄 xmas-season: 2026 연말·크리스마스 여행 시즌 (2026-12-26까지 노출 / 2026-12-27 00:00 KST 자동 해제) -->
+<script>
+/* 🎄 xmas-season — 시즌 배지 자동 원복: 2026-12-27 00:00 KST 이후에는 클래스를 붙이지 않습니다. */
+(function () {
+  if (Date.now() < Date.UTC(2026, 11, 26, 15, 0, 0)) {
+    document.documentElement.classList.add("xmas-season");
+  }
+})();
+</script>
+</head>
+<body>
+<a class="skip-link" href="#content">본문으로 바로 가기</a>
+
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="index.html" aria-label="에어픽 홈">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="26" height="26" fill="none" aria-hidden="true">
+          <path d="M4 19.2 15.1 15 8.4 6.2l3.1-1.1 11 7.1 5.9-1.9a2.4 2.4 0 0 1 1.5 4.6l-5.6 1.8-2.6 12-3 1 .4-9.8-8.2 2.7z" fill="currentColor"/>
+        </svg>
+        <svg class="xmas-hat" viewBox="0 0 32 26" focusable="false" aria-hidden="true"><path d="M4 20C6 11.2 12 4.8 20 3.8c2.5-.3 4.3 1 5.1 3.4.6 1.8 1.1 4.9 1.5 9.2.2 1.6.3 2.7.5 3.6z" fill="#d92b2b"/><path d="M4.2 18.2c4.6-1.1 9.3-1.1 14 .1 2.7.7 5.5 1.3 8.4 1.7.9.1 1.3.7 1.2 1.5l-.4 2.5c-.1.8-.6 1.2-1.4 1.2H4.6c-.8 0-1.3-.5-1.3-1.3l.1-2.6c0-.9.4-2.8.8-3.1z" fill="#ffffff"/><circle cx="20.4" cy="3.6" r="3.8" fill="#ffffff"/></svg>
+      </span>
+      <span class="brand__text">
+        <strong class="brand__name">에어픽</strong>
+        <span class="brand__tag">AirPick · 국내공항 운항조회</span>
+      </span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="index.html">운항 조회</a>
+      <a href="guide.html">이용 가이드</a>
+      <a href="travel.html">면세·교통</a>
+      <a href="about.html">소개</a>
+      <a href="privacy.html">개인정보</a>
+    </nav>
+  </div>
+</header>
+
+<nav class="jumpbar" aria-label="화면 빠른 이동">
+  <div class="wrap jumpbar__inner">
+    <span class="jumpbar__label">바로가기</span>
+    <a href="#dutyfree-discount-calc">이 계산기</a>
+    <a href="lounge.html">라운지 손익</a>
+    <a href="dutyfree.html">면세·텍스리펀</a>
+    <a href="budget.html">여행 예산</a>
+    <a href="transit.html">환승 판정</a>
+    <a href="entry-docs.html">입국서류</a>
+    <a href="night-bus.html">심야버스</a>
+    <a href="overseas-customs.html">직구 관세</a>
+    <a href="congestion.html">공항 혼잡</a>
+    <a href="dutyfree-compare.html">면세 비교</a>
+    <a href="roaming.html">로밍 비교</a>
+    <a href="checkin.html">도착 계산</a>
+    <a href="jetlag.html">시차 적응</a>
+    <a href="emergency.html">현장 대처</a>
+    <a href="insurance.html">보험·취소</a>
+    <a href="terminal.html">공항 시설</a>
+    <a href="carryon.html">기내 규격</a>
+    <a href="safety.html">안전·의료</a>
+    <a href="dcc-compare.html">DCC 비교</a>
+    <a href="dutyfree-calc.html" aria-current="page">면세 실구매가</a>
+    <a href="travel.html">면세·교통 전체</a>
+    <a href="index.html">운항 조회</a>
+  </div>
+</nav>
+
+<main id="content">
+  <section class="page-hero">
+    <div class="xmas-lights" aria-hidden="true">
+      <svg class="xmas-lights__wire" viewBox="0 0 1200 42" preserveAspectRatio="none" focusable="false">
+        <path d="M0 6Q600 30 1200 6" fill="none" stroke="#2f6b57" stroke-width="2.4" vector-effect="non-scaling-stroke" stroke-linecap="round"/>
+      </svg>
+      <span class="xmas-lights__bulb" style="left:3.57%;top:8.7px;--bulb:#ef5350;--glow:rgba(239,83,80,.55)"></span>
+      <span class="xmas-lights__bulb" style="left:10.71%;top:11.6px;--bulb:#f6c453;--glow:rgba(246,196,83,.55)"></span>
+      <span class="xmas-lights__bulb" style="left:17.86%;top:14.0px;--bulb:#4ade80;--glow:rgba(74,222,128,.5)"></span>
+      <span class="xmas-lights__bulb" style="left:25.00%;top:16.0px;--bulb:#60a5fa;--glow:rgba(96,165,250,.5)"></span>
+      <span class="xmas-lights__bulb" style="left:32.14%;top:17.5px;--bulb:#ef5350;--glow:rgba(239,83,80,.55)"></span>
+      <span class="xmas-lights__bulb" style="left:39.29%;top:18.4px;--bulb:#f6c453;--glow:rgba(246,196,83,.55)"></span>
+      <span class="xmas-lights__bulb" style="left:46.43%;top:18.9px;--bulb:#4ade80;--glow:rgba(74,222,128,.5)"></span>
+      <span class="xmas-lights__bulb" style="left:53.57%;top:18.9px;--bulb:#60a5fa;--glow:rgba(96,165,250,.5)"></span>
+      <span class="xmas-lights__bulb" style="left:60.71%;top:18.4px;--bulb:#ef5350;--glow:rgba(239,83,80,.55)"></span>
+      <span class="xmas-lights__bulb" style="left:67.86%;top:17.5px;--bulb:#f6c453;--glow:rgba(246,196,83,.55)"></span>
+      <span class="xmas-lights__bulb" style="left:75.00%;top:16.0px;--bulb:#4ade80;--glow:rgba(74,222,128,.5)"></span>
+      <span class="xmas-lights__bulb" style="left:82.14%;top:14.0px;--bulb:#60a5fa;--glow:rgba(96,165,250,.5)"></span>
+      <span class="xmas-lights__bulb" style="left:89.29%;top:11.6px;--bulb:#ef5350;--glow:rgba(239,83,80,.55)"></span>
+      <span class="xmas-lights__bulb" style="left:96.43%;top:8.7px;--bulb:#f6c453;--glow:rgba(246,196,83,.55)"></span>
+    </div>
+    <div class="wrap">
+      <div class="hero__text">
+      <!-- 🎄 xmas-season: 연말·크리스마스 여행 시즌 배지 (2026-12-26까지) — 12/27 원복 시 이 블록 삭제 -->
+      <p class="xmas-badge" role="note">
+        <span class="xmas-badge__tag">🎄 연말·크리스마스 여행 시즌</span>
+        <span class="xmas-badge__sep" aria-hidden="true">·</span>
+        <span class="xmas-badge__sub">연말 여행 준비 한 번에</span>
+      </p>
+      <h1>면세점·백화점 적립금·쿠폰·카드할인 실구매가 계산기</h1>
+      <p>면세 정가($)와 환율, 등급할인·제휴 적립금(사용 한도 30%)·카드 청구할인을 차례로 적용해 공항 인도 시 최종 실구매가를 계산합니다. 같은 모델의 국내 백화점·온라인 최저가와 나란히 놓고 어디가 싼지, 손익분기 환율까지 보여 줍니다.</p>
+      </div>
+      <div class="xmas-scene" aria-hidden="true">
+        <div class="xmas-scene__frame">
+          <svg class="xmas-scene__svg" viewBox="0 0 560 320" preserveAspectRatio="xMidYMid slice" focusable="false" role="presentation">
+          <defs>
+          <radialGradient id="xmmoon" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#fffbe8" stop-opacity=".9"/><stop offset="52%" stop-color="#fdf3cf" stop-opacity=".28"/><stop offset="100%" stop-color="#fdf3cf" stop-opacity="0"/></radialGradient>
+          <linearGradient id="xmsleigh" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ef5350"/><stop offset="60%" stop-color="#d92b2b"/><stop offset="100%" stop-color="#a51d24"/></linearGradient>
+          <radialGradient id="xmnose" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#ffb3b3" stop-opacity=".95"/><stop offset="60%" stop-color="#ff6b6b" stop-opacity=".45"/><stop offset="100%" stop-color="#ff6b6b" stop-opacity="0"/></radialGradient>
+          </defs>
+          <circle cx="62" cy="56" r="46" fill="url(#xmmoon)"/>
+          <circle cx="62" cy="56" r="21" fill="#fdf5da"/>
+          <circle cx="55" cy="50" r="4" fill="#f2e6bd" opacity=".8"/>
+          <circle cx="69" cy="63" r="5.4" fill="#f2e6bd" opacity=".7"/>
+          <circle cx="66" cy="46" r="2.6" fill="#f2e6bd" opacity=".8"/>
+          <path d="M126 28L127.56 32.44L132 34L127.56 35.56L126 40L124.44 35.56L120 34L124.44 32.44Z" fill="#ffffff" opacity=".75"/>
+          <path d="M196 61.4L197.196 64.804L200.6 66L197.196 67.196L196 70.6L194.804 67.196L191.4 66L194.804 64.804Z" fill="#ffffff" opacity=".55"/>
+          <path d="M262 24.6L263.404 28.596L267.4 30L263.404 31.404L262 35.4L260.596 31.404L256.6 30L260.596 28.596Z" fill="#ffffff" opacity=".7"/>
+          <path d="M338 53.8L339.092 56.908L342.2 58L339.092 59.092L338 62.2L336.908 59.092L333.8 58L336.908 56.908Z" fill="#ffffff" opacity=".5"/>
+          <path d="M404 20.2L405.508 24.492L409.8 26L405.508 27.508L404 31.8L402.492 27.508L398.2 26L402.492 24.492Z" fill="#ffffff" opacity=".7"/>
+          <path d="M486 91.4L487.196 94.804L490.6 96L487.196 97.196L486 100.6L484.804 97.196L481.4 96L484.804 94.804Z" fill="#ffffff" opacity=".5"/>
+          <path d="M528 35L529.3 38.7L533 40L529.3 41.3L528 45L526.7 41.3L523 40L526.7 38.7Z" fill="#ffffff" opacity=".6"/>
+          <path d="M300 92.6L300.884 95.116L303.4 96L300.884 96.884L300 99.4L299.116 96.884L296.6 96L299.116 95.116Z" fill="#ffffff" opacity=".4"/>
+          <path d="M24 124L25.04 126.96L28 128L25.04 129.04L24 132L22.96 129.04L20 128L22.96 126.96Z" fill="#ffffff" opacity=".45"/>
+          <g fill="#ffffff"><circle cx="160" cy="18" r="1.6" opacity=".55"/><circle cx="224" cy="110" r="1.4" opacity=".45"/><circle cx="372" cy="112" r="1.6" opacity=".5"/><circle cx="452" cy="150" r="1.4" opacity=".4"/><circle cx="100" cy="90" r="1.4" opacity=".45"/><circle cx="540" cy="150" r="1.6" opacity=".45"/></g>
+          <g fill="#ffffff"><circle cx="18" cy="200" r="2" opacity=".55"/><circle cx="548" cy="232" r="2" opacity=".45"/></g>
+          <g stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" opacity=".5" transform="translate(148 132)"><path d="M0 -5.5 V5.5"/><path d="M-5.5 0 H5.5"/><path d="M-3.41 -3.41 L3.41 3.41"/><path d="M3.41 -3.41 L-3.41 3.41"/><path d="M0 -3.96 l1.21 1.65 M0 -3.96 l-1.21 1.65"/></g>
+          <g stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" opacity=".42" transform="translate(300 72)"><path d="M0 -4.5 V4.5"/><path d="M-4.5 0 H4.5"/><path d="M-2.79 -2.79 L2.79 2.79"/><path d="M2.79 -2.79 L-2.79 2.79"/><path d="M0 -3.24 l0.99 1.35 M0 -3.24 l-0.99 1.35"/></g>
+          <g stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" opacity=".45" transform="translate(516 196)"><path d="M0 -5 V5"/><path d="M-5 0 H5"/><path d="M-3.1 -3.1 L3.1 3.1"/><path d="M3.1 -3.1 L-3.1 3.1"/><path d="M0 -3.6 l1.1 1.5 M0 -3.6 l-1.1 1.5"/></g>
+          <g stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" opacity=".4" transform="translate(238 232)"><path d="M0 -4.4 V4.4"/><path d="M-4.4 0 H4.4"/><path d="M-2.728 -2.728 L2.728 2.728"/><path d="M2.728 -2.728 L-2.728 2.728"/><path d="M0 -3.168 l0.968 1.32 M0 -3.168 l-0.968 1.32"/></g>
+          <g fill="#ffffff"><circle cx="88" cy="158" r="1.8" opacity=".6"/><circle cx="206" cy="176" r="1.6" opacity=".45"/><circle cx="268" cy="146" r="1.4" opacity=".4"/><circle cx="352" cy="196" r="1.8" opacity=".45"/><circle cx="462" cy="240" r="1.6" opacity=".4"/><circle cx="40" cy="246" r="1.6" opacity=".45"/><circle cx="396" cy="130" r="1.4" opacity=".4"/><circle cx="126" cy="226" r="1.4" opacity=".4"/></g>
+          <g fill="#ffffff" opacity=".16"><ellipse cx="56" cy="304" rx="46" ry="9"/><ellipse cx="92" cy="316" rx="30" ry="7"/><ellipse cx="146" cy="314" rx="44" ry="8"/><ellipse cx="500" cy="308" rx="42" ry="9"/></g>
+          <g fill="#ffffff" opacity=".08"><path d="M0 318c120-10 240 4 360-4 80-5 140 2 200-2v12H0z"/></g>
+          <g transform="translate(46 246) scale(1.05)">
+            <rect x="-3" y="26" width="6" height="16" rx="2.4" fill="#7c5233"/>
+            <path d="M0 0 L17 26 H-17 Z" fill="#146b43"/>
+            <path d="M0 -14 L13 8 H-13 Z" fill="#1a8a56"/>
+            <path d="M0 -26 L9 -6 H-9 Z" fill="#22a468"/>
+            <path d="M-17 26 Q-9 21 0 26 Q9 21 17 26 Q9 30 0 27 Q-9 30 -17 26Z" fill="#ffffff" opacity=".9"/>
+            <path d="M-13 8 Q-7 4 0 8 Q7 4 13 8 Q7 12 0 9 Q-7 12 -13 8Z" fill="#ffffff" opacity=".75"/>
+            <circle cx="0" cy="-26" r="2.6" fill="#f6c453"/>
+          </g>
+          <g transform="translate(86 262) scale(0.78)">
+            <rect x="-3" y="26" width="6" height="16" rx="2.4" fill="#7c5233"/>
+            <path d="M0 0 L17 26 H-17 Z" fill="#146b43"/>
+            <path d="M0 -14 L13 8 H-13 Z" fill="#1a8a56"/>
+            <path d="M0 -26 L9 -6 H-9 Z" fill="#22a468"/>
+            <path d="M-17 26 Q-9 21 0 26 Q9 21 17 26 Q9 30 0 27 Q-9 30 -17 26Z" fill="#ffffff" opacity=".9"/>
+            <path d="M-13 8 Q-7 4 0 8 Q7 4 13 8 Q7 12 0 9 Q-7 12 -13 8Z" fill="#ffffff" opacity=".75"/>
+            <circle cx="0" cy="-26" r="2.6" fill="#f6c453"/>
+          </g>
+          <g transform="translate(498 250) scale(0.95)">
+            <rect x="-3" y="26" width="6" height="16" rx="2.4" fill="#7c5233"/>
+            <path d="M0 0 L17 26 H-17 Z" fill="#146b43"/>
+            <path d="M0 -14 L13 8 H-13 Z" fill="#1a8a56"/>
+            <path d="M0 -26 L9 -6 H-9 Z" fill="#22a468"/>
+            <path d="M-17 26 Q-9 21 0 26 Q9 21 17 26 Q9 30 0 27 Q-9 30 -17 26Z" fill="#ffffff" opacity=".9"/>
+            <path d="M-13 8 Q-7 4 0 8 Q7 4 13 8 Q7 12 0 9 Q-7 12 -13 8Z" fill="#ffffff" opacity=".75"/>
+            <circle cx="0" cy="-26" r="2.6" fill="#f6c453"/>
+          </g>
+          <g transform="translate(128 300)">
+            <rect x="-12" y="-16" width="24" height="16" rx="2" fill="#d92b2b"/>
+            <rect x="-13" y="-21" width="26" height="6" rx="2" fill="#ef5350"/>
+            <rect x="-2.6" y="-21" width="5.2" height="21" fill="#fff6e6"/>
+            <ellipse cx="-5" cy="-22" rx="4" ry="2.6" fill="#fff6e6" transform="rotate(-22 -5 -22)"/>
+            <ellipse cx="5" cy="-22" rx="4" ry="2.6" fill="#fff6e6" transform="rotate(22 5 -22)"/>
+          </g>
+          <g transform="translate(156 306)">
+            <rect x="-12" y="-16" width="24" height="16" rx="2" fill="#2f7d5d"/>
+            <rect x="-13" y="-21" width="26" height="6" rx="2" fill="#3f9d6f"/>
+            <rect x="-2.6" y="-21" width="5.2" height="21" fill="#fff6e6"/>
+            <ellipse cx="-5" cy="-22" rx="4" ry="2.6" fill="#fff6e6" transform="rotate(-22 -5 -22)"/>
+            <ellipse cx="5" cy="-22" rx="4" ry="2.6" fill="#fff6e6" transform="rotate(22 5 -22)"/>
+          </g>
+          <g transform="translate(446 300)">
+            <rect x="-12" y="-16" width="24" height="16" rx="2" fill="#e4b23f"/>
+            <rect x="-13" y="-21" width="26" height="6" rx="2" fill="#f0c65c"/>
+            <rect x="-2.6" y="-21" width="5.2" height="21" fill="#fff6e6"/>
+            <ellipse cx="-5" cy="-22" rx="4" ry="2.6" fill="#fff6e6" transform="rotate(-22 -5 -22)"/>
+            <ellipse cx="5" cy="-22" rx="4" ry="2.6" fill="#fff6e6" transform="rotate(22 5 -22)"/>
+          </g>
+          <path d="M14 236c34-18 62-6 96-18 22-8 44-6 62 0" fill="none" stroke="#cfe6f7" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="1 11" opacity=".55"/>
+          <g stroke="#dbeafe" stroke-width="2.4" stroke-linecap="round" opacity=".3"><path d="M58 214h34"/><path d="M76 232h44"/><path d="M42 246h26"/></g>
+          <g fill="#fde68a"><circle cx="114" cy="200" r="2.2" opacity=".8"/><circle cx="142" cy="212" r="1.6" opacity=".6"/><circle cx="94" cy="222" r="1.4" opacity=".5"/></g>
+          <g stroke="#e9d3a8" stroke-width="2.6" fill="none" stroke-linecap="round"><path d="M312 186c22-10 44-16 66-14"/><path d="M308 208c26-4 52-2 74 4"/></g>
+          <g transform="rotate(-5 448 182)">
+          <path d="M392 198c-16 14-28 28-34 44" stroke="#8f5f3b" stroke-width="9" fill="none" stroke-linecap="round"/>
+          <path d="M358 242l-3 8" stroke="#5d4028" stroke-width="9" fill="none" stroke-linecap="round"/>
+          <path d="M412 202c-10 14-16 28-18 42" stroke="#a9744a" stroke-width="9" fill="none" stroke-linecap="round"/>
+          <path d="M394 244l-1 8" stroke="#5d4028" stroke-width="9" fill="none" stroke-linecap="round"/>
+          <path d="M466 190c10 14 18 28 22 46" stroke="#8f5f3b" stroke-width="9" fill="none" stroke-linecap="round"/>
+          <path d="M488 236l1 8" stroke="#5d4028" stroke-width="9" fill="none" stroke-linecap="round"/>
+          <path d="M480 186c14 10 26 24 34 42" stroke="#a9744a" stroke-width="9" fill="none" stroke-linecap="round"/>
+          <path d="M514 228l2 8" stroke="#5d4028" stroke-width="9" fill="none" stroke-linecap="round"/>
+          <ellipse cx="424" cy="182" rx="56" ry="27" fill="#b57f52" transform="rotate(-7 424 182)"/>
+          <ellipse cx="430" cy="194" rx="44" ry="13" fill="#c79a72" opacity=".5"/>
+          <path d="M368 172c-9-4-16-1-18 7 7 4 13 5 19 3z" fill="#a9744a"/>
+          <circle cx="464" cy="174" r="22" fill="#b57f52"/>
+          <path d="M466 168c4-22 16-38 32-48l12 18c-14 10-24 24-28 40z" fill="#b57f52"/>
+          <ellipse cx="506" cy="122" rx="23" ry="14" fill="#b57f52" transform="rotate(-22 506 122)"/>
+          <ellipse cx="520" cy="132" rx="12" ry="9" fill="#e9c9a9" transform="rotate(-22 520 132)"/>
+          <ellipse cx="492" cy="108" rx="9" ry="5" fill="#a9744a" transform="rotate(-58 492 108)"/>
+          <circle cx="507" cy="116" r="3.4" fill="#3a2a28"/><circle cx="508" cy="115" r="1.1" fill="#ffffff"/>
+          <circle cx="532" cy="134" r="13" fill="url(#xmnose)"/>
+          <circle cx="530" cy="133" r="5.2" fill="#ff5252"/><circle cx="528.4" cy="131.4" r="1.7" fill="#ffd1d1"/>
+          <g stroke="#8a5a34" stroke-width="4" fill="none" stroke-linecap="round"><path d="M496 106c-3-13-1-24 5-33"/><path d="M500 78c-7-4-10-10-11-16"/><path d="M499 90c8-4 15-2 19 4"/><path d="M497 74c6-6 13-8 19-6"/><path d="M512 108c3-12 8-20 16-25"/><path d="M526 84c3-6 9-9 15-9"/><path d="M518 96c8-2 15 1 19 7"/></g>
+          <path d="M452 186c14 4 26 2 36-6" stroke="#7a4a2a" stroke-width="6" fill="none" stroke-linecap="round"/>
+          <circle cx="470" cy="190" r="4" fill="#f6c453"/>
+          </g>
+          <g>
+          <path d="M132 254h150c14 0 24-8 26-20 1-6-4-9-8-6-3 2-3 6 0 8" fill="none" stroke="#8a5a34" stroke-width="6" stroke-linecap="round"/>
+          <path d="M132 254c-8 0-12-6-9-12 3-5 10-4 10 1" fill="none" stroke="#8a5a34" stroke-width="6" stroke-linecap="round"/>
+          <g stroke="#a9744a" stroke-width="5" stroke-linecap="round"><path d="M164 230v22"/><path d="M248 230v22"/><path d="M286 228v22"/></g>
+          <path d="M152 196h130c13 0 22 8 21 20l-3 15c-2 10-9 16-19 16H158c-10 0-17-6-19-16l-3-15c-1-12 6-20 16-20z" fill="url(#xmsleigh)"/>
+          <path d="M152 196h130c13 0 22 8 21 20l-.5 3c-30 7-150 7-171 0l-.5-3c-1-12 6-20 16-20z" fill="#ef5350" opacity=".5"/>
+          <path d="M139 226h178" stroke="#f6c453" stroke-width="4" stroke-linecap="round"/>
+          <path d="M300 199c11 3 17 10 16 20l-2 12" fill="none" stroke="#f6c453" stroke-width="4" stroke-linecap="round"/>
+          <path d="M158 206c-14 4-22 16-20 28 1 8 8 12 18 12 12 0 20-6 20-15 0-12-8-23-18-25z" fill="#c79a72"/>
+          <path d="M156 206c-3-4-2-8 2-9 4-1 7 2 7 6" fill="none" stroke="#8d6743" stroke-width="3.4" stroke-linecap="round"/>
+          <path d="M142 224c10 4 24 4 34 0" stroke="#8d6743" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <circle cx="160" cy="234" r="3.2" fill="#f6c453" opacity=".9"/>
+          <path d="M214 158c-16 0-26 10-27 24l-2 18c-1 7 4 11 11 11h36c7 0 12-4 11-11l-2-18c-1-14-11-24-27-24z" fill="#d92b2b"/>
+          <path d="M188 182h52l1 8h-54z" fill="#33251f" opacity=".85"/>
+          <rect x="210" y="180" width="9" height="12" rx="2" fill="#f6c453"/>
+          <path d="M243 168c12 2 20 10 24 20" stroke="#d92b2b" stroke-width="11" fill="none" stroke-linecap="round"/>
+          <circle cx="269" cy="190" r="7.5" fill="#ffffff"/><circle cx="272" cy="192" r="6.4" fill="#c02424"/>
+          <circle cx="228" cy="140" r="17" fill="#f7c9a3"/>
+          <path d="M228 148c-11 0-18 7-18 15 0 9 8 15 18 15s18-6 18-15c0-8-7-15-18-15z" fill="#ffffff"/>
+          <circle cx="214" cy="171" r="6.6" fill="#ffffff"/><circle cx="228" cy="176" r="7" fill="#ffffff"/><circle cx="242" cy="171" r="6.6" fill="#ffffff"/>
+          <circle cx="220" cy="146" r="4.4" fill="#f2a0a0" opacity=".55"/>
+          <circle cx="236" cy="146" r="4.4" fill="#f2a0a0" opacity=".55"/>
+          <circle cx="222" cy="136" r="2.2" fill="#33251f"/><circle cx="234" cy="136" r="2.2" fill="#33251f"/>
+          <circle cx="228" cy="143" r="4.4" fill="#ef8f7a"/>
+          <ellipse cx="222" cy="153" rx="7" ry="4.2" fill="#ffffff" transform="rotate(-12 222 153)"/>
+          <ellipse cx="234" cy="153" rx="7" ry="4.2" fill="#ffffff" transform="rotate(12 234 153)"/>
+          <path d="M228 108c9-2 16 1 19 7" stroke="#d92b2b" stroke-width="8" fill="none" stroke-linecap="round"/>
+          <circle cx="250" cy="116" r="6.4" fill="#ffffff"/>
+          <path d="M210 126c0-14 8-24 18-24s18 10 18 24z" fill="#d92b2b"/>
+          <rect x="207" y="120" width="42" height="10" rx="5" fill="#ffffff"/>
+          </g>
+          </svg>
+        </div>
+        <p class="xmas-scene__cap">🎅 산타 1편 · 북극 → 서울 · 정시 출발</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap page-body page-body--tool">
+    <section id="dutyfree-discount-calc" class="travel-section" aria-labelledby="dfd-title">
+      <h2 id="dfd-title">면세점·백화점 적립금·쿠폰·카드할인 실구매가 계산기</h2>
+      <p class="section-lead">
+        면세 정가($)에 <strong>등급할인·제휴 적립금·카드 청구할인</strong>을 차례대로 적용하고,
+        <strong>공항 인도 시 적립금 사용 한도(보통 30%)</strong>까지 반영해 <strong>면세점 최종 실구매가</strong>를 계산합니다.
+        국내 백화점·온라인 최저가와 나란히 놓고 어디가 싼지, 환율이 어디부터 불리해지는지도 보여 줍니다.
+      </p>
+
+      <div class="calc dfd">
+        <form id="dfd-form" class="calc__form dfd__form" novalidate>
+          <div class="dfd__row">
+            <div class="field">
+              <label class="field__label" for="dfd-price">면세 정가 (USD)</label>
+              <div class="field__inline">
+                <input id="dfd-price" class="input" type="number" inputmode="decimal" min="0" max="100000" step="1" value="300" />
+                <span class="field__unit">$</span>
+              </div>
+            </div>
+            <div class="field">
+              <label class="field__label" for="dfd-fx">환율 (1 USD)</label>
+              <div class="field__inline">
+                <input id="dfd-fx" class="input" type="number" inputmode="decimal" min="1" max="10000" step="0.01" value="1317.78" />
+                <span class="field__unit">원</span>
+              </div>
+              <p class="field__hint">관세청 고시환율 2026-12-13~12-19 기준입니다. 카드 청구 환율로 바꿔 넣어도 됩니다.</p>
+            </div>
+          </div>
+
+          <div id="dfd-presets" class="chips dfd__chips" role="group" aria-label="자주 사는 품목 예시">
+            <button type="button" class="chip chip--filter" data-dfd-preset="perfume">향수·화장품 $250</button>
+            <button type="button" class="chip chip--filter" data-dfd-preset="sunglasses">선글라스 $320</button>
+            <button type="button" class="chip chip--filter" data-dfd-preset="bag">가방 $950</button>
+            <button type="button" class="chip chip--filter" data-dfd-preset="watch">시계 $1,800</button>
+          </div>
+
+          <fieldset class="calc__group">
+            <legend>면세점 할인 — 위에서부터 차례대로 적용</legend>
+            <div class="dfd__grid">
+              <div class="field">
+                <label class="field__label" for="dfd-grade">등급할인 (%)</label>
+                <input id="dfd-grade" class="input" type="number" inputmode="decimal" min="0" max="100" step="0.1" value="10" />
+                <p class="field__hint">면세점 VIP 등급 할인(보통 5~20%).</p>
+              </div>
+              <div class="field">
+                <label class="field__label" for="dfd-points">제휴 적립금·포인트 사용 ($)</label>
+                <input id="dfd-points" class="input" type="number" inputmode="decimal" min="0" max="100000" step="1" value="100" />
+                <p class="field__hint">이번 결제에 쓰려는 보유 적립금.</p>
+              </div>
+              <div class="field">
+                <label class="field__label" for="dfd-cap">적립금 사용 한도 (%)</label>
+                <input id="dfd-cap" class="input" type="number" inputmode="decimal" min="0" max="100" step="1" value="30" />
+                <p class="field__hint">공항 인도장 기준 보통 결제금액의 30%까지.</p>
+              </div>
+              <div class="field">
+                <label class="field__label" for="dfd-card">카드 청구할인 (%)</label>
+                <input id="dfd-card" class="input" type="number" inputmode="decimal" min="0" max="100" step="0.1" value="5" />
+                <p class="field__hint">카드사 프로모션·제휴 할인(전월실적·한도 조건 확인).</p>
+              </div>
+            </div>
+          </fieldset>
+
+          <div class="field">
+            <label class="field__label" for="dfd-domestic">국내 백화점·온라인 최저가 (원)</label>
+            <div class="field__inline">
+              <input id="dfd-domestic" class="input" type="number" inputmode="numeric" min="0" max="100000000" step="1000" value="420000" />
+              <span class="field__unit">원</span>
+            </div>
+            <p class="field__hint">같은 모델의 국내 최저가를 넣으면 면세점 실구매가와 바로 비교합니다.</p>
+          </div>
+
+          <div class="calc__actions">
+            <button type="button" id="dfd-copy" class="ghost">결과 복사</button>
+            <button type="button" id="dfd-share" class="ghost">결과 공유</button>
+            <button type="button" id="dfd-reset" class="ghost">입력 초기화</button>
+          </div>
+          <p class="field__hint" id="dfd-copy-status" role="status" aria-live="polite"></p>
+        </form>
+
+        <aside id="dfd-result" class="calc__result dfd__result" aria-live="polite" aria-label="면세점 실구매가 비교 결과"></aside>
+      </div>
+
+      <aside class="shop-pick" aria-label="상황별 쿠팡 추천 상품">
+        <p class="shop-pick__head"><strong class="shop-pick__title">쿠팡 추천 상품</strong> <span class="shop-pick__sub">면세 쇼핑 물품 정리</span></p>
+        <ul class="shop-pick__list">
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%97%AC%ED%96%89%EC%9A%A9%20%ED%99%94%EC%9E%A5%ED%92%88%20%ED%8C%8C%EC%9A%B0%EC%B9%98" target="_blank" rel="sponsored noopener">여행용 화장품 파우치</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%97%AC%ED%96%89%EC%9A%A9%20%ED%96%A5%EC%88%98%20%EB%B6%84%EC%82%AC%EA%B8%B0" target="_blank" rel="sponsored noopener">여행용 향수 분사기</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%BA%90%EB%A6%AC%EC%96%B4%20%EC%88%98%ED%95%98%EB%AC%BC%20%EB%B2%A8%ED%8A%B8" target="_blank" rel="sponsored noopener">캐리어 수하물 벨트</a></li>
+        </ul>
+        <p class="shop-pick__disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+      </aside>
+
+      <noscript>
+        <p class="notice">면세점 실구매가 계산기는 자바스크립트로 동작합니다. 자바스크립트를 허용하면 등급할인·적립금·카드 청구할인을 적용한 최종 실구매가와 국내 최저가 비교가 표시됩니다.</p>
+      </noscript>
+
+      <div class="notice">
+        <p><strong>적립금은 '사용 한도'가 먼저</strong> — 신라·롯데·신세계 면세점 모두 기본·이벤트 적립금 사용에 상품별 한도(보통 주문금액의 30%)를 둡니다. 한도를 넘는 적립금은 이번 결제에 쓰지 못하고 다음으로 남습니다.</p>
+        <p><strong>면세점 정가 ≠ 결제가</strong> — 면세점은 정가 자체가 국내가보다 20~40% 낮게 잡혀 있고, 등급할인·적립금·카드 청구할인을 겹치면 차이가 더 커집니다. 다만 럭셔리 브랜드는 등급·적립금 적용이 제한(5% 이하·불가)되는 경우가 많아 장바구니에서 꼭 확인하세요.</p>
+        <p><strong>면세 한도 $800</strong> — 면세점에서 산 물품은 입국 시 1인 800달러까지 면세입니다. 넘으면 초과분에 관세·부가세가 붙으니 <a href="travel.html#dutyfree-taxrefund">24번 면세 한도·텍스리펀 계산기</a>에서 세액을 함께 확인하세요.</p>
+      </div>
+
+      <p class="travel-note">
+        기준일 2026-12-21 · 신라면세점·롯데면세점·신세계면세점 이용 안내(적립금 사용 한도 30%, 공항 인도장 수령), 카드사 청구할인 프로모션 조건 일반 안내를 바탕으로 한 <strong>참고용</strong> 계산입니다.
+        적립금 사용 한도는 등급할인 후 결제금액 기준으로 계산했으며 면세점마다 기준이 다를 수 있습니다. 등급·적립금·카드 할인은 브랜드·상품·카드 전월실적·행사 기간에 따라 달라지므로 결제 전 면세점·카드사 공식 안내를 확인하세요.
+      </p>
+    </section>
+
+<section class="travel-section prose" id="guide" aria-labelledby="guide-title">
+      <h2 id="guide-title">면세점 정가는 ‘시작 가격’입니다 — 등급·적립금·카드 할인을 차례로 얹어 실구매가로</h2>
+      <p>면세점 표시 가격은 국내가보다 20~40% 낮게 잡혀 있지만 실제 결제액은 그보다 더 내려갑니다. <strong>등급할인</strong>을 먼저 적용하고, <strong>제휴 적립금·포인트</strong>를 사용 한도 안에서 차감한 뒤, <strong>카드 청구할인</strong>을 얹고 원화로 환산하기 때문입니다. 다만 신라·롯데·신세계 면세점 모두 적립금 사용에 상품별 한도(보통 주문금액의 30%)를 두고, 럭셔리 브랜드는 등급·적립금 적용이 5% 이하로 제한되거나 불가한 경우가 있습니다.</p>
+      <p>이 계산기는 면세 정가($)와 환율(관세청 고시환율 기본 1,317.78원/USD), 등급할인(기본 10%), 제휴 적립금·포인트 사용액(기본 $100)과 사용 한도(기본 30%), 카드 청구할인(기본 5%), 국내 백화점·온라인 최저가(원)를 넣어 <strong>면세점 최종 실구매가</strong>, <strong>국내 최저가와의 차액</strong>, <strong>손익분기 환율</strong>을 한 화면에 보여 줍니다.</p>
+      <h3>적립금은 ‘사용 한도’가 먼저 — 넘는 금액은 다음 결제로</h3>
+      <p>적립금은 등급할인 후 결제금액의 한도%(기본 30%) 안에서만 이번 결제에 쓸 수 있습니다. 정가 $300·등급 10%라면 등급할인 후 $270, 한도는 그 30%인 $81입니다. 보유 적립금이 $100이어도 이번에는 $81만 차감되고 $19는 남습니다. 한도를 넘겨 적립금을 넣으면 결과에 ‘미사용 적립금’으로 표시됩니다.</p>
+      <p>기본 예시(정가 $300·환율 1,317.78원·등급 10%·적립금 $100·한도 30%·카드 5%·국내 최저가 420,000원)로 계산하면 면세 정가 395,334원 → 등급할인 후 $270 → 적립금 $81 사용(나머지 $19 미사용) → 카드 청구할인 $9.45 → 최종 $179.55, <strong>236,607원</strong>입니다. 국내 최저가보다 183,393원 저렴하고 정가 대비 실효 할인율은 40.15%입니다.</p>
+      <h3>손익분기 환율 — 환율이 오르면 면세점이 불리해집니다</h3>
+      <p>면세점 최종 달러 금액과 국내 최저가가 같아지는 환율(원/$)이 손익분기 환율입니다. 기본 예시에서는 $179.55가 420,000원과 같아지는 <strong>2,339.18원</strong>입니다. 결제일 환율이 이보다 낮으면 면세점이, 높으면 국내 최저가가 유리합니다. 환율 칸에 카드 청구 환율을 넣으면 내 결제 조건으로 다시 계산됩니다.</p>
+      <h3>실사용 팁 — 장바구니에서 바로 쓰려면</h3>
+      <ul>
+        <li><strong>적립금은 한도부터</strong> 보세요. 한도를 넘는 적립금은 이번 결제에 쓰지 못하니 남는 금액은 다음 결제로 넘기거나 한도가 다른 상품을 확인하세요.</li>
+        <li><strong>럭셔리 브랜드는 예외</strong>입니다. 등급·적립금 적용이 5% 이하로 제한되거나 불가한 경우가 있으니 장바구니에서 확인하세요.</li>
+        <li><strong>면세 한도 $800</strong> — 면세 정가가 $800을 넘으면 입국 시 초과분에 관세·부가세가 붙을 수 있습니다. 면세 한도·텍스리펀 계산기에서 세액을 함께 확인하세요.</li>
+        <li><strong>같은 상품의 국내 최저가를 넣어 보세요.</strong> 백화점·온라인 최저가와 나란히 놓고 차액과 손익분기 환율을 확인하면 됩니다.</li>
+        <li><strong>결과 복사·공유</strong>로 할인 단계별 금액과 차액을 카톡·메모에 저장해 둘 수 있습니다.</li>
+      </ul>
+      <p class="travel-note">기준일 2026-12-21 · 신라면세점·롯데면세점·신세계면세점 이용 안내(적립금 사용 한도 30%, 공항 인도장 수령), 카드사 청구할인 프로모션 조건 일반 안내를 바탕으로 한 참고용 계산입니다. 적립금 사용 한도는 등급할인 후 결제금액 기준으로 계산했으며 면세점마다 기준이 다를 수 있습니다. 등급·적립금·카드 할인은 브랜드·상품·카드 전월실적·행사 기간에 따라 달라지므로 결제 전 면세점·카드사 공식 안내를 확인하세요. 관세청 고시환율은 2026-12-13~12-19 기준 1,317.78원/USD입니다. 같은 계산기를 <a href="travel.html#dutyfree-discount-calc">면세·교통 페이지의 면세점·백화점 적립금·쿠폰·카드할인 실구매가 계산기(43번)</a>에서도 볼 수 있습니다.</p>
+    </section>
+
+    <section class="travel-section" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">자주 묻는 질문</h2>
+      <details class="faq">
+        <summary>면세점 실구매가는 어떤 순서로 계산하나요?</summary>
+        <p>면세 정가($)에 ① 등급할인(정가 × 등급할인%) ② 제휴 적립금·포인트(등급할인 후 결제금액의 사용 한도% 안에서만 차감) ③ 카드 청구할인(적립금 차감 후 금액 × 카드 청구할인%) ④ 원화 환산(최종 달러 금액 × 환율) 순으로 적용합니다. 기본 예시인 정가 $300·환율 1,317.78원·등급 10%·적립금 $100·한도 30%·카드 5%면 395,334원 → 등급할인 후 $270 → 적립금 한도 $81 사용(나머지 $19 미사용) → 카드 할인 $9.45 → 최종 $179.55, <strong>236,607원</strong>입니다.</p>
+      </details>
+      <details class="faq">
+        <summary>적립금 사용 한도 30%는 어떻게 적용되나요?</summary>
+        <p>신라·롯데·신세계 면세점 모두 적립금 사용에 상품별 한도(보통 주문금액의 30%)를 둡니다. 이 계산기는 <strong>등급할인 후 결제금액의 한도%</strong>(기본 30%)까지만 적립금을 차감하고, 넘는 금액은 이번 결제에 쓰지 못하는 미사용 적립금으로 표시합니다. 기본 예시에서는 $270의 30%인 $81까지만 쓸 수 있어 요청한 $100 중 $19가 남습니다. 럭셔리 브랜드는 적립금 사용이 5% 이하로 제한되거나 불가한 경우가 있으니 장바구니에서 확인하세요.</p>
+      </details>
+      <details class="faq">
+        <summary>국내 최저가와 비교하면 어느 쪽이 싼가요?</summary>
+        <p>국내 백화점·온라인 최저가(원)를 넣으면 면세점 최종 실구매가와 나란히 비교해 어느 쪽이 얼마나 싼지 보여 줍니다. 기본 예시(면세 실구매가 236,607원, 국내 최저가 420,000원)에서는 면세점이 183,393원 저렴합니다. 차이가 1만원 이하이면 ‘비슷함’으로 표시합니다.</p>
+      </details>
+      <details class="faq">
+        <summary>손익분기 환율은 무엇인가요?</summary>
+        <p>면세점 최종 달러 금액과 국내 최저가가 같아지는 환율(원/$)입니다. 기본 예시에서는 $179.55가 420,000원과 같아지는 <strong>2,339.18원</strong>입니다. 이보다 환율이 낮으면 면세점이, 높으면 국내 최저가가 유리합니다. 환율 칸에 카드 청구 환율을 넣으면 내 결제 조건으로 다시 계산할 수 있습니다.</p>
+      </details>
+      <details class="faq">
+        <summary>면세 정가가 800달러를 넘으면 어떻게 되나요?</summary>
+        <p>면세점에서 산 물품은 입국 시 1인 <strong>미화 800달러</strong>까지 면세입니다. 면세 정가가 $800을 넘으면 결과에 경고가 뜨고, 초과분에는 관세·부가세가 붙을 수 있습니다. 초과 세액은 면세 한도·텍스리펀 계산기에서 함께 확인하세요.</p>
+      </details>
+      <details class="faq">
+        <summary>등급할인·적립금·카드 할인은 누구나 받을 수 있나요?</summary>
+        <p>아닙니다. 등급할인은 면세점 VIP 등급(보통 5~20%)에 따라, 적립금은 보유 포인트와 상품별 사용 한도에 따라, 카드 청구할인은 카드사 프로모션·전월실적·한도 조건에 따라 달라집니다. 브랜드·상품·행사 기간에 따라 적용되지 않을 수 있으니 결제 직전 면세점·카드사 공식 안내와 장바구니에서 확인하세요. 이 계산기는 참고용 추정입니다.</p>
+      </details>
+    </section>
+
+<section class="promo" aria-labelledby="promo-title">
+      <div class="promo__head">
+        <h2 id="promo-title">쿠팡 추천 상품</h2>
+        <p class="promo__sub">쿠팡에서 지금 많이 찾는 상품을 모아 두었습니다.</p>
+      </div>
+      <div class="coupang-banner">
+        <iframe class="coupang-banner__frame"
+                src="https://ads-partners.coupang.com/widgets.html?id=1068092&amp;template=carousel&amp;trackingCode=AF5533407&amp;subId=&amp;width=680&amp;height=140&amp;tsource="
+                width="680" height="140" frameborder="0" scrolling="no"
+                referrerpolicy="unsafe-url" loading="lazy"
+                title="쿠팡 추천 상품 배너"></iframe>
+      </div>
+      <p class="promo__disclosure">
+        이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
+        배너로 상품을 구매하셔도 이용자에게 추가 비용은 없습니다.
+      </p>
+    </section>
+
+<aside class="ad-slot ad-slot--footer" aria-label="광고 영역">
+      <!-- 광고 슬롯 (계산기·교통 안내 아래, 반응형) — AdSense 승인 후 주석 해제
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-2802554156227715"
+           data-ad-slot="2222222222"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+      -->
+    </aside>
+
+    <nav class="guide-toc guide-toc--compact seo-pages" id="seo-pages" aria-labelledby="seo-pages-title">
+      <h2 id="seo-pages-title">에어픽의 다른 여행 도구</h2>
+      <ol>
+        <li><a href="lounge.html">공항 라운지 카드·PP 손익 계산기</a> <span class="muted">연회비 본전 · 인천·김포·김해 제휴 라운지 14곳</span></li>
+        <li><a href="dutyfree.html">면세 한도 $800 초과 관세·텍스리펀 계산기</a> <span class="muted">자진신고 30% · 일본·유럽·태국·싱가포르 VAT 환급</span></li>
+        <li><a href="budget.html">해외여행 일별 예산·환전·트래블카드 배분 계산기</a> <span class="muted">여행지 10곳 · 1인 1일 경비 · 현금 vs 카드</span></li>
+        <li><a href="transit.html">경유·환승 시간 안전도 &amp; 시내 나들이 판정기</a> <span class="muted">경유 공항 12곳 · 무료 환승투어 · 시내 왕복</span></li>
+        <li><a href="entry-docs.html">국가별 입국서류·전자여행허가 D-Day 체크리스트</a> <span class="muted">ESTA·Visit Japan Web·ETIAS·TDAC 15개국</span></li>
+        <li><a href="night-bus.html">심야·새벽 공항버스·공항철도 첫차·막차 찾기</a> <span class="muted">인천 T1·T2·김포 · 심야버스 14개 노선 · 택시 심야 할증</span></li>
+        <li><a href="overseas-customs.html">해외 직구·면세 합산 관세 계산기</a> <span class="muted">목록통관 $150 · 미국 $200 · 합산과세 · 영양제 6병</span></li>
+        <li><a href="congestion.html">공항 출국장·보안검색 혼잡도 예측·도착 타임라인</a> <span class="muted">인천 T1·T2·김포 · 시간대별 대기 · SES·스마트패스</span></li>
+        <li><a href="dutyfree-compare.html">면세점 주류·향수·담배 한도 &amp; 시중가 비교 체크기</a> <span class="muted">술 2L·$400 · 향수 100ml · 담배 200개비 · 세후 절약액</span></li>
+        <li><a href="roaming.html">로밍 vs eSIM vs 포켓와이파이 3종 손익 비교기</a> <span class="muted">여행지 9개국 · 1~30일 · 1~5명 · 1인/전체 비용</span></li>
+        <li><a href="checkin.html">항공사별 터미널·셀프백드랍·공항 도착 시각 계산기</a> <span class="muted">인천 T1·T2·김포 52개 항공사 · 카운터 · 집 출발 역산</span></li>
+        <li><a href="jetlag.html">시차 적응·수면 스케줄 플래너</a> <span class="muted">도착 도시 21곳 · 동향·서향 · 출발 2일 전~도착 후 3일</span></li>
+        <li><a href="emergency.html">여권 분실·질병·수하물 지연 현장 대처 5개국어 문구</a> <span class="muted">5가지 상황 · 5개국어 25문장 · 증빙 체크리스트 · 영사콜센터</span></li>
+        <li><a href="insurance.html">여행자보험 보장·항공권 취소수수료 체크기</a> <span class="muted">권역 3곳 · 동반자 4종 · 필수 특약 · 24시간 무료취소</span></li>
+        <li><a href="terminal.html">인천·김포·김해 공항 편의시설 위치 가이드</a> <span class="muted">5개 터미널 · 73개 시설 · 샤워·수유실·약국·유심·물품보관</span></li>
+        <li><a href="carryon.html">기내 수하물·보조배터리 항공사별 규격 체크기</a> <span class="muted">국내 12곳·외항사 9곳 · 세 변 합·무게 · Wh 계산 100Wh/160Wh · 1인 2개</span></li>
+        <li><a href="safety.html">해외 소매치기·분실·응급 병원/약국 대처 가이드</a> <span class="muted">여행지 16곳 · 긴급 전화·대사관 · 소매치기 수법 · 증상별 5개국어</span></li>
+        <li><a href="dcc-compare.html">해외 카드 결제 DCC vs 현지통화·트래블카드 비교기</a> <span class="muted">결제 금액·통화 12종 · DCC 3~8% · 국제브랜드 1~1.4% · 손실액 비교</span></li>
+        <li><a href="dutyfree-calc.html" aria-current="page">면세점 적립금·쿠폰·카드할인 실구매가 계산기</a> <span class="muted">등급할인 · 제휴 적립금 30% 한도 · 카드 청구할인 · 국내 최저가·손익분기 환율</span></li>
+        <li><a href="travel.html">면세·교통 도구 전체</a> <span class="muted">수하물·주차·환율·로밍·보험·세관·버스</span></li>
+        <li><a href="index.html">국내공항 실시간 운항 조회</a> <span class="muted">인천·김포·김해 등 8개 공항 출발·도착</span></li>
+      </ol>
+    </nav>
+
+    <p><a class="back-link" href="travel.html">← 면세·교통 전체 도구로 돌아가기</a></p>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <div class="site-footer__brand">
+      <strong>에어픽 · AirPick</strong>
+      <p>국내공항 출발·도착 운항 조회</p>
+      <p class="muted">문의 <a href="mailto:ksakist4@gmail.com">ksakist4@gmail.com</a></p>
+    </div>
+    <nav class="site-footer__nav" aria-label="바닥글 메뉴">
+      <a href="index.html">운항 조회</a>
+      <a href="guide.html">이용 가이드</a>
+      <a href="travel.html">면세·교통</a>
+      <a href="lounge.html">라운지 손익</a>
+      <a href="dutyfree.html">면세·텍스리펀</a>
+      <a href="budget.html">여행 예산</a>
+      <a href="transit.html">환승 판정</a>
+      <a href="entry-docs.html">입국서류</a>
+      <a href="night-bus.html">심야버스</a>
+      <a href="overseas-customs.html">직구 관세</a>
+      <a href="congestion.html">공항 혼잡</a>
+      <a href="dutyfree-compare.html">면세 비교</a>
+      <a href="roaming.html">로밍 비교</a>
+      <a href="checkin.html">도착 계산</a>
+      <a href="jetlag.html">시차 적응</a>
+      <a href="emergency.html">현장 대처</a>
+      <a href="insurance.html">보험·취소</a>
+      <a href="terminal.html">공항 시설</a>
+      <a href="carryon.html">기내 규격</a>
+      <a href="safety.html">안전·의료</a>
+      <a href="dcc-compare.html">DCC 비교</a>
+      <a href="dutyfree-calc.html">면세 실구매가</a>
+      <a href="about.html">사이트 소개</a>
+      <a href="privacy.html">개인정보처리방침</a>
+    </nav>
+  </div>
+  <div class="wrap site-footer__bottom">
+    <p>© 2026 에어픽(AirPick). 운항정보 출처: 인천국제공항공사 · 한국공항공사 · 공공데이터포털.</p>
+  </div>
+</footer>
+
+<script src="assets/share-result.js?v=20261221a" defer></script>
+<script src="assets/dutyfree-discount-calc.js?v=20261221i" defer></script>
+<script src="assets/promo.js?v=20261218a" defer></script>
+</body>
+</html>

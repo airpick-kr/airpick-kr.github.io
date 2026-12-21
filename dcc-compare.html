@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>해외 카드 DCC 원화결제 vs 현지통화 수수료 비교기 | 에어픽</title>
+<meta name="description" content="해외 카드 결제 때 DCC(원화결제) 수수료 3~8%와 현지통화 결제(국제브랜드 1~1.4%·해외이용 0.18~0.3%·환전 스프레드), 트래블카드 외화결제를 결제 금액·통화 12종·환율로 비교합니다. 단말기에 찍힌 DCC 원화 금액을 직접 넣어 손실액을 계산하고 DCC 차단 서비스와 현지 통화 선택 요령도 정리했습니다." />
+<meta name="keywords" content="DCC, DCC 원화결제, 해외 원화결제, 해외 카드 결제 수수료, 현지통화 결제, 트래블카드 수수료, DCC 차단, DCC 3% 8%, 해외이용수수료, 국제브랜드 수수료, 해외 ATM 원화 출금, 달러 엔 유로 결제 비교" />
+<meta name="author" content="에어픽(AirPick)" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="theme-color" content="#0b1a2b" />
+<link rel="canonical" href="https://airpick-kr.github.io/dcc-compare.html" />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="에어픽(AirPick)" />
+<meta property="og:locale" content="ko_KR" />
+<meta property="og:title" content="해외 카드 DCC 원화결제 vs 현지통화 수수료 비교기 | 에어픽" />
+<meta property="og:description" content="해외 카드 결제 때 DCC(원화결제) 수수료 3~8%와 현지통화 결제(국제브랜드 1~1.4%·해외이용 0.18~0.3%·환전 스프레드), 트래블카드 외화결제를 결제 금액·통화 12종·환율로 비교합니다. 단말기에 찍힌 DCC 원화 금액을 직접 넣어 손실액을 계산하고 DCC 차단 서비스와 현지 통화 선택 요령도 정리했습니다." />
+<meta property="og:url" content="https://airpick-kr.github.io/dcc-compare.html" />
+<meta property="og:image" content="https://airpick-kr.github.io/assets/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="해외 카드 결제 DCC(원화결제) vs 현지통화·트래블카드 비교기 — 에어픽" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="해외 카드 DCC 원화결제 vs 현지통화 수수료 비교기 | 에어픽" />
+<meta name="twitter:description" content="해외 카드 결제 때 DCC(원화결제) 수수료 3~8%와 현지통화 결제(국제브랜드 1~1.4%·해외이용 0.18~0.3%·환전 스프레드), 트래블카드 외화결제를 결제 금액·통화 12종·환율로 비교합니다. 단말기에 찍힌 DCC 원화 금액을 직접 넣어 손실액을 계산하고 DCC 차단 서비스와 현지 통화 선택 요령도 정리했습니다." />
+<meta name="twitter:image" content="https://airpick-kr.github.io/assets/og-image.png" />
+
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+<link rel="stylesheet" href="assets/style.css?v=20261221h" />
+
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2802554156227715" crossorigin="anonymous"></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "에어픽 해외 카드 결제 DCC(원화결제) vs 현지통화·트래블카드 비교기",
+      "url": "https://airpick-kr.github.io/dcc-compare.html",
+      "applicationCategory": "TravelApplication",
+      "operatingSystem": "All",
+      "inLanguage": "ko",
+      "isAccessibleForFree": true,
+      "description": "결제 금액(외화)과 통화 12종(JPY·USD·EUR·THB·VND·GBP·TWD·CNY·PHP·HKD·SGD·AUD), 기준 환율을 넣어 ① 일반 신용카드 현지통화 결제(환전 스프레드 0.5% + 국제브랜드 수수료 1.1% + 해외이용수수료 0.2%), ② 일반 신용카드 DCC 원화결제(DCC 수수료 5%, 3~8% 범위 + 해외이용수수료), ③ 트래블카드·체크카드 외화결제(환전 스프레드 0.2% + 해외이용수수료 0%)의 최종 원화 청구액과 기준 환율 대비 손실액을 비교합니다. 단말기에 찍힌 DCC 원화 금액을 직접 넣으면 그 금액을 최종 청구액으로 사용하고, 수수료율 6종을 직접 조정할 수 있습니다.",
+      "featureList": [
+        "결제 금액·통화 12종(JPY·USD·EUR·THB·VND·GBP·TWD·CNY·PHP·HKD·SGD·AUD)과 기준 환율로 세 가지 결제 방식 비교",
+        "① 일반 신용카드 현지통화 결제: 환전 스프레드(기본 0.5%) + 국제브랜드 수수료(1.0~1.4%) + 해외이용수수료(0.18~0.3%)",
+        "② 일반 신용카드 DCC 원화결제: DCC 수수료(3~8%, 기본 5%) + 해외이용수수료(0.18~0.3%)",
+        "③ 트래블카드·체크카드 외화결제: 환전 스프레드(기본 0.2%) + 해외이용수수료(대부분 0%)",
+        "단말기에 찍힌 DCC 원화 금액을 넣으면 그 금액을 DCC 최종 청구액으로 사용",
+        "기준 환율 대비 손실액·손실률, DCC와 현지통화의 차액, 가장 유리한 결제 방식, 수수료율 6종 직접 조정, 결제 예시 6종",
+        "현지 통화(Local Currency) 선택·DCC 차단 서비스·해외 ATM 원화 출금 안내, 결과 복사·공유(카톡·메모 저장)"
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "에어픽(AirPick)",
+        "email": "ksakist4@gmail.com"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "에어픽 운항 조회",
+          "item": "https://airpick-kr.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "면세·교통",
+          "item": "https://airpick-kr.github.io/travel.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "해외 카드 결제 DCC(원화결제) vs 현지통화·트래블카드 비교기",
+          "item": "https://airpick-kr.github.io/dcc-compare.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "DCC 원화결제 수수료는 얼마나 붙나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "DCC(해외원화결제)는 가맹점·매입사가 붙이는 3~8% 수수료에 카드사 해외이용수수료(0.18~0.3%)가 더해집니다. 기본 예시인 일본 엔화 ¥10,000(100엔=834.91원, 기준 금액 83,491원)을 DCC 수수료 5%·해외이용수수료 0.2%로 계산하면 87,841원으로, 현지통화 결제 84,999원보다 2,842원(3.34%) 더 비쌉니다. 같은 결제를 트래블카드로 하면 83,658원입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "현지통화 결제에는 어떤 수수료가 붙나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "현지통화 결제는 환전 스프레드(기본 0.5%), 국제브랜드 수수료(기본 1.1% — Visa 1.0~1.1%·Mastercard 1.0%·Amex 1.4%·JCB 0%), 카드사 해외이용수수료(기본 0.2%, 0.18~0.3%)가 붙습니다. ¥10,000 기준으로 83,491원이 84,999원이 되어 기준 환율 대비 손실은 1,508원입니다. DCC는 환율에 국제브랜드 수수료가 포함되는 경우가 많아 DCC 쪽에는 국제브랜드 수수료를 따로 더하지 않았습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "트래블카드는 왜 더 싼가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "트래블카드·체크카드 외화결제는 환전 스프레드(기본 0.2%)만 붙고 해외이용수수료는 대부분 0%라서 ¥10,000 기준 83,658원(손실 167원)으로 세 방식 중 가장 저렴합니다. 다만 수수료 0%는 환율 스프레드를 깎아 주는 뜻이라 충전일과 결제일 환율 차이는 남고, 현지 ATM 기기 수수료와 원화 결제(DCC)는 따로 붙습니다. 금액과 통화를 바꿔 실제 차이를 확인해 보세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "단말기에 원화 금액이 먼저 뜨면 어떻게 해야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "그 화면이 DCC입니다. 단말기에서 현지 통화(Local Currency)를 고르고, 영수증에 현지통화와 원화 금액이 함께 찍혔다면 그 자리에서 취소하고 현지통화로 다시 결제하세요. DCC 원화 금액이 찍혀 있으면 ‘단말기에 찍힌 DCC 원화 금액’에 넣어 보면 현지통화 결제보다 얼마나 비싼지 바로 나옵니다. 해외 ATM에서 원화 출금을 고를 때도 같은 DCC 수수료가 붙습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "DCC를 아예 차단할 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "KB국민카드·하나카드 등 카드사 앱이나 콜센터에서 해외원화결제(DCC) 차단 서비스를 신청하면 원화 승인이 막힙니다. 해외 호텔·항공 예약 사이트도 한국어·원화로 열면 DCC가 기본 설정된 곳이 있으니, 해외 결제 화면에서는 현지 통화를 선택하세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "수수료율이 카드마다 다른데 바꿔 넣을 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "‘수수료율 직접 조정’을 열면 DCC 수수료(기본 5%, 빠른 선택 3%·5%·8%), 국제브랜드 수수료(기본 1.1%), 해외이용수수료(기본 0.2%), 환전 스프레드(기본 0.5%), 트래블카드 환전 스프레드(기본 0.2%)·해외이용수수료(기본 0%)를 직접 바꿀 수 있습니다. 실제 청구액은 카드사가 전표를 매입하는 날의 환율과 카드 상품별 수수료율에 따라 달라지므로 참고용 추정으로 봐 주세요. 기준 환율은 open.er-api.com 2026-12-17 조회값이고 카드사 고시 환율로 바꿔 넣어도 됩니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<!-- 🎄 xmas-season: 2026 연말·크리스마스 여행 시즌 (2026-12-26까지 노출 / 2026-12-27 00:00 KST 자동 해제) -->
+<script>
+/* 🎄 xmas-season — 시즌 배지 자동 원복: 2026-12-27 00:00 KST 이후에는 클래스를 붙이지 않습니다. */
+(function () {
+  if (Date.now() < Date.UTC(2026, 11, 26, 15, 0, 0)) {
+    document.documentElement.classList.add("xmas-season");
+  }
+})();
+</script>
+</head>
+<body>
+<a class="skip-link" href="#content">본문으로 바로 가기</a>
+
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="index.html" aria-label="에어픽 홈">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="26" height="26" fill="none" aria-hidden="true">
+          <path d="M4 19.2 15.1 15 8.4 6.2l3.1-1.1 11 7.1 5.9-1.9a2.4 2.4 0 0 1 1.5 4.6l-5.6 1.8-2.6 12-3 1 .4-9.8-8.2 2.7z" fill="currentColor"/>
+        </svg>
+        <svg class="xmas-hat" viewBox="0 0 32 26" focusable="false" aria-hidden="true"><path d="M4 20C6 11.2 12 4.8 20 3.8c2.5-.3 4.3 1 5.1 3.4.6 1.8 1.1 4.9 1.5 9.2.2 1.6.3 2.7.5 3.6z" fill="#d92b2b"/><path d="M4.2 18.2c4.6-1.1 9.3-1.1 14 .1 2.7.7 5.5 1.3 8.4 1.7.9.1 1.3.7 1.2 1.5l-.4 2.5c-.1.8-.6 1.2-1.4 1.2H4.6c-.8 0-1.3-.5-1.3-1.3l.1-2.6c0-.9.4-2.8.8-3.1z" fill="#ffffff"/><circle cx="20.4" cy="3.6" r="3.8" fill="#ffffff"/></svg>
+      </span>
+      <span class="brand__text">
+        <strong class="brand__name">에어픽</strong>
+        <span class="brand__tag">AirPick · 국내공항 운항조회</span>
+      </span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="index.html">운항 조회</a>
+      <a href="guide.html">이용 가이드</a>
+      <a href="travel.html">면세·교통</a>
+      <a href="about.html">소개</a>
+      <a href="privacy.html">개인정보</a>
+    </nav>
+  </div>
+</header>
+
+<nav class="jumpbar" aria-label="화면 빠른 이동">
+  <div class="wrap jumpbar__inner">
+    <span class="jumpbar__label">바로가기</span>
+    <a href="#dcc-card-compare">이 계산기</a>
+    <a href="lounge.html">라운지 손익</a>
+    <a href="dutyfree.html">면세·텍스리펀</a>
+    <a href="budget.html">여행 예산</a>
+    <a href="transit.html">환승 판정</a>
+    <a href="entry-docs.html">입국서류</a>
+    <a href="night-bus.html">심야버스</a>
+    <a href="overseas-customs.html">직구 관세</a>
+    <a href="congestion.html">공항 혼잡</a>
+    <a href="dutyfree-compare.html">면세 비교</a>
+    <a href="roaming.html">로밍 비교</a>
+    <a href="checkin.html">도착 계산</a>
+    <a href="jetlag.html">시차 적응</a>
+    <a href="emergency.html">현장 대처</a>
+    <a href="insurance.html">보험·취소</a>
+    <a href="terminal.html">공항 시설</a>
+    <a href="carryon.html">기내 규격</a>
+    <a href="safety.html">안전·의료</a>
+    <a href="dcc-compare.html" aria-current="page">DCC 비교</a>
+    <a href="dutyfree-calc.html">면세 실구매가</a>
+    <a href="travel.html">면세·교통 전체</a>
+    <a href="index.html">운항 조회</a>
+  </div>
+</nav>
+
+<main id="content">
+  <section class="page-hero">
+    <div class="xmas-lights" aria-hidden="true">
+      <svg class="xmas-lights__wire" viewBox="0 0 1200 42" preserveAspectRatio="none" focusable="false">
+        <path d="M0 6Q600 30 1200 6" fill="none" stroke="#2f6b57" stroke-width="2.4" vector-effect="non-scaling-stroke" stroke-linecap="round"/>
+      </svg>
+      <span class="xmas-lights__bulb" style="left:3.57%;top:8.7px;--bulb:#ef5350;--glow:rgba(239,83,80,.55)"></span>
+      <span class="xmas-lights__bulb" style="left:10.71%;top:11.6px;--bulb:#f6c453;--glow:rgba(246,196,83,.55)"></span>
+      <span class="xmas-lights__bulb" style="left:17.86%;top:14.0px;--bulb:#4ade80;--glow:rgba(74,222,128,.5)"></span>
+      <span class="xmas-lights__bulb" style="left:25.00%;top:16.0px;--bulb:#60a5fa;--glow:rgba(96,165,250,.5)"></span>
+      <span class="xmas-lights__bulb" style="left:32.14%;top:17.5px;--bulb:#ef5350;--glow:rgba(239,83,80,.55)"></span>
+      <span class="xmas-lights__bulb" style="left:39.29%;top:18.4px;--bulb:#f6c453;--glow:rgba(246,196,83,.55)"></span>
+      <span class="xmas-lights__bulb" style="left:46.43%;top:18.9px;--bulb:#4ade80;--glow:rgba(74,222,128,.5)"></span>
+      <span class="xmas-lights__bulb" style="left:53.57%;top:18.9px;--bulb:#60a5fa;--glow:rgba(96,165,250,.5)"></span>
+      <span class="xmas-lights__bulb" style="left:60.71%;top:18.4px;--bulb:#ef5350;--glow:rgba(239,83,80,.55)"></span>
+      <span class="xmas-lights__bulb" style="left:67.86%;top:17.5px;--bulb:#f6c453;--glow:rgba(246,196,83,.55)"></span>
+      <span class="xmas-lights__bulb" style="left:75.00%;top:16.0px;--bulb:#4ade80;--glow:rgba(74,222,128,.5)"></span>
+      <span class="xmas-lights__bulb" style="left:82.14%;top:14.0px;--bulb:#60a5fa;--glow:rgba(96,165,250,.5)"></span>
+      <span class="xmas-lights__bulb" style="left:89.29%;top:11.6px;--bulb:#ef5350;--glow:rgba(239,83,80,.55)"></span>
+      <span class="xmas-lights__bulb" style="left:96.43%;top:8.7px;--bulb:#f6c453;--glow:rgba(246,196,83,.55)"></span>
+    </div>
+    <div class="wrap">
+      <div class="hero__text">
+      <!-- 🎄 xmas-season: 연말·크리스마스 여행 시즌 배지 (2026-12-26까지) — 12/27 원복 시 이 블록 삭제 -->
+      <p class="xmas-badge" role="note">
+        <span class="xmas-badge__tag">🎄 연말·크리스마스 여행 시즌</span>
+        <span class="xmas-badge__sep" aria-hidden="true">·</span>
+        <span class="xmas-badge__sub">연말 여행 준비 한 번에</span>
+      </p>
+      <h1>해외 카드 결제 DCC(원화결제) vs 현지통화·트래블카드 비교기</h1>
+      <p>해외 가맹점 결제 금액과 통화(12종)·기준 환율을 넣으면 DCC 원화결제(수수료 3~8%), 현지통화 결제, 트래블카드 외화결제의 최종 원화 청구액과 손실액을 나란히 비교합니다. 단말기에 찍힌 원화 금액을 알면 그 금액을 그대로 DCC 청구액으로 씁니다.</p>
+      </div>
+      <div class="xmas-scene" aria-hidden="true">
+        <div class="xmas-scene__frame">
+          <svg class="xmas-scene__svg" viewBox="0 0 560 320" preserveAspectRatio="xMidYMid slice" focusable="false" role="presentation">
+          <defs>
+          <radialGradient id="xmmoon" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#fffbe8" stop-opacity=".9"/><stop offset="52%" stop-color="#fdf3cf" stop-opacity=".28"/><stop offset="100%" stop-color="#fdf3cf" stop-opacity="0"/></radialGradient>
+          <linearGradient id="xmsleigh" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ef5350"/><stop offset="60%" stop-color="#d92b2b"/><stop offset="100%" stop-color="#a51d24"/></linearGradient>
+          <radialGradient id="xmnose" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#ffb3b3" stop-opacity=".95"/><stop offset="60%" stop-color="#ff6b6b" stop-opacity=".45"/><stop offset="100%" stop-color="#ff6b6b" stop-opacity="0"/></radialGradient>
+          </defs>
+          <circle cx="62" cy="56" r="46" fill="url(#xmmoon)"/>
+          <circle cx="62" cy="56" r="21" fill="#fdf5da"/>
+          <circle cx="55" cy="50" r="4" fill="#f2e6bd" opacity=".8"/>
+          <circle cx="69" cy="63" r="5.4" fill="#f2e6bd" opacity=".7"/>
+          <circle cx="66" cy="46" r="2.6" fill="#f2e6bd" opacity=".8"/>
+          <path d="M126 28L127.56 32.44L132 34L127.56 35.56L126 40L124.44 35.56L120 34L124.44 32.44Z" fill="#ffffff" opacity=".75"/>
+          <path d="M196 61.4L197.196 64.804L200.6 66L197.196 67.196L196 70.6L194.804 67.196L191.4 66L194.804 64.804Z" fill="#ffffff" opacity=".55"/>
+          <path d="M262 24.6L263.404 28.596L267.4 30L263.404 31.404L262 35.4L260.596 31.404L256.6 30L260.596 28.596Z" fill="#ffffff" opacity=".7"/>
+          <path d="M338 53.8L339.092 56.908L342.2 58L339.092 59.092L338 62.2L336.908 59.092L333.8 58L336.908 56.908Z" fill="#ffffff" opacity=".5"/>
+          <path d="M404 20.2L405.508 24.492L409.8 26L405.508 27.508L404 31.8L402.492 27.508L398.2 26L402.492 24.492Z" fill="#ffffff" opacity=".7"/>
+          <path d="M486 91.4L487.196 94.804L490.6 96L487.196 97.196L486 100.6L484.804 97.196L481.4 96L484.804 94.804Z" fill="#ffffff" opacity=".5"/>
+          <path d="M528 35L529.3 38.7L533 40L529.3 41.3L528 45L526.7 41.3L523 40L526.7 38.7Z" fill="#ffffff" opacity=".6"/>
+          <path d="M300 92.6L300.884 95.116L303.4 96L300.884 96.884L300 99.4L299.116 96.884L296.6 96L299.116 95.116Z" fill="#ffffff" opacity=".4"/>
+          <path d="M24 124L25.04 126.96L28 128L25.04 129.04L24 132L22.96 129.04L20 128L22.96 126.96Z" fill="#ffffff" opacity=".45"/>
+          <g fill="#ffffff"><circle cx="160" cy="18" r="1.6" opacity=".55"/><circle cx="224" cy="110" r="1.4" opacity=".45"/><circle cx="372" cy="112" r="1.6" opacity=".5"/><circle cx="452" cy="150" r="1.4" opacity=".4"/><circle cx="100" cy="90" r="1.4" opacity=".45"/><circle cx="540" cy="150" r="1.6" opacity=".45"/></g>
+          <g fill="#ffffff"><circle cx="18" cy="200" r="2" opacity=".55"/><circle cx="548" cy="232" r="2" opacity=".45"/></g>
+          <g stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" opacity=".5" transform="translate(148 132)"><path d="M0 -5.5 V5.5"/><path d="M-5.5 0 H5.5"/><path d="M-3.41 -3.41 L3.41 3.41"/><path d="M3.41 -3.41 L-3.41 3.41"/><path d="M0 -3.96 l1.21 1.65 M0 -3.96 l-1.21 1.65"/></g>
+          <g stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" opacity=".42" transform="translate(300 72)"><path d="M0 -4.5 V4.5"/><path d="M-4.5 0 H4.5"/><path d="M-2.79 -2.79 L2.79 2.79"/><path d="M2.79 -2.79 L-2.79 2.79"/><path d="M0 -3.24 l0.99 1.35 M0 -3.24 l-0.99 1.35"/></g>
+          <g stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" opacity=".45" transform="translate(516 196)"><path d="M0 -5 V5"/><path d="M-5 0 H5"/><path d="M-3.1 -3.1 L3.1 3.1"/><path d="M3.1 -3.1 L-3.1 3.1"/><path d="M0 -3.6 l1.1 1.5 M0 -3.6 l-1.1 1.5"/></g>
+          <g stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" opacity=".4" transform="translate(238 232)"><path d="M0 -4.4 V4.4"/><path d="M-4.4 0 H4.4"/><path d="M-2.728 -2.728 L2.728 2.728"/><path d="M2.728 -2.728 L-2.728 2.728"/><path d="M0 -3.168 l0.968 1.32 M0 -3.168 l-0.968 1.32"/></g>
+          <g fill="#ffffff"><circle cx="88" cy="158" r="1.8" opacity=".6"/><circle cx="206" cy="176" r="1.6" opacity=".45"/><circle cx="268" cy="146" r="1.4" opacity=".4"/><circle cx="352" cy="196" r="1.8" opacity=".45"/><circle cx="462" cy="240" r="1.6" opacity=".4"/><circle cx="40" cy="246" r="1.6" opacity=".45"/><circle cx="396" cy="130" r="1.4" opacity=".4"/><circle cx="126" cy="226" r="1.4" opacity=".4"/></g>
+          <g fill="#ffffff" opacity=".16"><ellipse cx="56" cy="304" rx="46" ry="9"/><ellipse cx="92" cy="316" rx="30" ry="7"/><ellipse cx="146" cy="314" rx="44" ry="8"/><ellipse cx="500" cy="308" rx="42" ry="9"/></g>
+          <g fill="#ffffff" opacity=".08"><path d="M0 318c120-10 240 4 360-4 80-5 140 2 200-2v12H0z"/></g>
+          <g transform="translate(46 246) scale(1.05)">
+            <rect x="-3" y="26" width="6" height="16" rx="2.4" fill="#7c5233"/>
+            <path d="M0 0 L17 26 H-17 Z" fill="#146b43"/>
+            <path d="M0 -14 L13 8 H-13 Z" fill="#1a8a56"/>
+            <path d="M0 -26 L9 -6 H-9 Z" fill="#22a468"/>
+            <path d="M-17 26 Q-9 21 0 26 Q9 21 17 26 Q9 30 0 27 Q-9 30 -17 26Z" fill="#ffffff" opacity=".9"/>
+            <path d="M-13 8 Q-7 4 0 8 Q7 4 13 8 Q7 12 0 9 Q-7 12 -13 8Z" fill="#ffffff" opacity=".75"/>
+            <circle cx="0" cy="-26" r="2.6" fill="#f6c453"/>
+          </g>
+          <g transform="translate(86 262) scale(0.78)">
+            <rect x="-3" y="26" width="6" height="16" rx="2.4" fill="#7c5233"/>
+            <path d="M0 0 L17 26 H-17 Z" fill="#146b43"/>
+            <path d="M0 -14 L13 8 H-13 Z" fill="#1a8a56"/>
+            <path d="M0 -26 L9 -6 H-9 Z" fill="#22a468"/>
+            <path d="M-17 26 Q-9 21 0 26 Q9 21 17 26 Q9 30 0 27 Q-9 30 -17 26Z" fill="#ffffff" opacity=".9"/>
+            <path d="M-13 8 Q-7 4 0 8 Q7 4 13 8 Q7 12 0 9 Q-7 12 -13 8Z" fill="#ffffff" opacity=".75"/>
+            <circle cx="0" cy="-26" r="2.6" fill="#f6c453"/>
+          </g>
+          <g transform="translate(498 250) scale(0.95)">
+            <rect x="-3" y="26" width="6" height="16" rx="2.4" fill="#7c5233"/>
+            <path d="M0 0 L17 26 H-17 Z" fill="#146b43"/>
+            <path d="M0 -14 L13 8 H-13 Z" fill="#1a8a56"/>
+            <path d="M0 -26 L9 -6 H-9 Z" fill="#22a468"/>
+            <path d="M-17 26 Q-9 21 0 26 Q9 21 17 26 Q9 30 0 27 Q-9 30 -17 26Z" fill="#ffffff" opacity=".9"/>
+            <path d="M-13 8 Q-7 4 0 8 Q7 4 13 8 Q7 12 0 9 Q-7 12 -13 8Z" fill="#ffffff" opacity=".75"/>
+            <circle cx="0" cy="-26" r="2.6" fill="#f6c453"/>
+          </g>
+          <g transform="translate(128 300)">
+            <rect x="-12" y="-16" width="24" height="16" rx="2" fill="#d92b2b"/>
+            <rect x="-13" y="-21" width="26" height="6" rx="2" fill="#ef5350"/>
+            <rect x="-2.6" y="-21" width="5.2" height="21" fill="#fff6e6"/>
+            <ellipse cx="-5" cy="-22" rx="4" ry="2.6" fill="#fff6e6" transform="rotate(-22 -5 -22)"/>
+            <ellipse cx="5" cy="-22" rx="4" ry="2.6" fill="#fff6e6" transform="rotate(22 5 -22)"/>
+          </g>
+          <g transform="translate(156 306)">
+            <rect x="-12" y="-16" width="24" height="16" rx="2" fill="#2f7d5d"/>
+            <rect x="-13" y="-21" width="26" height="6" rx="2" fill="#3f9d6f"/>
+            <rect x="-2.6" y="-21" width="5.2" height="21" fill="#fff6e6"/>
+            <ellipse cx="-5" cy="-22" rx="4" ry="2.6" fill="#fff6e6" transform="rotate(-22 -5 -22)"/>
+            <ellipse cx="5" cy="-22" rx="4" ry="2.6" fill="#fff6e6" transform="rotate(22 5 -22)"/>
+          </g>
+          <g transform="translate(446 300)">
+            <rect x="-12" y="-16" width="24" height="16" rx="2" fill="#e4b23f"/>
+            <rect x="-13" y="-21" width="26" height="6" rx="2" fill="#f0c65c"/>
+            <rect x="-2.6" y="-21" width="5.2" height="21" fill="#fff6e6"/>
+            <ellipse cx="-5" cy="-22" rx="4" ry="2.6" fill="#fff6e6" transform="rotate(-22 -5 -22)"/>
+            <ellipse cx="5" cy="-22" rx="4" ry="2.6" fill="#fff6e6" transform="rotate(22 5 -22)"/>
+          </g>
+          <path d="M14 236c34-18 62-6 96-18 22-8 44-6 62 0" fill="none" stroke="#cfe6f7" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="1 11" opacity=".55"/>
+          <g stroke="#dbeafe" stroke-width="2.4" stroke-linecap="round" opacity=".3"><path d="M58 214h34"/><path d="M76 232h44"/><path d="M42 246h26"/></g>
+          <g fill="#fde68a"><circle cx="114" cy="200" r="2.2" opacity=".8"/><circle cx="142" cy="212" r="1.6" opacity=".6"/><circle cx="94" cy="222" r="1.4" opacity=".5"/></g>
+          <g stroke="#e9d3a8" stroke-width="2.6" fill="none" stroke-linecap="round"><path d="M312 186c22-10 44-16 66-14"/><path d="M308 208c26-4 52-2 74 4"/></g>
+          <g transform="rotate(-5 448 182)">
+          <path d="M392 198c-16 14-28 28-34 44" stroke="#8f5f3b" stroke-width="9" fill="none" stroke-linecap="round"/>
+          <path d="M358 242l-3 8" stroke="#5d4028" stroke-width="9" fill="none" stroke-linecap="round"/>
+          <path d="M412 202c-10 14-16 28-18 42" stroke="#a9744a" stroke-width="9" fill="none" stroke-linecap="round"/>
+          <path d="M394 244l-1 8" stroke="#5d4028" stroke-width="9" fill="none" stroke-linecap="round"/>
+          <path d="M466 190c10 14 18 28 22 46" stroke="#8f5f3b" stroke-width="9" fill="none" stroke-linecap="round"/>
+          <path d="M488 236l1 8" stroke="#5d4028" stroke-width="9" fill="none" stroke-linecap="round"/>
+          <path d="M480 186c14 10 26 24 34 42" stroke="#a9744a" stroke-width="9" fill="none" stroke-linecap="round"/>
+          <path d="M514 228l2 8" stroke="#5d4028" stroke-width="9" fill="none" stroke-linecap="round"/>
+          <ellipse cx="424" cy="182" rx="56" ry="27" fill="#b57f52" transform="rotate(-7 424 182)"/>
+          <ellipse cx="430" cy="194" rx="44" ry="13" fill="#c79a72" opacity=".5"/>
+          <path d="M368 172c-9-4-16-1-18 7 7 4 13 5 19 3z" fill="#a9744a"/>
+          <circle cx="464" cy="174" r="22" fill="#b57f52"/>
+          <path d="M466 168c4-22 16-38 32-48l12 18c-14 10-24 24-28 40z" fill="#b57f52"/>
+          <ellipse cx="506" cy="122" rx="23" ry="14" fill="#b57f52" transform="rotate(-22 506 122)"/>
+          <ellipse cx="520" cy="132" rx="12" ry="9" fill="#e9c9a9" transform="rotate(-22 520 132)"/>
+          <ellipse cx="492" cy="108" rx="9" ry="5" fill="#a9744a" transform="rotate(-58 492 108)"/>
+          <circle cx="507" cy="116" r="3.4" fill="#3a2a28"/><circle cx="508" cy="115" r="1.1" fill="#ffffff"/>
+          <circle cx="532" cy="134" r="13" fill="url(#xmnose)"/>
+          <circle cx="530" cy="133" r="5.2" fill="#ff5252"/><circle cx="528.4" cy="131.4" r="1.7" fill="#ffd1d1"/>
+          <g stroke="#8a5a34" stroke-width="4" fill="none" stroke-linecap="round"><path d="M496 106c-3-13-1-24 5-33"/><path d="M500 78c-7-4-10-10-11-16"/><path d="M499 90c8-4 15-2 19 4"/><path d="M497 74c6-6 13-8 19-6"/><path d="M512 108c3-12 8-20 16-25"/><path d="M526 84c3-6 9-9 15-9"/><path d="M518 96c8-2 15 1 19 7"/></g>
+          <path d="M452 186c14 4 26 2 36-6" stroke="#7a4a2a" stroke-width="6" fill="none" stroke-linecap="round"/>
+          <circle cx="470" cy="190" r="4" fill="#f6c453"/>
+          </g>
+          <g>
+          <path d="M132 254h150c14 0 24-8 26-20 1-6-4-9-8-6-3 2-3 6 0 8" fill="none" stroke="#8a5a34" stroke-width="6" stroke-linecap="round"/>
+          <path d="M132 254c-8 0-12-6-9-12 3-5 10-4 10 1" fill="none" stroke="#8a5a34" stroke-width="6" stroke-linecap="round"/>
+          <g stroke="#a9744a" stroke-width="5" stroke-linecap="round"><path d="M164 230v22"/><path d="M248 230v22"/><path d="M286 228v22"/></g>
+          <path d="M152 196h130c13 0 22 8 21 20l-3 15c-2 10-9 16-19 16H158c-10 0-17-6-19-16l-3-15c-1-12 6-20 16-20z" fill="url(#xmsleigh)"/>
+          <path d="M152 196h130c13 0 22 8 21 20l-.5 3c-30 7-150 7-171 0l-.5-3c-1-12 6-20 16-20z" fill="#ef5350" opacity=".5"/>
+          <path d="M139 226h178" stroke="#f6c453" stroke-width="4" stroke-linecap="round"/>
+          <path d="M300 199c11 3 17 10 16 20l-2 12" fill="none" stroke="#f6c453" stroke-width="4" stroke-linecap="round"/>
+          <path d="M158 206c-14 4-22 16-20 28 1 8 8 12 18 12 12 0 20-6 20-15 0-12-8-23-18-25z" fill="#c79a72"/>
+          <path d="M156 206c-3-4-2-8 2-9 4-1 7 2 7 6" fill="none" stroke="#8d6743" stroke-width="3.4" stroke-linecap="round"/>
+          <path d="M142 224c10 4 24 4 34 0" stroke="#8d6743" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <circle cx="160" cy="234" r="3.2" fill="#f6c453" opacity=".9"/>
+          <path d="M214 158c-16 0-26 10-27 24l-2 18c-1 7 4 11 11 11h36c7 0 12-4 11-11l-2-18c-1-14-11-24-27-24z" fill="#d92b2b"/>
+          <path d="M188 182h52l1 8h-54z" fill="#33251f" opacity=".85"/>
+          <rect x="210" y="180" width="9" height="12" rx="2" fill="#f6c453"/>
+          <path d="M243 168c12 2 20 10 24 20" stroke="#d92b2b" stroke-width="11" fill="none" stroke-linecap="round"/>
+          <circle cx="269" cy="190" r="7.5" fill="#ffffff"/><circle cx="272" cy="192" r="6.4" fill="#c02424"/>
+          <circle cx="228" cy="140" r="17" fill="#f7c9a3"/>
+          <path d="M228 148c-11 0-18 7-18 15 0 9 8 15 18 15s18-6 18-15c0-8-7-15-18-15z" fill="#ffffff"/>
+          <circle cx="214" cy="171" r="6.6" fill="#ffffff"/><circle cx="228" cy="176" r="7" fill="#ffffff"/><circle cx="242" cy="171" r="6.6" fill="#ffffff"/>
+          <circle cx="220" cy="146" r="4.4" fill="#f2a0a0" opacity=".55"/>
+          <circle cx="236" cy="146" r="4.4" fill="#f2a0a0" opacity=".55"/>
+          <circle cx="222" cy="136" r="2.2" fill="#33251f"/><circle cx="234" cy="136" r="2.2" fill="#33251f"/>
+          <circle cx="228" cy="143" r="4.4" fill="#ef8f7a"/>
+          <ellipse cx="222" cy="153" rx="7" ry="4.2" fill="#ffffff" transform="rotate(-12 222 153)"/>
+          <ellipse cx="234" cy="153" rx="7" ry="4.2" fill="#ffffff" transform="rotate(12 234 153)"/>
+          <path d="M228 108c9-2 16 1 19 7" stroke="#d92b2b" stroke-width="8" fill="none" stroke-linecap="round"/>
+          <circle cx="250" cy="116" r="6.4" fill="#ffffff"/>
+          <path d="M210 126c0-14 8-24 18-24s18 10 18 24z" fill="#d92b2b"/>
+          <rect x="207" y="120" width="42" height="10" rx="5" fill="#ffffff"/>
+          </g>
+          </svg>
+        </div>
+        <p class="xmas-scene__cap">🎅 산타 1편 · 북극 → 서울 · 정시 출발</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap page-body page-body--tool">
+    <section id="dcc-card-compare" class="travel-section" aria-labelledby="dcc-title">
+      <h2 id="dcc-title">해외 카드 결제 DCC(원화결제) vs 현지통화·트래블카드 비교기</h2>
+      <p class="section-lead">
+        해외 가맹점에서 <strong>원화로 결제(DCC)</strong>하면 결제 금액의 <strong>3~8%</strong>가 수수료로 붙습니다.
+        결제 금액·통화·기준 환율을 넣으면 <strong>DCC 원화결제, 현지통화 결제, 트래블카드 외화결제</strong>의
+        실제 청구액과 기준 환율 대비 손실액을 나란히 보여 줍니다.
+      </p>
+
+      <div class="calc dcc">
+        <form id="dcc-form" class="calc__form dcc__form" novalidate>
+          <div class="dcc__row">
+            <div class="field">
+              <label class="field__label" for="dcc-amount">결제 금액 (외화)</label>
+              <div class="field__inline">
+                <input id="dcc-amount" class="input" type="number" inputmode="decimal" min="0" max="1000000000" step="1" value="10000" />
+                <span class="field__unit" id="dcc-amount-unit">엔</span>
+              </div>
+            </div>
+            <div class="field">
+              <label class="field__label" for="dcc-currency">통화 (12종)</label>
+              <select id="dcc-currency" class="input"></select>
+            </div>
+          </div>
+
+          <div id="dcc-presets" class="chips dcc__chips" role="group" aria-label="자주 쓰는 결제 예시">
+            <button type="button" class="chip chip--filter" data-dcc-preset="tokyo">도쿄 저녁 ¥12,000</button>
+            <button type="button" class="chip chip--filter" data-dcc-preset="ny">뉴욕 $150</button>
+            <button type="button" class="chip chip--filter" data-dcc-preset="paris">파리 €80</button>
+            <button type="button" class="chip chip--filter" data-dcc-preset="bangkok">방콕 ฿3,000</button>
+            <button type="button" class="chip chip--filter" data-dcc-preset="london">런던 £60</button>
+            <button type="button" class="chip chip--filter" data-dcc-preset="danang">다낭 1,000,000₫</button>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="dcc-rate">기준 환율 (원/1단위)</label>
+            <div class="field__inline">
+              <input id="dcc-rate" class="input" type="number" inputmode="decimal" min="0.0001" max="100000" step="0.0001" value="8.3491" />
+              <span class="field__unit">원</span>
+            </div>
+            <p class="field__hint" id="dcc-rate-hint">100엔 = 834.91원 · 기준일 2026-12-17 (open.er-api.com 2026-12-17 09:02 KST 조회값). 카드사 고시 환율이나 결제일 환율로 바꿔 넣어도 됩니다.</p>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="dcc-quote">단말기에 찍힌 DCC 원화 금액 (선택)</label>
+            <div class="field__inline">
+              <input id="dcc-quote" class="input" type="number" inputmode="numeric" min="0" step="1" placeholder="예: 87900" />
+              <span class="field__unit">원</span>
+            </div>
+            <p class="field__hint">영수증에 'KRW 87,900'처럼 원화 금액이 찍혀 있으면 넣어 보세요. 비워 두면 아래 DCC 수수료율로 계산합니다.</p>
+          </div>
+
+          <details class="dcc__advanced">
+            <summary>수수료율 직접 조정 — DCC 5% · 국제브랜드 1.1% · 해외이용 0.2% · 스프레드 0.5%</summary>
+            <div class="dcc__grid">
+              <div class="field">
+                <label class="field__label" for="dcc-fee-dcc">DCC 수수료 (%)</label>
+                <input id="dcc-fee-dcc" class="input" type="number" inputmode="decimal" min="0" max="15" step="0.1" value="5" />
+                <div id="dcc-fee-quick" class="chips dcc__chips" role="group" aria-label="DCC 수수료 빠른 선택">
+                  <button type="button" class="chip chip--filter" data-dcc-fee="3">3%</button>
+                  <button type="button" class="chip chip--filter" data-dcc-fee="5">5%</button>
+                  <button type="button" class="chip chip--filter" data-dcc-fee="8">8%</button>
+                </div>
+                <p class="field__hint">가맹점·매입사가 붙이는 원화결제 수수료(보통 3~8%).</p>
+              </div>
+              <div class="field">
+                <label class="field__label" for="dcc-fee-brand">국제브랜드 수수료 (%)</label>
+                <input id="dcc-fee-brand" class="input" type="number" inputmode="decimal" min="0" max="5" step="0.1" value="1.1" />
+                <p class="field__hint">Visa 1.0~1.1 · Mastercard 1.0 · Amex 1.4 · JCB 0%.</p>
+              </div>
+              <div class="field">
+                <label class="field__label" for="dcc-fee-overseas">해외이용수수료 (%)</label>
+                <input id="dcc-fee-overseas" class="input" type="number" inputmode="decimal" min="0" max="2" step="0.01" value="0.2" />
+                <p class="field__hint">카드사가 붙이는 해외서비스 수수료(보통 0.18~0.3%).</p>
+              </div>
+              <div class="field">
+                <label class="field__label" for="dcc-spread">환전 스프레드 (%)</label>
+                <input id="dcc-spread" class="input" type="number" inputmode="decimal" min="0" max="5" step="0.1" value="0.5" />
+                <p class="field__hint">현지통화 결제에 적용되는 카드망 환율 스프레드(0~1% 안팎).</p>
+              </div>
+              <div class="field">
+                <label class="field__label" for="dcc-travel-spread">트래블카드 환전 스프레드 (%)</label>
+                <input id="dcc-travel-spread" class="input" type="number" inputmode="decimal" min="0" max="5" step="0.1" value="0.2" />
+                <p class="field__hint">트래블로그·트래블월렛 등 외화 충전·결제 스프레드.</p>
+              </div>
+              <div class="field">
+                <label class="field__label" for="dcc-travel-fee">트래블카드 해외이용수수료 (%)</label>
+                <input id="dcc-travel-fee" class="input" type="number" inputmode="decimal" min="0" max="2" step="0.01" value="0" />
+                <p class="field__hint">대부분 면제(0%). 카드에 따라 다르면 넣으세요.</p>
+              </div>
+            </div>
+          </details>
+
+          <div class="calc__actions">
+            <button type="button" id="dcc-copy" class="ghost">결과 복사</button>
+            <button type="button" id="dcc-share" class="ghost">결과 공유</button>
+            <button type="button" id="dcc-reset" class="ghost">입력 초기화</button>
+          </div>
+          <p class="field__hint" id="dcc-copy-status" role="status" aria-live="polite"></p>
+        </form>
+
+        <aside id="dcc-result" class="calc__result dcc__result" aria-live="polite" aria-label="DCC·현지통화·트래블카드 결제 비교 결과"></aside>
+      </div>
+
+      <aside class="shop-pick" aria-label="상황별 쿠팡 추천 상품">
+        <p class="shop-pick__head"><strong class="shop-pick__title">쿠팡 추천 상품</strong> <span class="shop-pick__sub">해외 결제·소지품 관리</span></p>
+        <ul class="shop-pick__list">
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=RFID%20%EB%8F%84%EB%82%9C%EB%B0%A9%EC%A7%80%20%EC%B9%B4%EB%93%9C%EC%A7%80%EA%B0%91" target="_blank" rel="sponsored noopener">RFID 도난방지 카드지갑</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%97%AC%ED%96%89%EC%9A%A9%20%ED%81%AC%EB%A1%9C%EC%8A%A4%EB%B0%B1" target="_blank" rel="sponsored noopener">여행용 크로스백</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%97%AC%ED%96%89%EC%9A%A9%20%EB%A9%80%ED%8B%B0%EC%96%B4%EB%8C%91%ED%84%B0" target="_blank" rel="sponsored noopener">여행용 멀티어댑터</a></li>
+        </ul>
+        <p class="shop-pick__disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+      </aside>
+
+      <noscript>
+        <p class="notice">DCC 결제 비교기는 자바스크립트로 동작합니다. 자바스크립트를 허용하면 DCC 원화결제·현지통화 결제·트래블카드의 예상 청구액이 표시됩니다. 해외 결제는 화면에서 현지 통화(Local Currency)를 선택하세요.</p>
+      </noscript>
+
+      <div class="notice">
+        <p><strong>단말기에서 현지 통화를 고르세요</strong> — 결제 화면에 원화(KRW) 금액이 먼저 뜬다면 DCC입니다. 영수증에 현지통화와 원화 금액이 함께 찍혀 있으면 그 자리에서 취소하고 현지통화로 다시 결제하세요.</p>
+        <p><strong>DCC 차단 서비스</strong> — KB국민카드·하나카드 등 카드사 앱이나 콜센터에서 해외원화결제(DCC) 차단을 신청해 두면 원화 승인이 막힙니다. 해외 호텔·항공 예약 사이트도 한국어·원화로 열면 DCC가 기본 설정된 곳이 있습니다.</p>
+        <p><strong>수수료가 붙는 곳</strong> — DCC는 가맹점·매입사가 붙이는 3~8% 수수료에 카드사 해외이용수수료(0.18~0.3%)가 더해집니다. 현지통화 결제는 국제브랜드 수수료(1~1.4%)와 해외이용수수료, 환전 스프레드가 붙습니다. 해외 ATM에서 원화 출금을 고를 때도 같은 DCC 수수료가 붙으니 현지통화를 선택하세요.</p>
+      </div>
+
+      <p class="travel-note">
+        기준일 2026-12-21 · 금융감독원 소비자 유의사항(2024-08-01, DCC 수수료 약 3~8%), KB국민카드·하나카드 해외이용 수수료 안내(국제브랜드 1.0~1.4%·해외서비스 0.25% 등), IM뱅크 원화결제서비스 안내를 바탕으로 한 <strong>참고용</strong> 추정입니다.
+        실제 청구액은 카드사가 전표를 매입하는 날의 환율과 카드 상품별 수수료율에 따라 달라지므로 카드사 청구서·약관에서 확인하세요. 기준 환율은 <a href="travel.html#fx">12번 환율 계산기</a>와 같은 open.er-api.com 2026-12-17 조회값입니다.
+      </p>
+    </section>
+
+<section class="travel-section prose" id="guide" aria-labelledby="guide-title">
+      <h2 id="guide-title">해외 결제는 ‘현지 통화’가 기본 — DCC 원화결제와 비교하는 법</h2>
+      <p>해외 가맹점에서 카드를 넣었는데 <strong>원화(KRW) 금액이 먼저 뜨는</strong> 경우가 있습니다. 이것이 DCC(해외원화결제, Dynamic Currency Conversion)입니다. 가맹점·매입사가 자체 환율에 <strong>3~8%</strong>의 수수료를 얹어 원화로 결제해 주는 방식이라 대체로 현지통화 결제보다 비쌉니다. 결제 화면에서 원화 금액이 먼저 보이면 DCC이고, <strong>현지 통화(Local Currency)</strong>를 고르면 됩니다.</p>
+      <p>이 비교기는 결제 금액과 통화 12종(JPY, USD, EUR, THB, VND, GBP, TWD, CNY, PHP, HKD, SGD, AUD), 기준 환율을 넣고 <strong>① 일반 신용카드 현지통화 결제 ② 일반 신용카드 DCC 원화결제 ③ 트래블카드·체크카드 외화결제</strong>의 최종 원화 청구액을 나란히 보여 줍니다. 영수증이나 단말기에 찍힌 DCC 원화 금액을 알면 ‘단말기에 찍힌 DCC 원화 금액’ 칸에 그대로 넣으세요. 수수료율로 추정하지 않고 그 금액을 DCC 최종 청구액으로 씁니다.</p>
+      <h3>세 가지 결제 방식의 수수료 구조</h3>
+      <p>현지통화 결제는 환전 스프레드(기본 0.5%) + 국제브랜드 수수료(1.0~1.4% — Visa 1.0~1.1%·Mastercard 1.0%·Amex 1.4%·JCB 0%) + 카드사 해외이용수수료(0.18~0.3%)가 붙습니다. DCC 원화결제는 DCC 수수료(3~8%)와 해외이용수수료가 붙고, DCC 환율에 국제브랜드 수수료가 포함되는 경우가 많아 따로 더하지 않았습니다. 트래블카드·체크카드 외화결제는 환전 스프레드(기본 0.2%)와 해외이용수수료(대부분 0%)만 붙어 가장 저렴한 경우가 많습니다.</p>
+      <p>기본 예시(도쿄 ¥10,000, 100엔=834.91원)로 계산하면 기준 금액 83,491원에 대해 현지통화 결제 84,999원, DCC 원화결제 87,841원, 트래블카드 83,658원입니다. DCC 원화결제는 현지통화 결제보다 2,842원(3.34%) 더 냅니다.</p>
+      <h3>실사용 팁 — 결제 화면에서 바로 쓰려면</h3>
+      <ul>
+        <li><strong>원화가 먼저 뜨면 DCC</strong>입니다. ‘현지 통화(Local Currency)’를 누르고, 영수증에 현지통화와 원화 금액이 함께 찍혔으면 그 자리에서 취소하고 현지통화로 다시 결제하세요.</li>
+        <li><strong>DCC 차단 서비스</strong>를 카드사 앱이나 콜센터에서 신청해 두면 원화 승인이 막힙니다.</li>
+        <li><strong>해외 ATM 원화 출금도 DCC</strong>입니다. 출금 화면에서 현지통화를 고르세요.</li>
+        <li><strong>단말기 금액을 직접 넣어 보세요.</strong> 추정 수수료율보다 내 카드의 실제 청구액에 가깝습니다.</li>
+        <li><strong>통화를 바꾸면 환율이 바뀝니다.</strong> 통화를 바꾸면 그 통화의 내장 기준 환율로 다시 계산되고, 카드사 고시 환율로 바꿔 넣어도 됩니다.</li>
+        <li><strong>결과 복사·공유</strong>로 세 방식의 청구액을 카톡·메모에 저장해 둘 수 있습니다.</li>
+      </ul>
+      <p class="travel-note">기준일 2026-12-21 · 금융감독원 소비자 유의사항(2024-08-01, DCC 수수료 약 3~8%), KB국민카드·하나카드 해외이용 수수료 안내(국제브랜드 1.0~1.4%·해외서비스 0.25% 등), IM뱅크 원화결제서비스 안내를 바탕으로 한 참고용 추정입니다. 기준 환율은 open.er-api.com 2026-12-17 09:02 KST 조회값입니다. 실제 청구액은 카드사가 전표를 매입하는 날의 환율과 카드 상품별 수수료율에 따라 달라지므로 카드사 청구서·약관에서 확인하세요. 같은 비교기를 <a href="travel.html#dcc-card-compare">면세·교통 페이지의 해외 카드 결제 DCC(원화결제) vs 현지통화·트래블카드 비교기(42번)</a>에서도 볼 수 있습니다.</p>
+    </section>
+
+    <section class="travel-section" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">자주 묻는 질문</h2>
+      <details class="faq">
+        <summary>DCC 원화결제 수수료는 얼마나 붙나요?</summary>
+        <p>DCC(해외원화결제)는 가맹점·매입사가 붙이는 <strong>3~8%</strong> 수수료에 카드사 해외이용수수료(0.18~0.3%)가 더해집니다. 기본 예시인 일본 엔화 ¥10,000(100엔=834.91원, 기준 금액 83,491원)을 DCC 수수료 5%·해외이용수수료 0.2%로 계산하면 87,841원으로, 현지통화 결제 84,999원보다 2,842원(3.34%) 더 비쌉니다. 같은 결제를 트래블카드로 하면 83,658원입니다.</p>
+      </details>
+      <details class="faq">
+        <summary>현지통화 결제에는 어떤 수수료가 붙나요?</summary>
+        <p>현지통화 결제는 환전 스프레드(기본 0.5%), 국제브랜드 수수료(기본 1.1% — Visa 1.0~1.1%·Mastercard 1.0%·Amex 1.4%·JCB 0%), 카드사 해외이용수수료(기본 0.2%, 0.18~0.3%)가 붙습니다. ¥10,000 기준으로 83,491원이 84,999원이 되어 기준 환율 대비 손실은 1,508원입니다. DCC는 환율에 국제브랜드 수수료가 포함되는 경우가 많아 DCC 쪽에는 국제브랜드 수수료를 따로 더하지 않았습니다.</p>
+      </details>
+      <details class="faq">
+        <summary>트래블카드는 왜 더 싼가요?</summary>
+        <p>트래블카드·체크카드 외화결제는 환전 스프레드(기본 0.2%)만 붙고 해외이용수수료는 대부분 0%라서 ¥10,000 기준 83,658원(손실 167원)으로 세 방식 중 가장 저렴합니다. 다만 수수료 0%는 환율 스프레드를 깎아 주는 뜻이라 충전일과 결제일 환율 차이는 남고, 현지 ATM 기기 수수료와 원화 결제(DCC)는 따로 붙습니다. 금액과 통화를 바꿔 실제 차이를 확인해 보세요.</p>
+      </details>
+      <details class="faq">
+        <summary>단말기에 원화 금액이 먼저 뜨면 어떻게 해야 하나요?</summary>
+        <p>그 화면이 DCC입니다. 단말기에서 <strong>현지 통화(Local Currency)</strong>를 고르고, 영수증에 현지통화와 원화 금액이 함께 찍혔다면 그 자리에서 취소하고 현지통화로 다시 결제하세요. DCC 원화 금액이 찍혀 있으면 ‘단말기에 찍힌 DCC 원화 금액’에 넣어 보면 현지통화 결제보다 얼마나 비싼지 바로 나옵니다. 해외 ATM에서 원화 출금을 고를 때도 같은 DCC 수수료가 붙습니다.</p>
+      </details>
+      <details class="faq">
+        <summary>DCC를 아예 차단할 수 있나요?</summary>
+        <p>KB국민카드·하나카드 등 카드사 앱이나 콜센터에서 해외원화결제(DCC) 차단 서비스를 신청하면 원화 승인이 막힙니다. 해외 호텔·항공 예약 사이트도 한국어·원화로 열면 DCC가 기본 설정된 곳이 있으니, 해외 결제 화면에서는 현지 통화를 선택하세요.</p>
+      </details>
+      <details class="faq">
+        <summary>수수료율이 카드마다 다른데 바꿔 넣을 수 있나요?</summary>
+        <p>‘수수료율 직접 조정’을 열면 DCC 수수료(기본 5%, 빠른 선택 3%·5%·8%), 국제브랜드 수수료(기본 1.1%), 해외이용수수료(기본 0.2%), 환전 스프레드(기본 0.5%), 트래블카드 환전 스프레드(기본 0.2%)·해외이용수수료(기본 0%)를 직접 바꿀 수 있습니다. 실제 청구액은 카드사가 전표를 매입하는 날의 환율과 카드 상품별 수수료율에 따라 달라지므로 참고용 추정으로 봐 주세요. 기준 환율은 open.er-api.com 2026-12-17 조회값이고 카드사 고시 환율로 바꿔 넣어도 됩니다.</p>
+      </details>
+    </section>
+
+<section class="promo" aria-labelledby="promo-title">
+      <div class="promo__head">
+        <h2 id="promo-title">쿠팡 추천 상품</h2>
+        <p class="promo__sub">쿠팡에서 지금 많이 찾는 상품을 모아 두었습니다.</p>
+      </div>
+      <div class="coupang-banner">
+        <iframe class="coupang-banner__frame"
+                src="https://ads-partners.coupang.com/widgets.html?id=1068092&amp;template=carousel&amp;trackingCode=AF5533407&amp;subId=&amp;width=680&amp;height=140&amp;tsource="
+                width="680" height="140" frameborder="0" scrolling="no"
+                referrerpolicy="unsafe-url" loading="lazy"
+                title="쿠팡 추천 상품 배너"></iframe>
+      </div>
+      <p class="promo__disclosure">
+        이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
+        배너로 상품을 구매하셔도 이용자에게 추가 비용은 없습니다.
+      </p>
+    </section>
+
+<aside class="ad-slot ad-slot--footer" aria-label="광고 영역">
+      <!-- 광고 슬롯 (계산기·교통 안내 아래, 반응형) — AdSense 승인 후 주석 해제
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-2802554156227715"
+           data-ad-slot="2222222222"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+      -->
+    </aside>
+
+    <nav class="guide-toc guide-toc--compact seo-pages" id="seo-pages" aria-labelledby="seo-pages-title">
+      <h2 id="seo-pages-title">에어픽의 다른 여행 도구</h2>
+      <ol>
+        <li><a href="lounge.html">공항 라운지 카드·PP 손익 계산기</a> <span class="muted">연회비 본전 · 인천·김포·김해 제휴 라운지 14곳</span></li>
+        <li><a href="dutyfree.html">면세 한도 $800 초과 관세·텍스리펀 계산기</a> <span class="muted">자진신고 30% · 일본·유럽·태국·싱가포르 VAT 환급</span></li>
+        <li><a href="budget.html">해외여행 일별 예산·환전·트래블카드 배분 계산기</a> <span class="muted">여행지 10곳 · 1인 1일 경비 · 현금 vs 카드</span></li>
+        <li><a href="transit.html">경유·환승 시간 안전도 &amp; 시내 나들이 판정기</a> <span class="muted">경유 공항 12곳 · 무료 환승투어 · 시내 왕복</span></li>
+        <li><a href="entry-docs.html">국가별 입국서류·전자여행허가 D-Day 체크리스트</a> <span class="muted">ESTA·Visit Japan Web·ETIAS·TDAC 15개국</span></li>
+        <li><a href="night-bus.html">심야·새벽 공항버스·공항철도 첫차·막차 찾기</a> <span class="muted">인천 T1·T2·김포 · 심야버스 14개 노선 · 택시 심야 할증</span></li>
+        <li><a href="overseas-customs.html">해외 직구·면세 합산 관세 계산기</a> <span class="muted">목록통관 $150 · 미국 $200 · 합산과세 · 영양제 6병</span></li>
+        <li><a href="congestion.html">공항 출국장·보안검색 혼잡도 예측·도착 타임라인</a> <span class="muted">인천 T1·T2·김포 · 시간대별 대기 · SES·스마트패스</span></li>
+        <li><a href="dutyfree-compare.html">면세점 주류·향수·담배 한도 &amp; 시중가 비교 체크기</a> <span class="muted">술 2L·$400 · 향수 100ml · 담배 200개비 · 세후 절약액</span></li>
+        <li><a href="roaming.html">로밍 vs eSIM vs 포켓와이파이 3종 손익 비교기</a> <span class="muted">여행지 9개국 · 1~30일 · 1~5명 · 1인/전체 비용</span></li>
+        <li><a href="checkin.html">항공사별 터미널·셀프백드랍·공항 도착 시각 계산기</a> <span class="muted">인천 T1·T2·김포 52개 항공사 · 카운터 · 집 출발 역산</span></li>
+        <li><a href="jetlag.html">시차 적응·수면 스케줄 플래너</a> <span class="muted">도착 도시 21곳 · 동향·서향 · 출발 2일 전~도착 후 3일</span></li>
+        <li><a href="emergency.html">여권 분실·질병·수하물 지연 현장 대처 5개국어 문구</a> <span class="muted">5가지 상황 · 5개국어 25문장 · 증빙 체크리스트 · 영사콜센터</span></li>
+        <li><a href="insurance.html">여행자보험 보장·항공권 취소수수료 체크기</a> <span class="muted">권역 3곳 · 동반자 4종 · 필수 특약 · 24시간 무료취소</span></li>
+        <li><a href="terminal.html">인천·김포·김해 공항 편의시설 위치 가이드</a> <span class="muted">5개 터미널 · 73개 시설 · 샤워·수유실·약국·유심·물품보관</span></li>
+        <li><a href="carryon.html">기내 수하물·보조배터리 항공사별 규격 체크기</a> <span class="muted">국내 12곳·외항사 9곳 · 세 변 합·무게 · Wh 계산 100Wh/160Wh · 1인 2개</span></li>
+        <li><a href="safety.html">해외 소매치기·분실·응급 병원/약국 대처 가이드</a> <span class="muted">여행지 16곳 · 긴급 전화·대사관 · 소매치기 수법 · 증상별 5개국어</span></li>
+        <li><a href="dcc-compare.html" aria-current="page">해외 카드 결제 DCC vs 현지통화·트래블카드 비교기</a> <span class="muted">결제 금액·통화 12종 · DCC 3~8% · 국제브랜드 1~1.4% · 손실액 비교</span></li>
+        <li><a href="dutyfree-calc.html">면세점 적립금·쿠폰·카드할인 실구매가 계산기</a> <span class="muted">등급할인 · 제휴 적립금 30% 한도 · 카드 청구할인 · 국내 최저가·손익분기 환율</span></li>
+        <li><a href="travel.html">면세·교통 도구 전체</a> <span class="muted">수하물·주차·환율·로밍·보험·세관·버스</span></li>
+        <li><a href="index.html">국내공항 실시간 운항 조회</a> <span class="muted">인천·김포·김해 등 8개 공항 출발·도착</span></li>
+      </ol>
+    </nav>
+
+    <p><a class="back-link" href="travel.html">← 면세·교통 전체 도구로 돌아가기</a></p>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <div class="site-footer__brand">
+      <strong>에어픽 · AirPick</strong>
+      <p>국내공항 출발·도착 운항 조회</p>
+      <p class="muted">문의 <a href="mailto:ksakist4@gmail.com">ksakist4@gmail.com</a></p>
+    </div>
+    <nav class="site-footer__nav" aria-label="바닥글 메뉴">
+      <a href="index.html">운항 조회</a>
+      <a href="guide.html">이용 가이드</a>
+      <a href="travel.html">면세·교통</a>
+      <a href="lounge.html">라운지 손익</a>
+      <a href="dutyfree.html">면세·텍스리펀</a>
+      <a href="budget.html">여행 예산</a>
+      <a href="transit.html">환승 판정</a>
+      <a href="entry-docs.html">입국서류</a>
+      <a href="night-bus.html">심야버스</a>
+      <a href="overseas-customs.html">직구 관세</a>
+      <a href="congestion.html">공항 혼잡</a>
+      <a href="dutyfree-compare.html">면세 비교</a>
+      <a href="roaming.html">로밍 비교</a>
+      <a href="checkin.html">도착 계산</a>
+      <a href="jetlag.html">시차 적응</a>
+      <a href="emergency.html">현장 대처</a>
+      <a href="insurance.html">보험·취소</a>
+      <a href="terminal.html">공항 시설</a>
+      <a href="carryon.html">기내 규격</a>
+      <a href="safety.html">안전·의료</a>
+      <a href="dcc-compare.html">DCC 비교</a>
+      <a href="dutyfree-calc.html">면세 실구매가</a>
+      <a href="about.html">사이트 소개</a>
+      <a href="privacy.html">개인정보처리방침</a>
+    </nav>
+  </div>
+  <div class="wrap site-footer__bottom">
+    <p>© 2026 에어픽(AirPick). 운항정보 출처: 인천국제공항공사 · 한국공항공사 · 공공데이터포털.</p>
+  </div>
+</footer>
+
+<script src="assets/share-result.js?v=20261221a" defer></script>
+<script src="assets/dcc-card-compare.js?v=20261221h" defer></script>
+<script src="assets/promo.js?v=20261218a" defer></script>
+</body>
+</html>

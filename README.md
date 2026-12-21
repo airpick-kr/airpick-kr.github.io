@@ -859,3 +859,22 @@ AdSense(`pub-2802554156227715`)·`ads.txt`·쿠팡 배너, FAQ·출처·안내 �
 - 스타일 캐시 버전 `style.css?v=20261221h`(전 페이지), 새 스크립트 `dcc-card-compare.js?v=20261221h`, `dutyfree-discount-calc.js?v=20261221h`.
 - `travel.html` 목차·점프 바, `index.html` 점프 바·기능 목록에 두 도구 링크를 추가했고, 화면 FAQ와 `FAQPage` JSON-LD에 2문항씩(49→51문항) 같은 문구로 추가했습니다. 섹션 번호는 42·43(FAQ 44·출처 45)으로, 쿠팡 추천 블록은 `travel.html` 23→25개입니다.
 - 검증: `tests/verify_site.py`의 `check_dcc_dutyfree_calc()`(섹션·요소·문구·모듈·스타일·점프 바·캐시 버전), `check_promo()`(25개 추천 블록), `check_share_ux()`, `check_faq_consistency()`가 확인합니다.
+
+---
+
+## 31. 검색 전용 페이지 5차 2종 (2026-12-22)
+
+11차 도구 2종을 각각 독립된 검색용 URL(`.html`)로 분리했습니다. 기존과 같은 골격(공통 머리말·산타 히어로·점프 바·도구 바로 동작·가이드 글·실사용 팁·FAQ 6문항·쿠팡 배너·'에어픽의 다른 여행 도구' 목록·바닥글)을 따르며, 5차 2종을 포함해 **전용 페이지 19종**이 `nav.jumpbar`와 `nav.site-footer__nav`에서 서로 연결됩니다.
+
+| 페이지 | 도구 | 섹션 id | 스크립트 |
+| --- | --- | --- | --- |
+| `dcc-compare.html` | 해외 카드 결제 DCC(원화결제) vs 현지통화·트래블카드 비교기 (결제 금액·통화 12종·DCC 3~8%·손실액 비교) | `#dcc-card-compare` | `assets/dcc-card-compare.js?v=20261221h` |
+| `dutyfree-calc.html` | 면세점·백화점 적립금·쿠폰·카드할인 실구매가 계산기 (등급할인·적립금 30% 한도·카드 청구할인·국내 최저가·손익분기 환율) | `#dutyfree-discount-calc` | `assets/dutyfree-discount-calc.js?v=20261221i` |
+
+- 각 페이지 도구 본문은 `travel.html`의 해당 섹션을 번호 접두사(`42.`·`43.`)만 빼서 옮긴 것입니다. 계산 로직·문구를 고칠 때는 `travel.html`과 전용 페이지의 섹션 **둘 다** 맞춰야 합니다.
+- `dutyfree-discount-calc.js`의 결과 안내 속 ‘24번 면세 한도·텍스리펀 계산기’ 링크는 `#dutyfree-taxrefund` 섹션이 있는 `travel.html`에서는 그 자리로, 섹션이 없는 `dutyfree-calc.html`에서는 `travel.html#dutyfree-taxrefund`로 이동하도록 바꿨습니다(캐시 버전 `?v=20261221i`). `travel.html`의 스크립트 버전도 함께 올렸습니다.
+- `index.html` 기능 목록·바닥글, `travel.html` 목차 문단("열일곱 가지"→"열아홉 가지")·바닥글과 기존 전용 페이지 17종의 점프 바·바닥글·'다른 여행 도구' 목록에 새 2종 링크를 추가했습니다.
+- `sitemap.xml`에 2개 URL(`lastmod 2026-12-21`, `priority 0.8`)을 더해 전용 페이지 19종을 포함한 전체 24개 URL을 수록했습니다. 구글 서치 콘솔 색인 요청은 하지 않았습니다.
+- 캐시 버스팅: `style.css?v=20261221h`(전 페이지 유지), `dcc-card-compare.js?v=20261221h`, `dutyfree-discount-calc.js?v=20261221i`.
+- 검증: `tests/verify_site.py`의 `check_seo_pages()`(19종 메타·JSON-LD·도구 요소·상호 연결·사이트맵), `check_seo_pages5()`(5차 2종 도구→가이드→FAQ 순서·travel.html 연결·FAQ 6문항·캐시 버전), `check_promo()`(44개 추천 블록), `check_share_ux()`, `check_faq_consistency()`가 확인합니다. 통과 1959 · 실패 0, JS 단위 테스트 619건 모두 통과.
+- 라이브 1280/390에서 가로 넘침 0·JS 오류 0을 확인했습니다.
