@@ -4425,7 +4425,8 @@ body.pb-modal-open { overflow: hidden; }
 .trc__form .switch { margin: 0 0 10px; }
 .trc__form .switch:last-child { margin-bottom: 0; }
 
-/* 좁은 화면(≤414px): 조회 결과 요약이 두 줄이 되며 생기는 레이아웃 이동(CLS) 방지 */
+/* 좁은 화면(≤414px): 조회 결과 요약 줄과 갱신·새로고침 줄을 처음부터 두 줄로 고정해
+   데이터가 들어올 때 줄바꿈이 바뀌며 생기는 레이아웃 이동(CLS)을 막습니다. */
 @media (max-width: 414px) {
-  .board__meta { min-height: 54px; }
+  .board__meta { flex-direction: column; align-items: flex-start; gap: 4px; min-height: 54px; }
 }
