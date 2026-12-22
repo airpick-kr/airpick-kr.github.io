@@ -4424,3 +4424,8 @@ body.pb-modal-open { overflow: hidden; }
 /* 13차 도구 — 영수증 계산기 체크박스 줄 간격 */
 .trc__form .switch { margin: 0 0 10px; }
 .trc__form .switch:last-child { margin-bottom: 0; }
+
+/* 좁은 화면(≤414px): 조회 결과 요약이 두 줄이 되며 생기는 레이아웃 이동(CLS) 방지 */
+@media (max-width: 414px) {
+  .board__meta { min-height: 54px; }
+}
