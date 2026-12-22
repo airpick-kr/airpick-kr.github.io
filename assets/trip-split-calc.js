@@ -470,7 +470,7 @@
       lines.push('통화별: ' + cur.join(' + '));
     }
     lines.push('기준일 ' + UPDATED + ' · 원화 환산은 open.er-api.com 환율(실패 시 2026-12-17 기준값)');
-    lines.push('airpick-kr.github.io/travel.html#trip-split-calc');
+    lines.push('airpick-kr.github.io/trip-split.html');
     return lines.join('\n');
   }
 

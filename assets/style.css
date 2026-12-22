@@ -4590,3 +4590,89 @@ html.has-airpick-history .retention-strip {
   .tsc__numbers, .aac__numbers { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
   .aac__item-meta, .aac__note { padding-left: 0; }
 }
+
+/* =========================================================================
+   2027 설·겨울 여행 준비 허브(index.html 상단 상시 1줄 스트립)
+   · 크리스마스 시즌 장식(xmas)과 분리 — 2026-12-27 원복 후에도 그대로 남습니다.
+   · 한 줄 가로 스크롤·높이 고정이라 첫 항공편 행을 밀지 않고 CLS 도 없습니다.
+   ========================================================================= */
+.winter-hub { background: #f0f7ff; border-bottom: 1px solid #cfe3f7; }
+.winter-hub__inner {
+  display: flex; align-items: center; gap: 0; height: 34px;
+  overflow-x: auto; overflow-y: hidden; white-space: nowrap;
+  scrollbar-width: none; -webkit-overflow-scrolling: touch;
+}
+.winter-hub__inner::-webkit-scrollbar { display: none; }
+.winter-hub__label {
+  flex: none; padding-right: 9px; margin-right: 4px; border-right: 1px solid #bfdbfe;
+  font-size: 11px; font-weight: 800; color: #0c4a6e; letter-spacing: .01em;
+}
+.winter-hub a {
+  flex: none; padding: 5px 8px; border-radius: 999px;
+  font-size: 11.5px; font-weight: 700; color: #0b3b5c; white-space: nowrap;
+}
+.winter-hub a:hover { color: var(--accent-ink); text-decoration: underline; }
+@media (max-width: 640px) {
+  .winter-hub__inner { height: 32px; }
+  .winter-hub a { font-size: 11px; padding: 4px 7px; }
+}
+@media print { .winter-hub { display: none !important; } }
+
+/* =========================================================================
+   15차 도구 — 2027 황금연휴·설 연휴 연차 조합 여행일 계산기(lp)
+   ========================================================================= */
+.lp__form { display: grid; gap: 14px; }
+.lp__row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.lp__chips { margin: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.lp__result { font-size: 13px; min-width: 0; margin-top: 16px; }
+.lp__top { padding: 12px 13px; border-radius: 13px; border: 1px solid var(--line); background: #f8fafc; }
+.lp__top--ok { border-color: #bbf7d0; background: #f6fdf9; }
+.lp__top--empty { border-style: dashed; }
+.lp__badge { display: inline-block; padding: 4px 11px; border-radius: 999px; font-size: 12px; font-weight: 800; border: 1px solid transparent; word-break: keep-all; }
+.lp__badge--ok { background: var(--green-soft); color: var(--green); border-color: #bbf7d0; }
+.lp__headline { margin: 8px 0 0; font-size: 15px; font-weight: 800; color: var(--ink); word-break: keep-all; overflow-wrap: anywhere; }
+.lp__desc { margin: 4px 0 0; font-size: 11.5px; line-height: 1.55; color: var(--muted); word-break: keep-all; overflow-wrap: anywhere; }
+.lp__numbers { list-style: none; margin: 10px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.lp__numbers li { border: 1px solid var(--line-2); border-radius: 11px; padding: 8px 10px; background: #fff; min-width: 0; }
+.lp__numbers span { display: block; font-size: 10.5px; font-weight: 800; color: var(--muted); word-break: keep-all; }
+.lp__numbers strong { display: block; margin-top: 2px; font-size: 14px; color: var(--ink); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.lp__numbers em { display: block; margin-top: 1px; font-style: normal; font-size: 10.5px; color: var(--muted); overflow-wrap: anywhere; }
+.lp__gold { margin: 10px 0 0; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--line-2); background: #fff; font-size: 11.5px; line-height: 1.55; color: var(--ink-2); word-break: keep-all; overflow-wrap: anywhere; }
+.lp__gold--wait { border-color: #bae6fd; background: #f0f9ff; color: #0c4a6e; }
+.lp__gold--passed { border-color: #fde68a; background: #fffdf5; color: #78350f; }
+.lp__gold--departed { color: var(--muted); }
+.lp__sub { margin: 16px 0 6px; padding-top: 12px; border-top: 1px dashed var(--line); font-size: 12.5px; font-weight: 800; color: var(--accent-ink); word-break: keep-all; }
+.lp__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
+.lp__item { border: 1px solid var(--line-2); border-radius: 11px; padding: 9px 11px; background: #fff; min-width: 0; }
+.lp__item--best { border-color: #bbf7d0; background: #f6fdf9; }
+.lp__item-head { display: flex; align-items: baseline; gap: 7px; min-width: 0; }
+.lp__rank { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 21px; height: 21px; border-radius: 999px; background: var(--slate-soft); font-size: 11px; font-weight: 800; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.lp__item--best .lp__rank { background: var(--green-soft); color: var(--green); }
+.lp__label { flex: 1 1 auto; min-width: 0; font-size: 12.5px; color: var(--ink); word-break: keep-all; overflow-wrap: anywhere; }
+.lp__total { flex: none; font-size: 13px; font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; }
+.lp__item--best .lp__total { color: var(--green); }
+.lp__item-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 8px; margin: 3px 0 0; padding-left: 28px; font-size: 10.5px; font-weight: 700; color: var(--muted); }
+.lp__note { margin: 4px 0 0; padding-left: 28px; font-size: 11px; line-height: 1.55; color: var(--ink-2); word-break: keep-all; overflow-wrap: anywhere; }
+.lp__tips { margin: 0; padding-left: 1.1em; display: grid; gap: 5px; font-size: 11.5px; line-height: 1.6; color: var(--ink-2); word-break: keep-all; overflow-wrap: anywhere; }
+.lp__rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; }
+.lp__rows li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; border: 1px solid var(--line-2); border-radius: 10px; padding: 7px 9px; background: #fff; font-size: 11.5px; line-height: 1.5; color: var(--ink-2); min-width: 0; }
+.lp__rows li.lp__row--now { border-color: #bae6fd; background: #f0f9ff; }
+.lp__row-name { flex: none; font-weight: 800; color: var(--ink); word-break: keep-all; }
+.lp__rows strong { flex: 1 1 auto; min-width: 0; font-variant-numeric: tabular-nums; color: var(--ink); overflow-wrap: anywhere; }
+.lp__rows em { flex: none; font-style: normal; font-size: 10.5px; color: var(--muted); overflow-wrap: anywhere; }
+.lp__rows--table li { border-style: dashed; }
+.lp__rows--table li.lp__row--now { border-style: solid; }
+.lp__foot { margin: 12px 0 0; font-size: 10.5px; line-height: 1.6; color: var(--muted); word-break: keep-all; overflow-wrap: anywhere; }
+.lp__holidays { min-width: 520px; font-size: 12px; }
+.lp__holidays caption { caption-side: top; text-align: left; padding: 0 0 6px; font-size: 11.5px; font-weight: 700; color: var(--muted); }
+.lp__holidays th, .lp__holidays td { padding: 6px 9px; border-bottom: 1px solid var(--line-2); text-align: left; white-space: nowrap; }
+.lp__holidays thead th { background: var(--line-2); font-size: 11px; color: var(--muted); }
+.lp__holidays tbody tr:last-child td { border-bottom: 0; }
+@media (min-width: 700px) {
+  .lp__row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+}
+@media (max-width: 400px) {
+  .lp__numbers { gap: 6px; }
+  .lp__item-meta, .lp__note { padding-left: 0; }
+}
+@media print { .lp__holidays { min-width: 0; } }
