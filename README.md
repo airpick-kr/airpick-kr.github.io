@@ -1031,5 +1031,6 @@ AdSense(`pub-2802554156227715`)·`ads.txt`·쿠팡 배너, FAQ·출처·안내 �
 | `delay-comp.html@1280` / `@390` | — | 0 / 0 |
 
 - **기능 검증(로컬 Playwright)**: 첫 방문 스트립 display none·높이 0, 전용 페이지 토글 클릭·새로고침 유지, 6개 최근/2개 즐겨찾기 스트립 한 줄·가로 넘침 0, `retention.js` 가 오지 않아도 스트립 자리 42px 예약, travel 섹션 클릭·해시 진입 기록, 390px 전용 페이지 23종 토글·넘침 0·오류 0 — 38/38 통과.
-- **검증**: `python3 tests/verify_site.py` 통과 **2202** · 실패 0(기존 2167 + 신규 35), JS 단위 테스트 **694**건(기존 686 + `retention` 8) 통과. 대표 스크린샷 `downloads/airpick-retention-2026-12-22/`.
+- **라이브 검증(2026-12-22 저녁, `https://airpick-kr.github.io`, 커밋 `95a54de` 반영 후)**: 같은 Playwright 점검 21/21 통과 — 첫 방문 index 스트립 0px·CLS 0.0050/0.0782(기존과 동일), 전용 페이지 토글 클릭·새로고침 유지, 재방문 index 스트립 42px/40px 한 줄·CLS 0.0117(스트립 이동 0·최근 6+즐겨찾기 2), `travel.html#flight-delay-comp` **CLS 0.0091@1280 · 0.0000@390**, `travel@390` 0, 390px 전용 페이지 23종 토글·방문 기록·가로 넘침 0·console error 0. 대표 스크린샷 `downloads/airpick-retention-2026-12-22/`(`live-1280-index-saved.png`, `live-390-travel-delay.png`, `live-1280-delay-comp-fav.png`, `live-390-index-saved.png`, `live-390-travel-saved.png` 등).
+- **검증**: `python3 tests/verify_site.py` 통과 **2202** · 실패 0(기존 2167 + 신규 35), JS 단위 테스트 **694**건(기존 686 + `retention` 8) 통과.
 - **유지보수**: 새 전용 페이지를 만들면 히어로에 `.fav-toggle[data-fav-tool="섹션id"]` 와 `retention.js` 를 넣고 `retention.js` 의 `CATALOG` 에 한 줄을 추가합니다. 새 도구 섹션에는 `.shop-pick` 블록과 `&subId=ap-tr-<섹션id>` 를 함께 답니다. 새 빈 칩 컨테이너가 있는 계산기는 기본 상태를 HTML에 미리 그려 CLS를 막습니다.
