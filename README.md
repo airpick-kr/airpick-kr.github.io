@@ -962,3 +962,34 @@ AdSense(`pub-2802554156227715`)·`ads.txt`·쿠팡 배너, FAQ·출처·안내 �
 - 캐시 버스팅: `style.css?v=20261222e`(전 페이지), `mileage-value-calc.js?v=20261222e`, `tip-receipt-calc.js?v=20261222e`.
 - 검증: `tests/verify_site.py`의 `check_seo_pages7()`(7차 2종 도구→가이드→FAQ 순서·travel.html 연결·비교표 2개·전용 OG 이미지·FAQ 6문항·캐시 버전·fx 연동), `check_seo_pages()`(23종 상호 연결·사이트맵 lastmod), `check_promo()`(48개 추천 블록), `check_share_ux()`, `check_faq_consistency()`가 확인합니다. 통과 2167 · 실패 0, JS 단위 테스트 686건 모두 통과.
 - 라이브 1280/390에서 가로 넘침 0·JS 오류 0·console error 0을 확인했습니다.
+
+---
+
+## 36. travel.html 도구 스크립트 지연 로딩 — JS 분할·첫 로드 경량화 (2026-12-22)
+
+`travel.html` 한 장에 47개 도구가 모여 있어 도구 스크립트 **43개(1,576KB raw · 436KB gzip)** 를 첫 로드에 전부 내려받고 있었습니다(요청 46개 · 2,378KB raw · 609KB gzip). 전용 페이지 23종은 이미 자기 도구 스크립트만(3~4개) 싣고 있어 그대로 두고, `travel.html`만 분할했습니다.
+
+**무거운 도구 스크립트 (raw / gzip9)** — `entry-docs.js` 71.4KB/17.8 · `packing-lounge.js` 71.2KB/17.6 · `customs-quarantine.js` 66.3KB/19.1 · `checkin-guide.js` 66.1KB/13.9 · `night-bus.js` 63.8KB/16.8 · `safety-medical-guide.js` 59.8KB/18.9 · `emergency-phrase.js` 56.0KB/18.1 · `flight-delay-comp.js` 55.2KB/14.1 · `dutyfree-compare.js` 53.4KB/13.3 · `rental-idp-check.js` 51.0KB/15.4 · `baggage-fee-calc.js` 47.4KB/11.9 · `mileage-value-calc.js` 44.6KB/12.2 · `dutyfree-taxrefund.js` 43.9KB/11.9 · `jetlag-planner.js` 43.5KB/12.5
+
+**바뀐 것**
+- 새 로더 `assets/travel-lazy.js?v=20261222a` (7.3KB raw · 2.7KB gzip).
+- `travel.html` 첫 화면(면세 계산기·목차)에 필요한 **4종 `share-result.js` · `fx.js` · `travel.js` · `promo.js` + 로더** 만 `defer` 로 즉시 싣습니다.
+- 나머지 **39종**은 `<script type="text/plain" data-src="assets/….js?v=…" data-section="섹션id">` **매니페스트**로 바꿔 브라우저가 미리 받지 않게 했습니다. (`src="assets/…"` 문자열은 `data-src` 안에 그대로 남아 `verify_site.py` 검사가 손대지 않고 통과합니다.)
+- 로더가 스크립트를 내려받아 실행하는 시점: ① 해당 섹션이 뷰포트 위아래 1000px 안에 들어올 때(IntersectionObserver) ② 목차·본문 `#앵커`를 누를 때(click) ③ 첫 진입 해시·hashchange(`travel.html#flight-delay-comp`) — IntersectionObserver가 없으면 전부 로드하는 폴백. 도구 스크립트는 실행되자마자 스스로 `init()` 하므로(readyState !== 'loading') 추가 호출이 없습니다.
+- 섹션 간 의존: `dday-ics.js`의 "공항 주차비 계산기에 넣기"가 `parking.js`의 `#park-*`를 채우므로 `parking.js`에 `data-section="parking dday-calendar"`를 달아 `#dday-calendar`가 로드될 때 함께 로드합니다. 환율 `fx.js`는 첫 화면 필수라 즉시 로드이므로 `travel.js`·`trip-budget.js`·`dutyfree-taxrefund.js`·`dcc-card-compare.js`·`tip-receipt-calc.js`의 실시간 환율 연동은 그대로입니다.
+- 하단 인라인 해시 realign 스크립트 보강: 지연 스크립트 초기화가 끝난 뒤 한 번 더 앵커를 맞추고, 사용자가 이미 스크롤을 시작했으면(`wheel`·`touchmove`·이동 키) 건드리지 않습니다.
+
+**실측 — 라이브, Playwright 1280×900 / 390×844, 광고·쿠팡 도메인 차단, 문서·CSS·JS·API 응답 합**
+
+| 페이지·뷰포트 | 요청 수 | raw KB | gzip KB | JS 요청 | JS raw KB | JS gzip KB | FCP ms | LCP ms | CLS |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `travel@1280` | 46 → **8** | 2378 → **858** | 609.1 → **190.9** | 43 → **5** | 1577 → **53** | 436.3 → **17.3** | 652 → 704 | 1024 → **716** | 0.011 → 0.011 |
+| `travel@390` | 46 → **8** | 2378 → **858** | 609.1 → **190.9** | 43 → **5** | 1577 → **53** | 436.3 → **17.3** | 536 → **416** | 536 → **416** | 0.0008 → 0.0008 |
+| `travel.html#flight-delay-comp@1280` | 46 → **10** | 2378 → **935** | 609.1 → **211.0** | 43 → **7** | 1577 → **130** | 436.3 → **37.4** | 440 → 580 | 976 → **580** | 0.8165 → **0.378** |
+| `travel.html#flight-delay-comp@390` | 46 → **10** | 2378 → **935** | 609.1 → **211.0** | 43 → **7** | 1577 → **130** | 436.3 → **37.4** | 404 → 424 | 892 → **424** | 0.9645 → **0.1234** |
+
+- 변경하지 않은 페이지(참고): `index.html` 17요청·JS 12종·155~181KB gzip(운항보드 API 응답 크기에 따라 달라짐), `mileage.html` 5요청/69.5KB, `tip-calc.html` 7요청/72.6KB — 수치 그대로. `index.html` CLS는 0.0529/0.0782 → 0.0051/0.0782(측정 잡음 범위, 악화 없음).
+- `travel.html#flight-delay-comp` 진입 시에는 `flight-delay-comp.js`와 바로 위 섹션(`dutyfree-discount-calc.js`)만 추가 로드됩니다(위쪽 1000px 여유분에 걸린 이웃 섹션).
+- 로컬 검증: 첫 로드 스크립트 5개·지연 로드 0개, 섹션 47개를 순서대로 훑으면 지연 39종 전부 로드(`TravelLazy.sections` 모두 `done`), 동적 컨테이너 742개 `innerHTML` 길이와 본문 글자 수(179,052자)가 변경 전 `c32e790`과 완전 동일, 해시 진입(`#flight-delay-comp`·`#smartpass-check`·`#pack-verdict-title`·`#baggage-rules`·`#lc-lounges-title`)·목차 클릭(`#mileage-value-calc`)·`#dday-parking`→주차 계산기 값 채우기 동작, 가로 넘침 0, JS/console 오류 0.
+- `python3 tests/verify_site.py`: 통과 **2167** · 실패 0, JS 단위 테스트 **686**건 모두 통과(테스트 파일은 수정하지 않음). 라이브 반영 후 1280/390 실측·스크린샷 `downloads/airpick-perf-2026-12-22/`.
+- 유지보수: `travel.html`에 새 도구를 붙일 때는 `<script src="…" defer>` 대신 매니페스트 한 줄(`<script type="text/plain" data-src="assets/….js?v=…" data-section="섹션id"></script>`)로 넣고, 도구 스크립트를 고치면 `data-src`의 `?v=`를 함께 올립니다(`verify_site.py`의 캐시 버전 검사가 이 문자열을 봅니다). 새 섹션에 도구가 둘 이상이거나 다른 섹션 요소를 건드리면 `data-section`에 섹션 id를 띄어쓰기로 함께 적습니다.
