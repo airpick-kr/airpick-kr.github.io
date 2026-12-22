@@ -1184,7 +1184,9 @@
     var banner = document.getElementById('demo-banner');
     if (!banner) return;
     var text = (global.CONFIG && global.CONFIG.DEMO_NOTICE) || '';
-    if (isLive() && !state.demo && !state.error) {
+    /* 실시간 연동 중에는 첫 응답을 기다리는 동안에도 배너를 숨겨 둡니다.
+       (빈 안내 배너가 보였다가 사라지며 생기는 레이아웃 이동을 막기 위함) */
+    if (isLive() && !state.error) {
       banner.hidden = true;
       return;
     }
