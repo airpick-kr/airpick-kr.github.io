@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>항공사 초과 수하물 요금·캐리어 무게 분배 계산기 | 에어픽</title>
+<meta name="description" content="항공사 8곳의 무료 위탁 허용량과 1kg 초과 요금을 기준으로 인원수·캐리어별 무게를 넣어 추가 요금과 최소 배분을 계산합니다. 제주항공 일본 1kg당 15,000원·대한항공 미주 24~32kg 100,000원 등 주요 요금과 가방 사이 몇 kg을 옮기면 되는지 알려 줍니다." />
+<meta name="keywords" content="초과 수하물 요금, 초과 수하물 계산기, 항공사 수하물 규정, 무료 위탁 수하물, 제주항공 초과 수하물, 진에어 초과 수하물, 대한항공 수하물 요금, 아시아나 수하물 요금, 트리니티항공 수하물, 에어부산 수하물, 캐리어 무게 32kg, 수하물 무게 나누기" />
+<meta name="author" content="에어픽(AirPick)" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="theme-color" content="#0b1a2b" />
+<link rel="canonical" href="https://airpick-kr.github.io/baggage-fee.html" />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="에어픽(AirPick)" />
+<meta property="og:locale" content="ko_KR" />
+<meta property="og:title" content="항공사 초과 수하물 요금·캐리어 무게 분배 계산기 | 에어픽" />
+<meta property="og:description" content="항공사 8곳의 무료 위탁 허용량과 1kg 초과 요금을 기준으로 인원수·캐리어별 무게를 넣어 추가 요금과 최소 배분을 계산합니다. 제주항공 일본 1kg당 15,000원·대한항공 미주 24~32kg 100,000원 등 주요 요금과 가방 사이 몇 kg을 옮기면 되는지 알려 줍니다." />
+<meta property="og:url" content="https://airpick-kr.github.io/baggage-fee.html" />
+<meta property="og:image" content="https://airpick-kr.github.io/assets/og-baggage-fee.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="항공사 초과 수하물 요금 &amp; 캐리어 분배 계산기 — 에어픽" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="항공사 초과 수하물 요금·캐리어 무게 분배 계산기 | 에어픽" />
+<meta name="twitter:description" content="항공사 8곳의 무료 위탁 허용량과 1kg 초과 요금을 기준으로 인원수·캐리어별 무게를 넣어 추가 요금과 최소 배분을 계산합니다. 제주항공 일본 1kg당 15,000원·대한항공 미주 24~32kg 100,000원 등 주요 요금과 가방 사이 몇 kg을 옮기면 되는지 알려 줍니다." />
+<meta name="twitter:image" content="https://airpick-kr.github.io/assets/og-baggage-fee.png" />
+
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+<link rel="stylesheet" href="assets/style.css?v=20261222b" />
+
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2802554156227715" crossorigin="anonymous"></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "에어픽 항공사 초과 수하물 요금·캐리어 분배 계산기",
+      "url": "https://airpick-kr.github.io/baggage-fee.html",
+      "applicationCategory": "TravelApplication",
+      "operatingSystem": "All",
+      "inLanguage": "ko",
+      "isAccessibleForFree": true,
+      "description": "대한항공·아시아나항공·제주항공·진에어·트리니티항공·에어부산·에어서울·이스타항공 8곳의 노선별 무료 위탁 허용량(국내선 15~20kg, 국제선 23kg 1~2개 등)과 초과 요금(1kg당 2,000~30,000원, 추가 가방 50,000~200,000원, 24~32kg 구간 40,000~100,000원)을 바탕으로 인원수·캐리어별 무게를 넣어 지금대로의 추가 요금과 최소 배분을 비교합니다. 어느 가방에서 어느 가방으로 몇 kg 옮기면 되는지 이동량을 제안합니다.",
+      "featureList": [
+        "항공사 8곳(대한항공·아시아나항공·제주항공·진에어·트리니티항공·에어부산·에어서울·이스타항공)과 노선 5종(국내선·일본·중국·동북아·동남아·아시아·유럽·중동·대양주·미주)",
+        "무게 모드(1인 무료 15~20kg, 초과 1kg당 2,000~30,000원)와 개수 모드(국제선 23kg 1~2개 무료, 추가 가방 50,000~200,000원, 24~32kg 구간 40,000~100,000원)",
+        "인원수·캐리어별 무게를 넣으면 “가방 순서대로 1인에 하나씩” 그대로 부칠 때의 요금과 가방 사이 무게 이동으로 최소가 된 요금을 비교",
+        "어느 가방에서 어느 가방으로 몇 kg 옮기면 되는지 이동 제안과 최종 배분 무게, 절감액",
+        "가방 1개 32kg 상한 초과 경고, 무료 위탁 무게·가방 수 직접 수정, 가방 추가·삭제(최대 6개), 예시 5종",
+        "사전 구매(제주항공·진에어 5kg 단위, 이스타항공 10kg 단위)와 공항 현장 구매 차이 안내, 결과 복사·공유(카톡·메모 저장)"
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "에어픽(AirPick)",
+        "email": "ksakist4@gmail.com"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "에어픽 운항 조회",
+          "item": "https://airpick-kr.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "면세·교통",
+          "item": "https://airpick-kr.github.io/travel.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "항공사 초과 수하물 요금 & 캐리어 분배 계산기",
+          "item": "https://airpick-kr.github.io/baggage-fee.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "항공사별 무료 위탁 수하물은 몇 kg인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "일반석 기준으로 대한항공·아시아나는 국내선 20kg, 국제선 23kg 1개(미주 출도착은 2개)이고, 제주항공·진에어·트리니티항공·에어부산·이스타항공은 보통 15kg, 에어서울은 국제선 정규·할인 운임 10kg입니다. 다만 제주항공 베이직, 트리니티항공 이벤트, 에어부산 특가, 에어서울 특가, 이스타항공 특가는 무료 위탁이 0kg이니 e-티켓의 수하물 표시를 먼저 확인하세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "초과 수하물 요금은 노선별로 1kg당 얼마인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "공항 현장 기준으로 제주항공은 국내선 1kg당 3,000원, 일본·중국(산둥) 15,000원, 동남아 21,000원이고, 진에어는 국내선 3,000원, 일본 12,000원, 동남아 18,000원입니다. 트리니티항공은 국내선 3,000원, 일본·중국 단거리 15,000원, 동남아 20,000원, 유럽·호주 30,000원이고, 대한항공·아시아나는 국내선 1kg당 2,000원에 국제선은 개수·무게 초과를 각각 부과합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "가방 무게를 나누면 초과 수하물 요금을 아낄 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네. 예를 들어 제주항공 일본 노선 2명(1인 15kg 무료)에 캐리어가 22kg·6kg이면 그대로는 22kg 가방에서 7kg이 초과돼 7 × 15,000원 = 105,000원이지만, 7kg을 다른 가방으로 옮겨 15kg·13kg으로 나누면 추가 요금이 0원이 됩니다. 대한항공 미주 1명(2개 각 23kg)에 26kg·10kg이면 26kg 가방의 24~32kg 구간 요금 100,000원이 붙지만, 3kg을 옮겨 23kg·13kg으로 맞추면 0원입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "대한항공·아시아나 국제선은 개수 초과와 무게 초과가 어떻게 붙나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "대한항공·아시아나는 국제선 일반석 23kg 1개(미주 2개)가 무료이고, 가방이 더 있으면 개수 초과 요금이, 23kg을 넘으면 24~32kg 무게 초과 요금이 각각 붙습니다. 예를 들어 대한항공 일본·중국 노선은 2번째 가방 70,000원에 24~32kg 초과 50,000원, 아시아나 일본 노선은 개수 초과 80,000원에 24~28kg 40,000원·29~32kg 60,000원입니다. 두 요금은 합산해서 냅니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "가방 하나가 32kg을 넘으면 어떻게 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "가방 하나가 32kg을 넘으면 나눠 싸야 합니다. 제주항공·진에어·트리니티항공·에어부산·이스타항공은 가방 1개 32kg(3변 합 203cm 이내)이 상한이고, 대한항공·아시아나도 24~32kg 구간 요금을 넘는 무게는 나눠 담아야 합니다. 계산기에 32kg을 넘는 무게를 넣으면 경고가 표시됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "사전 구매와 공항 현장 구매는 얼마나 차이가 나나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "사전 구매가 공항 현장보다 쌉니다. 제주항공은 5kg 단위(일본 노선 40,000원), 진에어는 5kg 단위(일본 45,000원), 이스타항공은 10kg 단위(동남아 130,000원), 트리니티항공은 출발 25시간 전까지 사전 구매합니다. 공항 현장은 1kg 단위로 매겨 비싼 편이니, 짐이 넘칠 것 같으면 예약 화면이나 앱에서 미리 구매하세요."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<!-- 🎄 xmas-season: 2026 연말·크리스마스 여행 시즌 (2026-12-26까지 노출 / 2026-12-27 00:00 KST 자동 해제) -->
+<script>
+/* 🎄 xmas-season — 시즌 배지 자동 원복: 2026-12-27 00:00 KST 이후에는 클래스를 붙이지 않습니다. */
+(function () {
+  if (Date.now() < Date.UTC(2026, 11, 26, 15, 0, 0)) {
+    document.documentElement.classList.add("xmas-season");
+  }
+})();
+</script>
+</head>
+<body>
+<a class="skip-link" href="#content">본문으로 바로 가기</a>
+
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="index.html" aria-label="에어픽 홈">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="26" height="26" fill="none" aria-hidden="true">
+          <path d="M4 19.2 15.1 15 8.4 6.2l3.1-1.1 11 7.1 5.9-1.9a2.4 2.4 0 0 1 1.5 4.6l-5.6 1.8-2.6 12-3 1 .4-9.8-8.2 2.7z" fill="currentColor"/>
+        </svg>
+        <svg class="xmas-hat" viewBox="0 0 32 26" focusable="false" aria-hidden="true"><path d="M4 20C6 11.2 12 4.8 20 3.8c2.5-.3 4.3 1 5.1 3.4.6 1.8 1.1 4.9 1.5 9.2.2 1.6.3 2.7.5 3.6z" fill="#d92b2b"/><path d="M4.2 18.2c4.6-1.1 9.3-1.1 14 .1 2.7.7 5.5 1.3 8.4 1.7.9.1 1.3.7 1.2 1.5l-.4 2.5c-.1.8-.6 1.2-1.4 1.2H4.6c-.8 0-1.3-.5-1.3-1.3l.1-2.6c0-.9.4-2.8.8-3.1z" fill="#ffffff"/><circle cx="20.4" cy="3.6" r="3.8" fill="#ffffff"/></svg>
+      </span>
+      <span class="brand__text">
+        <strong class="brand__name">에어픽</strong>
+        <span class="brand__tag">AirPick · 국내공항 운항조회</span>
+      </span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="index.html">운항 조회</a>
+      <a href="guide.html">이용 가이드</a>
+      <a href="travel.html">면세·교통</a>
+      <a href="about.html">소개</a>
+      <a href="privacy.html">개인정보</a>
+    </nav>
+  </div>
+</header>
+
+<nav class="jumpbar" aria-label="화면 빠른 이동">
+  <div class="wrap jumpbar__inner">
+    <span class="jumpbar__label">바로가기</span>
+    <a href="#baggage-fee-calc">이 계산기</a>
+    <a href="lounge.html">라운지 손익</a>
+    <a href="dutyfree.html">면세·텍스리펀</a>
+    <a href="budget.html">여행 예산</a>
+    <a href="transit.html">환승 판정</a>
+    <a href="entry-docs.html">입국서류</a>
+    <a href="night-bus.html">심야버스</a>
+    <a href="overseas-customs.html">직구 관세</a>
+    <a href="congestion.html">공항 혼잡</a>
+    <a href="dutyfree-compare.html">면세 비교</a>
+    <a href="roaming.html">로밍 비교</a>
+    <a href="checkin.html">도착 계산</a>
+    <a href="jetlag.html">시차 적응</a>
+    <a href="emergency.html">현장 대처</a>
+    <a href="insurance.html">보험·취소</a>
+    <a href="terminal.html">공항 시설</a>
+    <a href="carryon.html">기내 규격</a>
+    <a href="safety.html">안전·의료</a>
+    <a href="dcc-compare.html">DCC 비교</a>
+    <a href="dutyfree-calc.html">면세 실구매가</a>
+    <a href="delay-comp.html">지연보상</a>
+    <a href="baggage-fee.html" aria-current="page">수하물 요금</a>
+    <a href="travel.html">면세·교통 전체</a>
+    <a href="index.html">운항 조회</a>
+  </div>
+</nav>
+
+<main id="content">
+  <section class="page-hero">
+    <div class="xmas-lights" aria-hidden="true">
+      <svg class="xmas-lights__wire" viewBox="0 0 1200 42" preserveAspectRatio="none" focusable="false">
+        <path d="M0 6Q600 30 1200 6" fill="none" stroke="#2f6b57" stroke-width="2.4" vector-effect="non-scaling-stroke" stroke-linecap="round"/>
+      </svg>
+      <span class="xmas-lights__bulb" style="left:3.57%;top:8.7px;--bulb:#ef5350;--glow:rgba(239,83,80,.55)"></span>
+      <span class="xmas-lights__bulb" style="left:10.71%;top:11.6px;--bulb:#f6c453;--glow:rgba(246,196,83,.55)"></span>
+      <span class="xmas-lights__bulb" style="left:17.86%;top:14.0px;--bulb:#4ade80;--glow:rgba(74,222,128,.5)"></span>
+      <span class="xmas-lights__bulb" style="left:25.00%;top:16.0px;--bulb:#60a5fa;--glow:rgba(96,165,250,.5)"></span>
+      <span class="xmas-lights__bulb" style="left:32.14%;top:17.5px;--bulb:#ef5350;--glow:rgba(239,83,80,.55)"></span>
+      <span class="xmas-lights__bulb" style="left:39.29%;top:18.4px;--bulb:#f6c453;--glow:rgba(246,196,83,.55)"></span>
+      <span class="xmas-lights__bulb" style="left:46.43%;top:18.9px;--bulb:#4ade80;--glow:rgba(74,222,128,.5)"></span>
+      <span class="xmas-lights__bulb" style="left:53.57%;top:18.9px;--bulb:#60a5fa;--glow:rgba(96,165,250,.5)"></span>
+      <span class="xmas-lights__bulb" style="left:60.71%;top:18.4px;--bulb:#ef5350;--glow:rgba(239,83,80,.55)"></span>
+      <span class="xmas-lights__bulb" style="left:67.86%;top:17.5px;--bulb:#f6c453;--glow:rgba(246,196,83,.55)"></span>
+      <span class="xmas-lights__bulb" style="left:75.00%;top:16.0px;--bulb:#4ade80;--glow:rgba(74,222,128,.5)"></span>
+      <span class="xmas-lights__bulb" style="left:82.14%;top:14.0px;--bulb:#60a5fa;--glow:rgba(96,165,250,.5)"></span>
+      <span class="xmas-lights__bulb" style="left:89.29%;top:11.6px;--bulb:#ef5350;--glow:rgba(239,83,80,.55)"></span>
+      <span class="xmas-lights__bulb" style="left:96.43%;top:8.7px;--bulb:#f6c453;--glow:rgba(246,196,83,.55)"></span>
+    </div>
+    <div class="wrap">
+      <div class="hero__text">
+      <!-- 🎄 xmas-season: 연말·크리스마스 여행 시즌 배지 (2026-12-26까지) — 12/27 원복 시 이 블록 삭제 -->
+      <p class="xmas-badge" role="note">
+        <span class="xmas-badge__tag">🎄 연말·크리스마스 여행 시즌</span>
+        <span class="xmas-badge__sep" aria-hidden="true">·</span>
+        <span class="xmas-badge__sub">연말 여행 준비 한 번에</span>
+      </p>
+      <h1>항공사 초과 수하물 요금 &amp; 캐리어 분배 계산기</h1>
+      <p>대한항공·아시아나항공·제주항공·진에어·트리니티항공·에어부산·에어서울·이스타항공의 무료 위탁 기준과 초과 요금을 바탕으로, 인원수와 캐리어별 무게를 넣으면 어느 가방에서 어느 가방으로 몇 kg 옮기면 추가 요금이 최소가 되는지 계산합니다.</p>
+      </div>
+      <div class="xmas-scene" aria-hidden="true">
+        <div class="xmas-scene__frame">
+          <svg class="xmas-scene__svg" viewBox="0 0 560 320" preserveAspectRatio="xMidYMid slice" focusable="false" role="presentation">
+          <defs>
+          <radialGradient id="xmmoon" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#fffbe8" stop-opacity=".9"/><stop offset="52%" stop-color="#fdf3cf" stop-opacity=".28"/><stop offset="100%" stop-color="#fdf3cf" stop-opacity="0"/></radialGradient>
+          <linearGradient id="xmsleigh" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ef5350"/><stop offset="60%" stop-color="#d92b2b"/><stop offset="100%" stop-color="#a51d24"/></linearGradient>
+          <radialGradient id="xmnose" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#ffb3b3" stop-opacity=".95"/><stop offset="60%" stop-color="#ff6b6b" stop-opacity=".45"/><stop offset="100%" stop-color="#ff6b6b" stop-opacity="0"/></radialGradient>
+          </defs>
+          <circle cx="62" cy="56" r="46" fill="url(#xmmoon)"/>
+          <circle cx="62" cy="56" r="21" fill="#fdf5da"/>
+          <circle cx="55" cy="50" r="4" fill="#f2e6bd" opacity=".8"/>
+          <circle cx="69" cy="63" r="5.4" fill="#f2e6bd" opacity=".7"/>
+          <circle cx="66" cy="46" r="2.6" fill="#f2e6bd" opacity=".8"/>
+          <path d="M126 28L127.56 32.44L132 34L127.56 35.56L126 40L124.44 35.56L120 34L124.44 32.44Z" fill="#ffffff" opacity=".75"/>
+          <path d="M196 61.4L197.196 64.804L200.6 66L197.196 67.196L196 70.6L194.804 67.196L191.4 66L194.804 64.804Z" fill="#ffffff" opacity=".55"/>
+          <path d="M262 24.6L263.404 28.596L267.4 30L263.404 31.404L262 35.4L260.596 31.404L256.6 30L260.596 28.596Z" fill="#ffffff" opacity=".7"/>
+          <path d="M338 53.8L339.092 56.908L342.2 58L339.092 59.092L338 62.2L336.908 59.092L333.8 58L336.908 56.908Z" fill="#ffffff" opacity=".5"/>
+          <path d="M404 20.2L405.508 24.492L409.8 26L405.508 27.508L404 31.8L402.492 27.508L398.2 26L402.492 24.492Z" fill="#ffffff" opacity=".7"/>
+          <path d="M486 91.4L487.196 94.804L490.6 96L487.196 97.196L486 100.6L484.804 97.196L481.4 96L484.804 94.804Z" fill="#ffffff" opacity=".5"/>
+          <path d="M528 35L529.3 38.7L533 40L529.3 41.3L528 45L526.7 41.3L523 40L526.7 38.7Z" fill="#ffffff" opacity=".6"/>
+          <path d="M300 92.6L300.884 95.116L303.4 96L300.884 96.884L300 99.4L299.116 96.884L296.6 96L299.116 95.116Z" fill="#ffffff" opacity=".4"/>
+          <path d="M24 124L25.04 126.96L28 128L25.04 129.04L24 132L22.96 129.04L20 128L22.96 126.96Z" fill="#ffffff" opacity=".45"/>
+          <g fill="#ffffff"><circle cx="160" cy="18" r="1.6" opacity=".55"/><circle cx="224" cy="110" r="1.4" opacity=".45"/><circle cx="372" cy="112" r="1.6" opacity=".5"/><circle cx="452" cy="150" r="1.4" opacity=".4"/><circle cx="100" cy="90" r="1.4" opacity=".45"/><circle cx="540" cy="150" r="1.6" opacity=".45"/></g>
+          <g fill="#ffffff"><circle cx="18" cy="200" r="2" opacity=".55"/><circle cx="548" cy="232" r="2" opacity=".45"/></g>
+          <g stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" opacity=".5" transform="translate(148 132)"><path d="M0 -5.5 V5.5"/><path d="M-5.5 0 H5.5"/><path d="M-3.41 -3.41 L3.41 3.41"/><path d="M3.41 -3.41 L-3.41 3.41"/><path d="M0 -3.96 l1.21 1.65 M0 -3.96 l-1.21 1.65"/></g>
+          <g stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" opacity=".42" transform="translate(300 72)"><path d="M0 -4.5 V4.5"/><path d="M-4.5 0 H4.5"/><path d="M-2.79 -2.79 L2.79 2.79"/><path d="M2.79 -2.79 L-2.79 2.79"/><path d="M0 -3.24 l0.99 1.35 M0 -3.24 l-0.99 1.35"/></g>
+          <g stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" opacity=".45" transform="translate(516 196)"><path d="M0 -5 V5"/><path d="M-5 0 H5"/><path d="M-3.1 -3.1 L3.1 3.1"/><path d="M3.1 -3.1 L-3.1 3.1"/><path d="M0 -3.6 l1.1 1.5 M0 -3.6 l-1.1 1.5"/></g>
+          <g stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" opacity=".4" transform="translate(238 232)"><path d="M0 -4.4 V4.4"/><path d="M-4.4 0 H4.4"/><path d="M-2.728 -2.728 L2.728 2.728"/><path d="M2.728 -2.728 L-2.728 2.728"/><path d="M0 -3.168 l0.968 1.32 M0 -3.168 l-0.968 1.32"/></g>
+          <g fill="#ffffff"><circle cx="88" cy="158" r="1.8" opacity=".6"/><circle cx="206" cy="176" r="1.6" opacity=".45"/><circle cx="268" cy="146" r="1.4" opacity=".4"/><circle cx="352" cy="196" r="1.8" opacity=".45"/><circle cx="462" cy="240" r="1.6" opacity=".4"/><circle cx="40" cy="246" r="1.6" opacity=".45"/><circle cx="396" cy="130" r="1.4" opacity=".4"/><circle cx="126" cy="226" r="1.4" opacity=".4"/></g>
+          <g fill="#ffffff" opacity=".16"><ellipse cx="56" cy="304" rx="46" ry="9"/><ellipse cx="92" cy="316" rx="30" ry="7"/><ellipse cx="146" cy="314" rx="44" ry="8"/><ellipse cx="500" cy="308" rx="42" ry="9"/></g>
+          <g fill="#ffffff" opacity=".08"><path d="M0 318c120-10 240 4 360-4 80-5 140 2 200-2v12H0z"/></g>
+          <g transform="translate(46 246) scale(1.05)">
+            <rect x="-3" y="26" width="6" height="16" rx="2.4" fill="#7c5233"/>
+            <path d="M0 0 L17 26 H-17 Z" fill="#146b43"/>
+            <path d="M0 -14 L13 8 H-13 Z" fill="#1a8a56"/>
+            <path d="M0 -26 L9 -6 H-9 Z" fill="#22a468"/>
+            <path d="M-17 26 Q-9 21 0 26 Q9 21 17 26 Q9 30 0 27 Q-9 30 -17 26Z" fill="#ffffff" opacity=".9"/>
+            <path d="M-13 8 Q-7 4 0 8 Q7 4 13 8 Q7 12 0 9 Q-7 12 -13 8Z" fill="#ffffff" opacity=".75"/>
+            <circle cx="0" cy="-26" r="2.6" fill="#f6c453"/>
+          </g>
+          <g transform="translate(86 262) scale(0.78)">
+            <rect x="-3" y="26" width="6" height="16" rx="2.4" fill="#7c5233"/>
+            <path d="M0 0 L17 26 H-17 Z" fill="#146b43"/>
+            <path d="M0 -14 L13 8 H-13 Z" fill="#1a8a56"/>
+            <path d="M0 -26 L9 -6 H-9 Z" fill="#22a468"/>
+            <path d="M-17 26 Q-9 21 0 26 Q9 21 17 26 Q9 30 0 27 Q-9 30 -17 26Z" fill="#ffffff" opacity=".9"/>
+            <path d="M-13 8 Q-7 4 0 8 Q7 4 13 8 Q7 12 0 9 Q-7 12 -13 8Z" fill="#ffffff" opacity=".75"/>
+            <circle cx="0" cy="-26" r="2.6" fill="#f6c453"/>
+          </g>
+          <g transform="translate(498 250) scale(0.95)">
+            <rect x="-3" y="26" width="6" height="16" rx="2.4" fill="#7c5233"/>
+            <path d="M0 0 L17 26 H-17 Z" fill="#146b43"/>
+            <path d="M0 -14 L13 8 H-13 Z" fill="#1a8a56"/>
+            <path d="M0 -26 L9 -6 H-9 Z" fill="#22a468"/>
+            <path d="M-17 26 Q-9 21 0 26 Q9 21 17 26 Q9 30 0 27 Q-9 30 -17 26Z" fill="#ffffff" opacity=".9"/>
+            <path d="M-13 8 Q-7 4 0 8 Q7 4 13 8 Q7 12 0 9 Q-7 12 -13 8Z" fill="#ffffff" opacity=".75"/>
+            <circle cx="0" cy="-26" r="2.6" fill="#f6c453"/>
+          </g>
+          <g transform="translate(128 300)">
+            <rect x="-12" y="-16" width="24" height="16" rx="2" fill="#d92b2b"/>
+            <rect x="-13" y="-21" width="26" height="6" rx="2" fill="#ef5350"/>
+            <rect x="-2.6" y="-21" width="5.2" height="21" fill="#fff6e6"/>
+            <ellipse cx="-5" cy="-22" rx="4" ry="2.6" fill="#fff6e6" transform="rotate(-22 -5 -22)"/>
+            <ellipse cx="5" cy="-22" rx="4" ry="2.6" fill="#fff6e6" transform="rotate(22 5 -22)"/>
+          </g>
+          <g transform="translate(156 306)">
+            <rect x="-12" y="-16" width="24" height="16" rx="2" fill="#2f7d5d"/>
+            <rect x="-13" y="-21" width="26" height="6" rx="2" fill="#3f9d6f"/>
+            <rect x="-2.6" y="-21" width="5.2" height="21" fill="#fff6e6"/>
+            <ellipse cx="-5" cy="-22" rx="4" ry="2.6" fill="#fff6e6" transform="rotate(-22 -5 -22)"/>
+            <ellipse cx="5" cy="-22" rx="4" ry="2.6" fill="#fff6e6" transform="rotate(22 5 -22)"/>
+          </g>
+          <g transform="translate(446 300)">
+            <rect x="-12" y="-16" width="24" height="16" rx="2" fill="#e4b23f"/>
+            <rect x="-13" y="-21" width="26" height="6" rx="2" fill="#f0c65c"/>
+            <rect x="-2.6" y="-21" width="5.2" height="21" fill="#fff6e6"/>
+            <ellipse cx="-5" cy="-22" rx="4" ry="2.6" fill="#fff6e6" transform="rotate(-22 -5 -22)"/>
+            <ellipse cx="5" cy="-22" rx="4" ry="2.6" fill="#fff6e6" transform="rotate(22 5 -22)"/>
+          </g>
+          <path d="M14 236c34-18 62-6 96-18 22-8 44-6 62 0" fill="none" stroke="#cfe6f7" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="1 11" opacity=".55"/>
+          <g stroke="#dbeafe" stroke-width="2.4" stroke-linecap="round" opacity=".3"><path d="M58 214h34"/><path d="M76 232h44"/><path d="M42 246h26"/></g>
+          <g fill="#fde68a"><circle cx="114" cy="200" r="2.2" opacity=".8"/><circle cx="142" cy="212" r="1.6" opacity=".6"/><circle cx="94" cy="222" r="1.4" opacity=".5"/></g>
+          <g stroke="#e9d3a8" stroke-width="2.6" fill="none" stroke-linecap="round"><path d="M312 186c22-10 44-16 66-14"/><path d="M308 208c26-4 52-2 74 4"/></g>
+          <g transform="rotate(-5 448 182)">
+          <path d="M392 198c-16 14-28 28-34 44" stroke="#8f5f3b" stroke-width="9" fill="none" stroke-linecap="round"/>
+          <path d="M358 242l-3 8" stroke="#5d4028" stroke-width="9" fill="none" stroke-linecap="round"/>
+          <path d="M412 202c-10 14-16 28-18 42" stroke="#a9744a" stroke-width="9" fill="none" stroke-linecap="round"/>
+          <path d="M394 244l-1 8" stroke="#5d4028" stroke-width="9" fill="none" stroke-linecap="round"/>
+          <path d="M466 190c10 14 18 28 22 46" stroke="#8f5f3b" stroke-width="9" fill="none" stroke-linecap="round"/>
+          <path d="M488 236l1 8" stroke="#5d4028" stroke-width="9" fill="none" stroke-linecap="round"/>
+          <path d="M480 186c14 10 26 24 34 42" stroke="#a9744a" stroke-width="9" fill="none" stroke-linecap="round"/>
+          <path d="M514 228l2 8" stroke="#5d4028" stroke-width="9" fill="none" stroke-linecap="round"/>
+          <ellipse cx="424" cy="182" rx="56" ry="27" fill="#b57f52" transform="rotate(-7 424 182)"/>
+          <ellipse cx="430" cy="194" rx="44" ry="13" fill="#c79a72" opacity=".5"/>
+          <path d="M368 172c-9-4-16-1-18 7 7 4 13 5 19 3z" fill="#a9744a"/>
+          <circle cx="464" cy="174" r="22" fill="#b57f52"/>
+          <path d="M466 168c4-22 16-38 32-48l12 18c-14 10-24 24-28 40z" fill="#b57f52"/>
+          <ellipse cx="506" cy="122" rx="23" ry="14" fill="#b57f52" transform="rotate(-22 506 122)"/>
+          <ellipse cx="520" cy="132" rx="12" ry="9" fill="#e9c9a9" transform="rotate(-22 520 132)"/>
+          <ellipse cx="492" cy="108" rx="9" ry="5" fill="#a9744a" transform="rotate(-58 492 108)"/>
+          <circle cx="507" cy="116" r="3.4" fill="#3a2a28"/><circle cx="508" cy="115" r="1.1" fill="#ffffff"/>
+          <circle cx="532" cy="134" r="13" fill="url(#xmnose)"/>
+          <circle cx="530" cy="133" r="5.2" fill="#ff5252"/><circle cx="528.4" cy="131.4" r="1.7" fill="#ffd1d1"/>
+          <g stroke="#8a5a34" stroke-width="4" fill="none" stroke-linecap="round"><path d="M496 106c-3-13-1-24 5-33"/><path d="M500 78c-7-4-10-10-11-16"/><path d="M499 90c8-4 15-2 19 4"/><path d="M497 74c6-6 13-8 19-6"/><path d="M512 108c3-12 8-20 16-25"/><path d="M526 84c3-6 9-9 15-9"/><path d="M518 96c8-2 15 1 19 7"/></g>
+          <path d="M452 186c14 4 26 2 36-6" stroke="#7a4a2a" stroke-width="6" fill="none" stroke-linecap="round"/>
+          <circle cx="470" cy="190" r="4" fill="#f6c453"/>
+          </g>
+          <g>
+          <path d="M132 254h150c14 0 24-8 26-20 1-6-4-9-8-6-3 2-3 6 0 8" fill="none" stroke="#8a5a34" stroke-width="6" stroke-linecap="round"/>
+          <path d="M132 254c-8 0-12-6-9-12 3-5 10-4 10 1" fill="none" stroke="#8a5a34" stroke-width="6" stroke-linecap="round"/>
+          <g stroke="#a9744a" stroke-width="5" stroke-linecap="round"><path d="M164 230v22"/><path d="M248 230v22"/><path d="M286 228v22"/></g>
+          <path d="M152 196h130c13 0 22 8 21 20l-3 15c-2 10-9 16-19 16H158c-10 0-17-6-19-16l-3-15c-1-12 6-20 16-20z" fill="url(#xmsleigh)"/>
+          <path d="M152 196h130c13 0 22 8 21 20l-.5 3c-30 7-150 7-171 0l-.5-3c-1-12 6-20 16-20z" fill="#ef5350" opacity=".5"/>
+          <path d="M139 226h178" stroke="#f6c453" stroke-width="4" stroke-linecap="round"/>
+          <path d="M300 199c11 3 17 10 16 20l-2 12" fill="none" stroke="#f6c453" stroke-width="4" stroke-linecap="round"/>
+          <path d="M158 206c-14 4-22 16-20 28 1 8 8 12 18 12 12 0 20-6 20-15 0-12-8-23-18-25z" fill="#c79a72"/>
+          <path d="M156 206c-3-4-2-8 2-9 4-1 7 2 7 6" fill="none" stroke="#8d6743" stroke-width="3.4" stroke-linecap="round"/>
+          <path d="M142 224c10 4 24 4 34 0" stroke="#8d6743" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <circle cx="160" cy="234" r="3.2" fill="#f6c453" opacity=".9"/>
+          <path d="M214 158c-16 0-26 10-27 24l-2 18c-1 7 4 11 11 11h36c7 0 12-4 11-11l-2-18c-1-14-11-24-27-24z" fill="#d92b2b"/>
+          <path d="M188 182h52l1 8h-54z" fill="#33251f" opacity=".85"/>
+          <rect x="210" y="180" width="9" height="12" rx="2" fill="#f6c453"/>
+          <path d="M243 168c12 2 20 10 24 20" stroke="#d92b2b" stroke-width="11" fill="none" stroke-linecap="round"/>
+          <circle cx="269" cy="190" r="7.5" fill="#ffffff"/><circle cx="272" cy="192" r="6.4" fill="#c02424"/>
+          <circle cx="228" cy="140" r="17" fill="#f7c9a3"/>
+          <path d="M228 148c-11 0-18 7-18 15 0 9 8 15 18 15s18-6 18-15c0-8-7-15-18-15z" fill="#ffffff"/>
+          <circle cx="214" cy="171" r="6.6" fill="#ffffff"/><circle cx="228" cy="176" r="7" fill="#ffffff"/><circle cx="242" cy="171" r="6.6" fill="#ffffff"/>
+          <circle cx="220" cy="146" r="4.4" fill="#f2a0a0" opacity=".55"/>
+          <circle cx="236" cy="146" r="4.4" fill="#f2a0a0" opacity=".55"/>
+          <circle cx="222" cy="136" r="2.2" fill="#33251f"/><circle cx="234" cy="136" r="2.2" fill="#33251f"/>
+          <circle cx="228" cy="143" r="4.4" fill="#ef8f7a"/>
+          <ellipse cx="222" cy="153" rx="7" ry="4.2" fill="#ffffff" transform="rotate(-12 222 153)"/>
+          <ellipse cx="234" cy="153" rx="7" ry="4.2" fill="#ffffff" transform="rotate(12 234 153)"/>
+          <path d="M228 108c9-2 16 1 19 7" stroke="#d92b2b" stroke-width="8" fill="none" stroke-linecap="round"/>
+          <circle cx="250" cy="116" r="6.4" fill="#ffffff"/>
+          <path d="M210 126c0-14 8-24 18-24s18 10 18 24z" fill="#d92b2b"/>
+          <rect x="207" y="120" width="42" height="10" rx="5" fill="#ffffff"/>
+          </g>
+          </svg>
+        </div>
+        <p class="xmas-scene__cap">🎅 산타 1편 · 북극 → 서울 · 정시 출발</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap page-body page-body--tool">
+    <section id="baggage-fee-calc" class="travel-section" aria-labelledby="bfc-title">
+      <h2 id="bfc-title">항공사 초과 수하물 요금 &amp; 캐리어 분배 계산기</h2>
+      <p class="section-lead">
+        대한항공·아시아나항공·제주항공·진에어·트리니티항공·에어부산·에어서울·이스타항공의 <strong>무료 위탁 기준</strong>과
+        <strong>초과 요금</strong>을 바탕으로, 인원수와 캐리어별 무게를 넣으면
+        <strong>어느 가방에서 어느 가방으로 몇 kg 옮기면 추가 요금이 최소가 되는지</strong> 계산합니다.
+      </p>
+
+      <div class="calc bfc">
+        <form id="bfc-form" class="calc__form bfc__form" novalidate>
+          <div class="bfc__row">
+            <div class="field">
+              <label class="field__label" for="bfc-airline">항공사 (8곳)</label>
+              <select id="bfc-airline" class="input"></select>
+            </div>
+            <div class="field">
+              <label class="field__label" for="bfc-region">노선</label>
+              <select id="bfc-region" class="input"></select>
+            </div>
+          </div>
+
+          <div class="bfc__row">
+            <div class="field">
+              <label class="field__label" for="bfc-passengers">인원수</label>
+              <div class="field__inline">
+                <input id="bfc-passengers" class="input" type="number" inputmode="numeric" min="1" max="9" step="1" value="2" />
+                <span class="field__unit">명</span>
+              </div>
+            </div>
+            <div class="field">
+              <label class="field__label" id="bfc-free-kg-label" for="bfc-free-kg">1인 무료 위탁 무게 (kg)</label>
+              <div class="field__inline">
+                <input id="bfc-free-kg" class="input" type="number" inputmode="decimal" min="0" max="40" step="1" value="15" />
+                <span class="field__unit">kg</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="field" id="bfc-free-pieces-field" hidden>
+            <label class="field__label" for="bfc-free-pieces">1인 무료 가방 수 (개)</label>
+            <div class="field__inline">
+              <input id="bfc-free-pieces" class="input" type="number" inputmode="numeric" min="0" max="4" step="1" value="1" />
+              <span class="field__unit">개</span>
+            </div>
+          </div>
+
+          <p class="field__hint" id="bfc-allowance-hint">스탠다드·국내선 15kg · 공항 초과 1kg당 3,000원</p>
+
+          <div class="field">
+            <span class="field__label">캐리어별 현재 무게</span>
+            <div id="bfc-bags" class="bfc__bags"></div>
+            <button type="button" id="bfc-bag-add" class="ghost bfc__add">+ 가방 추가</button>
+            <p class="field__hint">무료 위탁 허용량이 운임에 따라 다르면 위 “무료 위탁 무게”를 e-티켓에 맞게 고치세요(베이직·특가 0kg, BIZ LITE 30kg 등).</p>
+          </div>
+
+          <div id="bfc-presets" class="chips bfc__chips" role="group" aria-label="자주 쓰는 예시">
+            <button type="button" class="chip chip--filter" data-bfc-preset="jeju-japan">제주항공 2명 · 22kg+6kg</button>
+            <button type="button" class="chip chip--filter" data-bfc-preset="jeju-dom">제주항공 1명 · 18kg</button>
+            <button type="button" class="chip chip--filter" data-bfc-preset="ke-us">대한항공 미주 1명 · 26kg+10kg</button>
+            <button type="button" class="chip chip--filter" data-bfc-preset="oz-japan">아시아나 일본 1명 · 25kg+20kg</button>
+            <button type="button" class="chip chip--filter" data-bfc-preset="busan-sea">에어부산 동남아 1명 · 19kg</button>
+          </div>
+
+          <div class="calc__actions">
+            <button type="button" id="bfc-copy" class="ghost">결과 복사</button>
+            <button type="button" id="bfc-share" class="ghost">결과 공유</button>
+            <button type="button" id="bfc-reset" class="ghost">입력 초기화</button>
+          </div>
+          <p class="field__hint" id="bfc-copy-status" role="status" aria-live="polite"></p>
+        </form>
+
+        <aside id="bfc-result" class="calc__result bfc__result" aria-live="polite" aria-label="초과 수하물 요금·캐리어 분배 결과"></aside>
+      </div>
+
+      <aside class="shop-pick" aria-label="상황별 쿠팡 추천 상품">
+        <p class="shop-pick__head"><strong class="shop-pick__title">쿠팡 추천 상품</strong> <span class="shop-pick__sub">수하물 무게·분실 대비</span></p>
+        <ul class="shop-pick__list">
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EB%94%94%EC%A7%80%ED%84%B8%20%EC%BA%90%EB%A6%AC%EC%96%B4%20%EC%A0%80%EC%9A%B8" target="_blank" rel="sponsored noopener">디지털 캐리어 저울</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%97%AC%ED%96%89%EC%9A%A9%20%EC%95%95%EC%B6%95%20%ED%8C%8C%EC%9A%B0%EC%B9%98" target="_blank" rel="sponsored noopener">여행용 압축 파우치</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%88%98%ED%95%98%EB%AC%BC%20%EB%84%A4%EC%9E%84%ED%83%9D" target="_blank" rel="sponsored noopener">수하물 네임택</a></li>
+        </ul>
+        <p class="shop-pick__disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+      </aside>
+
+      <noscript>
+        <p class="notice">초과 수하물 요금 계산기는 자바스크립트로 동작합니다. 자바스크립트를 허용하면 항공사·노선별 무료 위탁 기준과 초과 요금, 가방 무게 재분배 제안이 표시됩니다.</p>
+      </noscript>
+
+      <div class="notice">
+        <p><strong>무료 위탁 기준은 운임·노선마다 다릅니다</strong> — 제주항공 베이직, 트리니티항공 이벤트, 에어부산 특가·이벤트, 에어서울 특가, 이스타항공 특가는 무료 위탁이 0kg입니다. 예약 화면이나 e-티켓의 수하물 표시(15KG·1PC 등)를 먼저 확인하고, 다르면 위 “무료 위탁 무게”를 직접 고쳐 계산하세요.</p>
+        <p><strong>사전 구매가 공항 현장보다 쌉니다</strong> — 제주항공·진에어는 5kg 단위(일본 노선 각 40,000원·45,000원), 이스타항공은 10kg 단위(일본 100,000원), 트리니티항공은 출발 25시간 전까지 사전 구매합니다. 공항 현장은 1kg 단위로 매겨 비싼 편입니다.</p>
+        <p><strong>가방 1개 32kg 상한</strong> — 가방 하나가 32kg을 넘으면 나눠 싸야 합니다. 대한항공·아시아나는 개수 초과와 무게 초과(24~32kg 구간)가 겹치면 두 요금을 모두 냅니다. 트리니티항공은 함께 탑승하는 가족·일행끼리 무게를 합산할 수 있지만 미주(괌·사이판)·캐나다·몽골·우즈베키스탄 노선은 제외됩니다.</p>
+      </div>
+
+      <p class="travel-note">
+        기준일 2026-12-22 · 대한항공·아시아나항공·제주항공·진에어·트리니티항공(옛 티웨이)·에어부산·에어서울·이스타항공 공식 수하물 안내(2026-10~12 확인)를 바탕으로 한 <strong>참고 기준</strong>입니다.
+        제주항공 공항 초과 요금은 2026-10-15부터, 에어부산 요금은 2025-09-08 발권분부터, 트리니티항공 일부 노선 허용량은 2026-10-25 탑승분부터 적용된 내용을 반영했습니다. 실제 허용량·요금은 운임 등급·노선·발권일·예약 시점과 공항 현장 계산 방식에 따라 달라질 수 있으므로 결제 전 항공사 공식 수하물 조회 화면과 e-티켓에서 확인하세요.
+      </p>
+    </section>
+
+<section class="travel-section prose prose--tables" id="guide" aria-labelledby="guide-title">
+      <h2 id="guide-title">무료 위탁 허용량과 초과 요금 — 항공사 8곳 한눈에</h2>
+      <p>초과 수하물 요금은 <strong>항공사·노선·운임 등급</strong>에 따라 달라집니다. 국내선 대형항공사와 LCC 대부분은 1인 무료 위탁 무게를 정해 두고 넘는 kg에 요금을 매기며, 대한항공·아시아나는 국제선에서 23kg 1개(미주 출도착은 2개)를 기본으로 주고 개수 초과와 24~32kg 무게 초과를 각각 부과합니다. 아래 표는 항공사 공식 수하물 안내(2026-10~12 확인)를 바탕으로 한 <strong>참고용</strong> 기준입니다.</p>
+
+      <h3>주요 항공사별 무료 위탁 허용량·초과 요금 (일반석 기준)</h3>
+      <div class="table-wrap">
+        <table class="travel-table travel-table--wide">
+          <caption class="sr-only">항공사별 무료 위탁 허용량과 노선별 초과 수하물 요금 요약</caption>
+          <thead>
+            <tr><th scope="col">항공사</th><th scope="col">무료 위탁</th><th scope="col">국내선 초과</th><th scope="col">일본·중국·동북아</th><th scope="col">동남아·아시아</th><th scope="col">유럽·미주</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">대한항공 (KE)</th><td>국내선 20kg · 국제선 23kg 1개(미주 2개)</td><td>1kg당 2,000원</td><td>2번째 가방 70,000원 · 24~32kg 50,000원</td><td>2번째 가방 100,000원 · 24~32kg 75,000원</td><td>유럽·중동·대양주 2번째 130,000원 · 미주 추가 가방 200,000원 · 24~32kg 100,000원</td></tr>
+            <tr><th scope="row">아시아나항공 (OZ)</th><td>국내선 20kg · 국제선 23kg 1개(미주 2개)</td><td>1kg당 2,000원</td><td>개수 초과 80,000원 · 24~28kg 40,000원 · 29~32kg 60,000원</td><td>개수 초과 110,000원 · 24~28kg 60,000원 · 29~32kg 90,000원</td><td>유럽·중동·대양주 개수 초과 140,000원 · 미주 추가 가방 200,000원 · 24~32kg 100,000원</td></tr>
+            <tr><th scope="row">제주항공 (7C)</th><td>스탠다드 15kg (베이직 0kg · BIZ LITE 30kg)</td><td>1kg당 3,000원</td><td>일본·중국(산둥) 1kg당 15,000원 (중국 그 외·홍콩·마카오·대만·몽골 18,000원)</td><td>1kg당 21,000원 (인도네시아 24,000원)</td><td>—</td></tr>
+            <tr><th scope="row">진에어 (LJ)</th><td>전 운임 15kg (괌 23kg 1개)</td><td>1kg당 3,000원 (제주 노선 사전 8,000원)</td><td>일본 1kg당 12,000원 (중국 그 외·홍콩·마카오·대만 15,000원)</td><td>1kg당 18,000원 (몽골 포함)</td><td>—</td></tr>
+            <tr><th scope="row">트리니티항공 (TW, 옛 티웨이)</th><td>이벤트 0kg · 스마트 15kg · 일반 20kg</td><td>1kg당 3,000원</td><td>일본·중국 단거리 1kg당 15,000원 (중국 장거리·대만·홍콩·마카오·러시아 18,000원)</td><td>1kg당 20,000원</td><td>유럽·호주 1kg당 30,000원</td></tr>
+            <tr><th scope="row">에어부산 (BX)</th><td>특가·이벤트 0kg · 실속·일반 15kg</td><td>1kg당 3,000원 (제주 노선 2,000원)</td><td>일본 1kg당 12,000원 (중국 등 동북아 15,000원)</td><td>1kg당 18,000원 (발리 21,000원)</td><td>괌 23kg 1개 무료 · 개수 초과 50,000원 · 23~32kg 50,000원</td></tr>
+            <tr><th scope="row">에어서울 (RS)</th><td>국내선 15kg · 국제선 정규·할인 10kg (특가 0kg)</td><td>1kg당 3,000원</td><td>일본 1kg당 12,000원 (중국 15,000원)</td><td>1kg당 18,000원</td><td>—</td></tr>
+            <tr><th scope="row">이스타항공 (ZE)</th><td>국내선 15kg · 국제선 할인·일반 15kg (특가 0kg)</td><td>1kg당 3,000원</td><td>일본 1kg당 15,000원 (중국·대만·홍콩 18,000원)</td><td>1kg당 20,000원 (사전 10kg 130,000원)</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="scroll-hint">표를 좌우로 넘기면 전체 내용이 보입니다.</p>
+
+      <h3>사전 구매 단위·참고 요금 — 공항 현장보다 쌉니다</h3>
+      <div class="table-wrap">
+        <table class="travel-table travel-table--wide">
+          <caption class="sr-only">항공사별 사전 구매 단위와 참고 요금</caption>
+          <thead>
+            <tr><th scope="col">항공사</th><th scope="col">사전 구매 단위</th><th scope="col">사전 구매 참고 요금</th><th scope="col">참고</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">제주항공</th><td>5kg 단위</td><td>일본 40,000원</td><td>공항 현장은 1kg 단위(일본·중국(산둥) 15,000원, 동남아 21,000원)</td></tr>
+            <tr><th scope="row">진에어</th><td>5kg 단위</td><td>국내선 10,000원(제주 노선 8,000원) · 일본 45,000원 · 동남아 65,000원</td><td>공항 현장은 1kg 단위(일본 12,000원, 동남아 18,000원)</td></tr>
+            <tr><th scope="row">이스타항공</th><td>10kg 단위</td><td>국내선 5kg 10,000원부터 · 일본 100,000원 · 동남아 130,000원</td><td>공항 현장은 1kg 단위(일본 15,000원, 동남아 20,000원)</td></tr>
+            <tr><th scope="row">에어서울</th><td>5kg 단위</td><td>국내선 8,000원</td><td>국제선 사전 구매는 예약 화면에서 확인</td></tr>
+            <tr><th scope="row">트리니티항공</th><td>출발 25시간 전까지</td><td>예약 화면·항공사 안내 확인</td><td>가족·일행 무게 합산 가능(미주(괌·사이판)·캐나다·몽골·우즈베키스탄 제외)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="scroll-hint">표를 좌우로 넘기면 전체 내용이 보입니다.</p>
+
+      <h3>무게를 나누면 요금이 0원이 되기도 합니다</h3>
+      <p>예를 들어 제주항공 일본 노선 2명(1인 15kg 무료)에 캐리어가 22kg·6kg이면, 가방 순서대로 1인에 하나씩 부칠 때는 22kg 가방에서 7kg이 초과돼 7 × 15,000원 = <strong>105,000원</strong>이 붙습니다. 그런데 7kg을 다른 가방으로 옮겨 15kg·13kg으로 나누면 추가 요금이 <strong>0원</strong>이 됩니다.</p>
+      <p>대한항공 미주 1명(2개 각 23kg 무료)에 26kg·10kg이면 26kg 가방의 24~32kg 구간 요금 <strong>100,000원</strong>이 붙지만, 3kg을 옮겨 23kg·13kg으로 맞추면 0원입니다. 아시아나 일본 1명 25kg·20kg은 개수 초과 80,000원에 24~28kg 무게 초과 40,000원을 더한 120,000원이지만, 2kg을 옮겨 23kg·22kg으로 나누면 80,000원으로 <strong>40,000원</strong> 줄어듭니다.</p>
+
+      <h3>사전 구매·32kg 상한 — 현장에서 내기 전에 확인하세요</h3>
+      <p>제주항공·진에어는 5kg 단위(일본 노선 각 40,000원·45,000원), 이스타항공은 10kg 단위(동남아 130,000원), 트리니티항공은 출발 25시간 전까지 사전 구매하며, 공항 현장은 1kg 단위로 매겨 비싼 편입니다. 가방 하나가 32kg을 넘으면 나눠 싸야 합니다. 대한항공·아시아나는 개수 초과와 무게 초과(24~32kg 구간)가 겹치면 두 요금을 모두 냅니다. 트리니티항공은 함께 탑승하는 가족·일행끼리 무게를 합산할 수 있지만 미주(괌·사이판)·캐나다·몽골·우즈베키스탄 노선은 제외됩니다.</p>
+
+      <h3>실사용 팁 — 짐 싸기 전에</h3>
+      <ul>
+        <li><strong>e-티켓의 수하물 표시를 먼저 보세요.</strong> 제주항공 베이직, 트리니티항공 이벤트, 에어부산 특가·이벤트, 에어서울 특가, 이스타항공 특가는 무료 위탁이 0kg입니다. 다르면 계산기의 “1인 무료 위탁 무게”를 직접 고치세요.</li>
+        <li><strong>같은 예약·일행 안에서 나누세요.</strong> 항공사 규정상 다른 승객의 무료 허용량을 합산할 수 없는 경우가 있습니다.</li>
+        <li><strong>32kg을 넘는 가방은 부칠 수 없습니다.</strong> 계산기에 32kg을 넘는 무게를 넣으면 경고가 뜹니다.</li>
+        <li><strong>사전 구매와 현장 구매를 비교</strong>하세요. 넘칠 것 같으면 예약 화면이나 앱에서 미리 구매하는 쪽이 쌉니다.</li>
+        <li><strong>결과 복사·공유</strong>로 이동 제안(예: 가방 1 → 가방 2, 7kg 이동)과 예상 요금을 카톡·메모에 저장해 둘 수 있습니다.</li>
+      </ul>
+      <p class="travel-note">기준일 2026-12-22 · 대한항공·아시아나항공·제주항공·진에어·트리니티항공(옛 티웨이)·에어부산·에어서울·이스타항공 공식 수하물 안내(2026-10~12 확인)를 바탕으로 한 참고 기준입니다. 제주항공 공항 초과 요금은 2026-10-15부터, 에어부산 요금은 2025-09-08 발권분부터, 트리니티항공 일부 노선 허용량은 2026-10-25 탑승분부터 적용된 내용을 반영했습니다. 실제 허용량·요금은 운임 등급·노선·발권일·예약 시점과 공항 현장 계산 방식에 따라 달라질 수 있으므로 결제 전 항공사 공식 수하물 조회 화면과 e-티켓에서 확인하세요. 같은 계산기를 <a href="travel.html#baggage-fee-calc">면세·교통 페이지의 항공사 초과 수하물 요금 &amp; 캐리어 분배 계산기(45번)</a>에서도 볼 수 있습니다.</p>
+    </section>
+
+    <section class="travel-section" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">자주 묻는 질문</h2>
+      <details class="faq">
+        <summary>항공사별 무료 위탁 수하물은 몇 kg인가요?</summary>
+        <p>일반석 기준으로 대한항공·아시아나는 국내선 20kg, 국제선 23kg 1개(미주 출도착은 2개)이고, 제주항공·진에어·트리니티항공·에어부산·이스타항공은 보통 15kg, 에어서울은 국제선 정규·할인 운임 10kg입니다. 다만 제주항공 베이직, 트리니티항공 이벤트, 에어부산 특가, 에어서울 특가, 이스타항공 특가는 무료 위탁이 0kg이니 e-티켓의 수하물 표시를 먼저 확인하세요.</p>
+      </details>
+      <details class="faq">
+        <summary>초과 수하물 요금은 노선별로 1kg당 얼마인가요?</summary>
+        <p>공항 현장 기준으로 제주항공은 국내선 1kg당 3,000원, 일본·중국(산둥) 15,000원, 동남아 21,000원이고, 진에어는 국내선 3,000원, 일본 12,000원, 동남아 18,000원입니다. 트리니티항공은 국내선 3,000원, 일본·중국 단거리 15,000원, 동남아 20,000원, 유럽·호주 30,000원이고, 대한항공·아시아나는 국내선 1kg당 2,000원에 국제선은 개수·무게 초과를 각각 부과합니다.</p>
+      </details>
+      <details class="faq">
+        <summary>가방 무게를 나누면 초과 수하물 요금을 아낄 수 있나요?</summary>
+        <p>네. 예를 들어 제주항공 일본 노선 2명(1인 15kg 무료)에 캐리어가 22kg·6kg이면 그대로는 22kg 가방에서 7kg이 초과돼 7 × 15,000원 = <strong>105,000원</strong>이지만, 7kg을 다른 가방으로 옮겨 15kg·13kg으로 나누면 추가 요금이 <strong>0원</strong>이 됩니다. 대한항공 미주 1명(2개 각 23kg)에 26kg·10kg이면 26kg 가방의 24~32kg 구간 요금 100,000원이 붙지만, 3kg을 옮겨 23kg·13kg으로 맞추면 0원입니다.</p>
+      </details>
+      <details class="faq">
+        <summary>대한항공·아시아나 국제선은 개수 초과와 무게 초과가 어떻게 붙나요?</summary>
+        <p>대한항공·아시아나는 국제선 일반석 23kg 1개(미주 2개)가 무료이고, 가방이 더 있으면 개수 초과 요금이, 23kg을 넘으면 24~32kg 무게 초과 요금이 각각 붙습니다. 예를 들어 대한항공 일본·중국 노선은 2번째 가방 70,000원에 24~32kg 초과 50,000원, 아시아나 일본 노선은 개수 초과 80,000원에 24~28kg 40,000원·29~32kg 60,000원입니다. 두 요금은 합산해서 냅니다.</p>
+      </details>
+      <details class="faq">
+        <summary>가방 하나가 32kg을 넘으면 어떻게 되나요?</summary>
+        <p>가방 하나가 32kg을 넘으면 나눠 싸야 합니다. 제주항공·진에어·트리니티항공·에어부산·이스타항공은 가방 1개 32kg(3변 합 203cm 이내)이 상한이고, 대한항공·아시아나도 24~32kg 구간 요금을 넘는 무게는 나눠 담아야 합니다. 계산기에 32kg을 넘는 무게를 넣으면 경고가 표시됩니다.</p>
+      </details>
+      <details class="faq">
+        <summary>사전 구매와 공항 현장 구매는 얼마나 차이가 나나요?</summary>
+        <p>사전 구매가 공항 현장보다 쌉니다. 제주항공은 5kg 단위(일본 노선 40,000원), 진에어는 5kg 단위(일본 45,000원), 이스타항공은 10kg 단위(동남아 130,000원), 트리니티항공은 출발 25시간 전까지 사전 구매합니다. 공항 현장은 1kg 단위로 매겨 비싼 편이니, 짐이 넘칠 것 같으면 예약 화면이나 앱에서 미리 구매하세요.</p>
+      </details>
+    </section>
+
+<section class="promo" aria-labelledby="promo-title">
+      <div class="promo__head">
+        <h2 id="promo-title">쿠팡 추천 상품</h2>
+        <p class="promo__sub">쿠팡에서 지금 많이 찾는 상품을 모아 두었습니다.</p>
+      </div>
+      <div class="coupang-banner">
+        <iframe class="coupang-banner__frame"
+                src="https://ads-partners.coupang.com/widgets.html?id=1068092&amp;template=carousel&amp;trackingCode=AF5533407&amp;subId=&amp;width=680&amp;height=140&amp;tsource="
+                width="680" height="140" frameborder="0" scrolling="no"
+                referrerpolicy="unsafe-url" loading="lazy"
+                title="쿠팡 추천 상품 배너"></iframe>
+      </div>
+      <p class="promo__disclosure">
+        이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
+        배너로 상품을 구매하셔도 이용자에게 추가 비용은 없습니다.
+      </p>
+    </section>
+
+<aside class="ad-slot ad-slot--footer" aria-label="광고 영역">
+      <!-- 광고 슬롯 (계산기·교통 안내 아래, 반응형) — AdSense 승인 후 주석 해제
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-2802554156227715"
+           data-ad-slot="2222222222"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+      -->
+    </aside>
+
+    <nav class="guide-toc guide-toc--compact seo-pages" id="seo-pages" aria-labelledby="seo-pages-title">
+      <h2 id="seo-pages-title">에어픽의 다른 여행 도구</h2>
+      <ol>
+        <li><a href="lounge.html">공항 라운지 카드·PP 손익 계산기</a> <span class="muted">연회비 본전 · 인천·김포·김해 제휴 라운지 14곳</span></li>
+        <li><a href="dutyfree.html">면세 한도 $800 초과 관세·텍스리펀 계산기</a> <span class="muted">자진신고 30% · 일본·유럽·태국·싱가포르 VAT 환급</span></li>
+        <li><a href="budget.html">해외여행 일별 예산·환전·트래블카드 배분 계산기</a> <span class="muted">여행지 10곳 · 1인 1일 경비 · 현금 vs 카드</span></li>
+        <li><a href="transit.html">경유·환승 시간 안전도 &amp; 시내 나들이 판정기</a> <span class="muted">경유 공항 12곳 · 무료 환승투어 · 시내 왕복</span></li>
+        <li><a href="entry-docs.html">국가별 입국서류·전자여행허가 D-Day 체크리스트</a> <span class="muted">ESTA·Visit Japan Web·ETIAS·TDAC 15개국</span></li>
+        <li><a href="night-bus.html">심야·새벽 공항버스·공항철도 첫차·막차 찾기</a> <span class="muted">인천 T1·T2·김포 · 심야버스 14개 노선 · 택시 심야 할증</span></li>
+        <li><a href="overseas-customs.html">해외 직구·면세 합산 관세 계산기</a> <span class="muted">목록통관 $150 · 미국 $200 · 합산과세 · 영양제 6병</span></li>
+        <li><a href="congestion.html">공항 출국장·보안검색 혼잡도 예측·도착 타임라인</a> <span class="muted">인천 T1·T2·김포 · 시간대별 대기 · SES·스마트패스</span></li>
+        <li><a href="dutyfree-compare.html">면세점 주류·향수·담배 한도 &amp; 시중가 비교 체크기</a> <span class="muted">술 2L·$400 · 향수 100ml · 담배 200개비 · 세후 절약액</span></li>
+        <li><a href="roaming.html">로밍 vs eSIM vs 포켓와이파이 3종 손익 비교기</a> <span class="muted">여행지 9개국 · 1~30일 · 1~5명 · 1인/전체 비용</span></li>
+        <li><a href="checkin.html">항공사별 터미널·셀프백드랍·공항 도착 시각 계산기</a> <span class="muted">인천 T1·T2·김포 52개 항공사 · 카운터 · 집 출발 역산</span></li>
+        <li><a href="jetlag.html">시차 적응·수면 스케줄 플래너</a> <span class="muted">도착 도시 21곳 · 동향·서향 · 출발 2일 전~도착 후 3일</span></li>
+        <li><a href="emergency.html">여권 분실·질병·수하물 지연 현장 대처 5개국어 문구</a> <span class="muted">5가지 상황 · 5개국어 25문장 · 증빙 체크리스트 · 영사콜센터</span></li>
+        <li><a href="insurance.html">여행자보험 보장·항공권 취소수수료 체크기</a> <span class="muted">권역 3곳 · 동반자 4종 · 필수 특약 · 24시간 무료취소</span></li>
+        <li><a href="terminal.html">인천·김포·김해 공항 편의시설 위치 가이드</a> <span class="muted">5개 터미널 · 73개 시설 · 샤워·수유실·약국·유심·물품보관</span></li>
+        <li><a href="carryon.html">기내 수하물·보조배터리 항공사별 규격 체크기</a> <span class="muted">국내 12곳·외항사 9곳 · 세 변 합·무게 · Wh 계산 100Wh/160Wh · 1인 2개</span></li>
+        <li><a href="safety.html">해외 소매치기·분실·응급 병원/약국 대처 가이드</a> <span class="muted">여행지 16곳 · 긴급 전화·대사관 · 소매치기 수법 · 증상별 5개국어</span></li>
+        <li><a href="dcc-compare.html">해외 카드 결제 DCC vs 현지통화·트래블카드 비교기</a> <span class="muted">결제 금액·통화 12종 · DCC 3~8% · 국제브랜드 1~1.4% · 손실액 비교</span></li>
+        <li><a href="dutyfree-calc.html">면세점 적립금·쿠폰·카드할인 실구매가 계산기</a> <span class="muted">등급할인 · 제휴 적립금 30% 한도 · 카드 청구할인 · 국내 최저가·손익분기 환율</span></li>
+        <li><a href="delay-comp.html">항공 지연·결항 보상금 계산기 (국내선·국제선·EU261)</a> <span class="muted">소비자분쟁해결기준 10~30% · EU261 €250/€400/€600 · USD 200~600 · 식음료·숙박 지원</span></li>
+        <li><a href="baggage-fee.html" aria-current="page">항공사 초과 수하물 요금·캐리어 분배 계산기</a> <span class="muted">항공사 8곳 · 무료 위탁 15~23kg · 1kg 초과 12,000~30,000원 · 무게 나누기</span></li>
+        <li><a href="travel.html">면세·교통 도구 전체</a> <span class="muted">수하물·주차·환율·로밍·보험·세관·버스</span></li>
+        <li><a href="index.html">국내공항 실시간 운항 조회</a> <span class="muted">인천·김포·김해 등 8개 공항 출발·도착</span></li>
+      </ol>
+    </nav>
+
+    <p><a class="back-link" href="travel.html">← 면세·교통 전체 도구로 돌아가기</a></p>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <div class="site-footer__brand">
+      <strong>에어픽 · AirPick</strong>
+      <p>국내공항 출발·도착 운항 조회</p>
+      <p class="muted">문의 <a href="mailto:ksakist4@gmail.com">ksakist4@gmail.com</a></p>
+    </div>
+    <nav class="site-footer__nav" aria-label="바닥글 메뉴">
+      <a href="index.html">운항 조회</a>
+      <a href="guide.html">이용 가이드</a>
+      <a href="travel.html">면세·교통</a>
+      <a href="lounge.html">라운지 손익</a>
+      <a href="dutyfree.html">면세·텍스리펀</a>
+      <a href="budget.html">여행 예산</a>
+      <a href="transit.html">환승 판정</a>
+      <a href="entry-docs.html">입국서류</a>
+      <a href="night-bus.html">심야버스</a>
+      <a href="overseas-customs.html">직구 관세</a>
+      <a href="congestion.html">공항 혼잡</a>
+      <a href="dutyfree-compare.html">면세 비교</a>
+      <a href="roaming.html">로밍 비교</a>
+      <a href="checkin.html">도착 계산</a>
+      <a href="jetlag.html">시차 적응</a>
+      <a href="emergency.html">현장 대처</a>
+      <a href="insurance.html">보험·취소</a>
+      <a href="terminal.html">공항 시설</a>
+      <a href="carryon.html">기내 규격</a>
+      <a href="safety.html">안전·의료</a>
+      <a href="dcc-compare.html">DCC 비교</a>
+      <a href="dutyfree-calc.html">면세 실구매가</a>
+      <a href="delay-comp.html">지연보상</a>
+      <a href="baggage-fee.html">수하물 요금</a>
+      <a href="about.html">사이트 소개</a>
+      <a href="privacy.html">개인정보처리방침</a>
+    </nav>
+  </div>
+  <div class="wrap site-footer__bottom">
+    <p>© 2026 에어픽(AirPick). 운항정보 출처: 인천국제공항공사 · 한국공항공사 · 공공데이터포털.</p>
+  </div>
+</footer>
+
+<script src="assets/share-result.js?v=20261221a" defer></script>
+<script src="assets/baggage-fee-calc.js?v=20261222b" defer></script>
+<script src="assets/promo.js?v=20261218a" defer></script>
+</body>
+</html>

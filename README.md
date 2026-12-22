@@ -898,3 +898,23 @@ AdSense(`pub-2802554156227715`)·`ads.txt`·쿠팡 배너, FAQ·출처·안내 �
 - `travel.html` 목차·점프 바, `index.html` 점프 바·기능 목록에 두 도구 링크를 추가했고, 화면 FAQ와 `FAQPage` JSON-LD에 2문항씩(51→53문항) 같은 문구로 추가했습니다. 섹션 번호는 44·45(FAQ 46·출처 47)으로, 쿠팡 추천 블록은 `travel.html` 25→27개입니다.
 - 검증: `tests/verify_site.py`의 `check_flight_delay_baggage_fee()`(섹션·요소·문구·모듈·스타일·점프 바·캐시 버전), `check_promo()`(27개 추천 블록), `check_share_ux()`, `check_faq_consistency()`가 확인합니다. 통과 2004 · 실패 0, JS 단위 테스트 650건 모두 통과.
 - 라이브 1280/390에서 가로 넘침 0·JS 오류 0을 확인했습니다.
+
+---
+
+## 33. 검색 전용 페이지 6차 2종 (2026-12-22)
+
+12차 도구 2종을 각각 독립된 검색용 URL(`.html`)로 분리했습니다. 기존과 같은 골격(공통 머리말·산타 히어로·점프 바·도구 바로 동작·가이드 글·실사용 팁·FAQ 6문항·쿠팡 배너·'에어픽의 다른 여행 도구' 목록·바닥글)을 따르며, 6차 2종을 포함해 **전용 페이지 21종**이 `nav.jumpbar`와 `nav.site-footer__nav`에서 서로 연결됩니다.
+
+| 페이지 | 도구 | 섹션 id | 스크립트 |
+| --- | --- | --- | --- |
+| `delay-comp.html` | 항공 지연·결항 보상금·대응 계산기 (국내선·국제선 소비자분쟁해결기준 / EU261 €250·€400·€600 / USD 200~600 / 식음료·숙박 지원·증빙) | `#flight-delay-comp` | `assets/flight-delay-comp.js?v=20261222b` |
+| `baggage-fee.html` | 항공사 초과 수하물 요금 & 캐리어 분배 계산기 (항공사 8곳 무료 위탁·1kg 초과 요금 / 가방 사이 무게 이동 제안 / 32kg 상한) | `#baggage-fee-calc` | `assets/baggage-fee-calc.js?v=20261222b` |
+
+- 각 페이지 도구 본문은 `travel.html`의 해당 섹션을 번호 접두사(`44.`·`45.`)만 빼서 옮긴 것입니다. 계산 로직·문구를 고칠 때는 `travel.html`과 전용 페이지의 섹션 **둘 다** 맞춰야 합니다.
+- 실데이터 비교표(가이드 섹션 `#guide` · `prose--tables`): `delay-comp.html`은 ① 국내선·국제선·EU261 **지연 배상 기준** ② **결항(운송 불이행) 배상 기준** 표 2개, `baggage-fee.html`은 ① 항공사 8곳 **무료 위탁 허용량·노선별 초과 요금** ② **사전 구매 단위·참고 요금** 표 2개. 표는 `.table-wrap` 안에서만 가로 스크롤되고 1280px 데스크톱에서는 전체 폭(1032px)으로 펼쳐집니다.
+- 전용 OG 이미지 1200×630 2종을 새로 만들어 적용했습니다: `assets/og-delay-comp.png`(EU261 장거리 4시간 → €600), `assets/og-baggage-fee.png`(제주항공 2명 22kg+6kg → 105,000원 → 0원). `og:image`·`twitter:image`·`og:image:alt`에 각각 연결했습니다.
+- `index.html` 기능 목록·바닥글, `travel.html` 목차 문단("열아홉 가지"→"스물한 가지")·바닥글과 기존 전용 페이지 19종의 점프 바·바닥글·'다른 여행 도구' 목록에 새 2종 링크를 추가했습니다.
+- `sitemap.xml`에 2개 URL(`lastmod 2026-12-22`, `priority 0.8`)을 더해 전용 페이지 21종을 포함한 전체 26개 URL을 수록하고, 전체 `lastmod`를 2026-12-22로 올렸습니다. 구글 서치 콘솔 색인 요청은 하지 않았습니다.
+- 스타일: `prose--tables`(가이드 본문 줄 길이는 70~76ch로 유지하고 `.table-wrap`만 넓게) 규칙을 `style.css`에 추가했습니다. 캐시 버스팅: `style.css?v=20261222b`(전 페이지), `flight-delay-comp.js?v=20261222b`, `baggage-fee-calc.js?v=20261222b`.
+- 검증: `tests/verify_site.py`의 `check_seo_pages()`(21종 메타·JSON-LD·도구 요소·상호 연결·사이트맵 lastmod 2026-12-22), `check_seo_pages6()`(6차 2종 도구→가이드→FAQ 순서·travel.html 연결·비교표 2개·전용 OG 이미지·FAQ 6문항·캐시 버전), `check_promo()`(46개 추천 블록), `check_share_ux()`, `check_faq_consistency()`가 확인합니다. 통과 2079 · 실패 0, JS 단위 테스트 650건 모두 통과.
+- 라이브 1280/390에서 가로 넘침 0·JS 오류 0·console error 0을 확인했습니다.
