@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>여행 경비 N인 정산기 — 다통화 13종·최소 송금 | 에어픽</title>
+<meta name="description" content="여행 경비를 엔·달러·유로 등 13개 통화 그대로 적어 넣으면 실시간 환율로 원화 환산해 총 경비·1인 부담금(2~10명)과 최소 송금 횟수 정산표를 계산합니다. 상계해도 0이 되는 묶음을 먼저 찾는 비트마스크 DP, 지출 40건까지, 결과 복사·공유까지." />
+<meta name="keywords" content="여행 경비 정산기, 여행 경비 N분의 1, 여행 정산, 더치페이 계산기, 환율 정산, 다통화 정산, 최소 송금, 엔화 정산, 유로 정산, 여행 가계부, 엔화 더치페이" />
+<meta name="author" content="에어픽(AirPick)" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="theme-color" content="#0b1a2b" />
+<link rel="canonical" href="https://airpick-kr.github.io/trip-split.html" />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="에어픽(AirPick)" />
+<meta property="og:locale" content="ko_KR" />
+<meta property="og:title" content="여행 경비 N인 정산기 — 다통화 13종·최소 송금 | 에어픽" />
+<meta property="og:description" content="여행 경비를 엔·달러·유로 등 13개 통화 그대로 적어 넣으면 실시간 환율로 원화 환산해 총 경비·1인 부담금(2~10명)과 최소 송금 횟수 정산표를 계산합니다. 상계해도 0이 되는 묶음을 먼저 찾는 비트마스크 DP, 지출 40건까지, 결과 복사·공유까지." />
+<meta property="og:url" content="https://airpick-kr.github.io/trip-split.html" />
+<meta property="og:image" content="https://airpick-kr.github.io/assets/og-trip-split.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="여행 경비 N인 정산기 — 에어픽" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="여행 경비 N인 정산기 — 다통화 13종·최소 송금 | 에어픽" />
+<meta name="twitter:description" content="여행 경비를 엔·달러·유로 등 13개 통화 그대로 적어 넣으면 실시간 환율로 원화 환산해 총 경비·1인 부담금(2~10명)과 최소 송금 횟수 정산표를 계산합니다. 상계해도 0이 되는 묶음을 먼저 찾는 비트마스크 DP, 지출 40건까지, 결과 복사·공유까지." />
+<meta name="twitter:image" content="https://airpick-kr.github.io/assets/og-trip-split.png" />
+
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+<link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin />
+<link rel="preconnect" href="https://ads-partners.coupang.com" />
+<link rel="stylesheet" href="assets/style.css?v=20261223a" />
+
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2802554156227715" crossorigin="anonymous"></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "에어픽 여행 경비 N인 정산기 (다통화·최소 송금)",
+      "url": "https://airpick-kr.github.io/trip-split.html",
+      "applicationCategory": "TravelApplication",
+      "operatingSystem": "All",
+      "inLanguage": "ko",
+      "isAccessibleForFree": true,
+      "description": "함께 여행한 인원(2~10명)이 숙박·식사·교통·쇼핑·입장·기타 지출을 누가 얼마나 냈는지 통화(원·엔·달러·유로·파운드·대만 달러·동·바트·싱가포르 달러·호주 달러·홍콩 달러·위안·페소 13종)별로 기록하면, open.er-api.com 실시간 환율(실패 시 2026-12-17 09:02 KST 내장값)로 원화로 환산해 총 경비와 1인 부담금을 계산합니다. 잔액을 상계해도 합이 0이 되는 인원 묶음을 비트마스크 DP로 찾아 송금 횟수를 가장 적게 줄인 정산표를 만들고, 멤버별 결제·부담·받을 돈·보낼 돈, 통화별·항목별 합계, 결과 복사·공유를 제공합니다.",
+      "featureList": [
+        "함께 여행한 인원 2~10명(이름 수정·추가·삭제), 결제한 사람·금액·통화 13종(원·엔·달러·유로·파운드·대만 달러·동·바트·싱가포르 달러·호주 달러·홍콩 달러·위안·페소)·항목 6종(숙박·식사·교통·쇼핑·입장·액티비티·기타)·메모, 지출 최대 40건",
+        "원화 환산: open.er-api.com 하루 1회 갱신 환율, 실패 시 2026-12-17 09:02 KST 기준값(1달러 1,353.18원·100엔 834.91원·1유로 1,449.28원) — 카드 수수료·결제 환율은 미반영(1~2% 차이)",
+        "1인 부담금 = 총 경비 ÷ 인원(1원 단위 나머지는 목록 앞 인원부터 1원씩 더 부담)",
+        "최소 송금: 상계해도 합이 0이 되는 묶음을 비트마스크 DP로 먼저 찾아 최소 횟수 송금 목록(10명 이하 정확 계산), 묶음 안은 큰 채권자·채무자끼리 짝짓기",
+        "멤버별 결제·부담·받을 돈·보낼 돈, 통화별 결제 내역(원화 환산), 항목별 합계",
+        "예시 5종(일본 3인·엔화 식비, 유럽 4인·유로·파운드·달러, 동남아 2인·바트·동, 제주 4인·원화만, 동창 6인·뒤섞인 결제) · 결과 복사·공유·입력 초기화"
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "에어픽(AirPick)",
+        "email": "ksakist4@gmail.com"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "에어픽 운항 조회",
+          "item": "https://airpick-kr.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "면세·교통",
+          "item": "https://airpick-kr.github.io/travel.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "여행 경비 N인 정산기",
+          "item": "https://airpick-kr.github.io/trip-split.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "여행 경비를 여러 통화로 냈을 때 N명 정산은 어떻게 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "여행 경비 정산기에서 함께 여행한 인원(2~10명)과 결제한 사람·금액·통화(원·엔·달러·유로·바트·동 등 13종)·항목을 넣으면, open.er-api.com 환율(실패 시 2026-12-17 기준값)로 원화로 환산해 총 경비와 1인 부담금을 계산합니다. 예를 들어 3명이 호텔 48,000원(나 결제), 스시 12,800엔, 지하철 3,600엔, 입장권 15,000엔을 기록하면(2026-12-17 기준값 적용) 총 310,162원, 1인 부담 약 103,387원이 나오고 나는 친구 2에게 21,850원, 친구 1에게 3,481원을 보내면 정산이 끝납니다. 상계해도 0이 되는 묶음을 먼저 찾아 최소 횟수의 송금 목록을 만들고, 결과 복사·공유 버튼으로 단톡방에 그대로 붙여넣을 수 있습니다. 모든 지출을 N명이 똑같이 나눈다고 계산하므로 일부만 함께한 지출은 따로 정산하세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "최소 송금 횟수는 어떻게 계산하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "각 인원의 정산 잔액(낸 돈 − 부담할 돈)을 구한 뒤, 상계해도 합이 0이 되는 인원 묶음을 비트마스크 DP로 먼저 찾아 분리합니다. 묶음 안에서는 가장 많이 받을 사람과 가장 많이 낼 사람을 짝지어 (묶음 인원 − 1)건으로 정리하므로, 10명 이하에서는 송금 건수가 가장 적은 조합을 정확히 찾습니다. 예를 들어 동창 6인 예시(총 1,089,000원, 1인 부담 181,500원)는 5건으로 끝납니다. 1원 단위 나머지는 목록 앞 인원부터 1원씩 더 부담합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "환율은 어디서 가져오나요? 카드 청구액과는 얼마나 다른가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "open.er-api.com의 하루 1회 갱신 환율을 불러오고, 불러오지 못하면 2026-12-17 09:02 KST 기준값(1달러 1,353.18원·100엔 834.91원·1유로 1,449.28원)을 씁니다. 화면 아래에 어느 환율을 썼는지 그대로 표시합니다. 카드 결제 환율·해외이용 수수료·환전 수수료는 반영하지 않으므로 실제 청구액과 1~2% 차이가 날 수 있습니다. 여행 중 체감 환율(예: 100엔 850원)처럼 단순하게 맞추고 싶다면 그 통화 지출을 원화 금액으로 바꿔 원화(KRW)로 입력하는 방법도 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "일부 인원만 함께한 지출(예: 2명만 탄 택시)은 어떻게 정산하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "이 계산기는 입력한 인원 전원이 모든 지출을 똑같이 나눈다고 계산합니다. 2명만 탄 택시·개인 쇼핑처럼 일부만 함께한 지출은 그 지출을 빼고 정산한 뒤 해당 인원끼리 따로 나누거나, 그 인원들만으로 정산을 하나 더 돌려 합산하세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "인원과 지출은 몇 명, 몇 건까지 넣을 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "인원은 2명부터 10명까지, 지출은 최대 40건까지 추가할 수 있습니다. 이름은 눌러서 바꿀 수 있고, 통화는 원·엔·달러·유로·파운드·대만 달러·동·바트·싱가포르 달러·호주 달러·홍콩 달러·위안·페소 13종, 항목은 숙박·식사·교통·쇼핑·입장·액티비티·기타 6가지입니다. 예시 버튼 5종(일본 3인·유럽 4인·동남아 2인·제주 4인·동창 6인)을 누르면 바로 결과를 볼 수 있고, 입력 초기화 버튼은 첫 예시(일본 3인)로 되돌립니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "정산 결과는 어떻게 단톡방에 공유하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "결과 복사 버튼을 누르면 총 경비·1인 부담·송금 목록·멤버별 잔액을 줄글로 정리해 클립보드에 복사합니다. 결과 공유 버튼은 휴대폰 기본 공유 창(카카오톡·메모 등)을 열고, 공유를 지원하지 않는 브라우저에서는 복사로 대체합니다. 복사된 문장 끝에는 기준일과 환율 출처가 함께 들어가 나중에 계산 근거를 그대로 확인할 수 있습니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+</script>
+
+<!-- 🎄 xmas-season: 2026 연말·크리스마스 여행 시즌 (2026-12-26까지 노출 / 2026-12-27 00:00 KST 자동 해제) -->
+<script>
+/* 🎄 xmas-season — 시즌 배지 자동 원복: 2026-12-27 00:00 KST 이후에는 클래스를 붙이지 않습니다. */
+(function () {
+  if (Date.now() < Date.UTC(2026, 11, 26, 15, 0, 0)) {
+    document.documentElement.classList.add("xmas-season");
+  }
+})();
+</script>
+</head>
+<body>
+<a class="skip-link" href="#content">본문으로 바로 가기</a>
+
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="index.html" aria-label="에어픽 홈">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="26" height="26" fill="none" aria-hidden="true">
+          <path d="M4 19.2 15.1 15 8.4 6.2l3.1-1.1 11 7.1 5.9-1.9a2.4 2.4 0 0 1 1.5 4.6l-5.6 1.8-2.6 12-3 1 .4-9.8-8.2 2.7z" fill="currentColor"/>
+        </svg>
+        <svg class="xmas-hat" viewBox="0 0 32 26" focusable="false" aria-hidden="true"><path d="M4 20C6 11.2 12 4.8 20 3.8c2.5-.3 4.3 1 5.1 3.4.6 1.8 1.1 4.9 1.5 9.2.2 1.6.3 2.7.5 3.6z" fill="#d92b2b"/><path d="M4.2 18.2c4.6-1.1 9.3-1.1 14 .1 2.7.7 5.5 1.3 8.4 1.7.9.1 1.3.7 1.2 1.5l-.4 2.5c-.1.8-.6 1.2-1.4 1.2H4.6c-.8 0-1.3-.5-1.3-1.3l.1-2.6c0-.9.4-2.8.8-3.1z" fill="#ffffff"/><circle cx="20.4" cy="3.6" r="3.8" fill="#ffffff"/></svg>
+      </span>
+      <span class="brand__text">
+        <strong class="brand__name">에어픽</strong>
+        <span class="brand__tag">AirPick · 국내공항 운항조회</span>
+      </span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="index.html">운항 조회</a>
+      <a href="guide.html">이용 가이드</a>
+      <a href="travel.html">면세·교통</a>
+      <a href="about.html">소개</a>
+      <a href="privacy.html">개인정보</a>
+    </nav>
+  </div>
+</header>
+
+<nav class="jumpbar" aria-label="화면 빠른 이동">
+  <div class="wrap jumpbar__inner">
+    <span class="jumpbar__label">바로가기</span>
+    <a href="#trip-split-calc">이 계산기</a>
+    <a href="budget.html">여행 예산</a>
+    <a href="tip-calc.html">팁·영수증</a>
+    <a href="dcc-compare.html">DCC 비교</a>
+    <a href="transit.html">환승 판정</a>
+    <a href="travel.html">여행 도구 전체</a>
+    <a href="index.html">운항 조회</a>
+  </div>
+</nav>
+
+<main id="content">
+  <section class="page-hero">
+    <div class="xmas-lights" aria-hidden="true">
+      <svg class="xmas-lights__wire" viewBox="0 0 1200 42" preserveAspectRatio="none" focusable="false">
+        <path d="M0 6Q600 30 1200 6" fill="none" stroke="#2f6b57" stroke-width="2.4" vector-effect="non-scaling-stroke" stroke-linecap="round"/>
+      </svg>
+      <span class="xmas-lights__bulb" style="left:3.57%;top:8.7px;--bulb:#ef5350;--glow:rgba(239,83,80,.55)"></span>
+      <span class="xmas-lights__bulb" style="left:10.71%;top:11.6px;--bulb:#f6c453;--glow:rgba(246,196,83,.55)"></span>
+      <span class="xmas-lights__bulb" style="left:17.86%;top:14.0px;--bulb:#4ade80;--glow:rgba(74,222,128,.5)"></span>
+      <span class="xmas-lights__bulb" style="left:25.00%;top:16.0px;--bulb:#60a5fa;--glow:rgba(96,165,250,.5)"></span>
+      <span class="xmas-lights__bulb" style="left:32.14%;top:17.5px;--bulb:#ef5350;--glow:rgba(239,83,80,.55)"></span>
+      <span class="xmas-lights__bulb" style="left:39.29%;top:18.4px;--bulb:#f6c453;--glow:rgba(246,196,83,.55)"></span>
+      <span class="xmas-lights__bulb" style="left:46.43%;top:18.9px;--bulb:#4ade80;--glow:rgba(74,222,128,.5)"></span>
+      <span class="xmas-lights__bulb" style="left:53.57%;top:18.9px;--bulb:#60a5fa;--glow:rgba(96,165,250,.5)"></span>
+      <span class="xmas-lights__bulb" style="left:60.71%;top:18.4px;--bulb:#ef5350;--glow:rgba(239,83,80,.55)"></span>
+      <span class="xmas-lights__bulb" style="left:67.86%;top:17.5px;--bulb:#f6c453;--glow:rgba(246,196,83,.55)"></span>
+      <span class="xmas-lights__bulb" style="left:75.00%;top:16.0px;--bulb:#4ade80;--glow:rgba(74,222,128,.5)"></span>
+      <span class="xmas-lights__bulb" style="left:82.14%;top:14.0px;--bulb:#60a5fa;--glow:rgba(96,165,250,.5)"></span>
+      <span class="xmas-lights__bulb" style="left:89.29%;top:11.6px;--bulb:#ef5350;--glow:rgba(239,83,80,.55)"></span>
+      <span class="xmas-lights__bulb" style="left:96.43%;top:8.7px;--bulb:#f6c453;--glow:rgba(246,196,83,.55)"></span>
+    </div>
+    <div class="wrap">
+      <div class="hero__text">
+      <p class="xmas-badge" role="note">
+        <span class="xmas-badge__tag">🎄 연말·크리스마스 여행 시즌</span>
+        <span class="xmas-badge__sep" aria-hidden="true">·</span>
+        <span class="xmas-badge__sub">연말 여행 준비 한 번에</span>
+      </p>
+      <h1>여행 경비 N인 정산기</h1>
+      <p>여러 통화로 낸 여행 경비를 원화로 환산해 1인 부담금과 최소 송금 정산표를 계산합니다.</p>
+      <button type="button" class="fav-toggle" data-fav-tool="trip-split-calc" aria-pressed="false"><span class="fav-toggle__icon" aria-hidden="true">☆</span><span class="fav-toggle__label">즐겨찾기 저장</span></button>
+      </div>
+      <div class="xmas-scene" aria-hidden="true">
+        <div class="xmas-scene__frame">
+          <svg class="xmas-scene__svg" viewBox="0 0 560 320" preserveAspectRatio="xMidYMid slice" focusable="false" role="presentation">
+          <defs>
+          <radialGradient id="xmmoon" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#fffbe8" stop-opacity=".9"/><stop offset="52%" stop-color="#fdf3cf" stop-opacity=".28"/><stop offset="100%" stop-color="#fdf3cf" stop-opacity="0"/></radialGradient>
+          <linearGradient id="xmsleigh" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ef5350"/><stop offset="60%" stop-color="#d92b2b"/><stop offset="100%" stop-color="#a51d24"/></linearGradient>
+          <radialGradient id="xmnose" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#ffb3b3" stop-opacity=".95"/><stop offset="60%" stop-color="#ff6b6b" stop-opacity=".45"/><stop offset="100%" stop-color="#ff6b6b" stop-opacity="0"/></radialGradient>
+          </defs>
+          <circle cx="62" cy="56" r="46" fill="url(#xmmoon)"/>
+          <circle cx="62" cy="56" r="21" fill="#fdf5da"/>
+          <circle cx="55" cy="50" r="4" fill="#f2e6bd" opacity=".8"/>
+          <circle cx="69" cy="63" r="5.4" fill="#f2e6bd" opacity=".7"/>
+          <circle cx="66" cy="46" r="2.6" fill="#f2e6bd" opacity=".8"/>
+          <path d="M126 28L127.56 32.44L132 34L127.56 35.56L126 40L124.44 35.56L120 34L124.44 32.44Z" fill="#ffffff" opacity=".75"/>
+          <path d="M196 61.4L197.196 64.804L200.6 66L197.196 67.196L196 70.6L194.804 67.196L191.4 66L194.804 64.804Z" fill="#ffffff" opacity=".55"/>
+          <path d="M262 24.6L263.404 28.596L267.4 30L263.404 31.404L262 35.4L260.596 31.404L256.6 30L260.596 28.596Z" fill="#ffffff" opacity=".7"/>
+          <path d="M338 53.8L339.092 56.908L342.2 58L339.092 59.092L338 62.2L336.908 59.092L333.8 58L336.908 56.908Z" fill="#ffffff" opacity=".5"/>
+          <path d="M404 20.2L405.508 24.492L409.8 26L405.508 27.508L404 31.8L402.492 27.508L398.2 26L402.492 24.492Z" fill="#ffffff" opacity=".7"/>
+          <path d="M486 91.4L487.196 94.804L490.6 96L487.196 97.196L486 100.6L484.804 97.196L481.4 96L484.804 94.804Z" fill="#ffffff" opacity=".5"/>
+          <path d="M528 35L529.3 38.7L533 40L529.3 41.3L528 45L526.7 41.3L523 40L526.7 38.7Z" fill="#ffffff" opacity=".6"/>
+          <path d="M300 92.6L300.884 95.116L303.4 96L300.884 96.884L300 99.4L299.116 96.884L296.6 96L299.116 95.116Z" fill="#ffffff" opacity=".4"/>
+          <path d="M24 124L25.04 126.96L28 128L25.04 129.04L24 132L22.96 129.04L20 128L22.96 126.96Z" fill="#ffffff" opacity=".45"/>
+          <g fill="#ffffff"><circle cx="160" cy="18" r="1.6" opacity=".55"/><circle cx="224" cy="110" r="1.4" opacity=".45"/><circle cx="372" cy="112" r="1.6" opacity=".5"/><circle cx="452" cy="150" r="1.4" opacity=".4"/><circle cx="100" cy="90" r="1.4" opacity=".45"/><circle cx="540" cy="150" r="1.6" opacity=".45"/></g>
+          <g fill="#ffffff"><circle cx="18" cy="200" r="2" opacity=".55"/><circle cx="548" cy="232" r="2" opacity=".45"/></g>
+          <g stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" opacity=".5" transform="translate(148 132)"><path d="M0 -5.5 V5.5"/><path d="M-5.5 0 H5.5"/><path d="M-3.41 -3.41 L3.41 3.41"/><path d="M3.41 -3.41 L-3.41 3.41"/><path d="M0 -3.96 l1.21 1.65 M0 -3.96 l-1.21 1.65"/></g>
+          <g stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" opacity=".42" transform="translate(300 72)"><path d="M0 -4.5 V4.5"/><path d="M-4.5 0 H4.5"/><path d="M-2.79 -2.79 L2.79 2.79"/><path d="M2.79 -2.79 L-2.79 2.79"/><path d="M0 -3.24 l0.99 1.35 M0 -3.24 l-0.99 1.35"/></g>
+          <g stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" opacity=".45" transform="translate(516 196)"><path d="M0 -5 V5"/><path d="M-5 0 H5"/><path d="M-3.1 -3.1 L3.1 3.1"/><path d="M3.1 -3.1 L-3.1 3.1"/><path d="M0 -3.6 l1.1 1.5 M0 -3.6 l-1.1 1.5"/></g>
+          <g stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" opacity=".4" transform="translate(238 232)"><path d="M0 -4.4 V4.4"/><path d="M-4.4 0 H4.4"/><path d="M-2.728 -2.728 L2.728 2.728"/><path d="M2.728 -2.728 L-2.728 2.728"/><path d="M0 -3.168 l0.968 1.32 M0 -3.168 l-0.968 1.32"/></g>
+          <g fill="#ffffff"><circle cx="88" cy="158" r="1.8" opacity=".6"/><circle cx="206" cy="176" r="1.6" opacity=".45"/><circle cx="268" cy="146" r="1.4" opacity=".4"/><circle cx="352" cy="196" r="1.8" opacity=".45"/><circle cx="462" cy="240" r="1.6" opacity=".4"/><circle cx="40" cy="246" r="1.6" opacity=".45"/><circle cx="396" cy="130" r="1.4" opacity=".4"/><circle cx="126" cy="226" r="1.4" opacity=".4"/></g>
+          <g fill="#ffffff" opacity=".16"><ellipse cx="56" cy="304" rx="46" ry="9"/><ellipse cx="92" cy="316" rx="30" ry="7"/><ellipse cx="146" cy="314" rx="44" ry="8"/><ellipse cx="500" cy="308" rx="42" ry="9"/></g>
+          <g fill="#ffffff" opacity=".08"><path d="M0 318c120-10 240 4 360-4 80-5 140 2 200-2v12H0z"/></g>
+          <g transform="translate(46 246) scale(1.05)">
+            <rect x="-3" y="26" width="6" height="16" rx="2.4" fill="#7c5233"/>
+            <path d="M0 0 L17 26 H-17 Z" fill="#146b43"/>
+            <path d="M0 -14 L13 8 H-13 Z" fill="#1a8a56"/>
+            <path d="M0 -26 L9 -6 H-9 Z" fill="#22a468"/>
+            <path d="M-17 26 Q-9 21 0 26 Q9 21 17 26 Q9 30 0 27 Q-9 30 -17 26Z" fill="#ffffff" opacity=".9"/>
+            <path d="M-13 8 Q-7 4 0 8 Q7 4 13 8 Q7 12 0 9 Q-7 12 -13 8Z" fill="#ffffff" opacity=".75"/>
+            <circle cx="0" cy="-26" r="2.6" fill="#f6c453"/>
+          </g>
+          <g transform="translate(86 262) scale(0.78)">
+            <rect x="-3" y="26" width="6" height="16" rx="2.4" fill="#7c5233"/>
+            <path d="M0 0 L17 26 H-17 Z" fill="#146b43"/>
+            <path d="M0 -14 L13 8 H-13 Z" fill="#1a8a56"/>
+            <path d="M0 -26 L9 -6 H-9 Z" fill="#22a468"/>
+            <path d="M-17 26 Q-9 21 0 26 Q9 21 17 26 Q9 30 0 27 Q-9 30 -17 26Z" fill="#ffffff" opacity=".9"/>
+            <path d="M-13 8 Q-7 4 0 8 Q7 4 13 8 Q7 12 0 9 Q-7 12 -13 8Z" fill="#ffffff" opacity=".75"/>
+            <circle cx="0" cy="-26" r="2.6" fill="#f6c453"/>
+          </g>
+          <g transform="translate(498 250) scale(0.95)">
+            <rect x="-3" y="26" width="6" height="16" rx="2.4" fill="#7c5233"/>
+            <path d="M0 0 L17 26 H-17 Z" fill="#146b43"/>
+            <path d="M0 -14 L13 8 H-13 Z" fill="#1a8a56"/>
+            <path d="M0 -26 L9 -6 H-9 Z" fill="#22a468"/>
+            <path d="M-17 26 Q-9 21 0 26 Q9 21 17 26 Q9 30 0 27 Q-9 30 -17 26Z" fill="#ffffff" opacity=".9"/>
+            <path d="M-13 8 Q-7 4 0 8 Q7 4 13 8 Q7 12 0 9 Q-7 12 -13 8Z" fill="#ffffff" opacity=".75"/>
+            <circle cx="0" cy="-26" r="2.6" fill="#f6c453"/>
+          </g>
+          <g transform="translate(128 300)">
+            <rect x="-12" y="-16" width="24" height="16" rx="2" fill="#d92b2b"/>
+            <rect x="-13" y="-21" width="26" height="6" rx="2" fill="#ef5350"/>
+            <rect x="-2.6" y="-21" width="5.2" height="21" fill="#fff6e6"/>
+            <ellipse cx="-5" cy="-22" rx="4" ry="2.6" fill="#fff6e6" transform="rotate(-22 -5 -22)"/>
+            <ellipse cx="5" cy="-22" rx="4" ry="2.6" fill="#fff6e6" transform="rotate(22 5 -22)"/>
+          </g>
+          <g transform="translate(156 306)">
+            <rect x="-12" y="-16" width="24" height="16" rx="2" fill="#2f7d5d"/>
+            <rect x="-13" y="-21" width="26" height="6" rx="2" fill="#3f9d6f"/>
+            <rect x="-2.6" y="-21" width="5.2" height="21" fill="#fff6e6"/>
+            <ellipse cx="-5" cy="-22" rx="4" ry="2.6" fill="#fff6e6" transform="rotate(-22 -5 -22)"/>
+            <ellipse cx="5" cy="-22" rx="4" ry="2.6" fill="#fff6e6" transform="rotate(22 5 -22)"/>
+          </g>
+          <g transform="translate(446 300)">
+            <rect x="-12" y="-16" width="24" height="16" rx="2" fill="#e4b23f"/>
+            <rect x="-13" y="-21" width="26" height="6" rx="2" fill="#f0c65c"/>
+            <rect x="-2.6" y="-21" width="5.2" height="21" fill="#fff6e6"/>
+            <ellipse cx="-5" cy="-22" rx="4" ry="2.6" fill="#fff6e6" transform="rotate(-22 -5 -22)"/>
+            <ellipse cx="5" cy="-22" rx="4" ry="2.6" fill="#fff6e6" transform="rotate(22 5 -22)"/>
+          </g>
+          <path d="M14 236c34-18 62-6 96-18 22-8 44-6 62 0" fill="none" stroke="#cfe6f7" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="1 11" opacity=".55"/>
+          <g stroke="#dbeafe" stroke-width="2.4" stroke-linecap="round" opacity=".3"><path d="M58 214h34"/><path d="M76 232h44"/><path d="M42 246h26"/></g>
+          <g fill="#fde68a"><circle cx="114" cy="200" r="2.2" opacity=".8"/><circle cx="142" cy="212" r="1.6" opacity=".6"/><circle cx="94" cy="222" r="1.4" opacity=".5"/></g>
+          <g stroke="#e9d3a8" stroke-width="2.6" fill="none" stroke-linecap="round"><path d="M312 186c22-10 44-16 66-14"/><path d="M308 208c26-4 52-2 74 4"/></g>
+          <g transform="rotate(-5 448 182)">
+          <path d="M392 198c-16 14-28 28-34 44" stroke="#8f5f3b" stroke-width="9" fill="none" stroke-linecap="round"/>
+          <path d="M358 242l-3 8" stroke="#5d4028" stroke-width="9" fill="none" stroke-linecap="round"/>
+          <path d="M412 202c-10 14-16 28-18 42" stroke="#a9744a" stroke-width="9" fill="none" stroke-linecap="round"/>
+          <path d="M394 244l-1 8" stroke="#5d4028" stroke-width="9" fill="none" stroke-linecap="round"/>
+          <path d="M466 190c10 14 18 28 22 46" stroke="#8f5f3b" stroke-width="9" fill="none" stroke-linecap="round"/>
+          <path d="M488 236l1 8" stroke="#5d4028" stroke-width="9" fill="none" stroke-linecap="round"/>
+          <path d="M480 186c14 10 26 24 34 42" stroke="#a9744a" stroke-width="9" fill="none" stroke-linecap="round"/>
+          <path d="M514 228l2 8" stroke="#5d4028" stroke-width="9" fill="none" stroke-linecap="round"/>
+          <ellipse cx="424" cy="182" rx="56" ry="27" fill="#b57f52" transform="rotate(-7 424 182)"/>
+          <ellipse cx="430" cy="194" rx="44" ry="13" fill="#c79a72" opacity=".5"/>
+          <path d="M368 172c-9-4-16-1-18 7 7 4 13 5 19 3z" fill="#a9744a"/>
+          <circle cx="464" cy="174" r="22" fill="#b57f52"/>
+          <path d="M466 168c4-22 16-38 32-48l12 18c-14 10-24 24-28 40z" fill="#b57f52"/>
+          <ellipse cx="506" cy="122" rx="23" ry="14" fill="#b57f52" transform="rotate(-22 506 122)"/>
+          <ellipse cx="520" cy="132" rx="12" ry="9" fill="#e9c9a9" transform="rotate(-22 520 132)"/>
+          <ellipse cx="492" cy="108" rx="9" ry="5" fill="#a9744a" transform="rotate(-58 492 108)"/>
+          <circle cx="507" cy="116" r="3.4" fill="#3a2a28"/><circle cx="508" cy="115" r="1.1" fill="#ffffff"/>
+          <circle cx="532" cy="134" r="13" fill="url(#xmnose)"/>
+          <circle cx="530" cy="133" r="5.2" fill="#ff5252"/><circle cx="528.4" cy="131.4" r="1.7" fill="#ffd1d1"/>
+          <g stroke="#8a5a34" stroke-width="4" fill="none" stroke-linecap="round"><path d="M496 106c-3-13-1-24 5-33"/><path d="M500 78c-7-4-10-10-11-16"/><path d="M499 90c8-4 15-2 19 4"/><path d="M497 74c6-6 13-8 19-6"/><path d="M512 108c3-12 8-20 16-25"/><path d="M526 84c3-6 9-9 15-9"/><path d="M518 96c8-2 15 1 19 7"/></g>
+          <path d="M452 186c14 4 26 2 36-6" stroke="#7a4a2a" stroke-width="6" fill="none" stroke-linecap="round"/>
+          <circle cx="470" cy="190" r="4" fill="#f6c453"/>
+          </g>
+          <g>
+          <path d="M132 254h150c14 0 24-8 26-20 1-6-4-9-8-6-3 2-3 6 0 8" fill="none" stroke="#8a5a34" stroke-width="6" stroke-linecap="round"/>
+          <path d="M132 254c-8 0-12-6-9-12 3-5 10-4 10 1" fill="none" stroke="#8a5a34" stroke-width="6" stroke-linecap="round"/>
+          <g stroke="#a9744a" stroke-width="5" stroke-linecap="round"><path d="M164 230v22"/><path d="M248 230v22"/><path d="M286 228v22"/></g>
+          <path d="M152 196h130c13 0 22 8 21 20l-3 15c-2 10-9 16-19 16H158c-10 0-17-6-19-16l-3-15c-1-12 6-20 16-20z" fill="url(#xmsleigh)"/>
+          <path d="M152 196h130c13 0 22 8 21 20l-.5 3c-30 7-150 7-171 0l-.5-3c-1-12 6-20 16-20z" fill="#ef5350" opacity=".5"/>
+          <path d="M139 226h178" stroke="#f6c453" stroke-width="4" stroke-linecap="round"/>
+          <path d="M300 199c11 3 17 10 16 20l-2 12" fill="none" stroke="#f6c453" stroke-width="4" stroke-linecap="round"/>
+          <path d="M158 206c-14 4-22 16-20 28 1 8 8 12 18 12 12 0 20-6 20-15 0-12-8-23-18-25z" fill="#c79a72"/>
+          <path d="M156 206c-3-4-2-8 2-9 4-1 7 2 7 6" fill="none" stroke="#8d6743" stroke-width="3.4" stroke-linecap="round"/>
+          <path d="M142 224c10 4 24 4 34 0" stroke="#8d6743" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <circle cx="160" cy="234" r="3.2" fill="#f6c453" opacity=".9"/>
+          <path d="M214 158c-16 0-26 10-27 24l-2 18c-1 7 4 11 11 11h36c7 0 12-4 11-11l-2-18c-1-14-11-24-27-24z" fill="#d92b2b"/>
+          <path d="M188 182h52l1 8h-54z" fill="#33251f" opacity=".85"/>
+          <rect x="210" y="180" width="9" height="12" rx="2" fill="#f6c453"/>
+          <path d="M243 168c12 2 20 10 24 20" stroke="#d92b2b" stroke-width="11" fill="none" stroke-linecap="round"/>
+          <circle cx="269" cy="190" r="7.5" fill="#ffffff"/><circle cx="272" cy="192" r="6.4" fill="#c02424"/>
+          <circle cx="228" cy="140" r="17" fill="#f7c9a3"/>
+          <path d="M228 148c-11 0-18 7-18 15 0 9 8 15 18 15s18-6 18-15c0-8-7-15-18-15z" fill="#ffffff"/>
+          <circle cx="214" cy="171" r="6.6" fill="#ffffff"/><circle cx="228" cy="176" r="7" fill="#ffffff"/><circle cx="242" cy="171" r="6.6" fill="#ffffff"/>
+          <circle cx="220" cy="146" r="4.4" fill="#f2a0a0" opacity=".55"/>
+          <circle cx="236" cy="146" r="4.4" fill="#f2a0a0" opacity=".55"/>
+          <circle cx="222" cy="136" r="2.2" fill="#33251f"/><circle cx="234" cy="136" r="2.2" fill="#33251f"/>
+          <circle cx="228" cy="143" r="4.4" fill="#ef8f7a"/>
+          <ellipse cx="222" cy="153" rx="7" ry="4.2" fill="#ffffff" transform="rotate(-12 222 153)"/>
+          <ellipse cx="234" cy="153" rx="7" ry="4.2" fill="#ffffff" transform="rotate(12 234 153)"/>
+          <path d="M228 108c9-2 16 1 19 7" stroke="#d92b2b" stroke-width="8" fill="none" stroke-linecap="round"/>
+          <circle cx="250" cy="116" r="6.4" fill="#ffffff"/>
+          <path d="M210 126c0-14 8-24 18-24s18 10 18 24z" fill="#d92b2b"/>
+          <rect x="207" y="120" width="42" height="10" rx="5" fill="#ffffff"/>
+          </g>
+          </svg>
+        </div>
+        <p class="xmas-scene__cap">🎅 산타 1편 · 북극 → 서울 · 정시 출발</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap page-body page-body--tool">
+    <section id="trip-split-calc" class="travel-section" aria-labelledby="tsc-title">
+  <h2 id="tsc-title">여행 경비 N인 정산기 — 다통화(엔·달러·유로…) 원화 환산·최소 송금</h2>
+  <p class="section-lead">함께 여행한 인원과 지출을 넣으면 원화로 환산한 1인 부담금과 최소 송금 정산표를 바로 보여 줍니다.</p>
+
+  <div class="calc tsc">
+    <form id="tsc-form" class="calc__form tsc__form" novalidate>
+      <div class="field">
+        <span class="field__label">함께 여행한 인원 <span id="tsc-member-count" class="muted"></span></span>
+        <div id="tsc-members" class="tsc__members"></div>
+        <div class="tsc__member-actions">
+          <button type="button" id="tsc-add-member" class="ghost">+ 인원 추가</button>
+          <span class="field__hint">이름은 눌러서 바꿀 수 있습니다(2~10명). 모든 지출을 이 인원이 똑같이 나눕니다.</span>
+        </div>
+      </div>
+
+      <div class="tsc__row">
+        <div class="field">
+          <label class="field__label" for="tsc-payer">결제한 사람</label>
+          <select id="tsc-payer" class="input"></select>
+        </div>
+        <div class="field">
+          <label class="field__label" for="tsc-amount">결제 금액</label>
+          <div class="field__inline">
+            <input id="tsc-amount" class="input" type="number" inputmode="decimal" min="0" step="0.01" placeholder="예: 12800" />
+            <select id="tsc-currency" class="input tsc__currency" aria-label="통화"></select>
+          </div>
+        </div>
+      </div>
+
+      <div class="tsc__row">
+        <div class="field">
+          <label class="field__label" for="tsc-category">항목</label>
+          <select id="tsc-category" class="input"></select>
+        </div>
+        <div class="field">
+          <label class="field__label" for="tsc-memo">메모 (선택)</label>
+          <input id="tsc-memo" class="input" type="text" maxlength="30" placeholder="예: 도쿄 호텔 2박" />
+        </div>
+      </div>
+
+      <div class="calc__actions">
+        <button type="button" id="tsc-add" class="ghost">지출 추가</button>
+      </div>
+
+      <div class="field">
+        <span class="field__label">추가한 지출</span>
+        <div id="tsc-expenses" class="tsc__expenses" aria-live="polite"></div>
+      </div>
+
+      <div id="tsc-presets" class="chips tsc__chips" role="group" aria-label="자주 쓰는 예시">
+        <button type="button" class="chip chip--filter" data-tsc-preset="japan3">일본 3인 · 엔화 식비</button>
+        <button type="button" class="chip chip--filter" data-tsc-preset="europe4">유럽 4인 · 유로·파운드·달러</button>
+        <button type="button" class="chip chip--filter" data-tsc-preset="sea2">동남아 2인 · 바트·동</button>
+        <button type="button" class="chip chip--filter" data-tsc-preset="family4">제주 4인 · 원화만</button>
+        <button type="button" class="chip chip--filter" data-tsc-preset="group6">동창 6인 · 뒤섞인 결제</button>
+      </div>
+
+      <p class="field__hint" id="tsc-rate-note">환율을 불러오는 중…</p>
+
+      <div class="calc__actions">
+        <button type="button" id="tsc-copy" class="ghost">결과 복사</button>
+        <button type="button" id="tsc-share" class="ghost">결과 공유</button>
+        <button type="button" id="tsc-reset" class="ghost">입력 초기화</button>
+      </div>
+      <p class="field__hint" id="tsc-copy-status" role="status" aria-live="polite"></p>
+    </form>
+
+    <aside id="tsc-result" class="calc__result tsc__result" aria-live="polite" aria-label="여행 경비 정산 결과"></aside>
+  </div>
+
+  <aside class="shop-pick" aria-label="상황별 쿠팡 추천 상품">
+    <p class="shop-pick__head"><strong class="shop-pick__title">쿠팡 추천 상품</strong> <span class="shop-pick__sub">여행 경비·현금 준비</span></p>
+    <ul class="shop-pick__list">
+      <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EB%8F%99%EC%A0%84%20%EC%A7%80%EA%B0%91&amp;subId=ap-trip-split" target="_blank" rel="sponsored noopener">동전 지갑</a></li>
+      <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%97%AC%ED%96%89%EC%9A%A9%20%EB%AF%B8%EB%8B%88%20%ED%81%AC%EB%A1%9C%EC%8A%A4%EB%B0%B1&amp;subId=ap-trip-split" target="_blank" rel="sponsored noopener">여행용 미니 크로스백</a></li>
+      <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=RFID%20%EC%B0%A8%EB%8B%A8%20%EC%97%AC%ED%96%89%20%EC%A7%80%EA%B0%91&amp;subId=ap-trip-split" target="_blank" rel="sponsored noopener">RFID 차단 여행 지갑</a></li>
+    </ul>
+    <p class="shop-pick__disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+  </aside>
+
+  <noscript>
+    <p class="notice">여행 경비 N인 정산기는 자바스크립트로 동작합니다. 자바스크립트를 허용하면 다통화 지출을 원화로 환산해 1인 부담금과 최소 송금 정산표가 표시됩니다.</p>
+  </noscript>
+
+  <div class="notice">
+    <p><strong>모든 지출을 N명이 똑같이 나눕니다</strong> — 정산기는 입력한 인원 전원이 모든 지출을 같은 비율로 부담한다고 계산합니다. 일부만 함께한 지출(예: 2명만 탄 택시)은 따로 모아 별도로 정산하거나, 그 지출을 빼고 계산한 뒤 2명끼리 나누세요.</p>
+    <p><strong>통화가 달라도 원화로 합산합니다</strong> — 원·엔·달러·유로·파운드·바트·동 등 13개 통화를 open.er-api.com 실시간 환율(실패 시 2026-12-17 기준값)로 원화로 바꿔 합칩니다. 카드 결제 환율·수수료는 반영하지 않으므로 실제 청구액과 1~2% 차이가 날 수 있습니다.</p>
+    <p><strong>송금 횟수를 가장 적게</strong> — 서로 주고받을 돈이 꼬이지 않도록 상계해도 0이 되는 묶음을 먼저 찾아(최대 10명까지 정확 계산) 최소 횟수의 송금 목록을 만듭니다. 1원 단위 나머지는 목록 앞 인원부터 1원씩 더 부담합니다.</p>
+  </div>
+
+  <p class="travel-note">
+        기준일 2026-12-23 · 환율은 <a href="https://open.er-api.com/v6/latest/KRW" target="_blank" rel="noopener">open.er-api.com</a> 하루 1회 갱신값(실패 시 2026-12-17 09:02 KST 내장 기준값)을 씁니다. 계산 결과는 참고용이며 실제 카드 청구액·환전 수수료는 카드사·환전처 기준입니다. 여행 예산 계획은 <a href="budget.html">여행 예산·환전 배분 계산기</a>, 영수증 팁·분담은 <a href="tip-calc.html">해외 식당·카페 팁·영수증 계산기</a>, 공항까지 교통비는 <a href="airport-access.html">공항 가는 방법 총비용 비교</a>에서 볼 수 있습니다. 같은 계산기를 <a href="travel.html#trip-split-calc">면세·교통 페이지의 여행 경비 N인 정산기(48번)</a>에서도 실행할 수 있습니다.
+      </p>
+</section>
+
+<section class="travel-section prose prose--tables" id="guide" aria-labelledby="guide-title">
+      <h2 id="guide-title">다통화 여행 경비 정산 — 환율 기준표와 예시 5종</h2>
+      <p>여행 경비 정산은 <strong>누가 얼마를 냈는지</strong>를 원화 한 가지 기준으로 바꿔 <strong>1인 부담금</strong>을 구한 뒤, 많이 낸 사람과 적게 낸 사람 사이의 차액을 정리하는 일입니다. 통화가 섞여 있으면 각 지출을 환율로 원화로 환산해 합산합니다. 예를 들어 3명이 호텔 48,000원(나 결제), 스시 12,800엔(친구 1), 지하철 3,600엔(나), 입장권 15,000엔(친구 2)을 기록하면(2026-12-17 기준값 적용) 총 경비 <strong>310,162원</strong>, 1인 부담 <strong>103,387원</strong>(1원은 목록 첫 인원이 더 부담)이고, 나는 친구 2에게 21,850원, 친구 1에게 3,481원을 보내면 정산이 끝납니다.</p>
+
+      <h3>통화 13종 — 에어픽 기준 환율 (2026-12-17 09:02 KST, 1단위 = 원)</h3>
+      <div class="table-wrap">
+        <table class="travel-table travel-table--wide">
+          <caption class="sr-only">여행 경비 정산기에 들어 있는 통화 13종과 원화 기준 환율</caption>
+          <thead>
+            <tr><th scope="col">통화</th><th scope="col">코드</th><th scope="col">1단위 원화 (기준값)</th><th scope="col">참고</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">대한민국 원</th><td>KRW</td><td>1원</td><td>기준 통화 · 원화만 있어도 정산 가능</td></tr>
+            <tr><th scope="row">일본 엔</th><td>JPY</td><td>8.3491원</td><td>100엔 = 834.91원 · 소수점 없는 통화</td></tr>
+            <tr><th scope="row">미국 달러</th><td>USD</td><td>1,353.18원</td><td>괌·사이판도 달러</td></tr>
+            <tr><th scope="row">유로</th><td>EUR</td><td>1,449.28원</td><td>프랑스·이탈리아·독일 등 유로존</td></tr>
+            <tr><th scope="row">영국 파운드</th><td>GBP</td><td>1,727.12원</td><td>런던·에든버러</td></tr>
+            <tr><th scope="row">대만 달러</th><td>TWD</td><td>40.93원</td><td>대만</td></tr>
+            <tr><th scope="row">베트남 동</th><td>VND</td><td>0.052원</td><td>1만 동 = 520원</td></tr>
+            <tr><th scope="row">태국 바트</th><td>THB</td><td>39.83원</td><td>방콕·푸켓·치앙마이</td></tr>
+            <tr><th scope="row">싱가포르 달러</th><td>SGD</td><td>1,038.42원</td><td>싱가포르</td></tr>
+            <tr><th scope="row">호주 달러</th><td>AUD</td><td>865.80원</td><td>호주 · 뉴질랜드 달러는 목록에 없음</td></tr>
+            <tr><th scope="row">홍콩 달러</th><td>HKD</td><td>172.80원</td><td>홍콩·마카오</td></tr>
+            <tr><th scope="row">중국 위안</th><td>CNY</td><td>200.56원</td><td>중국 본토</td></tr>
+            <tr><th scope="row">필리핀 페소</th><td>PHP</td><td>21.12원</td><td>세부·보라카이·마닐라</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="scroll-hint">표를 좌우로 넘기면 전체 내용이 보입니다.</p>
+      <p>위 기준값은 환율을 불러오지 못했을 때 쓰는 내장값이고, 평소에는 <a href="https://open.er-api.com/v6/latest/KRW" target="_blank" rel="noopener">open.er-api.com</a>의 하루 1회 갱신 환율을 불러와 자동으로 바뀝니다. 계산기 아래 “환율 — 실시간 환율 … 기준” 줄에서 지금 쓴 환율을 확인할 수 있습니다. 아래 예시 5종 금액도 2026-12-17 기준값으로 계산한 값이라, 실시간 환율이 바뀌면 화면의 결과도 조금 달라집니다.</p>
+
+      <h3>예시 5종 — 총 경비·1인 부담·송금 건수 비교</h3>
+      <div class="table-wrap">
+        <table class="travel-table travel-table--wide">
+          <caption class="sr-only">여행 경비 정산기 예시 5종의 총 경비·1인 부담·송금 건수 (2026-12-17 기준 환율)</caption>
+          <thead>
+            <tr><th scope="col">예시</th><th scope="col">인원 · 지출</th><th scope="col">총 경비</th><th scope="col">1인 부담</th><th scope="col">송금 건수</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">일본 3인 · 엔화 식비</th><td>3명 · 4건 (원·엔)</td><td>310,162원</td><td>103,387원 <span class="muted">(1원 앞 인원)</span></td><td>2건 — 나 → 친구 2 21,850원, 나 → 친구 1 3,481원</td></tr>
+            <tr><th scope="row">유럽 4인 · 유로·파운드·달러</th><td>4명 · 4건 (유로·파운드·달러)</td><td>1,114,833원</td><td>278,708원 <span class="muted">(1원 앞 인원)</span></td><td>3건 — 지연·준호·민서 → 나</td></tr>
+            <tr><th scope="row">동남아 2인 · 바트·동</th><td>2명 · 2건 (바트·동)</td><td>183,598원</td><td>91,799원</td><td>1건 — 여행 메이트 → 나 47,599원</td></tr>
+            <tr><th scope="row">제주 4인 · 원화만</th><td>4명 · 3건 (원)</td><td>750,000원</td><td>187,500원</td><td>3건 — 아이 1·아이 2 → 나, 아이 2 → 배우자</td></tr>
+            <tr><th scope="row">동창 6인 · 뒤섞인 결제</th><td>6명 · 5건 (원)</td><td>1,089,000원</td><td>181,500원</td><td>5건 — 도윤·하나·수빈·민재 → 나·대호</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="scroll-hint">표를 좌우로 넘기면 전체 내용이 보입니다.</p>
+
+      <h3>최소 송금 — 상계해도 0이 되는 묶음을 먼저 찾습니다</h3>
+      <p>인원이 늘면 “A가 B에게, B가 C에게”처럼 송금이 꼬이기 쉽습니다. 이 계산기는 각 인원의 <strong>잔액(낸 돈 − 부담할 돈)</strong>을 구한 뒤, 그중 <strong>합이 0이 되는 묶음</strong>을 비트마스크 DP로 먼저 찾아 분리합니다. 묶음 안에서는 가장 많이 받을 사람과 가장 많이 낼 사람을 짝지어 (묶음 인원 − 1)건으로 정리합니다. 10명 이하에서는 송금 건수 가장 적은 조합을 정확히 찾습니다.</p>
+      <ul>
+        <li><strong>동창 6인 예시</strong> — 총 1,089,000원, 1인 181,500원. 나(540,000원 결제)가 358,500원을 받을 돈이고, 도윤 181,500원·하나 93,500원·수빈 83,500원(나에게)과 수빈 2,000원·민재 36,500원(대호에게)으로 <strong>5건</strong>이면 끝납니다.</li>
+        <li><strong>제주 4인 예시</strong> — 1인 187,500원. 나와 배우자가 낸 돈이 달라 아이 2가 나와 배우자 두 곳에 나눠 보내 3건이 됩니다.</li>
+        <li><strong>같은 금액을 낸 경우</strong> — 모두 1인 부담과 같은 금액을 냈다면 “보낼 돈이 없습니다”로 표시합니다.</li>
+      </ul>
+
+      <h3>실사용 팁 — 정산 전에 확인할 것</h3>
+      <ul>
+        <li><strong>모든 지출을 N명이 똑같이 나눈다고 가정</strong>합니다. 일부만 함께한 지출은 빼고 따로 정산하세요.</li>
+        <li><strong>카드 결제는 실제 청구액을 원화로</strong> 넣는 것이 가장 정확합니다. 환율 자동 환산은 수수료를 빼고 계산해 1~2% 차이가 납니다.</li>
+        <li><strong>이름을 먼저 바꿔 두면</strong> 결과 복사·공유 문구에 실제 이름이 들어갑니다(이름 칸을 눌러 수정).</li>
+        <li><strong>지출은 최대 40건</strong>, 인원은 2~10명까지입니다. 1원 단위 나머지는 목록 앞 인원부터 1원씩 더 부담합니다.</li>
+        <li><strong>결과 복사</strong>로 단톡방에 그대로 붙여넣고, <strong>결과 공유</strong>로 휴대폰 공유 창을 열 수 있습니다.</li>
+        <li><strong>메모</strong>에 “도쿄 호텔 2박”처럼 적어 두면 나중에 지출 목록에서 알아보기 쉽습니다.</li>
+      </ul>
+      <p class="travel-note">기준일 2026-12-23 · 환율은 open.er-api.com 하루 1회 갱신값(실패 시 2026-12-17 09:02 KST 내장값)을 바탕으로 한 <strong>참고용</strong> 계산입니다. 실제 카드 청구액·환전 수수료는 카드사·환전처 기준입니다. 같은 계산기를 <a href="travel.html#trip-split-calc">면세·교통 페이지의 여행 경비 N인 정산기(48번)</a>에서도 볼 수 있습니다.</p>
+    </section>
+    <section class="travel-section" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">자주 묻는 질문</h2>
+      <details class="faq">
+        <summary>여행 경비를 여러 통화로 냈을 때 N명 정산은 어떻게 하나요?</summary>
+        <p>여행 경비 정산기에서 함께 여행한 인원(2~10명)과 결제한 사람·금액·통화(원·엔·달러·유로·바트·동 등 13종)·항목을 넣으면, open.er-api.com 환율(실패 시 2026-12-17 기준값)로 원화로 환산해 총 경비와 1인 부담금을 계산합니다. 예를 들어 3명이 호텔 48,000원(나 결제), 스시 12,800엔, 지하철 3,600엔, 입장권 15,000엔을 기록하면(2026-12-17 기준값 적용) 총 310,162원, 1인 부담 약 103,387원이 나오고 나는 친구 2에게 21,850원, 친구 1에게 3,481원을 보내면 정산이 끝납니다. 상계해도 0이 되는 묶음을 먼저 찾아 최소 횟수의 송금 목록을 만들고, 결과 복사·공유 버튼으로 단톡방에 그대로 붙여넣을 수 있습니다. 모든 지출을 N명이 똑같이 나눈다고 계산하므로 일부만 함께한 지출은 따로 정산하세요.</p>
+      </details>
+      <details class="faq">
+        <summary>최소 송금 횟수는 어떻게 계산하나요?</summary>
+        <p>각 인원의 정산 잔액(낸 돈 − 부담할 돈)을 구한 뒤, 상계해도 합이 0이 되는 인원 묶음을 비트마스크 DP로 먼저 찾아 분리합니다. 묶음 안에서는 가장 많이 받을 사람과 가장 많이 낼 사람을 짝지어 (묶음 인원 − 1)건으로 정리하므로, 10명 이하에서는 송금 건수가 가장 적은 조합을 정확히 찾습니다. 예를 들어 동창 6인 예시(총 1,089,000원, 1인 부담 181,500원)는 5건으로 끝납니다. 1원 단위 나머지는 목록 앞 인원부터 1원씩 더 부담합니다.</p>
+      </details>
+      <details class="faq">
+        <summary>환율은 어디서 가져오나요? 카드 청구액과는 얼마나 다른가요?</summary>
+        <p>open.er-api.com의 하루 1회 갱신 환율을 불러오고, 불러오지 못하면 2026-12-17 09:02 KST 기준값(1달러 1,353.18원·100엔 834.91원·1유로 1,449.28원)을 씁니다. 화면 아래에 어느 환율을 썼는지 그대로 표시합니다. 카드 결제 환율·해외이용 수수료·환전 수수료는 반영하지 않으므로 실제 청구액과 1~2% 차이가 날 수 있습니다. 여행 중 체감 환율(예: 100엔 850원)처럼 단순하게 맞추고 싶다면 그 통화 지출을 원화 금액으로 바꿔 원화(KRW)로 입력하는 방법도 있습니다.</p>
+      </details>
+      <details class="faq">
+        <summary>일부 인원만 함께한 지출(예: 2명만 탄 택시)은 어떻게 정산하나요?</summary>
+        <p>이 계산기는 입력한 인원 전원이 모든 지출을 똑같이 나눈다고 계산합니다. 2명만 탄 택시·개인 쇼핑처럼 일부만 함께한 지출은 그 지출을 빼고 정산한 뒤 해당 인원끼리 따로 나누거나, 그 인원들만으로 정산을 하나 더 돌려 합산하세요.</p>
+      </details>
+      <details class="faq">
+        <summary>인원과 지출은 몇 명, 몇 건까지 넣을 수 있나요?</summary>
+        <p>인원은 2명부터 10명까지, 지출은 최대 40건까지 추가할 수 있습니다. 이름은 눌러서 바꿀 수 있고, 통화는 원·엔·달러·유로·파운드·대만 달러·동·바트·싱가포르 달러·호주 달러·홍콩 달러·위안·페소 13종, 항목은 숙박·식사·교통·쇼핑·입장·액티비티·기타 6가지입니다. 예시 버튼 5종(일본 3인·유럽 4인·동남아 2인·제주 4인·동창 6인)을 누르면 바로 결과를 볼 수 있고, 입력 초기화 버튼은 첫 예시(일본 3인)로 되돌립니다.</p>
+      </details>
+      <details class="faq">
+        <summary>정산 결과는 어떻게 단톡방에 공유하나요?</summary>
+        <p>결과 복사 버튼을 누르면 총 경비·1인 부담·송금 목록·멤버별 잔액을 줄글로 정리해 클립보드에 복사합니다. 결과 공유 버튼은 휴대폰 기본 공유 창(카카오톡·메모 등)을 열고, 공유를 지원하지 않는 브라우저에서는 복사로 대체합니다. 복사된 문장 끝에는 기준일과 환율 출처가 함께 들어가 나중에 계산 근거를 그대로 확인할 수 있습니다.</p>
+      </details>
+    </section>
+
+<section class="promo" aria-labelledby="promo-title">
+      <div class="promo__head">
+        <h2 id="promo-title">쿠팡 추천 상품</h2>
+        <p class="promo__sub">쿠팡에서 지금 많이 찾는 상품을 모아 두었습니다.</p>
+      </div>
+      <div class="coupang-banner">
+        <iframe class="coupang-banner__frame"
+                src="https://ads-partners.coupang.com/widgets.html?id=1068092&amp;template=carousel&amp;trackingCode=AF5533407&amp;subId=ap-trip-split&amp;width=680&amp;height=140&amp;tsource="
+                width="680" height="140" frameborder="0" scrolling="no"
+                referrerpolicy="unsafe-url" loading="lazy"
+                title="쿠팡 추천 상품 배너"></iframe>
+      </div>
+      <p class="promo__disclosure">
+        이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
+        배너로 상품을 구매하셔도 이용자에게 추가 비용은 없습니다.
+      </p>
+    </section>
+
+<aside class="ad-slot ad-slot--footer" aria-label="광고 영역" hidden>
+      <!-- 광고 슬롯 (계산기·교통 안내 아래, 반응형) — AdSense 승인 후 이 자리에 정식 광고 단위 코드(data-ad-client="ca-pub-2802554156227715")를 넣고 hidden 속성을 제거합니다. -->
+    </aside>
+
+    <nav class="guide-toc guide-toc--compact seo-pages" id="seo-pages" aria-labelledby="seo-pages-title">
+      <h2 id="seo-pages-title">에어픽의 다른 여행 도구</h2>
+      <ol>
+        <li><a href="lounge.html">공항 라운지 카드·PP 손익 계산기</a> <span class="muted">연회비 본전 · 인천·김포·김해 제휴 라운지 14곳</span></li>
+        <li><a href="dutyfree.html">면세 한도 $800 초과 관세·텍스리펀 계산기</a> <span class="muted">자진신고 30% · 일본·유럽·태국·싱가포르 VAT 환급</span></li>
+        <li><a href="budget.html">해외여행 일별 예산·환전·트래블카드 배분 계산기</a> <span class="muted">여행지 10곳 · 1인 1일 경비 · 현금 vs 카드</span></li>
+        <li><a href="transit.html">경유·환승 시간 안전도 &amp; 시내 나들이 판정기</a> <span class="muted">경유 공항 12곳 · 무료 환승투어 · 시내 왕복</span></li>
+        <li><a href="entry-docs.html">국가별 입국서류·전자여행허가 D-Day 체크리스트</a> <span class="muted">ESTA·Visit Japan Web·ETIAS·TDAC 15개국</span></li>
+        <li><a href="night-bus.html">심야·새벽 공항버스·공항철도 첫차·막차 찾기</a> <span class="muted">인천 T1·T2·김포 · 심야버스 14개 노선 · 택시 심야 할증</span></li>
+        <li><a href="overseas-customs.html">해외 직구·면세 합산 관세 계산기</a> <span class="muted">목록통관 $150 · 미국 $200 · 합산과세 · 영양제 6병</span></li>
+        <li><a href="congestion.html">공항 출국장·보안검색 혼잡도 예측·도착 타임라인</a> <span class="muted">인천 T1·T2·김포 · 시간대별 대기 · SES·스마트패스</span></li>
+        <li><a href="dutyfree-compare.html">면세점 주류·향수·담배 한도 &amp; 시중가 비교 체크기</a> <span class="muted">술 2L·$400 · 향수 100ml · 담배 200개비 · 세후 절약액</span></li>
+        <li><a href="roaming.html">로밍 vs eSIM vs 포켓와이파이 3종 손익 비교기</a> <span class="muted">여행지 9개국 · 1~30일 · 1~5명 · 1인/전체 비용</span></li>
+        <li><a href="checkin.html">항공사별 터미널·셀프백드랍·공항 도착 시각 계산기</a> <span class="muted">인천 T1·T2·김포 52개 항공사 · 카운터 · 집 출발 역산</span></li>
+        <li><a href="jetlag.html">시차 적응·수면 스케줄 플래너</a> <span class="muted">도착 도시 21곳 · 동향·서향 · 출발 2일 전~도착 후 3일</span></li>
+        <li><a href="emergency.html">여권 분실·질병·수하물 지연 현장 대처 5개국어 문구</a> <span class="muted">5가지 상황 · 5개국어 25문장 · 증빙 체크리스트 · 영사콜센터</span></li>
+        <li><a href="insurance.html">여행자보험 보장·항공권 취소수수료 체크기</a> <span class="muted">권역 3곳 · 동반자 4종 · 필수 특약 · 24시간 무료취소</span></li>
+        <li><a href="terminal.html">인천·김포·김해 공항 편의시설 위치 가이드</a> <span class="muted">5개 터미널 · 73개 시설 · 샤워·수유실·약국·유심·물품보관</span></li>
+        <li><a href="carryon.html">기내 수하물·보조배터리 항공사별 규격 체크기</a> <span class="muted">국내 12곳·외항사 9곳 · 세 변 합·무게 · Wh 계산 100Wh/160Wh · 1인 2개</span></li>
+        <li><a href="safety.html">해외 소매치기·분실·응급 병원/약국 대처 가이드</a> <span class="muted">여행지 16곳 · 긴급 전화·대사관 · 소매치기 수법 · 증상별 5개국어</span></li>
+        <li><a href="dcc-compare.html">해외 카드 결제 DCC vs 현지통화·트래블카드 비교기</a> <span class="muted">결제 금액·통화 12종 · DCC 3~8% · 국제브랜드 1~1.4% · 손실액 비교</span></li>
+        <li><a href="dutyfree-calc.html">면세점 적립금·쿠폰·카드할인 실구매가 계산기</a> <span class="muted">등급할인 · 제휴 적립금 30% 한도 · 카드 청구할인 · 국내 최저가·손익분기 환율</span></li>
+        <li><a href="delay-comp.html">항공 지연·결항 보상금 계산기 (국내선·국제선·EU261)</a> <span class="muted">소비자분쟁해결기준 10~30% · EU261 €250/€400/€600 · USD 200~600 · 식음료·숙박 지원</span></li>
+        <li><a href="baggage-fee.html">항공사 초과 수하물 요금·캐리어 분배 계산기</a> <span class="muted">항공사 8곳 · 무료 위탁 15~23kg · 1kg 초과 12,000~30,000원 · 무게 나누기</span></li>
+        <li><a href="mileage.html">항공 마일리지 가치·소멸 활용 계산기 (스카이패스·아시아나 공제표)</a> <span class="muted">공제표 5개 지역 · 1마일 원화 가치 · 소멸 예정 마일리지 · 아시아나 전환 1:1·0.82</span></li>
+        <li><a href="tip-calc.html">해외 식당·카페 팁·영수증 계산기 (12개국 팁·세금·서비스차지)</a> <span class="muted">미국 18%·영국 12.5% 서비스차지·싱가포르 ++ · 세전 역산 · N인 분담 · 원화 환산</span></li>
+        <li><a href="trip-split.html" aria-current="page">여행 경비 N인 정산기 (다통화 13종·최소 송금)</a> <span class="muted">2~10명 · 엔·달러·유로 등 13통화 환율 환산 · 최소 송금 비트마스크 DP · 결과 복사·공유</span></li>
+        <li><a href="airport-access.html">공항 가는 방법 총비용 비교 (인천 T1·T2)</a> <span class="muted">자가용 주차·발렛 vs 택시 vs 공항버스 vs 공항철도 · 출발 지역 6곳 · 1~30일 · 9가지 왕복 비용</span></li>
+        <li><a href="travel.html">면세·교통 도구 전체</a> <span class="muted">수하물·주차·환율·로밍·보험·세관·버스</span></li>
+        <li><a href="index.html">국내공항 실시간 운항 조회</a> <span class="muted">인천·김포·김해 등 8개 공항 출발·도착</span></li>
+      </ol>
+    </nav>
+
+    <p><a class="back-link" href="travel.html">← 면세·교통 전체 도구로 돌아가기</a></p>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <div class="site-footer__brand">
+      <strong>에어픽 · AirPick</strong>
+      <p>국내공항 출발·도착 운항 조회</p>
+      <p class="muted">문의 <a href="mailto:ksakist4@gmail.com">ksakist4@gmail.com</a></p>
+    </div>
+    <nav class="site-footer__nav" aria-label="바닥글 메뉴">
+      <a href="index.html">운항 조회</a>
+      <a href="guide.html">이용 가이드</a>
+      <a href="travel.html">면세·교통</a>
+      <a href="lounge.html">라운지 손익</a>
+      <a href="dutyfree.html">면세·텍스리펀</a>
+      <a href="budget.html">여행 예산</a>
+      <a href="transit.html">환승 판정</a>
+      <a href="entry-docs.html">입국서류</a>
+      <a href="night-bus.html">심야버스</a>
+      <a href="overseas-customs.html">직구 관세</a>
+      <a href="congestion.html">공항 혼잡</a>
+      <a href="dutyfree-compare.html">면세 비교</a>
+      <a href="roaming.html">로밍 비교</a>
+      <a href="checkin.html">도착 계산</a>
+      <a href="jetlag.html">시차 적응</a>
+      <a href="emergency.html">현장 대처</a>
+      <a href="insurance.html">보험·취소</a>
+      <a href="terminal.html">공항 시설</a>
+      <a href="carryon.html">기내 규격</a>
+      <a href="safety.html">안전·의료</a>
+      <a href="dcc-compare.html">DCC 비교</a>
+      <a href="dutyfree-calc.html">면세 실구매가</a>
+      <a href="delay-comp.html">지연보상</a>
+      <a href="baggage-fee.html">수하물 요금</a>
+      <a href="mileage.html">마일리지 가치</a>
+      <a href="tip-calc.html">팁·영수증</a>
+      <a href="trip-split.html">여행 경비 정산</a>
+      <a href="airport-access.html">공항 교통비</a>
+      <a href="about.html">사이트 소개</a>
+      <a href="privacy.html">개인정보처리방침</a>
+    </nav>
+  </div>
+  <div class="wrap site-footer__bottom">
+    <p>© 2026 에어픽(AirPick). 운항정보 출처: 인천국제공항공사 · 한국공항공사 · 공공데이터포털.</p>
+  </div>
+</footer>
+
+
+<script src="assets/share-result.js?v=20261221a" defer></script>
+<script src="assets/fx.js?v=20261219a" defer></script>
+<script src="assets/trip-split-calc.js?v=20261223a" defer></script>
+<script src="assets/promo.js?v=20261218a" defer></script>
+<script src="assets/retention.js?v=20261223b" defer></script>
+</body>
+</html>

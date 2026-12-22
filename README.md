@@ -1059,3 +1059,23 @@ AdSense(`pub-2802554156227715`)·`ads.txt`·쿠팡 배너, FAQ·출처·안내 �
 - 검증: `tests/verify_site.py`의 `check_round14_tools()`(섹션·요소 34개·문구·모듈·스타일·목차 51개·상호 링크·retention 카탈로그·지연 로딩 매니페스트·FAQ 57문항), `check_promo()`(42개 추천 블록), `check_share_ux()`, `check_faq_consistency()`, `check_retention()`이 확인합니다. 통과 **2242** · 실패 0, JS 단위 테스트 **726**건(기존 694 + 신규 32) 모두 통과.
 - 로컬 Playwright(1280×900·390×844): 두 섹션 해시 진입 시 지연 로드·초기 결과 표시, 정산기 예시 전환·인원 추가/삭제·지출 추가/삭제·이름 수정, 교통비 비교 지역/인원 변경·무료 발렛·예시 전환, 가로 넘침 0(document scrollWidth = innerWidth), JS/console error 0.
 - **라이브 검증(2026-12-23 저녁, `https://airpick-kr.github.io`, 커밋 `8c96788` 반영 후)**: Playwright 1280×900·390×844에서 `travel.html#trip-split-calc`·`#airport-access-compare` 해시 진입 시 지연 로드·초기 결과 표시(정산기 기본 예시 = 실시간 환율로 총 307,095원·1인 102,365원·송금 2건, 교통비 비교 기본 = 공항철도 일반열차 19,000원), 예시 전환·다통화 지출 추가·수원 4명 전환(장기주차 36,000원 1위)·무료 발렛 체크 동작, 가로 넘침 0(innerWidth=scrollWidth), 앱 JS/console error 0. 첫 로드(해시 없음) 스크립트 6개(share-result·fx·travel·promo·travel-lazy·retention)만 내려받고 두 새 모듈은 스크롤 시 지연 로드됨을 확인(전체 `TravelLazy.sections` 42개). 대표 스크린샷 `downloads/airpick-round14-2026-12-23/`(`live-1280-1.png`, `live-1280-2.png`, `live-390-1.png`, `live-390-2.png`).
+
+
+---
+
+## 39. 검색 전용 페이지 8차 2종 — 여행 경비 N인 정산기 · 공항 가는 방법 총비용 비교 (2026-12-23)
+
+14차 도구 2종(`travel.html#trip-split-calc`·`#airport-access-compare`)을 검색 유입용 독립 페이지로 분리했습니다. 전용 페이지 **23→25종**, `sitemap.xml` **28→30 URL**(전 항목 `lastmod 2026-12-23`).
+
+| 페이지 | 도구·모듈 | 가이드 비교표(실데이터) | 전용 OG |
+| --- | --- | --- | --- |
+| `trip-split.html` | 여행 경비 N인 정산기 · `assets/trip-split-calc.js?v=20261223a` (+ `assets/fx.js?v=20261219a` 실시간 환율) | ① 통화 13종 에어픽 기준 환율표(2026-12-17 09:02 KST, 1단위 원) ② 예시 5종 총 경비·1인 부담·송금 건수(310,162원·103,387원·2건 / 1,114,833원·278,708원·3건 / 183,598원·91,799원·1건 / 750,000원·187,500원·3건 / 1,089,000원·181,500원·5건) | `assets/og-trip-split.png` |
+| `airport-access.html` | 공항 가는 방법 총비용 비교 · `assets/airport-access-compare.js?v=20261223a` | ① 9가지 방법 요금 기준표(주차 9,000/24,000원·발렛 20,000원+9,000원/일·택시 기본 4,800원+131m당 100원+통행료 3,200원·심야 40%·인터내셔널택시 A 70,000~E 95,000원·리무진 9,200~17,000원·공항철도 4,750/5,350·13,000원) ② 출발 지역 6곳 T1·2명·4일 왕복 비교표 ③ 예시 5종 1위·차순위·최고가 | `assets/og-airport-access.png` |
+
+- **6·7차 표준 그대로**: 자기 도구 JS만 `defer` 즉시 로드(지연 로딩 매니페스트·다른 도구 모듈 없음) + 슬림 상단(점프 바 `travel.html` 5~7개) + 히어로 즐겨찾기 토글(`data-fav-tool="trip-split-calc"` / `"airport-access-compare"`) + FAQ 6문항↔`FAQPage` JSON-LD 질문·답변 글자까지 일치 + `BreadcrumbList` 3단계 + 기준일 2026-12-23·참고용 고지 + 크리스마스 시즌 배너/`Date.UTC(2026, 11, 26, 15, 0, 0)` 자동 원복 유지.
+- **맞춤 쿠팡 추천**: 결과 아래 `.shop-pick` 3개 링크 + 대가성 고지, `subId=ap-trip-split` / `ap-airport-access` (배너 iframe 포함). 공유·복사·초기화 버튼(`tsc-copy/share/reset/copy-status`, `aac-*`)과 `share-result.js`·`promo.js`·`retention.js?v=20261223b` 연결.
+- **내부 교차 링크**: 기존 전용 페이지 23종의 '에어픽의 다른 여행 도구' 목록과 바닥글에 새 2종을 추가(목록 25종+전체+운항, 바닥글 30링크). `index.html` 기능 목록·바닥글, `travel.html` 접힌 목차 문단("스물세 가지"→"스물다섯 가지")·14차 두 섹션 안내문 링크·바닥글, `guide.html` 심화 I(여행 경비 정산)·J(공항 가는 방법) 섹션과 목차 항목을 추가했습니다.
+- **재방문 카탈로그**: `assets/retention.js`의 `CATALOG`에서 `trip-split-calc`→`trip-split.html`, `airport-access-compare`→`airport-access.html`로 변경하고 캐시 버전을 `retention.js?v=20261223b`로 올렸습니다. `tests/retention.test.js`의 주소 기대값 2건도 함께 갱신했습니다.
+- **검증 도구**: `tests/verify_site.py`에 `SEO_PAGES_8`·`check_seo_pages8()`을 추가(도구→가이드→FAQ 순서, 요소·모듈 즉시 로드, 비교표 2개 이상, 전용 OG 1200×630, FAQ 6문항, 기준일·참고용, 상호 링크·바닥글, sitemap 30 URL 전부 lastmod 2026-12-23, retention CATALOG 주소). `check_seo_pages` 사양에 2종을 더하고 lastmod 조건을 2026-12-23으로, `check_promo` 추천 블록 2종·`check_share_ux` 2종·`check_guide` 심화 I·J를 추가했습니다.
+- **검증**: `python3 tests/verify_site.py` 통과 **2326** · 실패 0(직전 2242 + 신규 84), JS 단위 테스트 **726**건 모두 통과.
+- **로컬 Playwright(1280×900·390×844)**: 두 페이지 모두 가로 넘침 0(`scrollWidth = clientWidth`), 앱 JS/console error 0, 기본 결과 표시(정산기 = 실시간 환율로 총 307,095원·1인 102,365원·송금 2건 / 교통비 비교 = 공항철도 일반열차 19,000원 1위), 정산기 예시 전환(유럽 4인·동창 6인)·인원 추가·달러 지출 추가·초기화, 교통비 비교 예시 전환(수원 4명 = 장기주차 36,000원 1위, 잠실 4명 T2 = 공항철도 일반 42,800원 1위)·무료 발렛 체크·초기화 확인.

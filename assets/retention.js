@@ -4,7 +4,7 @@
    · 로그인 없이 이 브라우저(localStorage airpick.retention.v1)에만 저장합니다.
        { recent: [도구 id ...], favs: [도구 id ...] }
      recent 는 최근 쓴 것이 앞(최대 6개), favs 는 최근에 저장한 것이 앞입니다.
-   · 전용 페이지(23종)
+   · 전용 페이지(25종)
        - 페이지를 열면 그 도구를 recent 에 기록합니다.
        - 히어로의 .fav-toggle[data-fav-tool] 버튼으로 즐겨찾기(저장)를 켜고 끕니다.
    · travel.html
@@ -25,7 +25,7 @@
   var HTML_CLASS = 'has-airpick-history';
 
   /* 도구 id(섹션 id) → 스트립에 보여 줄 짧은 이름과 이동 주소.
-     전용 페이지가 있는 23종은 그 페이지로, 나머지는 travel.html#섹션으로 보냅니다. */
+     전용 페이지가 있는 25종은 그 페이지로, 나머지는 travel.html#섹션으로 보냅니다. */
   var CATALOG = {
     'duty-free': { name: '면세 한도 계산', href: 'travel.html#duty-free' },
     'baggage': { name: '수하물 검색', href: 'travel.html#baggage' },
@@ -67,8 +67,8 @@
     'baggage-fee-calc': { name: '초과 수하물 요금', href: 'baggage-fee.html' },
     'mileage-value-calc': { name: '마일리지 가치', href: 'mileage.html' },
     'tip-receipt-calc': { name: '팁·영수증 계산', href: 'tip-calc.html' },
-    'trip-split-calc': { name: '여행 경비 정산', href: 'travel.html#trip-split-calc' },
-    'airport-access-compare': { name: '공항 교통비 비교', href: 'travel.html#airport-access-compare' }
+    'trip-split-calc': { name: '여행 경비 정산', href: 'trip-split.html' },
+    'airport-access-compare': { name: '공항 교통비 비교', href: 'airport-access.html' }
   };
 
   var HAS = Object.prototype.hasOwnProperty;
