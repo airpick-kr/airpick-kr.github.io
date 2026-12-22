@@ -1279,7 +1279,6 @@ strong { font-weight: 700; }
 }
 .bsum__k { flex: none; font-size: 11px; font-weight: 800; color: var(--muted); }
 .bsum__v {
-  display: inline-block; min-width: 3ch; text-align: right;
   font-family: var(--mono); font-size: 15px; font-weight: 800;
   color: var(--navy); font-variant-numeric: tabular-nums; line-height: 1.2;
 }
