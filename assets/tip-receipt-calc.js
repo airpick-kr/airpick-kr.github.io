@@ -392,7 +392,7 @@
         '</ul>';
     }
 
-    html += '<p class="trc__foot">기준일 ' + UPDATED + ' · 국가별 팁 관행은 참고값이며 영수증에 적힌 금액·세율·봉사료가 우선입니다. 카드로 결제하면 DCC(원화결제)를 거절하고 현지통화로 선택하세요. 환율은 open.er-api.com 하루 1회 갱신(실패 시 2026-12-17 기준값)입니다. 다른 나라 전압·팁 안내는 <a href="#local-guide">18번 국가별 가이드</a>에서 볼 수 있습니다.</p>';
+    html += '<p class="trc__foot">기준일 ' + UPDATED + ' · 국가별 팁 관행은 참고값이며 영수증에 적힌 금액·세율·봉사료가 우선입니다. 카드로 결제하면 DCC(원화결제)를 거절하고 현지통화로 선택하세요. 환율은 open.er-api.com 하루 1회 갱신(실패 시 2026-12-17 기준값)입니다. 다른 나라 전압·팁 안내는 <a href="travel.html#local-guide">18번 국가별 가이드</a>에서 볼 수 있습니다.</p>';
     return html;
   }
 
@@ -651,6 +651,19 @@
     if (shareBtn) shareBtn.addEventListener('click', shareSummary);
     var resetBtn = el('trc-reset');
     if (resetBtn) resetBtn.addEventListener('click', resetAll);
+
+    /* 전용 페이지처럼 환율 UI가 없는 화면에서도 실시간 환율을 불러오도록 챙깁니다.
+       travel.html에서는 fx.js가 먼저 load()를 시작하므로(loading/live) 중복 요청하지 않습니다. */
+    if (g.FxUI && g.FxUI.load && g.FxUI.state && !g.FxUI.state.loading && !g.FxUI.state.live) {
+      g.FxUI.load();
+    }
+    var prevFx = g.AirpickOnFxRates;
+    g.AirpickOnFxRates = function (fxState) {
+      if (typeof prevFx === 'function' && prevFx !== g.AirpickOnFxRates) {
+        try { prevFx(fxState); } catch (e) { /* 다른 도구 오류가 환율 표시를 막지 않게 */ }
+      }
+      if (el('trc-form')) update();
+    };
 
     update();
   }

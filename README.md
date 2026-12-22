@@ -923,7 +923,7 @@ AdSense(`pub-2802554156227715`)·`ads.txt`·쿠팡 배너, FAQ·출처·안내 �
 
 ## 34. 항공 마일리지 가치 계산기 · 해외 식당·카페 영수증 계산기 (2026-12-22, 13차 도구)
 
-기존 45개 도구와 겹치지 않는 13차 실용 도구 2종을 `travel.html`에 추가했습니다(이번 라운드는 전용 페이지를 따로 만들지 않고 홈·travel 통합만 했습니다).
+기존 45개 도구와 겹치지 않는 13차 실용 도구 2종을 `travel.html`에 추가했습니다. 통합 직후에는 홈·travel 통합만 했다가, 이어서 7차 검색 전용 페이지(`mileage.html`·`tip-calc.html`)로 분리했습니다(§35).
 
 **후보 중복 점검과 선정 이유**
 - ① 항공 마일리지 적립·보너스 항공권 가치 계산기 → 저장소 전체에 '마일리지' 언급이 `guide.html`의 통합 대한항공 안내 1줄뿐이라 도구·계산기와 겹치지 않아 선정.
@@ -940,4 +940,25 @@ AdSense(`pub-2802554156227715`)·`ads.txt`·쿠팡 배너, FAQ·출처·안내 �
 - 스타일 캐시 버전 `style.css?v=20261222d`(전 페이지), 새 스크립트 `mileage-value-calc.js?v=20261222d`, `tip-receipt-calc.js?v=20261222d`.
 - `travel.html` 접힌 목차(49개 항목)·본문에 두 도구를 추가했고(섹션 46·47, FAQ 48·출처 49, 화면 FAQ·`FAQPage` JSON-LD 53→55문항), 상단 점프 바는 9개 그대로 유지했습니다. 쿠팡 추천 블록은 `travel.html` 27→29개. `index.html` 기능 목록에 두 도구 링크를 추가했습니다.
 - 검증: `tests/verify_site.py`의 `check_round13_tools()`(섹션·요소 41개·문구·모듈·스타일·목차·상호 링크·FAQ), `check_promo()`(29개 추천 블록), `check_share_ux()`, `check_faq_consistency()`가 확인합니다. 통과 2108 · 실패 0, JS 단위 테스트 686건 모두 통과.
+- 라이브 1280/390에서 가로 넘침 0·JS 오류 0·console error 0을 확인했습니다.
+
+---
+
+## 35. 검색 전용 페이지 7차 2종 (2026-12-22)
+
+13차 도구 2종을 각각 독립된 검색용 URL(`.html`)로 분리했습니다. 기존과 같은 골격(공통 머리말·산타 히어로·점프 바 7링크·도구 바로 동작·가이드 글·실사용 팁·FAQ 6문항·쿠팡 배너·'에어픽의 다른 여행 도구' 목록·바닥글)을 따르며, 7차 2종을 포함해 **전용 페이지 23종**이 `nav.site-footer__nav`와 `#seo-pages` 목록에서 서로 연결됩니다.
+
+| 페이지 | 도구 | 섹션 id | 스크립트 |
+| --- | --- | --- | --- |
+| `mileage.html` | 항공 마일리지 가치 계산기 (대한항공 스카이패스·아시아나 공제표 / 1마일당 원화 가치 5단계 판정 / 세금·유류할증료 자동 / 보유·소멸 예정 마일리지 활용 / 아시아나 전환 1:1·0.82) | `#mileage-value-calc` | `assets/mileage-value-calc.js?v=20261222e` |
+| `tip-calc.html` | 해외 식당·카페 팁·영수증 계산기 (12개국 팁·세율·서비스차지 / 세금·봉사료 포함 여부 역산 / 싱가포르 ++ / N인 분담·현금 올림 / 실시간 환율 원화 환산) | `#tip-receipt-calc` | `assets/tip-receipt-calc.js?v=20261222e` · `assets/fx.js?v=20261219a` |
+
+- 각 페이지 도구 본문은 `travel.html`의 해당 섹션을 번호 접두사(`46.`·`47.`)와 긴 제목·긴 소개만 줄여서 옮긴 것입니다. 계산 로직·문구를 고칠 때는 `travel.html`과 전용 페이지의 섹션 **둘 다** 맞춰야 합니다.
+- 실데이터 비교표(가이드 섹션 `#guide` · `prose--tables`): `mileage.html`은 ① 대한항공 스카이패스 공제표(5개 지역 × 일반석·프레스티지석·일등석, 평수기/성수기) ② 아시아나 마일리지 공제표와 스카이패스 비교 표 2개, `tip-calc.html`은 ① 12개국 팁률·세율·서비스차지 기본값 ② 영수증 금액별 최종 결제액 예시 표 2개.
+- 전용 OG 이미지 1200×630 2종을 새로 만들어 적용했습니다: `assets/og-mileage.png`(동남아 왕복 일반석 40,000마일 → 1마일 13.7원), `assets/og-tip-calc.png`(미국 $100·18% → $126.50). `og:image`·`twitter:image`·`og:image:alt`에 각각 연결했습니다.
+- `index.html` 기능 목록(전용 페이지 목록)·바닥글, `travel.html` 목차 문단("스물한 가지"→"스물세 가지")·바닥글과 기존 전용 페이지 21종의 바닥글·'다른 여행 도구' 목록에 새 2종 링크를 추가했습니다. 새 페이지의 점프 바는 '이 계산기' + 관련 4개 + 여행 도구 전체 + 운항 조회 7링크입니다.
+- `sitemap.xml`에 2개 URL(`lastmod 2026-12-22`, `priority 0.8`)을 더해 전용 페이지 23종을 포함한 전체 28개 URL을 수록했습니다. 구글 서치 콘솔 색인 요청은 하지 않았습니다.
+- 모듈 내부 링크를 정리했습니다: `mileage-value-calc.js`의 유류할증료 안내는 `travel.html#fuel`, `tip-receipt-calc.js`의 국가별 가이드 안내는 `travel.html#local-guide`로 보냅니다. `tip-receipt-calc.js`는 `FxUI.load()`·`AirpickOnFxRates`를 이용해 전용 페이지(환율 UI가 없는 화면)에서도 실시간 환율을 불러와 원화 환산을 갱신합니다.
+- 캐시 버스팅: `style.css?v=20261222e`(전 페이지), `mileage-value-calc.js?v=20261222e`, `tip-receipt-calc.js?v=20261222e`.
+- 검증: `tests/verify_site.py`의 `check_seo_pages7()`(7차 2종 도구→가이드→FAQ 순서·travel.html 연결·비교표 2개·전용 OG 이미지·FAQ 6문항·캐시 버전·fx 연동), `check_seo_pages()`(23종 상호 연결·사이트맵 lastmod), `check_promo()`(48개 추천 블록), `check_share_ux()`, `check_faq_consistency()`가 확인합니다. 통과 2167 · 실패 0, JS 단위 테스트 686건 모두 통과.
 - 라이브 1280/390에서 가로 넘침 0·JS 오류 0·console error 0을 확인했습니다.
