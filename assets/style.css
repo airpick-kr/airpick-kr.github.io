@@ -4430,3 +4430,54 @@ body.pb-modal-open { overflow: hidden; }
 @media (max-width: 414px) {
   .board__meta { flex-direction: column; align-items: flex-start; gap: 4px; min-height: 54px; }
 }
+
+/* =========================================================================
+   재방문(로그인 없음) — 최근 본 여행 도구 · 즐겨찾기 한 줄 스트립 + 전용 페이지 저장 토글
+   · 스트립은 <head> 인라인 스크립트가 html.has-airpick-history 를 첫 페인트 전에 붙일 때만
+     높이 42px 로 나타납니다. 첫 방문자(저장 내역 없음)는 display:none → 높이 0px.
+   · 안쪽은 한 줄 가로 스크롤이라 항목이 늘어도 높이가 바뀌지 않습니다(CLS 0).
+   ========================================================================= */
+.retention-strip { display: none; }
+html.has-airpick-history .retention-strip {
+  display: block; height: 42px; overflow: hidden;
+  background: #f8fbff; border-bottom: 1px solid var(--line);
+}
+.retention-strip__inner {
+  display: flex; align-items: center; gap: 0; height: 42px;
+  overflow-x: auto; overflow-y: hidden; white-space: nowrap;
+  scrollbar-width: none; -webkit-overflow-scrolling: touch;
+}
+.retention-strip__inner::-webkit-scrollbar { display: none; }
+.retention-strip__group { display: inline-flex; align-items: center; gap: 6px; flex: none; }
+.retention-strip__label {
+  flex: none; font-size: 11.5px; font-weight: 800; color: var(--muted); letter-spacing: .02em;
+}
+.retention-strip__label--fav { color: var(--amber); }
+.retention-strip__sep { flex: none; width: 1px; height: 16px; margin: 0 10px; background: var(--line); }
+.retention-chip {
+  display: inline-flex; align-items: center; flex: none; min-height: 30px; padding: 0 10px;
+  border: 1px solid var(--line); border-radius: 999px; background: #fff;
+  font-size: 12px; font-weight: 700; color: var(--ink-2); text-decoration: none; white-space: nowrap;
+}
+.retention-chip:hover { border-color: #bae6fd; background: #f0f9ff; }
+.retention-chip--fav { border-color: #fde68a; background: #fffbeb; color: #78350f; }
+.retention-chip--fav:hover { border-color: #fcd34d; background: #fff7d6; }
+.fav-toggle {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  margin-top: 10px; min-height: 36px; min-width: 132px; padding: 0 14px;
+  border: 1px solid var(--line); border-radius: 999px; background: #fff;
+  font-size: 12.5px; font-weight: 700; color: var(--ink-2); cursor: pointer;
+  transition: background .15s ease, border-color .15s ease, color .15s ease;
+}
+.fav-toggle:hover { border-color: #bae6fd; background: #f8fcff; }
+.fav-toggle__icon { font-size: 14px; line-height: 1; color: #94a3b8; }
+.fav-toggle[aria-pressed="true"] { border-color: #fcd34d; background: #fffbeb; color: #78350f; }
+.fav-toggle[aria-pressed="true"] .fav-toggle__icon { color: #d97706; }
+.fav-toggle:focus-visible { outline: 2px solid var(--sky); outline-offset: 2px; }
+@media (max-width: 640px) {
+  html.has-airpick-history .retention-strip { height: 40px; }
+  .retention-strip__inner { height: 40px; }
+  .retention-chip { min-height: 32px; }
+  .fav-toggle { min-height: 44px; }
+}
+@media print { .retention-strip, .fav-toggle { display: none !important; } }

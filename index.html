@@ -31,7 +31,17 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
 <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin />
 <link rel="preconnect" href="https://ads-partners.coupang.com" />
-<link rel="stylesheet" href="assets/style.css?v=20261222k" />
+<link rel="stylesheet" href="assets/style.css?v=20261222l" />
+
+<script>
+/* 재방문 스트립(최근·즐겨찾기) 표시 여부를 첫 페인트 전에 정합니다 — 저장 내역이 없으면 숨김(높이 0px), 있으면 자리를 미리 잡아 CLS 0. */
+(function () {
+  try {
+    var s = JSON.parse(localStorage.getItem('airpick.retention.v1') || 'null');
+    if (s && ((s.recent && s.recent.length) || (s.favs && s.favs.length))) document.documentElement.classList.add('has-airpick-history');
+  } catch (e) {}
+})();
+</script>
 
 <!-- Google AdSense -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2802554156227715" crossorigin="anonymous"></script>
@@ -267,6 +277,8 @@
     <a href="travel.html">여행 도구 전체 →</a>
   </div>
 </nav>
+
+<nav class="retention-strip" id="retention-strip" aria-label="최근 본 도구와 즐겨찾기"></nav>
 
 <main id="main">
   <section class="hero">
@@ -1194,7 +1206,7 @@
       </div>
       <div class="coupang-banner">
         <iframe class="coupang-banner__frame"
-                src="https://ads-partners.coupang.com/widgets.html?id=1068092&amp;template=carousel&amp;trackingCode=AF5533407&amp;subId=&amp;width=680&amp;height=140&amp;tsource="
+                src="https://ads-partners.coupang.com/widgets.html?id=1068092&amp;template=carousel&amp;trackingCode=AF5533407&amp;subId=ap-index&amp;width=680&amp;height=140&amp;tsource="
                 width="680" height="140" frameborder="0" scrolling="no"
                 referrerpolicy="unsafe-url" loading="lazy"
                 title="쿠팡 추천 상품 배너"></iframe>
@@ -1357,5 +1369,6 @@
 <script src="assets/weather.js?v=20261218g"></script>
 <script src="assets/app.js?v=20261222g"></script>
 <script src="assets/promo.js?v=20261218a"></script>
+<script src="assets/retention.js?v=20261222a" defer></script>
 </body>
 </html>

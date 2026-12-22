@@ -30,7 +30,7 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
 <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin />
 <link rel="preconnect" href="https://ads-partners.coupang.com" />
-<link rel="stylesheet" href="assets/style.css?v=20261222k" />
+<link rel="stylesheet" href="assets/style.css?v=20261222l" />
 
 <!-- Google AdSense -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2802554156227715" crossorigin="anonymous"></script>
@@ -229,6 +229,7 @@
       </p>
       <h1>항공 지연·결항 보상금·대응 계산기</h1>
       <p>지연·결항 시 국내선·국제선·EU261 기준 예상 보상금과 대응 순서를 계산합니다.</p>
+      <button type="button" class="fav-toggle" data-fav-tool="flight-delay-comp" aria-pressed="false"><span class="fav-toggle__icon" aria-hidden="true">☆</span><span class="fav-toggle__label">즐겨찾기 저장</span></button>
       </div>
       <div class="xmas-scene" aria-hidden="true">
         <div class="xmas-scene__frame">
@@ -384,19 +385,19 @@
         <form id="fdc-form" class="calc__form fdc__form" novalidate>
           <div class="field">
             <span class="field__label" id="fdc-route-label">노선 구분</span>
-            <div id="fdc-route" class="chips fdc__chips" role="radiogroup" aria-labelledby="fdc-route-label"></div>
+            <div id="fdc-route" class="chips fdc__chips" role="radiogroup" aria-labelledby="fdc-route-label"><button type="button" class="chip chip--filter" role="radio" aria-checked="false" data-fdc-route="dom">국내선</button><button type="button" class="chip chip--filter is-active" role="radio" aria-checked="true" data-fdc-route="intl">국제선 · 한국 출발·도착</button><button type="button" class="chip chip--filter" role="radio" aria-checked="false" data-fdc-route="eu">EU261 · EU 출발·항공사</button></div>
             <p class="field__hint" id="fdc-route-hint">대한민국 소비자분쟁해결기준(국제 여객)</p>
           </div>
 
           <div class="field" id="fdc-distance-field">
             <span class="field__label" id="fdc-distance-label">비행 거리 (EU261은 최종 목적지까지 직선거리)</span>
-            <div id="fdc-distance" class="chips fdc__chips" role="radiogroup" aria-labelledby="fdc-distance-label"></div>
+            <div id="fdc-distance" class="chips fdc__chips" role="radiogroup" aria-labelledby="fdc-distance-label"><button type="button" class="chip chip--filter" role="radio" aria-checked="false" data-fdc-distance="short">단거리 · 1,500km 이하</button><button type="button" class="chip chip--filter is-active" role="radio" aria-checked="true" data-fdc-distance="mid">중거리 · 1,500~3,500km</button><button type="button" class="chip chip--filter" role="radio" aria-checked="false" data-fdc-distance="long">장거리 · 3,500km 초과</button></div>
             <p class="field__hint">국제선 기준은 비행시간 4시간을 약 3,500km로 보아 3,500km 이내/초과로 나눕니다.</p>
           </div>
 
           <div class="field">
             <span class="field__label" id="fdc-status-label">상황</span>
-            <div id="fdc-status" class="chips fdc__chips" role="radiogroup" aria-labelledby="fdc-status-label"></div>
+            <div id="fdc-status" class="chips fdc__chips" role="radiogroup" aria-labelledby="fdc-status-label"><button type="button" class="chip chip--filter is-active" role="radio" aria-checked="true" data-fdc-status="delay">지연</button><button type="button" class="chip chip--filter" role="radio" aria-checked="false" data-fdc-status="cancel">결항 · 운송 불이행</button></div>
           </div>
 
           <div class="field" id="fdc-minutes-field">
@@ -476,11 +477,11 @@
       </div>
 
       <aside class="shop-pick" aria-label="상황별 쿠팡 추천 상품">
-        <p class="shop-pick__head"><strong class="shop-pick__title">쿠팡 추천 상품</strong> <span class="shop-pick__sub">지연·결항 대비 서류·소지품</span></p>
+        <p class="shop-pick__head"><strong class="shop-pick__title">쿠팡 추천 상품</strong> <span class="shop-pick__sub">지연·결항 공항 대기와 숙박 대비</span></p>
         <ul class="shop-pick__list">
-          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%97%AC%EA%B6%8C%20%EC%BC%80%EC%9D%B4%EC%8A%A4" target="_blank" rel="sponsored noopener">여권 케이스</a></li>
-          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%97%AC%ED%96%89%EC%9A%A9%20%EC%95%95%EC%B6%95%20%ED%8C%8C%EC%9A%B0%EC%B9%98" target="_blank" rel="sponsored noopener">여행용 압축 파우치</a></li>
-          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%97%AC%ED%96%89%EC%9A%A9%20%EB%A9%80%ED%8B%B0%EC%96%B4%EB%8C%91%ED%84%B0" target="_blank" rel="sponsored noopener">여행용 멀티어댑터</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EB%AA%A9%EB%B2%A0%EA%B0%9C&amp;subId=ap-delay-comp" target="_blank" rel="sponsored noopener">목베개</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%88%98%EB%A9%B4%EC%95%88%EB%8C%80&amp;subId=ap-delay-comp" target="_blank" rel="sponsored noopener">수면안대</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EB%B3%B4%EC%A1%B0%EB%B0%B0%ED%84%B0%EB%A6%AC&amp;subId=ap-delay-comp" target="_blank" rel="sponsored noopener">보조배터리</a></li>
         </ul>
         <p class="shop-pick__disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
       </aside>
@@ -593,7 +594,7 @@
       </div>
       <div class="coupang-banner">
         <iframe class="coupang-banner__frame"
-                src="https://ads-partners.coupang.com/widgets.html?id=1068092&amp;template=carousel&amp;trackingCode=AF5533407&amp;subId=&amp;width=680&amp;height=140&amp;tsource="
+                src="https://ads-partners.coupang.com/widgets.html?id=1068092&amp;template=carousel&amp;trackingCode=AF5533407&amp;subId=ap-delay-comp&amp;width=680&amp;height=140&amp;tsource="
                 width="680" height="140" frameborder="0" scrolling="no"
                 referrerpolicy="unsafe-url" loading="lazy"
                 title="쿠팡 추천 상품 배너"></iframe>
@@ -689,5 +690,6 @@
 <script src="assets/share-result.js?v=20261221a" defer></script>
 <script src="assets/flight-delay-comp.js?v=20261222b" defer></script>
 <script src="assets/promo.js?v=20261218a" defer></script>
+<script src="assets/retention.js?v=20261222a" defer></script>
 </body>
 </html>

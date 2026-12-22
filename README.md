@@ -993,3 +993,43 @@ AdSense(`pub-2802554156227715`)·`ads.txt`·쿠팡 배너, FAQ·출처·안내 �
 - 로컬 검증: 첫 로드 스크립트 5개·지연 로드 0개, 섹션 47개를 순서대로 훑으면 지연 39종 전부 로드(`TravelLazy.sections` 모두 `done`), 동적 컨테이너 742개 `innerHTML` 길이와 본문 글자 수(179,052자)가 변경 전 `c32e790`과 완전 동일, 해시 진입(`#flight-delay-comp`·`#smartpass-check`·`#pack-verdict-title`·`#baggage-rules`·`#lc-lounges-title`)·목차 클릭(`#mileage-value-calc`)·`#dday-parking`→주차 계산기 값 채우기 동작, 가로 넘침 0, JS/console 오류 0.
 - `python3 tests/verify_site.py`: 통과 **2167** · 실패 0, JS 단위 테스트 **686**건 모두 통과(테스트 파일은 수정하지 않음). 라이브 반영 후 1280/390 실측·스크린샷 `downloads/airpick-perf-2026-12-22/`.
 - 유지보수: `travel.html`에 새 도구를 붙일 때는 `<script src="…" defer>` 대신 매니페스트 한 줄(`<script type="text/plain" data-src="assets/….js?v=…" data-section="섹션id"></script>`)로 넣고, 도구 스크립트를 고치면 `data-src`의 `?v=`를 함께 올립니다(`verify_site.py`의 캐시 버전 검사가 이 문자열을 봅니다). 새 섹션에 도구가 둘 이상이거나 다른 섹션 요소를 건드리면 `data-section`에 섹션 id를 띄어쓰기로 함께 적습니다.
+
+---
+
+## 37. 재방문 기능(최근 본 도구·즐겨찾기) · 쿠팡 파트너스 전환 보강 · 해시 진입 CLS (2026-12-22)
+
+로그인 없이 이 브라우저에만(`localStorage airpick.retention.v1`) 저장하는 가벼운 재방문 기능과, 도구별 쿠팡 추천(subId 추적·빈 곳 보강), `travel.html#flight-delay-comp` 해시 진입 CLS 개선을 함께 넣었습니다.
+
+### 재방문·즐겨찾기 (`assets/retention.js?v=20261222a`)
+
+- **저장값**: `{ recent: [도구 id …], favs: [도구 id …] }` — 최근은 최신 우선 최대 6개, 즐겨찾기는 최근 저장 우선 최대 30개. 도구 id 는 섹션 id 이고 `CATALOG` 40종이 짧은 이름·이동 주소를 가집니다(전용 페이지 23종은 그 페이지로, 나머지는 `travel.html#섹션`).
+- **전용 페이지 23종**: 히어로(`.hero__text`) 안에 `.fav-toggle[data-fav-tool]` 토글을 넣었고(절제된 132px 알약, `aria-pressed`, ☆↔★, "즐겨찾기 저장"↔"즐겨찾기 저장됨"), 페이지를 열면 그 도구가 `recent` 에 기록됩니다.
+- **travel.html**: 도구 섹션 안에서 입력·변경·클릭하거나 해시로 이동하면(`input`·`change`·`click`·`submit` 캡처 + `hashchange`) 그 섹션이 `recent` 에 기록됩니다.
+- **한 줄 스트립(`#retention-strip`)**: `index.html`·`travel.html` 점프 바 아래에 두었습니다. 저장 내역이 있을 때만 `<head>` 인라인 스크립트가 첫 페인트 전에 `html.has-airpick-history` 를 붙여 표시하고(높이 42px, ≤640px 40px, 한 줄 가로 스크롤), 첫 방문자는 `display:none`(높이 0px)입니다. 내용은 `retention.js`(defer)가 채우지만 자리는 이미 예약되어 있어 CLS 0 입니다. 다른 탭 변경(`storage`)·뒤로 가기(`pageshow`) 때 다시 그립니다.
+- **CSS**: `.retention-strip`·`.retention-chip`·`.retention-chip--fav`·`.fav-toggle`·`@media print` 숨김 — `style.css?v=20261222l`.
+- **테스트**: `tests/retention.test.js` 8건(카탈로그·정규화·최근 6개·즐겨찾기 토글·스트립 HTML), `verify_site.py`의 `check_retention()` 이 23종 토글·스트립·CSS·캐시 버전을 검사합니다.
+
+### 쿠팡 파트너스(AF5533407) 전환 보강
+
+- **도구별 추천 블록**: `travel.html` 에서 빠져 있던 11개 도구 섹션(`airport-lounge-card`·`dutyfree-taxrefund`·`dday-calendar`·`parking`·`compensation`·`fx`·`travel-cards`·`phrasebook`·`customs-quarantine`·`bus-routes`·`rental-idp-check`)의 결과 아래에 맥락별 `.shop-pick` 블록(3개 링크 + "쿠팡 추천 상품" 제목 + 대가성 고지)을 추가해 `travel.html` 29 → **40개**가 되었습니다. `delay-comp.html`·`travel.html#flight-delay-comp` 의 추천은 대기·숙박 맥락(목베개·수면안대·보조배터리)으로 다듬었습니다.
+- **subId 추적**: 모든 `AFFSRP` 추천 링크에 `&subId=ap-<페이지>`(전용 페이지) 또는 `&subId=ap-tr-<섹션id>`(travel.html)를 붙였고(총 189개 링크), 쿠팡 배너 iframe 26페이지의 빈 `subId=` 도 `ap-index`·`ap-travel`·`ap-guide`·`ap-<페이지>` 로 채워 페이지별 클릭·구매를 파트너스 리포트에서 가릅니다.
+- **검증**: `check_promo()` 의 travel 최소 블록 수 29 → 40, `check_retention()` 이 모든 추천 링크의 `subId`·섹션별 11개 블록·배너 `subId` 를 확인합니다.
+
+### 해시 진입 CLS — `travel.html#flight-delay-comp`
+
+- **원인**: 지연 로드된 `flight-delay-comp.js` 가 빈 칩 컨테이너(`#fdc-route`·`#fdc-distance`·`#fdc-status`)를 채우며 아래 입력들이 밀렸습니다(초기 상태 intl·mid·delay 그대로인데도).
+- **조치**: `travel.html`·`delay-comp.html` 의 세 칩 컨테이너에 기본 상태 칩(총 8개 버튼)을 HTML에 미리 그려 두어 스크립트가 같은 내용으로 다시 그려도 높이가 변하지 않게 했습니다. 지연 로더(`travel-lazy.js`)는 손대지 않았습니다(`위아래 1000px` 유지).
+- **실측 (Playwright, 1280×900 / 390×844, 광고·쿠팡 차단, 워커 API 는 실응답으로 대체)**:
+
+| 페이지 | CLS 이전 | CLS 이후 |
+| --- | --- | --- |
+| `travel.html#flight-delay-comp@1280` | 0.378 (로컬 0.2726) | **0.0091** |
+| `travel.html#flight-delay-comp@390` | 0.1234 | **0.0000** |
+| `travel.html@1280` / `@390` (참고) | 0.011 / 0.0008 | 0.011 / 0.0008 |
+| `index.html` 첫 방문@1280 / @390 | 0.0051 / 0.0782 | 0.0529 / 0.0782 (wx 이동, 측정 시점차) |
+| `index.html` 저장 상태@1280 / @390 | — | 0.0117 / 0.0273 (스트립 이동 0) |
+| `delay-comp.html@1280` / `@390` | — | 0 / 0 |
+
+- **기능 검증(로컬 Playwright)**: 첫 방문 스트립 display none·높이 0, 전용 페이지 토글 클릭·새로고침 유지, 6개 최근/2개 즐겨찾기 스트립 한 줄·가로 넘침 0, `retention.js` 가 오지 않아도 스트립 자리 42px 예약, travel 섹션 클릭·해시 진입 기록, 390px 전용 페이지 23종 토글·넘침 0·오류 0 — 38/38 통과.
+- **검증**: `python3 tests/verify_site.py` 통과 **2202** · 실패 0(기존 2167 + 신규 35), JS 단위 테스트 **694**건(기존 686 + `retention` 8) 통과. 대표 스크린샷 `downloads/airpick-retention-2026-12-22/`.
+- **유지보수**: 새 전용 페이지를 만들면 히어로에 `.fav-toggle[data-fav-tool="섹션id"]` 와 `retention.js` 를 넣고 `retention.js` 의 `CATALOG` 에 한 줄을 추가합니다. 새 도구 섹션에는 `.shop-pick` 블록과 `&subId=ap-tr-<섹션id>` 를 함께 답니다. 새 빈 칩 컨테이너가 있는 계산기는 기본 상태를 HTML에 미리 그려 CLS를 막습니다.

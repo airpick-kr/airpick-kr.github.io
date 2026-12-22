@@ -30,7 +30,17 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
 <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin />
 <link rel="preconnect" href="https://ads-partners.coupang.com" />
-<link rel="stylesheet" href="assets/style.css?v=20261222k" />
+<link rel="stylesheet" href="assets/style.css?v=20261222l" />
+
+<script>
+/* 재방문 스트립(최근·즐겨찾기) 표시 여부를 첫 페인트 전에 정합니다 — 저장 내역이 없으면 숨김(높이 0px), 있으면 자리를 미리 잡아 CLS 0. */
+(function () {
+  try {
+    var s = JSON.parse(localStorage.getItem('airpick.retention.v1') || 'null');
+    if (s && ((s.recent && s.recent.length) || (s.favs && s.favs.length))) document.documentElement.classList.add('has-airpick-history');
+  } catch (e) {}
+})();
+</script>
 
 <!-- Google AdSense -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2802554156227715" crossorigin="anonymous"></script>
@@ -639,6 +649,8 @@
   </div>
 </nav>
 
+<nav class="retention-strip" id="retention-strip" aria-label="최근 본 도구와 즐겨찾기"></nav>
+
 <main id="content">
   <section class="page-hero">
     <div class="xmas-lights" aria-hidden="true">
@@ -967,9 +979,9 @@
       <aside class="shop-pick" aria-label="상황별 쿠팡 추천 상품">
         <p class="shop-pick__head"><strong class="shop-pick__title">쿠팡 추천 상품</strong> <span class="shop-pick__sub">면세 한도 안에서 산 술·향수를 귀국길에 안전하게</span></p>
         <ul class="shop-pick__list">
-          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%99%80%EC%9D%B8%20%EC%97%90%EC%96%B4%EB%B0%B1%20%EB%B3%B4%ED%98%B8%EC%8A%AC%EB%A6%AC%EB%B8%8C" target="_blank" rel="sponsored noopener">와인 에어백 보호슬리브</a></li>
-          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%97%AC%ED%96%89%EC%9A%A9%20%EC%95%95%EC%B6%95%20%ED%8C%8C%EC%9A%B0%EC%B9%98" target="_blank" rel="sponsored noopener">여행용 압축 파우치</a></li>
-          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EB%94%94%EC%A7%80%ED%84%B8%20%EC%BA%90%EB%A6%AC%EC%96%B4%20%EC%A0%80%EC%9A%B8" target="_blank" rel="sponsored noopener">디지털 캐리어 저울</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%99%80%EC%9D%B8%20%EC%97%90%EC%96%B4%EB%B0%B1%20%EB%B3%B4%ED%98%B8%EC%8A%AC%EB%A6%AC%EB%B8%8C&amp;subId=ap-tr-duty-free" target="_blank" rel="sponsored noopener">와인 에어백 보호슬리브</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%97%AC%ED%96%89%EC%9A%A9%20%EC%95%95%EC%B6%95%20%ED%8C%8C%EC%9A%B0%EC%B9%98&amp;subId=ap-tr-duty-free" target="_blank" rel="sponsored noopener">여행용 압축 파우치</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EB%94%94%EC%A7%80%ED%84%B8%20%EC%BA%90%EB%A6%AC%EC%96%B4%20%EC%A0%80%EC%9A%B8&amp;subId=ap-tr-duty-free" target="_blank" rel="sponsored noopener">디지털 캐리어 저울</a></li>
         </ul>
         <p class="shop-pick__disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
       </aside>
@@ -1120,9 +1132,9 @@
       <aside class="shop-pick" aria-label="상황별 쿠팡 추천 상품">
         <p class="shop-pick__head"><strong class="shop-pick__title">쿠팡 추천 상품</strong> <span class="shop-pick__sub">기내 100ml 액체류와 보조배터리 준비</span></p>
         <ul class="shop-pick__list">
-          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%97%AC%ED%96%89%EC%9A%A9%20100ml%20%EC%84%B8%EB%A9%B4%EC%9A%A9%EA%B8%B0" target="_blank" rel="sponsored noopener">여행용 100ml 세면용기</a></li>
-          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%ED%88%AC%EB%AA%85%20%EC%A7%80%ED%8D%BC%EB%B0%B1" target="_blank" rel="sponsored noopener">투명 지퍼백</a></li>
-          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EB%B3%B4%EC%A1%B0%EB%B0%B0%ED%84%B0%EB%A6%AC" target="_blank" rel="sponsored noopener">보조배터리</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%97%AC%ED%96%89%EC%9A%A9%20100ml%20%EC%84%B8%EB%A9%B4%EC%9A%A9%EA%B8%B0&amp;subId=ap-tr-baggage" target="_blank" rel="sponsored noopener">여행용 100ml 세면용기</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%ED%88%AC%EB%AA%85%20%EC%A7%80%ED%8D%BC%EB%B0%B1&amp;subId=ap-tr-baggage" target="_blank" rel="sponsored noopener">투명 지퍼백</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EB%B3%B4%EC%A1%B0%EB%B0%B0%ED%84%B0%EB%A6%AC&amp;subId=ap-tr-baggage" target="_blank" rel="sponsored noopener">보조배터리</a></li>
         </ul>
         <p class="shop-pick__disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
       </aside>
@@ -1186,9 +1198,9 @@
       <aside class="shop-pick" aria-label="상황별 쿠팡 추천 상품">
         <p class="shop-pick__head"><strong class="shop-pick__title">쿠팡 추천 상품</strong> <span class="shop-pick__sub">초과 요금 내기 전에 무게부터 재 보세요</span></p>
         <ul class="shop-pick__list">
-          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EB%94%94%EC%A7%80%ED%84%B8%20%EC%BA%90%EB%A6%AC%EC%96%B4%20%EC%A0%80%EC%9A%B8" target="_blank" rel="sponsored noopener">디지털 캐리어 저울</a></li>
-          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%97%AC%ED%96%89%EC%9A%A9%20%EC%95%95%EC%B6%95%20%ED%8C%8C%EC%9A%B0%EC%B9%98" target="_blank" rel="sponsored noopener">여행용 압축 파우치</a></li>
-          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%A0%91%EC%9D%B4%EC%8B%9D%20%EB%B3%B4%EC%8A%A4%ED%84%B4%EB%B0%B1" target="_blank" rel="sponsored noopener">접이식 보스턴백</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EB%94%94%EC%A7%80%ED%84%B8%20%EC%BA%90%EB%A6%AC%EC%96%B4%20%EC%A0%80%EC%9A%B8&amp;subId=ap-tr-airline-baggage" target="_blank" rel="sponsored noopener">디지털 캐리어 저울</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%97%AC%ED%96%89%EC%9A%A9%20%EC%95%95%EC%B6%95%20%ED%8C%8C%EC%9A%B0%EC%B9%98&amp;subId=ap-tr-airline-baggage" target="_blank" rel="sponsored noopener">여행용 압축 파우치</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%A0%91%EC%9D%B4%EC%8B%9D%20%EB%B3%B4%EC%8A%A4%ED%84%B4%EB%B0%B1&amp;subId=ap-tr-airline-baggage" target="_blank" rel="sponsored noopener">접이식 보스턴백</a></li>
         </ul>
         <p class="shop-pick__disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
       </aside>
@@ -1231,9 +1243,9 @@
       <aside class="shop-pick" aria-label="상황별 쿠팡 추천 상품">
         <p class="shop-pick__head"><strong class="shop-pick__title">쿠팡 추천 상품</strong> <span class="shop-pick__sub">출국 전에 챙기면 좋은 것</span></p>
         <ul class="shop-pick__list">
-          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%97%AC%EA%B6%8C%20%EC%BC%80%EC%9D%B4%EC%8A%A4" target="_blank" rel="sponsored noopener">여권 케이스</a></li>
-          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%88%98%ED%95%98%EB%AC%BC%20%EB%84%A4%EC%9E%84%ED%83%9D" target="_blank" rel="sponsored noopener">수하물 네임택</a></li>
-          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%ED%88%AC%EB%AA%85%20%EC%A7%80%ED%8D%BC%EB%B0%B1" target="_blank" rel="sponsored noopener">투명 지퍼백</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%97%AC%EA%B6%8C%20%EC%BC%80%EC%9D%B4%EC%8A%A4&amp;subId=ap-tr-checklist" target="_blank" rel="sponsored noopener">여권 케이스</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%88%98%ED%95%98%EB%AC%BC%20%EB%84%A4%EC%9E%84%ED%83%9D&amp;subId=ap-tr-checklist" target="_blank" rel="sponsored noopener">수하물 네임택</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%ED%88%AC%EB%AA%85%20%EC%A7%80%ED%8D%BC%EB%B0%B1&amp;subId=ap-tr-checklist" target="_blank" rel="sponsored noopener">투명 지퍼백</a></li>
         </ul>
         <p class="shop-pick__disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
       </aside>
@@ -1315,6 +1327,17 @@
 
         <aside id="dday-result" class="calc__result" aria-live="polite" aria-label="출국 D-Day 캘린더 미리보기"></aside>
       </div>
+
+      <aside class="shop-pick" aria-label="상황별 쿠팡 추천 상품">
+        <p class="shop-pick__head"><strong class="shop-pick__title">쿠팡 추천 상품</strong> <span class="shop-pick__sub">출국 준비 서류와 짐 챙기기</span></p>
+        <ul class="shop-pick__list">
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%97%AC%EA%B6%8C%20%EC%BC%80%EC%9D%B4%EC%8A%A4&amp;subId=ap-tr-dday-calendar" target="_blank" rel="sponsored noopener">여권 케이스</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%88%98%ED%95%98%EB%AC%BC%20%EB%84%A4%EC%9E%84%ED%83%9D&amp;subId=ap-tr-dday-calendar" target="_blank" rel="sponsored noopener">수하물 네임택</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%97%AC%ED%96%89%20%EC%84%9C%EB%A5%98%20%ED%8C%8C%EC%9A%B0%EC%B9%98&amp;subId=ap-tr-dday-calendar" target="_blank" rel="sponsored noopener">여행 서류 파우치</a></li>
+        </ul>
+        <p class="shop-pick__disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+      </aside>
+
 
       <noscript>
         <p class="notice">캘린더 파일은 브라우저의 자바스크립트로 만들어집니다. 자바스크립트를 허용하면 .ics 파일을 내려받을 수 있습니다.</p>
@@ -1407,9 +1430,9 @@
       <aside class="shop-pick" aria-label="상황별 쿠팡 추천 상품">
         <p class="shop-pick__head"><strong class="shop-pick__title">쿠팡 추천 상품</strong> <span class="shop-pick__sub">짐을 줄여 주는 여행용품</span></p>
         <ul class="shop-pick__list">
-          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%97%AC%ED%96%89%EC%9A%A9%20%EC%95%95%EC%B6%95%20%ED%8C%8C%EC%9A%B0%EC%B9%98" target="_blank" rel="sponsored noopener">여행용 압축 파우치</a></li>
-          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%97%AC%ED%96%89%EC%9A%A9%20%EC%A0%95%EB%A6%AC%20%ED%8C%8C%EC%9A%B0%EC%B9%98" target="_blank" rel="sponsored noopener">여행용 정리 파우치</a></li>
-          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EB%94%94%EC%A7%80%ED%84%B8%20%EC%BA%90%EB%A6%AC%EC%96%B4%20%EC%A0%80%EC%9A%B8" target="_blank" rel="sponsored noopener">디지털 캐리어 저울</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%97%AC%ED%96%89%EC%9A%A9%20%EC%95%95%EC%B6%95%20%ED%8C%8C%EC%9A%B0%EC%B9%98&amp;subId=ap-tr-packing" target="_blank" rel="sponsored noopener">여행용 압축 파우치</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%97%AC%ED%96%89%EC%9A%A9%20%EC%A0%95%EB%A6%AC%20%ED%8C%8C%EC%9A%B0%EC%B9%98&amp;subId=ap-tr-packing" target="_blank" rel="sponsored noopener">여행용 정리 파우치</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EB%94%94%EC%A7%80%ED%84%B8%20%EC%BA%90%EB%A6%AC%EC%96%B4%20%EC%A0%80%EC%9A%B8&amp;subId=ap-tr-packing" target="_blank" rel="sponsored noopener">디지털 캐리어 저울</a></li>
         </ul>
         <p class="shop-pick__disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
       </aside>
@@ -1473,7 +1496,7 @@
       </div>
       <div class="coupang-banner">
         <iframe class="coupang-banner__frame"
-                src="https://ads-partners.coupang.com/widgets.html?id=1068092&amp;template=carousel&amp;trackingCode=AF5533407&amp;subId=&amp;width=680&amp;height=140&amp;tsource="
+                src="https://ads-partners.coupang.com/widgets.html?id=1068092&amp;template=carousel&amp;trackingCode=AF5533407&amp;subId=ap-travel&amp;width=680&amp;height=140&amp;tsource="
                 width="680" height="140" frameborder="0" scrolling="no"
                 referrerpolicy="unsafe-url" loading="lazy"
                 title="쿠팡 추천 상품 배너"></iframe>
@@ -1547,6 +1570,17 @@
         <aside id="park-result" class="calc__result" aria-live="polite" aria-label="예상 주차 요금"></aside>
       </div>
       <p id="park-note" class="travel-note"></p>
+
+      <aside class="shop-pick" aria-label="상황별 쿠팡 추천 상품">
+        <p class="shop-pick__head"><strong class="shop-pick__title">쿠팡 추천 상품</strong> <span class="shop-pick__sub">공항 장거리 주차 출발 전 점검</span></p>
+        <ul class="shop-pick__list">
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%B0%A8%EB%9F%89%EC%9A%A9%20%ED%9C%B4%EB%8C%80%ED%8F%B0%20%EA%B1%B0%EC%B9%98%EB%8C%80&amp;subId=ap-tr-parking" target="_blank" rel="sponsored noopener">차량용 휴대폰 거치대</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EB%94%94%EC%A7%80%ED%84%B8%20%ED%83%80%EC%9D%B4%EC%96%B4%20%EA%B3%B5%EA%B8%B0%EC%95%95%20%EC%B8%A1%EC%A0%95%EA%B8%B0&amp;subId=ap-tr-parking" target="_blank" rel="sponsored noopener">디지털 타이어 공기압 측정기</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EB%B3%B4%EC%A1%B0%EB%B0%B0%ED%84%B0%EB%A6%AC&amp;subId=ap-tr-parking" target="_blank" rel="sponsored noopener">보조배터리</a></li>
+        </ul>
+        <p class="shop-pick__disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+      </aside>
+
 
       <h3>공항·주차장별 요금표 (소형 승용차)</h3>
       <div class="table-wrap">
@@ -1816,6 +1850,17 @@
         <aside id="cmp-result" class="calc__result" aria-live="polite" aria-label="항공권 지연·결항 보상 판정"></aside>
       </div>
 
+      <aside class="shop-pick" aria-label="상황별 쿠팡 추천 상품">
+        <p class="shop-pick__head"><strong class="shop-pick__title">쿠팡 추천 상품</strong> <span class="shop-pick__sub">지연·결항 공항 대기와 숙박 대비</span></p>
+        <ul class="shop-pick__list">
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EB%AA%A9%EB%B2%A0%EA%B0%9C&amp;subId=ap-tr-compensation" target="_blank" rel="sponsored noopener">목베개</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%88%98%EB%A9%B4%EC%95%88%EB%8C%80&amp;subId=ap-tr-compensation" target="_blank" rel="sponsored noopener">수면안대</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EB%B3%B4%EC%A1%B0%EB%B0%B0%ED%84%B0%EB%A6%AC&amp;subId=ap-tr-compensation" target="_blank" rel="sponsored noopener">보조배터리</a></li>
+        </ul>
+        <p class="shop-pick__disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+      </aside>
+
+
       <h3>대한민국 소비자분쟁해결기준 — 한눈에 보기</h3>
       <div class="table-wrap">
         <table class="travel-table travel-table--wide">
@@ -1908,6 +1953,17 @@
 
         <aside id="fx-result" class="calc__result" aria-live="polite" aria-label="원화 환산 결과"></aside>
       </div>
+
+      <aside class="shop-pick" aria-label="상황별 쿠팡 추천 상품">
+        <p class="shop-pick__head"><strong class="shop-pick__title">쿠팡 추천 상품</strong> <span class="shop-pick__sub">환전·해외 결제 전 챙기기</span></p>
+        <ul class="shop-pick__list">
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=RFID%20%EC%B0%A8%EB%8B%A8%20%EC%97%AC%ED%96%89%20%EC%A7%80%EA%B0%91&amp;subId=ap-tr-fx" target="_blank" rel="sponsored noopener">RFID 차단 여행 지갑</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%97%AC%ED%96%89%EC%9A%A9%20%EB%AF%B8%EB%8B%88%20%ED%81%AC%EB%A1%9C%EC%8A%A4%EB%B0%B1&amp;subId=ap-tr-fx" target="_blank" rel="sponsored noopener">여행용 미니 크로스백</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EB%8F%99%EC%A0%84%20%EC%A7%80%EA%B0%91&amp;subId=ap-tr-fx" target="_blank" rel="sponsored noopener">동전 지갑</a></li>
+        </ul>
+        <p class="shop-pick__disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+      </aside>
+
 
       <h3>주요 취항국 환율표</h3>
       <div class="table-wrap">
@@ -2015,6 +2071,17 @@
         <aside id="tc-result" class="calc__result" aria-live="polite" aria-label="환전 수수료 비교 결과"></aside>
       </div>
 
+      <aside class="shop-pick" aria-label="상황별 쿠팡 추천 상품">
+        <p class="shop-pick__head"><strong class="shop-pick__title">쿠팡 추천 상품</strong> <span class="shop-pick__sub">트래블카드 해외 결제 준비</span></p>
+        <ul class="shop-pick__list">
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=RFID%20%EC%B0%A8%EB%8B%A8%20%EC%97%AC%ED%96%89%20%EC%A7%80%EA%B0%91&amp;subId=ap-tr-travel-cards" target="_blank" rel="sponsored noopener">RFID 차단 여행 지갑</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%97%AC%ED%96%89%EC%9A%A9%20%EB%AF%B8%EB%8B%88%20%ED%81%AC%EB%A1%9C%EC%8A%A4%EB%B0%B1&amp;subId=ap-tr-travel-cards" target="_blank" rel="sponsored noopener">여행용 미니 크로스백</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EB%B3%B4%EC%A1%B0%EB%B0%B0%ED%84%B0%EB%A6%AC&amp;subId=ap-tr-travel-cards" target="_blank" rel="sponsored noopener">보조배터리</a></li>
+        </ul>
+        <p class="shop-pick__disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+      </aside>
+
+
       <div class="notice">
         <p><strong>수수료 0%가 0원을 뜻하지는 않습니다</strong> — 카드사가 깎아 주는 것은 환율에 붙는 스프레드와 자사·국제브랜드 수수료입니다. 실제 금액은 충전한 날과 결제한 날의 환율로 정해지고, <strong>현지 ATM 기기 수수료(서차지)</strong>는 은행·카드사와 무관하게 따로 나갑니다.</p>
         <p><strong>원화 결제(DCC)는 피하세요</strong> — 현지 가맹점이나 ATM 화면에서 원화를 고르면 결제액의 3~8%가 더 붙습니다. 카드사가 0%를 약속해도 이 비용은 막아 주지 않으니, 화면에서 현지 통화(Local Currency)를 고르세요.</p>
@@ -2098,9 +2165,9 @@
       <aside class="shop-pick" aria-label="상황별 쿠팡 추천 상품">
         <p class="shop-pick__head"><strong class="shop-pick__title">쿠팡 추천 상품</strong> <span class="shop-pick__sub">eSIM·로밍 쓸 때 함께 챙기면 편한 것</span></p>
         <ul class="shop-pick__list">
-          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EB%B3%B4%EC%A1%B0%EB%B0%B0%ED%84%B0%EB%A6%AC" target="_blank" rel="sponsored noopener">보조배터리</a></li>
-          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%9C%A0%EC%8B%AC%20%EA%B5%90%EC%B2%B4%20%ED%95%80" target="_blank" rel="sponsored noopener">유심 교체 핀</a></li>
-          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%97%AC%ED%96%89%EC%9A%A9%20%EB%A9%80%ED%8B%B0%20%EC%B6%A9%EC%A0%84%EA%B8%B0" target="_blank" rel="sponsored noopener">여행용 멀티 충전기</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EB%B3%B4%EC%A1%B0%EB%B0%B0%ED%84%B0%EB%A6%AC&amp;subId=ap-tr-roaming-esim" target="_blank" rel="sponsored noopener">보조배터리</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%9C%A0%EC%8B%AC%20%EA%B5%90%EC%B2%B4%20%ED%95%80&amp;subId=ap-tr-roaming-esim" target="_blank" rel="sponsored noopener">유심 교체 핀</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%97%AC%ED%96%89%EC%9A%A9%20%EB%A9%80%ED%8B%B0%20%EC%B6%A9%EC%A0%84%EA%B8%B0&amp;subId=ap-tr-roaming-esim" target="_blank" rel="sponsored noopener">여행용 멀티 충전기</a></li>
         </ul>
         <p class="shop-pick__disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
       </aside>
@@ -2252,9 +2319,9 @@
       <aside class="shop-pick" aria-label="상황별 쿠팡 추천 상품">
         <p class="shop-pick__head"><strong class="shop-pick__title">쿠팡 추천 상품</strong> <span class="shop-pick__sub">나라별 전압·플러그를 확인한 뒤 준비하세요</span></p>
         <ul class="shop-pick__list">
-          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EA%B8%80%EB%A1%9C%EB%B2%8C%20%EB%A9%80%ED%8B%B0%EC%96%B4%EB%8C%91%ED%84%B0" target="_blank" rel="sponsored noopener">글로벌 멀티어댑터</a></li>
-          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EB%B3%B4%EC%A1%B0%EB%B0%B0%ED%84%B0%EB%A6%AC" target="_blank" rel="sponsored noopener">보조배터리</a></li>
-          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%97%AC%ED%96%89%EC%9A%A9%20%EB%A9%80%ED%8B%B0%20%EC%B6%A9%EC%A0%84%EA%B8%B0" target="_blank" rel="sponsored noopener">여행용 멀티 충전기</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EA%B8%80%EB%A1%9C%EB%B2%8C%20%EB%A9%80%ED%8B%B0%EC%96%B4%EB%8C%91%ED%84%B0&amp;subId=ap-tr-destinations" target="_blank" rel="sponsored noopener">글로벌 멀티어댑터</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EB%B3%B4%EC%A1%B0%EB%B0%B0%ED%84%B0%EB%A6%AC&amp;subId=ap-tr-destinations" target="_blank" rel="sponsored noopener">보조배터리</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%97%AC%ED%96%89%EC%9A%A9%20%EB%A9%80%ED%8B%B0%20%EC%B6%A9%EC%A0%84%EA%B8%B0&amp;subId=ap-tr-destinations" target="_blank" rel="sponsored noopener">여행용 멀티 충전기</a></li>
         </ul>
         <p class="shop-pick__disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
       </aside>
@@ -2309,9 +2376,9 @@
       <aside class="shop-pick" aria-label="상황별 쿠팡 추천 상품">
         <p class="shop-pick__head"><strong class="shop-pick__title">쿠팡 추천 상품</strong> <span class="shop-pick__sub">여권과 입국서류를 한곳에 정리</span></p>
         <ul class="shop-pick__list">
-          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%97%AC%EA%B6%8C%20%EC%BC%80%EC%9D%B4%EC%8A%A4" target="_blank" rel="sponsored noopener">여권 케이스</a></li>
-          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%88%98%ED%95%98%EB%AC%BC%20%EB%84%A4%EC%9E%84%ED%83%9D" target="_blank" rel="sponsored noopener">수하물 네임택</a></li>
-          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%97%AC%ED%96%89%20%EC%84%9C%EB%A5%98%20%ED%8C%8C%EC%9A%B0%EC%B9%98" target="_blank" rel="sponsored noopener">여행 서류 파우치</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%97%AC%EA%B6%8C%20%EC%BC%80%EC%9D%B4%EC%8A%A4&amp;subId=ap-tr-entry-docs" target="_blank" rel="sponsored noopener">여권 케이스</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%88%98%ED%95%98%EB%AC%BC%20%EB%84%A4%EC%9E%84%ED%83%9D&amp;subId=ap-tr-entry-docs" target="_blank" rel="sponsored noopener">수하물 네임택</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%97%AC%ED%96%89%20%EC%84%9C%EB%A5%98%20%ED%8C%8C%EC%9A%B0%EC%B9%98&amp;subId=ap-tr-entry-docs" target="_blank" rel="sponsored noopener">여행 서류 파우치</a></li>
         </ul>
         <p class="shop-pick__disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
       </aside>
@@ -2377,6 +2444,17 @@
         <p id="pb-empty" class="state" hidden>조건에 맞는 회화가 없습니다. ‘전체’를 누르거나 ‘얼마’, ‘화장실’처럼 짧게 다시 검색해 보세요.</p>
       </div>
 
+      <aside class="shop-pick" aria-label="상황별 쿠팡 추천 상품">
+        <p class="shop-pick__head"><strong class="shop-pick__title">쿠팡 추천 상품</strong> <span class="shop-pick__sub">현지에서 바로 꺼내 보기</span></p>
+        <ul class="shop-pick__list">
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%97%AC%ED%96%89%20%ED%9A%8C%ED%99%94%EC%B1%85&amp;subId=ap-tr-phrasebook" target="_blank" rel="sponsored noopener">여행 회화책</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EB%B3%B4%EC%A1%B0%EB%B0%B0%ED%84%B0%EB%A6%AC&amp;subId=ap-tr-phrasebook" target="_blank" rel="sponsored noopener">보조배터리</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%9C%A0%EC%8B%AC%20%EA%B5%90%EC%B2%B4%20%ED%95%80&amp;subId=ap-tr-phrasebook" target="_blank" rel="sponsored noopener">유심 교체 핀</a></li>
+        </ul>
+        <p class="shop-pick__disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+      </aside>
+
+
       <div class="notice">
         <p><strong>들려주기 안내</strong> — 소리는 브라우저의 음성 합성(Web Speech API)으로 재생합니다. 기기에 해당 언어 음성 엔진이 없으면 소리가 나지 않거나 재생이 되지 않을 수 있고, 지원하지 않는 브라우저에서는 안내 문구가 표시됩니다. 그때는 화면의 한글 발음을 참고하세요.</p>
         <p><strong>발음 표기 안내</strong> — 한글 발음은 초보자가 바로 읽도록 적은 근사치입니다. 중국어·베트남어·태국어는 성조가 있어 글자만으로 완전히 옮길 수 없으니, 중요한 말은 들려주기로 원어를 함께 확인하세요. 중국어는 보통화(간체) 기준입니다.</p>
@@ -2431,9 +2509,9 @@
       <aside class="shop-pick" aria-label="상황별 쿠팡 추천 상품">
         <p class="shop-pick__head"><strong class="shop-pick__title">쿠팡 추천 상품</strong> <span class="shop-pick__sub">현지에서 바로 쓰는 전원 준비</span></p>
         <ul class="shop-pick__list">
-          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EA%B8%80%EB%A1%9C%EB%B2%8C%20%EB%A9%80%ED%8B%B0%EC%96%B4%EB%8C%91%ED%84%B0" target="_blank" rel="sponsored noopener">글로벌 멀티어댑터</a></li>
-          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EB%B3%B4%EC%A1%B0%EB%B0%B0%ED%84%B0%EB%A6%AC" target="_blank" rel="sponsored noopener">보조배터리</a></li>
-          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%97%AC%ED%96%89%EC%9A%A9%20%EB%B3%80%EC%95%95%EA%B8%B0" target="_blank" rel="sponsored noopener">여행용 변압기</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EA%B8%80%EB%A1%9C%EB%B2%8C%20%EB%A9%80%ED%8B%B0%EC%96%B4%EB%8C%91%ED%84%B0&amp;subId=ap-tr-local-guide" target="_blank" rel="sponsored noopener">글로벌 멀티어댑터</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EB%B3%B4%EC%A1%B0%EB%B0%B0%ED%84%B0%EB%A6%AC&amp;subId=ap-tr-local-guide" target="_blank" rel="sponsored noopener">보조배터리</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%97%AC%ED%96%89%EC%9A%A9%20%EB%B3%80%EC%95%95%EA%B8%B0&amp;subId=ap-tr-local-guide" target="_blank" rel="sponsored noopener">여행용 변압기</a></li>
         </ul>
         <p class="shop-pick__disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
       </aside>
@@ -2490,9 +2568,9 @@
       <aside class="shop-pick" aria-label="상황별 쿠팡 추천 상품">
         <p class="shop-pick__head"><strong class="shop-pick__title">쿠팡 추천 상품</strong> <span class="shop-pick__sub">공항에서 오래 머물 때</span></p>
         <ul class="shop-pick__list">
-          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EB%AA%A9%EB%B2%A0%EA%B0%9C" target="_blank" rel="sponsored noopener">목베개</a></li>
-          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EA%B8%80%EB%A1%9C%EB%B2%8C%20%EB%A9%80%ED%8B%B0%EC%96%B4%EB%8C%91%ED%84%B0" target="_blank" rel="sponsored noopener">글로벌 멀티어댑터</a></li>
-          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EB%B3%B4%EC%A1%B0%EB%B0%B0%ED%84%B0%EB%A6%AC" target="_blank" rel="sponsored noopener">보조배터리</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EB%AA%A9%EB%B2%A0%EA%B0%9C&amp;subId=ap-tr-terminal-guide" target="_blank" rel="sponsored noopener">목베개</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EA%B8%80%EB%A1%9C%EB%B2%8C%20%EB%A9%80%ED%8B%B0%EC%96%B4%EB%8C%91%ED%84%B0&amp;subId=ap-tr-terminal-guide" target="_blank" rel="sponsored noopener">글로벌 멀티어댑터</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EB%B3%B4%EC%A1%B0%EB%B0%B0%ED%84%B0%EB%A6%AC&amp;subId=ap-tr-terminal-guide" target="_blank" rel="sponsored noopener">보조배터리</a></li>
         </ul>
         <p class="shop-pick__disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
       </aside>
@@ -2564,9 +2642,9 @@
       <aside class="shop-pick" aria-label="상황별 쿠팡 추천 상품">
         <p class="shop-pick__head"><strong class="shop-pick__title">쿠팡 추천 상품</strong> <span class="shop-pick__sub">출국 전 보험·서류 준비</span></p>
         <ul class="shop-pick__list">
-          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%97%AC%EA%B6%8C%20%EC%BC%80%EC%9D%B4%EC%8A%A4" target="_blank" rel="sponsored noopener">여권 케이스</a></li>
-          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%97%AC%ED%96%89%EC%9A%A9%20%EC%95%95%EC%B6%95%20%ED%8C%8C%EC%9A%B0%EC%B9%98" target="_blank" rel="sponsored noopener">여행용 압축 파우치</a></li>
-          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EB%B3%B4%EC%A1%B0%EB%B0%B0%ED%84%B0%EB%A6%AC" target="_blank" rel="sponsored noopener">보조배터리</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%97%AC%EA%B6%8C%20%EC%BC%80%EC%9D%B4%EC%8A%A4&amp;subId=ap-tr-insurance-check" target="_blank" rel="sponsored noopener">여권 케이스</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%97%AC%ED%96%89%EC%9A%A9%20%EC%95%95%EC%B6%95%20%ED%8C%8C%EC%9A%B0%EC%B9%98&amp;subId=ap-tr-insurance-check" target="_blank" rel="sponsored noopener">여행용 압축 파우치</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EB%B3%B4%EC%A1%B0%EB%B0%B0%ED%84%B0%EB%A6%AC&amp;subId=ap-tr-insurance-check" target="_blank" rel="sponsored noopener">보조배터리</a></li>
         </ul>
         <p class="shop-pick__disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
       </aside>
@@ -2627,6 +2705,17 @@
         <ul id="cq-notes" class="cq__notes"></ul>
         <div id="cq-links" class="cq__links" aria-label="공식 안내 링크"></div>
       </div>
+
+      <aside class="shop-pick" aria-label="상황별 쿠팡 추천 상품">
+        <p class="shop-pick__head"><strong class="shop-pick__title">쿠팡 추천 상품</strong> <span class="shop-pick__sub">세관·검역 대비 상비약과 서류</span></p>
+        <ul class="shop-pick__list">
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%97%AC%ED%96%89%EC%9A%A9%20%EC%83%81%EB%B9%84%EC%95%BD%20%ED%8C%8C%EC%9A%B0%EC%B9%98&amp;subId=ap-tr-customs-quarantine" target="_blank" rel="sponsored noopener">여행용 상비약 파우치</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%97%AC%ED%96%89%20%EC%84%9C%EB%A5%98%20%ED%8C%8C%EC%9A%B0%EC%B9%98&amp;subId=ap-tr-customs-quarantine" target="_blank" rel="sponsored noopener">여행 서류 파우치</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%97%AC%EA%B6%8C%20%EC%BC%80%EC%9D%B4%EC%8A%A4&amp;subId=ap-tr-customs-quarantine" target="_blank" rel="sponsored noopener">여권 케이스</a></li>
+        </ul>
+        <p class="shop-pick__disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+      </aside>
+
 
       <div class="notice">
         <p><strong>의약품은 성분명으로</strong> — 같은 감기약도 슈도에페드린·코데인·덱스트로메토르판 등 성분에 따라 반입 금지·사전 허가 대상이 됩니다. 출발 전 약국·처방전에서 성분명을 확인하고 영문 처방전을 준비하세요.</p>
@@ -2724,9 +2813,9 @@
       <aside class="shop-pick" aria-label="상황별 쿠팡 추천 상품">
         <p class="shop-pick__head"><strong class="shop-pick__title">쿠팡 추천 상품</strong> <span class="shop-pick__sub">공항 도착·체크인 전에</span></p>
         <ul class="shop-pick__list">
-          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%97%AC%EA%B6%8C%20%EC%BC%80%EC%9D%B4%EC%8A%A4" target="_blank" rel="sponsored noopener">여권 케이스</a></li>
-          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%88%98%ED%95%98%EB%AC%BC%20%EB%84%A4%EC%9E%84%ED%83%9C%EA%B7%B8" target="_blank" rel="sponsored noopener">수하물 네임태그</a></li>
-          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EB%94%94%EC%A7%80%ED%84%B8%20%EC%BA%90%EB%A6%AC%EC%96%B4%20%EC%A0%80%EC%9A%B8" target="_blank" rel="sponsored noopener">디지털 캐리어 저울</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%97%AC%EA%B6%8C%20%EC%BC%80%EC%9D%B4%EC%8A%A4&amp;subId=ap-tr-checkin-guide" target="_blank" rel="sponsored noopener">여권 케이스</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%88%98%ED%95%98%EB%AC%BC%20%EB%84%A4%EC%9E%84%ED%83%9C%EA%B7%B8&amp;subId=ap-tr-checkin-guide" target="_blank" rel="sponsored noopener">수하물 네임태그</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EB%94%94%EC%A7%80%ED%84%B8%20%EC%BA%90%EB%A6%AC%EC%96%B4%20%EC%A0%80%EC%9A%B8&amp;subId=ap-tr-checkin-guide" target="_blank" rel="sponsored noopener">디지털 캐리어 저울</a></li>
         </ul>
         <p class="shop-pick__disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
       </aside>
@@ -2820,9 +2909,9 @@
       <aside class="shop-pick" aria-label="상황별 쿠팡 추천 상품">
         <p class="shop-pick__head"><strong class="shop-pick__title">쿠팡 추천 상품</strong> <span class="shop-pick__sub">환전한 현금과 카드 정리</span></p>
         <ul class="shop-pick__list">
-          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=RFID%20%EC%B0%A8%EB%8B%A8%20%EC%97%AC%ED%96%89%20%EC%A7%80%EA%B0%91" target="_blank" rel="sponsored noopener">RFID 차단 여행 지갑</a></li>
-          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EB%8F%99%EC%A0%84%20%EC%A7%80%EA%B0%91" target="_blank" rel="sponsored noopener">동전 지갑</a></li>
-          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%97%AC%ED%96%89%EC%9A%A9%20%EB%AF%B8%EB%8B%88%20%ED%81%AC%EB%A1%9C%EC%8A%A4%EB%B0%B1" target="_blank" rel="sponsored noopener">여행용 미니 크로스백</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=RFID%20%EC%B0%A8%EB%8B%A8%20%EC%97%AC%ED%96%89%20%EC%A7%80%EA%B0%91&amp;subId=ap-tr-trip-budget" target="_blank" rel="sponsored noopener">RFID 차단 여행 지갑</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EB%8F%99%EC%A0%84%20%EC%A7%80%EA%B0%91&amp;subId=ap-tr-trip-budget" target="_blank" rel="sponsored noopener">동전 지갑</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%97%AC%ED%96%89%EC%9A%A9%20%EB%AF%B8%EB%8B%88%20%ED%81%AC%EB%A1%9C%EC%8A%A4%EB%B0%B1&amp;subId=ap-tr-trip-budget" target="_blank" rel="sponsored noopener">여행용 미니 크로스백</a></li>
         </ul>
         <p class="shop-pick__disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
       </aside>
@@ -2978,6 +3067,17 @@
         </p>
       </div>
 
+      <aside class="shop-pick" aria-label="상황별 쿠팡 추천 상품">
+        <p class="shop-pick__head"><strong class="shop-pick__title">쿠팡 추천 상품</strong> <span class="shop-pick__sub">면세 주류·향수 귀국길 파손 대비</span></p>
+        <ul class="shop-pick__list">
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%99%80%EC%9D%B8%20%EC%97%90%EC%96%B4%EB%B0%B1%20%EB%B3%B4%ED%98%B8%EC%8A%AC%EB%A6%AC%EB%B8%8C&amp;subId=ap-tr-dutyfree-taxrefund" target="_blank" rel="sponsored noopener">와인 에어백 보호슬리브</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%97%AC%ED%96%89%EC%9A%A9%20%ED%96%A5%EC%88%98%20%EB%B6%84%EC%82%AC%EA%B8%B0&amp;subId=ap-tr-dutyfree-taxrefund" target="_blank" rel="sponsored noopener">여행용 향수 분사기</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%97%AC%ED%96%89%EC%9A%A9%20%EC%95%95%EC%B6%95%20%ED%8C%8C%EC%9A%B0%EC%B9%98&amp;subId=ap-tr-dutyfree-taxrefund" target="_blank" rel="sponsored noopener">여행용 압축 파우치</a></li>
+        </ul>
+        <p class="shop-pick__disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+      </aside>
+
+
       <noscript>
         <p class="notice">이 계산기는 자바스크립트로 동작합니다. 자바스크립트를 허용하면 예상 세액과 텍스리펀 환급액이 표시됩니다.</p>
       </noscript>
@@ -3086,9 +3186,9 @@
       <aside class="shop-pick" aria-label="상황별 쿠팡 추천 상품">
         <p class="shop-pick__head"><strong class="shop-pick__title">쿠팡 추천 상품</strong> <span class="shop-pick__sub">기내에서 잘 쉬려면</span></p>
         <ul class="shop-pick__list">
-          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EB%AA%A9%EB%B2%A0%EA%B0%9C" target="_blank" rel="sponsored noopener">목베개</a></li>
-          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%88%98%EB%A9%B4%EC%95%88%EB%8C%80" target="_blank" rel="sponsored noopener">수면안대</a></li>
-          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%9D%B4%EC%96%B4%ED%94%8C%EB%9F%AC%EA%B7%B8" target="_blank" rel="sponsored noopener">이어플러그</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EB%AA%A9%EB%B2%A0%EA%B0%9C&amp;subId=ap-tr-jetlag-planner" target="_blank" rel="sponsored noopener">목베개</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%88%98%EB%A9%B4%EC%95%88%EB%8C%80&amp;subId=ap-tr-jetlag-planner" target="_blank" rel="sponsored noopener">수면안대</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%9D%B4%EC%96%B4%ED%94%8C%EB%9F%AC%EA%B7%B8&amp;subId=ap-tr-jetlag-planner" target="_blank" rel="sponsored noopener">이어플러그</a></li>
         </ul>
         <p class="shop-pick__disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
       </aside>
@@ -3164,9 +3264,9 @@
       <aside class="shop-pick" aria-label="상황별 쿠팡 추천 상품">
         <p class="shop-pick__head"><strong class="shop-pick__title">쿠팡 추천 상품</strong> <span class="shop-pick__sub">해외에서 문제가 생겼을 때</span></p>
         <ul class="shop-pick__list">
-          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%97%AC%EA%B6%8C%20%EC%BC%80%EC%9D%B4%EC%8A%A4" target="_blank" rel="sponsored noopener">여권 케이스</a></li>
-          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%88%98%ED%95%98%EB%AC%BC%20%EB%84%A4%EC%9E%84%ED%83%9C%EA%B7%B8" target="_blank" rel="sponsored noopener">수하물 네임태그</a></li>
-          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EB%B3%B4%EC%A1%B0%EB%B0%B0%ED%84%B0%EB%A6%AC" target="_blank" rel="sponsored noopener">보조배터리</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%97%AC%EA%B6%8C%20%EC%BC%80%EC%9D%B4%EC%8A%A4&amp;subId=ap-tr-emergency-phrase" target="_blank" rel="sponsored noopener">여권 케이스</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%88%98%ED%95%98%EB%AC%BC%20%EB%84%A4%EC%9E%84%ED%83%9C%EA%B7%B8&amp;subId=ap-tr-emergency-phrase" target="_blank" rel="sponsored noopener">수하물 네임태그</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EB%B3%B4%EC%A1%B0%EB%B0%B0%ED%84%B0%EB%A6%AC&amp;subId=ap-tr-emergency-phrase" target="_blank" rel="sponsored noopener">보조배터리</a></li>
         </ul>
         <p class="shop-pick__disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
       </aside>
@@ -3262,9 +3362,9 @@
       <aside class="shop-pick" aria-label="상황별 쿠팡 추천 상품">
         <p class="shop-pick__head"><strong class="shop-pick__title">쿠팡 추천 상품</strong> <span class="shop-pick__sub">장거리 환승·기내 수면 준비</span></p>
         <ul class="shop-pick__list">
-          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EB%AA%A9%EB%B2%A0%EA%B0%9C" target="_blank" rel="sponsored noopener">목베개</a></li>
-          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%88%98%EB%A9%B4%EC%95%88%EB%8C%80" target="_blank" rel="sponsored noopener">수면안대</a></li>
-          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%9D%B4%EC%96%B4%ED%94%8C%EB%9F%AC%EA%B7%B8" target="_blank" rel="sponsored noopener">이어플러그</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EB%AA%A9%EB%B2%A0%EA%B0%9C&amp;subId=ap-tr-transit-layover" target="_blank" rel="sponsored noopener">목베개</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%88%98%EB%A9%B4%EC%95%88%EB%8C%80&amp;subId=ap-tr-transit-layover" target="_blank" rel="sponsored noopener">수면안대</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%9D%B4%EC%96%B4%ED%94%8C%EB%9F%AC%EA%B7%B8&amp;subId=ap-tr-transit-layover" target="_blank" rel="sponsored noopener">이어플러그</a></li>
         </ul>
         <p class="shop-pick__disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
       </aside>
@@ -3375,6 +3475,17 @@
       <noscript>
         <p class="notice">라운지 카드 손익 계산기는 자바스크립트로 동작합니다. 자바스크립트를 허용하면 정가 기준 이용 가치와 연회비 차액이 표시됩니다.</p>
       </noscript>
+
+      <aside class="shop-pick" aria-label="상황별 쿠팡 추천 상품">
+        <p class="shop-pick__head"><strong class="shop-pick__title">쿠팡 추천 상품</strong> <span class="shop-pick__sub">라운지에서 장거리 비행 전</span></p>
+        <ul class="shop-pick__list">
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EB%AA%A9%EB%B2%A0%EA%B0%9C&amp;subId=ap-tr-airport-lounge-card" target="_blank" rel="sponsored noopener">목베개</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%88%98%EB%A9%B4%EC%95%88%EB%8C%80&amp;subId=ap-tr-airport-lounge-card" target="_blank" rel="sponsored noopener">수면안대</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%9D%B4%EC%96%B4%ED%94%8C%EB%9F%AC%EA%B7%B8&amp;subId=ap-tr-airport-lounge-card" target="_blank" rel="sponsored noopener">이어플러그</a></li>
+        </ul>
+        <p class="shop-pick__disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+      </aside>
+
 
       <h3 class="lc__sub" id="lc-lounges-title">국내 공항 제휴 라운지 — PP·더라운지 사용 가능 여부</h3>
       <p class="section-lead lc__lead">
@@ -3693,6 +3804,17 @@
         <p id="bus-empty" class="state" hidden>조건에 맞는 노선이 없습니다. 권역을 ‘전체’로 바꾸거나 검색어를 짧게 다시 입력해 보세요.</p>
       </div>
 
+      <aside class="shop-pick" aria-label="상황별 쿠팡 추천 상품">
+        <p class="shop-pick__head"><strong class="shop-pick__title">쿠팡 추천 상품</strong> <span class="shop-pick__sub">공항버스 장거리 이동 준비</span></p>
+        <ul class="shop-pick__list">
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EB%AA%A9%EB%B2%A0%EA%B0%9C&amp;subId=ap-tr-bus-routes" target="_blank" rel="sponsored noopener">목베개</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%88%98%EB%A9%B4%EC%95%88%EB%8C%80&amp;subId=ap-tr-bus-routes" target="_blank" rel="sponsored noopener">수면안대</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EB%B3%B4%EC%A1%B0%EB%B0%B0%ED%84%B0%EB%A6%AC&amp;subId=ap-tr-bus-routes" target="_blank" rel="sponsored noopener">보조배터리</a></li>
+        </ul>
+        <p class="shop-pick__disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+      </aside>
+
+
       <div class="notice">
         <p><strong>출발 전 꼭 다시 확인하세요</strong> — 노선·첫차·막차·요금은 운수사 사정과 계절 배차로 바뀝니다. 공항리무진 02-2664-9898, 서울공항리무진 02-577-1343, K공항리무진 02-2667-0386, 한국도심공항 02-551-0077, 선진고속 031-402-4741, 경기공항리무진 031-269-9500에 전화하거나
         <a href="https://airinfo.airport.kr/ap_ko/976/subview.do" target="_blank" rel="noopener">인천공항 버스 검색</a>·<a href="https://map.kakao.com/" target="_blank" rel="noopener">카카오맵</a>에서 실시간 위치를 확인하세요.</p>
@@ -3812,9 +3934,9 @@
       <aside class="shop-pick" aria-label="상황별 쿠팡 추천 상품">
         <p class="shop-pick__head"><strong class="shop-pick__title">쿠팡 추천 상품</strong> <span class="shop-pick__sub">해외에서 데이터를 이어 쓸 때</span></p>
         <ul class="shop-pick__list">
-          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%9C%A0%EC%8B%AC%20%EA%B5%90%EC%B2%B4%20%ED%95%80" target="_blank" rel="sponsored noopener">유심 교체 핀</a></li>
-          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EB%B3%B4%EC%A1%B0%EB%B0%B0%ED%84%B0%EB%A6%AC" target="_blank" rel="sponsored noopener">보조배터리</a></li>
-          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%97%AC%ED%96%89%EC%9A%A9%20%EB%A9%80%ED%8B%B0%20%EC%B6%A9%EC%A0%84%EA%B8%B0" target="_blank" rel="sponsored noopener">여행용 멀티 충전기</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%9C%A0%EC%8B%AC%20%EA%B5%90%EC%B2%B4%20%ED%95%80&amp;subId=ap-tr-roaming-wifi-compare" target="_blank" rel="sponsored noopener">유심 교체 핀</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EB%B3%B4%EC%A1%B0%EB%B0%B0%ED%84%B0%EB%A6%AC&amp;subId=ap-tr-roaming-wifi-compare" target="_blank" rel="sponsored noopener">보조배터리</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%97%AC%ED%96%89%EC%9A%A9%20%EB%A9%80%ED%8B%B0%20%EC%B6%A9%EC%A0%84%EA%B8%B0&amp;subId=ap-tr-roaming-wifi-compare" target="_blank" rel="sponsored noopener">여행용 멀티 충전기</a></li>
         </ul>
         <p class="shop-pick__disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
       </aside>
@@ -3881,6 +4003,17 @@
 
         <aside id="ric-result" class="calc__result ric__result" aria-live="polite" aria-label="렌터카·국제운전면허 체크 결과"></aside>
       </div>
+
+      <aside class="shop-pick" aria-label="상황별 쿠팡 추천 상품">
+        <p class="shop-pick__head"><strong class="shop-pick__title">쿠팡 추천 상품</strong> <span class="shop-pick__sub">해외 렌터카 운전 준비</span></p>
+        <ul class="shop-pick__list">
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%B0%A8%EB%9F%89%EC%9A%A9%20%ED%9C%B4%EB%8C%80%ED%8F%B0%20%EA%B1%B0%EC%B9%98%EB%8C%80&amp;subId=ap-tr-rental-idp-check" target="_blank" rel="sponsored noopener">차량용 휴대폰 거치대</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%B0%A8%EB%9F%89%EC%9A%A9%20%EB%A9%80%ED%8B%B0%20%EC%B6%A9%EC%A0%84%EA%B8%B0&amp;subId=ap-tr-rental-idp-check" target="_blank" rel="sponsored noopener">차량용 멀티 충전기</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EB%B3%B4%EC%A1%B0%EB%B0%B0%ED%84%B0%EB%A6%AC&amp;subId=ap-tr-rental-idp-check" target="_blank" rel="sponsored noopener">보조배터리</a></li>
+        </ul>
+        <p class="shop-pick__disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+      </aside>
+
 
       <noscript>
         <p class="notice">렌터카·국제운전면허 체크기는 자바스크립트로 동작합니다. 자바스크립트를 허용하면 국가별 필요 서류·도로 규칙·보험 체크리스트가 표시됩니다.</p>
@@ -3983,9 +4116,9 @@
       <aside class="shop-pick" aria-label="상황별 쿠팡 추천 상품">
         <p class="shop-pick__head"><strong class="shop-pick__title">쿠팡 추천 상품</strong> <span class="shop-pick__sub">새벽 공항 이동과 대기</span></p>
         <ul class="shop-pick__list">
-          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EB%B3%B4%EC%A1%B0%EB%B0%B0%ED%84%B0%EB%A6%AC" target="_blank" rel="sponsored noopener">보조배터리</a></li>
-          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EB%AA%A9%EB%B2%A0%EA%B0%9C" target="_blank" rel="sponsored noopener">목베개</a></li>
-          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%88%98%EB%A9%B4%EC%95%88%EB%8C%80" target="_blank" rel="sponsored noopener">수면안대</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EB%B3%B4%EC%A1%B0%EB%B0%B0%ED%84%B0%EB%A6%AC&amp;subId=ap-tr-night-bus" target="_blank" rel="sponsored noopener">보조배터리</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EB%AA%A9%EB%B2%A0%EA%B0%9C&amp;subId=ap-tr-night-bus" target="_blank" rel="sponsored noopener">목베개</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%88%98%EB%A9%B4%EC%95%88%EB%8C%80&amp;subId=ap-tr-night-bus" target="_blank" rel="sponsored noopener">수면안대</a></li>
         </ul>
         <p class="shop-pick__disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
       </aside>
@@ -4070,9 +4203,9 @@
       <aside class="shop-pick" aria-label="상황별 쿠팡 추천 상품">
         <p class="shop-pick__head"><strong class="shop-pick__title">쿠팡 추천 상품</strong> <span class="shop-pick__sub">면세 주류·향수를 귀국길에 안전하게</span></p>
         <ul class="shop-pick__list">
-          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%99%80%EC%9D%B8%20%EC%97%90%EC%96%B4%EB%B0%B1%20%EB%B3%B4%ED%98%B8%EC%8A%AC%EB%A6%AC%EB%B8%8C" target="_blank" rel="sponsored noopener">와인 에어백 보호슬리브</a></li>
-          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%97%AC%ED%96%89%EC%9A%A9%20%ED%96%A5%EC%88%98%20%EB%B6%84%EC%82%AC%EA%B8%B0" target="_blank" rel="sponsored noopener">여행용 향수 분사기</a></li>
-          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%97%AC%ED%96%89%EC%9A%A9%20%EC%95%95%EC%B6%95%20%ED%8C%8C%EC%9A%B0%EC%B9%98" target="_blank" rel="sponsored noopener">여행용 압축 파우치</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%99%80%EC%9D%B8%20%EC%97%90%EC%96%B4%EB%B0%B1%20%EB%B3%B4%ED%98%B8%EC%8A%AC%EB%A6%AC%EB%B8%8C&amp;subId=ap-tr-dutyfree-compare" target="_blank" rel="sponsored noopener">와인 에어백 보호슬리브</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%97%AC%ED%96%89%EC%9A%A9%20%ED%96%A5%EC%88%98%20%EB%B6%84%EC%82%AC%EA%B8%B0&amp;subId=ap-tr-dutyfree-compare" target="_blank" rel="sponsored noopener">여행용 향수 분사기</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%97%AC%ED%96%89%EC%9A%A9%20%EC%95%95%EC%B6%95%20%ED%8C%8C%EC%9A%B0%EC%B9%98&amp;subId=ap-tr-dutyfree-compare" target="_blank" rel="sponsored noopener">여행용 압축 파우치</a></li>
         </ul>
         <p class="shop-pick__disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
       </aside>
@@ -4152,9 +4285,9 @@
       <aside class="shop-pick" aria-label="상황별 쿠팡 추천 상품">
         <p class="shop-pick__head"><strong class="shop-pick__title">쿠팡 추천 상품</strong> <span class="shop-pick__sub">해외 직구 무게·포장 확인</span></p>
         <ul class="shop-pick__list">
-          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EB%94%94%EC%A7%80%ED%84%B8%20%ED%8F%AC%EC%BC%93%20%EC%A0%80%EC%9A%B8" target="_blank" rel="sponsored noopener">디지털 포켓 저울</a></li>
-          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%97%90%EC%96%B4%EC%BA%A1%20%EB%BD%81%EB%BD%81%EC%9D%B4" target="_blank" rel="sponsored noopener">에어캡 뽁뽁이</a></li>
-          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%97%AC%ED%96%89%EC%9A%A9%20%EB%A9%80%ED%8B%B0%20%EC%96%B4%EB%8C%91%ED%84%B0" target="_blank" rel="sponsored noopener">여행용 멀티 어댑터</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EB%94%94%EC%A7%80%ED%84%B8%20%ED%8F%AC%EC%BC%93%20%EC%A0%80%EC%9A%B8&amp;subId=ap-tr-overseas-customs" target="_blank" rel="sponsored noopener">디지털 포켓 저울</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%97%90%EC%96%B4%EC%BA%A1%20%EB%BD%81%EB%BD%81%EC%9D%B4&amp;subId=ap-tr-overseas-customs" target="_blank" rel="sponsored noopener">에어캡 뽁뽁이</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%97%AC%ED%96%89%EC%9A%A9%20%EB%A9%80%ED%8B%B0%20%EC%96%B4%EB%8C%91%ED%84%B0&amp;subId=ap-tr-overseas-customs" target="_blank" rel="sponsored noopener">여행용 멀티 어댑터</a></li>
         </ul>
         <p class="shop-pick__disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
       </aside>
@@ -4277,9 +4410,9 @@
       <aside class="shop-pick" aria-label="상황별 쿠팡 추천 상품">
         <p class="shop-pick__head"><strong class="shop-pick__title">쿠팡 추천 상품</strong> <span class="shop-pick__sub">공항 대기·이동 준비</span></p>
         <ul class="shop-pick__list">
-          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%97%AC%ED%96%89%EC%9A%A9%20%EB%84%A5%ED%95%84%EB%A1%9C%EC%9A%B0" target="_blank" rel="sponsored noopener">여행용 넥필로우</a></li>
-          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EB%85%B8%EC%9D%B4%EC%A6%88%20%EC%BA%94%EC%8A%AC%EB%A7%81%20%EC%9D%B4%EC%96%B4%ED%8F%B0" target="_blank" rel="sponsored noopener">노이즈 캔슬링 이어폰</a></li>
-          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%97%AC%ED%96%89%EC%9A%A9%20%EB%B3%B4%EC%A1%B0%EB%B0%B0%ED%84%B0%EB%A6%AC" target="_blank" rel="sponsored noopener">여행용 보조배터리</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%97%AC%ED%96%89%EC%9A%A9%20%EB%84%A5%ED%95%84%EB%A1%9C%EC%9A%B0&amp;subId=ap-tr-congestion-forecast" target="_blank" rel="sponsored noopener">여행용 넥필로우</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EB%85%B8%EC%9D%B4%EC%A6%88%20%EC%BA%94%EC%8A%AC%EB%A7%81%20%EC%9D%B4%EC%96%B4%ED%8F%B0&amp;subId=ap-tr-congestion-forecast" target="_blank" rel="sponsored noopener">노이즈 캔슬링 이어폰</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%97%AC%ED%96%89%EC%9A%A9%20%EB%B3%B4%EC%A1%B0%EB%B0%B0%ED%84%B0%EB%A6%AC&amp;subId=ap-tr-congestion-forecast" target="_blank" rel="sponsored noopener">여행용 보조배터리</a></li>
         </ul>
         <p class="shop-pick__disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
       </aside>
@@ -4408,9 +4541,9 @@
       <aside class="shop-pick" aria-label="상황별 쿠팡 추천 상품">
         <p class="shop-pick__head"><strong class="shop-pick__title">쿠팡 추천 상품</strong> <span class="shop-pick__sub">출발 전 캐리어 무게·배터리 점검</span></p>
         <ul class="shop-pick__list">
-          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EB%94%94%EC%A7%80%ED%84%B8%20%EC%BA%90%EB%A6%AC%EC%96%B4%20%EC%A0%80%EC%9A%B8" target="_blank" rel="sponsored noopener">디지털 캐리어 저울</a></li>
-          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EB%B3%B4%EC%A1%B0%EB%B0%B0%ED%84%B0%EB%A6%AC" target="_blank" rel="sponsored noopener">보조배터리</a></li>
-          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%97%AC%ED%96%89%EC%9A%A9%20%EC%95%95%EC%B6%95%20%ED%8C%8C%EC%9A%B0%EC%B9%98" target="_blank" rel="sponsored noopener">여행용 압축 파우치</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EB%94%94%EC%A7%80%ED%84%B8%20%EC%BA%90%EB%A6%AC%EC%96%B4%20%EC%A0%80%EC%9A%B8&amp;subId=ap-tr-carryon-battery-check" target="_blank" rel="sponsored noopener">디지털 캐리어 저울</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EB%B3%B4%EC%A1%B0%EB%B0%B0%ED%84%B0%EB%A6%AC&amp;subId=ap-tr-carryon-battery-check" target="_blank" rel="sponsored noopener">보조배터리</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%97%AC%ED%96%89%EC%9A%A9%20%EC%95%95%EC%B6%95%20%ED%8C%8C%EC%9A%B0%EC%B9%98&amp;subId=ap-tr-carryon-battery-check" target="_blank" rel="sponsored noopener">여행용 압축 파우치</a></li>
         </ul>
         <p class="shop-pick__disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
       </aside>
@@ -4497,9 +4630,9 @@
       <aside class="shop-pick" aria-label="상황별 쿠팡 추천 상품">
         <p class="shop-pick__head"><strong class="shop-pick__title">쿠팡 추천 상품</strong> <span class="shop-pick__sub">소매치기·분실 대비</span></p>
         <ul class="shop-pick__list">
-          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%97%AC%EA%B6%8C%20%EC%BC%80%EC%9D%B4%EC%8A%A4" target="_blank" rel="sponsored noopener">여권 케이스</a></li>
-          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EB%8F%84%EB%82%9C%EB%B0%A9%EC%A7%80%20%EB%B0%B1%ED%8C%A9" target="_blank" rel="sponsored noopener">도난방지 백팩</a></li>
-          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%97%AC%ED%96%89%EC%9A%A9%20%EC%83%81%EB%B9%84%EC%95%BD%20%ED%8C%8C%EC%9A%B0%EC%B9%98" target="_blank" rel="sponsored noopener">여행용 상비약 파우치</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%97%AC%EA%B6%8C%20%EC%BC%80%EC%9D%B4%EC%8A%A4&amp;subId=ap-tr-safety-medical-guide" target="_blank" rel="sponsored noopener">여권 케이스</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EB%8F%84%EB%82%9C%EB%B0%A9%EC%A7%80%20%EB%B0%B1%ED%8C%A9&amp;subId=ap-tr-safety-medical-guide" target="_blank" rel="sponsored noopener">도난방지 백팩</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%97%AC%ED%96%89%EC%9A%A9%20%EC%83%81%EB%B9%84%EC%95%BD%20%ED%8C%8C%EC%9A%B0%EC%B9%98&amp;subId=ap-tr-safety-medical-guide" target="_blank" rel="sponsored noopener">여행용 상비약 파우치</a></li>
         </ul>
         <p class="shop-pick__disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
       </aside>
@@ -4627,9 +4760,9 @@
       <aside class="shop-pick" aria-label="상황별 쿠팡 추천 상품">
         <p class="shop-pick__head"><strong class="shop-pick__title">쿠팡 추천 상품</strong> <span class="shop-pick__sub">해외 결제·소지품 관리</span></p>
         <ul class="shop-pick__list">
-          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=RFID%20%EB%8F%84%EB%82%9C%EB%B0%A9%EC%A7%80%20%EC%B9%B4%EB%93%9C%EC%A7%80%EA%B0%91" target="_blank" rel="sponsored noopener">RFID 도난방지 카드지갑</a></li>
-          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%97%AC%ED%96%89%EC%9A%A9%20%ED%81%AC%EB%A1%9C%EC%8A%A4%EB%B0%B1" target="_blank" rel="sponsored noopener">여행용 크로스백</a></li>
-          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%97%AC%ED%96%89%EC%9A%A9%20%EB%A9%80%ED%8B%B0%EC%96%B4%EB%8C%91%ED%84%B0" target="_blank" rel="sponsored noopener">여행용 멀티어댑터</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=RFID%20%EB%8F%84%EB%82%9C%EB%B0%A9%EC%A7%80%20%EC%B9%B4%EB%93%9C%EC%A7%80%EA%B0%91&amp;subId=ap-tr-dcc-card-compare" target="_blank" rel="sponsored noopener">RFID 도난방지 카드지갑</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%97%AC%ED%96%89%EC%9A%A9%20%ED%81%AC%EB%A1%9C%EC%8A%A4%EB%B0%B1&amp;subId=ap-tr-dcc-card-compare" target="_blank" rel="sponsored noopener">여행용 크로스백</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%97%AC%ED%96%89%EC%9A%A9%20%EB%A9%80%ED%8B%B0%EC%96%B4%EB%8C%91%ED%84%B0&amp;subId=ap-tr-dcc-card-compare" target="_blank" rel="sponsored noopener">여행용 멀티어댑터</a></li>
         </ul>
         <p class="shop-pick__disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
       </aside>
@@ -4734,9 +4867,9 @@
       <aside class="shop-pick" aria-label="상황별 쿠팡 추천 상품">
         <p class="shop-pick__head"><strong class="shop-pick__title">쿠팡 추천 상품</strong> <span class="shop-pick__sub">면세 쇼핑 물품 정리</span></p>
         <ul class="shop-pick__list">
-          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%97%AC%ED%96%89%EC%9A%A9%20%ED%99%94%EC%9E%A5%ED%92%88%20%ED%8C%8C%EC%9A%B0%EC%B9%98" target="_blank" rel="sponsored noopener">여행용 화장품 파우치</a></li>
-          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%97%AC%ED%96%89%EC%9A%A9%20%ED%96%A5%EC%88%98%20%EB%B6%84%EC%82%AC%EA%B8%B0" target="_blank" rel="sponsored noopener">여행용 향수 분사기</a></li>
-          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%BA%90%EB%A6%AC%EC%96%B4%20%EC%88%98%ED%95%98%EB%AC%BC%20%EB%B2%A8%ED%8A%B8" target="_blank" rel="sponsored noopener">캐리어 수하물 벨트</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%97%AC%ED%96%89%EC%9A%A9%20%ED%99%94%EC%9E%A5%ED%92%88%20%ED%8C%8C%EC%9A%B0%EC%B9%98&amp;subId=ap-tr-dutyfree-discount-calc" target="_blank" rel="sponsored noopener">여행용 화장품 파우치</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%97%AC%ED%96%89%EC%9A%A9%20%ED%96%A5%EC%88%98%20%EB%B6%84%EC%82%AC%EA%B8%B0&amp;subId=ap-tr-dutyfree-discount-calc" target="_blank" rel="sponsored noopener">여행용 향수 분사기</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%BA%90%EB%A6%AC%EC%96%B4%20%EC%88%98%ED%95%98%EB%AC%BC%20%EB%B2%A8%ED%8A%B8&amp;subId=ap-tr-dutyfree-discount-calc" target="_blank" rel="sponsored noopener">캐리어 수하물 벨트</a></li>
         </ul>
         <p class="shop-pick__disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
       </aside>
@@ -4769,19 +4902,19 @@
         <form id="fdc-form" class="calc__form fdc__form" novalidate>
           <div class="field">
             <span class="field__label" id="fdc-route-label">노선 구분</span>
-            <div id="fdc-route" class="chips fdc__chips" role="radiogroup" aria-labelledby="fdc-route-label"></div>
+            <div id="fdc-route" class="chips fdc__chips" role="radiogroup" aria-labelledby="fdc-route-label"><button type="button" class="chip chip--filter" role="radio" aria-checked="false" data-fdc-route="dom">국내선</button><button type="button" class="chip chip--filter is-active" role="radio" aria-checked="true" data-fdc-route="intl">국제선 · 한국 출발·도착</button><button type="button" class="chip chip--filter" role="radio" aria-checked="false" data-fdc-route="eu">EU261 · EU 출발·항공사</button></div>
             <p class="field__hint" id="fdc-route-hint">대한민국 소비자분쟁해결기준(국제 여객)</p>
           </div>
 
           <div class="field" id="fdc-distance-field">
             <span class="field__label" id="fdc-distance-label">비행 거리 (EU261은 최종 목적지까지 직선거리)</span>
-            <div id="fdc-distance" class="chips fdc__chips" role="radiogroup" aria-labelledby="fdc-distance-label"></div>
+            <div id="fdc-distance" class="chips fdc__chips" role="radiogroup" aria-labelledby="fdc-distance-label"><button type="button" class="chip chip--filter" role="radio" aria-checked="false" data-fdc-distance="short">단거리 · 1,500km 이하</button><button type="button" class="chip chip--filter is-active" role="radio" aria-checked="true" data-fdc-distance="mid">중거리 · 1,500~3,500km</button><button type="button" class="chip chip--filter" role="radio" aria-checked="false" data-fdc-distance="long">장거리 · 3,500km 초과</button></div>
             <p class="field__hint">국제선 기준은 비행시간 4시간을 약 3,500km로 보아 3,500km 이내/초과로 나눕니다.</p>
           </div>
 
           <div class="field">
             <span class="field__label" id="fdc-status-label">상황</span>
-            <div id="fdc-status" class="chips fdc__chips" role="radiogroup" aria-labelledby="fdc-status-label"></div>
+            <div id="fdc-status" class="chips fdc__chips" role="radiogroup" aria-labelledby="fdc-status-label"><button type="button" class="chip chip--filter is-active" role="radio" aria-checked="true" data-fdc-status="delay">지연</button><button type="button" class="chip chip--filter" role="radio" aria-checked="false" data-fdc-status="cancel">결항 · 운송 불이행</button></div>
           </div>
 
           <div class="field" id="fdc-minutes-field">
@@ -4861,11 +4994,11 @@
       </div>
 
       <aside class="shop-pick" aria-label="상황별 쿠팡 추천 상품">
-        <p class="shop-pick__head"><strong class="shop-pick__title">쿠팡 추천 상품</strong> <span class="shop-pick__sub">지연·결항 대비 서류·소지품</span></p>
+        <p class="shop-pick__head"><strong class="shop-pick__title">쿠팡 추천 상품</strong> <span class="shop-pick__sub">지연·결항 공항 대기와 숙박 대비</span></p>
         <ul class="shop-pick__list">
-          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%97%AC%EA%B6%8C%20%EC%BC%80%EC%9D%B4%EC%8A%A4" target="_blank" rel="sponsored noopener">여권 케이스</a></li>
-          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%97%AC%ED%96%89%EC%9A%A9%20%EC%95%95%EC%B6%95%20%ED%8C%8C%EC%9A%B0%EC%B9%98" target="_blank" rel="sponsored noopener">여행용 압축 파우치</a></li>
-          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%97%AC%ED%96%89%EC%9A%A9%20%EB%A9%80%ED%8B%B0%EC%96%B4%EB%8C%91%ED%84%B0" target="_blank" rel="sponsored noopener">여행용 멀티어댑터</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EB%AA%A9%EB%B2%A0%EA%B0%9C&amp;subId=ap-tr-flight-delay-comp" target="_blank" rel="sponsored noopener">목베개</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%88%98%EB%A9%B4%EC%95%88%EB%8C%80&amp;subId=ap-tr-flight-delay-comp" target="_blank" rel="sponsored noopener">수면안대</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EB%B3%B4%EC%A1%B0%EB%B0%B0%ED%84%B0%EB%A6%AC&amp;subId=ap-tr-flight-delay-comp" target="_blank" rel="sponsored noopener">보조배터리</a></li>
         </ul>
         <p class="shop-pick__disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
       </aside>
@@ -4963,9 +5096,9 @@
       <aside class="shop-pick" aria-label="상황별 쿠팡 추천 상품">
         <p class="shop-pick__head"><strong class="shop-pick__title">쿠팡 추천 상품</strong> <span class="shop-pick__sub">수하물 무게·분실 대비</span></p>
         <ul class="shop-pick__list">
-          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EB%94%94%EC%A7%80%ED%84%B8%20%EC%BA%90%EB%A6%AC%EC%96%B4%20%EC%A0%80%EC%9A%B8" target="_blank" rel="sponsored noopener">디지털 캐리어 저울</a></li>
-          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%97%AC%ED%96%89%EC%9A%A9%20%EC%95%95%EC%B6%95%20%ED%8C%8C%EC%9A%B0%EC%B9%98" target="_blank" rel="sponsored noopener">여행용 압축 파우치</a></li>
-          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%88%98%ED%95%98%EB%AC%BC%20%EB%84%A4%EC%9E%84%ED%83%9D" target="_blank" rel="sponsored noopener">수하물 네임택</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EB%94%94%EC%A7%80%ED%84%B8%20%EC%BA%90%EB%A6%AC%EC%96%B4%20%EC%A0%80%EC%9A%B8&amp;subId=ap-tr-baggage-fee-calc" target="_blank" rel="sponsored noopener">디지털 캐리어 저울</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%97%AC%ED%96%89%EC%9A%A9%20%EC%95%95%EC%B6%95%20%ED%8C%8C%EC%9A%B0%EC%B9%98&amp;subId=ap-tr-baggage-fee-calc" target="_blank" rel="sponsored noopener">여행용 압축 파우치</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%88%98%ED%95%98%EB%AC%BC%20%EB%84%A4%EC%9E%84%ED%83%9D&amp;subId=ap-tr-baggage-fee-calc" target="_blank" rel="sponsored noopener">수하물 네임택</a></li>
         </ul>
         <p class="shop-pick__disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
       </aside>
@@ -5107,9 +5240,9 @@
       <aside class="shop-pick" aria-label="상황별 쿠팡 추천 상품">
         <p class="shop-pick__head"><strong class="shop-pick__title">쿠팡 추천 상품</strong> <span class="shop-pick__sub">마일리지 여행 준비</span></p>
         <ul class="shop-pick__list">
-          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%97%AC%ED%96%89%EC%9A%A9%20%EC%BA%90%EB%A6%AC%EC%96%B4" target="_blank" rel="sponsored noopener">여행용 캐리어</a></li>
-          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%97%AC%EA%B6%8C%20%EC%BC%80%EC%9D%B4%EC%8A%A4" target="_blank" rel="sponsored noopener">여권 케이스</a></li>
-          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%97%AC%ED%96%89%EC%9A%A9%20%EC%95%95%EC%B6%95%20%ED%8C%8C%EC%9A%B0%EC%B9%98" target="_blank" rel="sponsored noopener">여행용 압축 파우치</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%97%AC%ED%96%89%EC%9A%A9%20%EC%BA%90%EB%A6%AC%EC%96%B4&amp;subId=ap-tr-mileage-value-calc" target="_blank" rel="sponsored noopener">여행용 캐리어</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%97%AC%EA%B6%8C%20%EC%BC%80%EC%9D%B4%EC%8A%A4&amp;subId=ap-tr-mileage-value-calc" target="_blank" rel="sponsored noopener">여권 케이스</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%97%AC%ED%96%89%EC%9A%A9%20%EC%95%95%EC%B6%95%20%ED%8C%8C%EC%9A%B0%EC%B9%98&amp;subId=ap-tr-mileage-value-calc" target="_blank" rel="sponsored noopener">여행용 압축 파우치</a></li>
         </ul>
         <p class="shop-pick__disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
       </aside>
@@ -5221,9 +5354,9 @@
       <aside class="shop-pick" aria-label="상황별 쿠팡 추천 상품">
         <p class="shop-pick__head"><strong class="shop-pick__title">쿠팡 추천 상품</strong> <span class="shop-pick__sub">현지 결제·현금 준비</span></p>
         <ul class="shop-pick__list">
-          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=RFID%20%EC%B0%A8%EB%8B%A8%20%EC%97%AC%ED%96%89%20%EC%A7%80%EA%B0%91" target="_blank" rel="sponsored noopener">RFID 차단 여행 지갑</a></li>
-          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EB%8F%99%EC%A0%84%20%EC%A7%80%EA%B0%91" target="_blank" rel="sponsored noopener">동전 지갑</a></li>
-          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%97%AC%ED%96%89%EC%9A%A9%20%EB%AF%B8%EB%8B%88%20%ED%81%AC%EB%A1%9C%EC%8A%A4%EB%B0%B1" target="_blank" rel="sponsored noopener">여행용 미니 크로스백</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=RFID%20%EC%B0%A8%EB%8B%A8%20%EC%97%AC%ED%96%89%20%EC%A7%80%EA%B0%91&amp;subId=ap-tr-tip-receipt-calc" target="_blank" rel="sponsored noopener">RFID 차단 여행 지갑</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EB%8F%99%EC%A0%84%20%EC%A7%80%EA%B0%91&amp;subId=ap-tr-tip-receipt-calc" target="_blank" rel="sponsored noopener">동전 지갑</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%97%AC%ED%96%89%EC%9A%A9%20%EB%AF%B8%EB%8B%88%20%ED%81%AC%EB%A1%9C%EC%8A%A4%EB%B0%B1&amp;subId=ap-tr-tip-receipt-calc" target="_blank" rel="sponsored noopener">여행용 미니 크로스백</a></li>
         </ul>
         <p class="shop-pick__disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
       </aside>
@@ -5640,6 +5773,7 @@
 <script src="assets/travel.js?v=20261219a" defer></script>
 <script src="assets/promo.js?v=20261218a" defer></script>
 <script src="assets/travel-lazy.js?v=20261222a" defer></script>
+<script src="assets/retention.js?v=20261222a" defer></script>
 <script>
 /* 해시 직접 이동 보강 — 스크립트가 섹션 내용을 그리며 페이지 높이가 바뀌어도
    주소창의 #앵커 위치로 다시 맞춰 줍니다. 지연 로드된 도구 스크립트가 초기화를 마치면
