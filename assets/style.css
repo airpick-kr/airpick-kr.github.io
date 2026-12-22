@@ -1258,6 +1258,10 @@ strong { font-weight: 700; }
 
 /* ================================== 운항 요약 배지·인기 취항지(index) */
 .quick--dest { margin-top: 6px; }
+/* 인기 취항지 칩 줄: 항공편 데이터를 불러오기 전에도 줄 높이를 미리 잡아 레이아웃 이동(CLS)을 막습니다. */
+.quick--dest .quick__row { min-height: 34px; }
+.quick--dest.is-empty .quick__label,
+.quick--dest.is-empty #dest-chips { visibility: hidden; }
 .bsum {
   margin: 6px 0 0; padding: 6px 12px;
   background: #fff; border: 1px solid var(--line); border-radius: 12px;

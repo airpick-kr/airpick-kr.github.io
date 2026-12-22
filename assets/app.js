@@ -1288,11 +1288,17 @@
     if (!wrap || !box) return;
     var items = (list || []).filter(function (entry) { return entry.count > 0; });
     if (!items.length) {
-      box.hidden = true;
+      /* hidden 으로 자리를 없애면 데이터가 들어올 때 아래 내용이 밀려 CLS 가 커집니다.
+         줄 높이는 CSS(min-height)로 유지하고 내용만 감춥니다. */
+      box.hidden = false;
+      box.classList.add('is-empty');
+      box.setAttribute('aria-hidden', 'true');
       wrap.innerHTML = '';
       return;
     }
     box.hidden = false;
+    box.classList.remove('is-empty');
+    box.removeAttribute('aria-hidden');
     var chips = ['<button type="button" class="chip chip--filter' + (state.dest ? '' : ' is-active') + '"' +
       ' role="radio" aria-checked="' + (state.dest ? 'false' : 'true') + '" data-dest="">전체<span class="chip__n">' +
       (typeof total === 'number' ? total : 0) + '</span></button>'];
