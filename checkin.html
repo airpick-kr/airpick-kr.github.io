@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>항공사별 인천공항 터미널·셀프백드랍·도착 계산기 | 에어픽</title>
-<meta name="description" content="인천 T1·T2·김포 국제선 52개 항공사의 터미널·체크인 카운터·모바일 체크인 시간·셀프백드랍 가능 여부를 찾아 주고, 출발 시각과 위탁수하물·스마트패스·면세품 인도·식사·이동 시간을 넣으면 공항 도착과 집 출발 권장 시각을 계산합니다. 2026-12-17 대한항공 통합 T2 개편 반영." />
+<meta name="description" content="인천 T1·T2·김포 국제선 52개 항공사의 터미널·체크인 카운터·모바일 체크인·셀프백드랍 여부를 찾고, 출발 시각과 위탁수하물·스마트패스·면세품 인도·식사 시간을 넣으면 공항 도착·집 출발 시각을 계산합니다(대한항공 통합 T2 개편 반영)." />
 <meta name="keywords" content="인천공항 터미널, 항공사 터미널, 셀프백드랍, 셀프 체크인, 대한항공 T2, 공항 도착 시간, 집 출발 시간, 체크인 마감, 인천공항 카운터, 김포 국제선 항공사" />
 <meta name="author" content="에어픽(AirPick)" />
 <meta name="robots" content="index, follow, max-image-preview:large" />
@@ -15,7 +15,7 @@
 <meta property="og:site_name" content="에어픽(AirPick)" />
 <meta property="og:locale" content="ko_KR" />
 <meta property="og:title" content="항공사별 인천공항 터미널·셀프백드랍·도착 계산기 | 에어픽" />
-<meta property="og:description" content="인천 T1·T2·김포 국제선 52개 항공사의 터미널·체크인 카운터·모바일 체크인 시간·셀프백드랍 가능 여부를 찾아 주고, 출발 시각과 위탁수하물·스마트패스·면세품 인도·식사·이동 시간을 넣으면 공항 도착과 집 출발 권장 시각을 계산합니다. 2026-12-17 대한항공 통합 T2 개편 반영." />
+<meta property="og:description" content="인천 T1·T2·김포 국제선 52개 항공사의 터미널·체크인 카운터·모바일 체크인·셀프백드랍 여부를 찾고, 출발 시각과 위탁수하물·스마트패스·면세품 인도·식사 시간을 넣으면 공항 도착·집 출발 시각을 계산합니다(대한항공 통합 T2 개편 반영)." />
 <meta property="og:url" content="https://airpick-kr.github.io/checkin.html" />
 <meta property="og:image" content="https://airpick-kr.github.io/assets/og-image.png" />
 <meta property="og:image:width" content="1200" />
@@ -23,11 +23,13 @@
 <meta property="og:image:alt" content="항공사별 터미널·셀프백드랍·공항 도착 시각 계산기 — 에어픽" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="항공사별 인천공항 터미널·셀프백드랍·도착 계산기 | 에어픽" />
-<meta name="twitter:description" content="인천 T1·T2·김포 국제선 52개 항공사의 터미널·체크인 카운터·모바일 체크인 시간·셀프백드랍 가능 여부를 찾아 주고, 출발 시각과 위탁수하물·스마트패스·면세품 인도·식사·이동 시간을 넣으면 공항 도착과 집 출발 권장 시각을 계산합니다. 2026-12-17 대한항공 통합 T2 개편 반영." />
+<meta name="twitter:description" content="인천 T1·T2·김포 국제선 52개 항공사의 터미널·체크인 카운터·모바일 체크인·셀프백드랍 여부를 찾고, 출발 시각과 위탁수하물·스마트패스·면세품 인도·식사 시간을 넣으면 공항 도착·집 출발 시각을 계산합니다(대한항공 통합 T2 개편 반영)." />
 <meta name="twitter:image" content="https://airpick-kr.github.io/assets/og-image.png" />
 
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+<link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin />
+<link rel="preconnect" href="https://ads-partners.coupang.com" />
 <link rel="stylesheet" href="assets/style.css?v=20261222e" />
 
 <!-- Google AdSense -->
@@ -533,16 +535,8 @@
       </p>
     </section>
 
-<aside class="ad-slot ad-slot--footer" aria-label="광고 영역">
-      <!-- 광고 슬롯 (계산기·교통 안내 아래, 반응형) — AdSense 승인 후 주석 해제
-      <ins class="adsbygoogle"
-           style="display:block"
-           data-ad-client="ca-pub-2802554156227715"
-           data-ad-slot="2222222222"
-           data-ad-format="auto"
-           data-full-width-responsive="true"></ins>
-      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-      -->
+<aside class="ad-slot ad-slot--footer" aria-label="광고 영역" hidden>
+      <!-- 광고 슬롯 (계산기·교통 안내 아래, 반응형) — AdSense 승인 후 이 자리에 정식 광고 단위 코드(data-ad-client="ca-pub-2802554156227715")를 넣고 hidden 속성을 제거합니다. -->
     </aside>
 
     <nav class="guide-toc guide-toc--compact seo-pages" id="seo-pages" aria-labelledby="seo-pages-title">

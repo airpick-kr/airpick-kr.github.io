@@ -29,6 +29,8 @@
 
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+<link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin />
+<link rel="preconnect" href="https://ads-partners.coupang.com" />
 <link rel="stylesheet" href="assets/style.css?v=20261222e" />
 
 <!-- Google AdSense -->
@@ -242,7 +244,7 @@
   </div>
 </header>
 
-<div id="demo-banner" class="banner" role="note">
+<div id="demo-banner" class="banner" role="note" hidden>
   <div class="wrap banner__inner">
     <span class="banner__badge">안내</span>
     <p id="demo-banner-text" class="banner__text">현재는 화면 미리보기용 샘플 시간표입니다. 공공데이터포털(data.go.kr) API 키 연결 시 실시간 운항정보로 전환됩니다.</p>
@@ -819,16 +821,8 @@
       </p>
     </section>
 
-    <aside class="ad-slot" aria-label="광고 영역">
-      <!-- 광고 슬롯 1 (운항표 아래, 반응형) — AdSense 승인 후 주석 해제
-      <ins class="adsbygoogle"
-           style="display:block"
-           data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
-           data-ad-slot="0000000000"
-           data-ad-format="auto"
-           data-full-width-responsive="true"></ins>
-      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-      -->
+    <aside class="ad-slot" aria-label="광고 영역" hidden>
+      <!-- 광고 슬롯 1 (운항표 아래, 반응형) — AdSense 승인 후 이 자리에 정식 광고 단위 코드(data-ad-client="ca-pub-2802554156227715")를 넣고 hidden 속성을 제거합니다. -->
     </aside>
 
     <section id="timeline" class="timeline" aria-labelledby="timeline-title">
@@ -1284,16 +1278,8 @@
       </details>
     </section>
 
-    <aside class="ad-slot ad-slot--footer" aria-label="광고 영역">
-      <!-- 광고 슬롯 2 (FAQ 아래, 반응형) — AdSense 승인 후 주석 해제
-      <ins class="adsbygoogle"
-           style="display:block"
-           data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
-           data-ad-slot="1111111111"
-           data-ad-format="auto"
-           data-full-width-responsive="true"></ins>
-      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-      -->
+    <aside class="ad-slot ad-slot--footer" aria-label="광고 영역" hidden>
+      <!-- 광고 슬롯 2 (FAQ 아래, 반응형) — AdSense 승인 후 이 자리에 정식 광고 단위 코드(data-ad-client="ca-pub-2802554156227715")를 넣고 hidden 속성을 제거합니다. -->
     </aside>
 
     <section class="prose prose--source" aria-labelledby="source-title">
