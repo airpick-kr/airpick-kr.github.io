@@ -66,7 +66,9 @@
     'flight-delay-comp': { name: '지연·결항 보상', href: 'delay-comp.html' },
     'baggage-fee-calc': { name: '초과 수하물 요금', href: 'baggage-fee.html' },
     'mileage-value-calc': { name: '마일리지 가치', href: 'mileage.html' },
-    'tip-receipt-calc': { name: '팁·영수증 계산', href: 'tip-calc.html' }
+    'tip-receipt-calc': { name: '팁·영수증 계산', href: 'tip-calc.html' },
+    'trip-split-calc': { name: '여행 경비 정산', href: 'travel.html#trip-split-calc' },
+    'airport-access-compare': { name: '공항 교통비 비교', href: 'travel.html#airport-access-compare' }
   };
 
   var HAS = Object.prototype.hasOwnProperty;
