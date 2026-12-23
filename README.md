@@ -1190,3 +1190,76 @@ AdSense(`pub-2802554156227715`)·`ads.txt`·쿠팡 배너, FAQ·출처·안내 �
 - 대표 라이브 스크린샷: `downloads/airpick-cls-2026-12-23/live-1280-checkin.png`, `live-390-safety.png` 외 8장, `cls_report.json`.
 
 **남은 일(관찰)**: 같은 유형의 초기 렌더 CLS가 다른 전용 페이지에도 남아 있습니다 — `insurance.html` 0.38, `airport-access.html` 0.13, `transit.html` 0.09, 390에서 `trip-split.html` 0.04·`dutyfree-compare.html` 0.01, `lounge.html`·`mileage.html`·`tip-calc.html` 0.01~0.02. 이번 범위(5종)에는 포함되지 않아 손대지 않았습니다.
+
+## 43. 남은 전용 8종 콜드로드 CLS 0 보강 — 초기 결과 프리렌더 + 환율 문구 줄 수 예약 (2026-12-23)
+
+§42에서 5종을 마친 뒤 남아 있던 전용 페이지 8종(`insurance.html`·`airport-access.html`·`transit.html`·`trip-split.html`·`dutyfree-compare.html`·`lounge.html`·`mileage.html`·`tip-calc.html`)의 콜드로드 CLS를 0으로 마감했습니다. §42와 같은 **초기 기본 결과 프리렌더** 방식이며, 도구 JS·동작은 바꾸지 않았습니다.
+
+**원인 (layout-shift 출처 실측)**
+- 8종 모두 도구 JS가 `DOMContentLoaded`에 빈 컨테이너(칩·셀렉트 옵션·결과 aside)를 한꺼번에 채우면서 그 아래 입력 필드·버튼·추천 블록이 밀림. `insurance.html` 0.3804는 `#ic-covs`(보장 특약 카드)·`#ic-checklist`(출발 전 체크리스트)·`#ic-summary`가, `airport-access.html` 0.1314는 `#aac-result`·`#aac-zone` 옵션·`#aac-zone-note`가, `transit.html` 0.0895는 `#tl-result`·`#tl-airport` 옵션·`#tl-quick` 칩이 원인이었습니다.
+
+**적용 — Playwright 캡처 프리렌더 (`tmp/prerender_airpick_cls8.py`)**
+- 새 컨텍스트(localStorage 없음, 광고·쿠팡·환율 API 차단 → 내장 기준 환율)에서 기본 상태 렌더 결과를 컨테이너 `outerHTML`로 캡처해 정적 주입했습니다. input `value`·`checked`·`disabled`, select `selected`, textarea 값 같은 live 속성도 함께 구워 JS가 다시 그려도 DOM·높이 차이가 0입니다.
+- 주입 컨테이너: insurance 10개(`ic-regions`·`ic-party`·`ic-summary`·`ic-notes`·`ic-covs`·`ic-bar`·`ic-progress`·`ic-checklist`·`ic-cancel`·`ic-reset`), airport-access 4개(`aac-terminal`·`aac-zone`·`aac-zone-note`·`aac-result`), transit 4개(`tl-airport`·`tl-quick`·`tl-airport-hint`·`tl-result`), trip-split 8개(`tsc-members`·`tsc-member-count`·`tsc-payer`·`tsc-currency`·`tsc-category`·`tsc-expenses`·`tsc-rate-note`·`tsc-result`), dutyfree-compare 2개(`dfc-rows`·`dfc-result`), lounge 10개(`lc-party`·`lc-mode`·`lc-free-visits`·`lc-threshold`·`lc-price-quick`·`lc-result`·`lc-airports`·`lc-count`·`lc-list`·`lc-empty`), mileage 9개(`mvc-program`·`mvc-region`·`mvc-cabin`·`mvc-season`·`mvc-trip`·`mvc-asiana-type`·`mvc-program-hint`·`mvc-taxes-hint`·`mvc-result`), tip-calc 6개(`trc-country`·`trc-tip-chips`·`trc-currency`·`trc-rate-note`·`trc-country-note`·`trc-result`).
+- "불러오는 중입니다…" 자리표시 문구 제거(8페이지 0건).
+
+| 페이지 | 이전 | 이후 | 증가 |
+| --- | ---: | ---: | ---: |
+| insurance.html | 54,338 | 66,003 | +11,665 |
+| airport-access.html | 64,272 | 70,011 | +5,739 |
+| transit.html | 53,992 | 58,769 | +4,777 |
+| trip-split.html | 61,592 | 67,225 | +5,633 |
+| dutyfree-compare.html | 52,974 | 58,279 | +5,305 |
+| lounge.html | 56,410 | 71,772 | +15,362 |
+| mileage.html | 71,089 | 77,693 | +6,604 |
+| tip-calc.html | 64,845 | 69,182 | +4,337 |
+
+**CLS 전·후 (Playwright `layout-shift` PerformanceObserver, 각 3회 · normal=콜드로드 / slow=`assets/*.js` 600ms 지연 · 최댓값)**
+
+| 페이지 | 1280 normal 전→후 | 1280 slow 전→후 | 390 normal 전→후 | 390 slow 전→후 |
+| --- | ---: | ---: | ---: | ---: |
+| insurance.html | 0.3804 → **0** | 0.3804 → **0** | 0.3752 → **0** | 0.3752 → **0** |
+| airport-access.html | 0.1314 → **0** | 0.1314 → **0** | 0.0084 → **0** | 0.0084 → **0** |
+| transit.html | 0.0895 → **0** | 0.0895 → **0** | 0.0302 → **0** | 0.0302 → **0** |
+| trip-split.html | 0 → 0 | 0.0447 → **0** | 0.0365 → **0** | 0.0365 → **0** |
+| dutyfree-compare.html | 0.0112 → **0** | 0.0112 → **0** | 0.0115 → **0** | 0.0115 → **0** |
+| lounge.html | 0.0171 → **0** | 0.0171 → **0** | 0 → 0 | 0.0133 → **0** |
+| mileage.html | 0.0173 → **0** | 0.0173 → **0** | 0 → 0 | 0.0682 → **0** |
+| tip-calc.html | 0 → 0 | 0.0102 → **0** | 0.0312 → **0** | 0.0312 → **0** |
+
+- 프리렌더 직후 `tip-calc.html` 390에서만 0.0043이 남았습니다. 원인은 `#trc-rate-note` 문구가 기준 환율일 때 1줄(17.8px), 실시간 환율일 때 2줄(35.6px)로 바뀌며 아래 내용이 18px 밀리는 것이었습니다. `style.css`에 `.trc__form #trc-rate-note { min-height: 35.7px; }`(2줄 높이 예약)를 추가해 1280은 원래 2줄이라 변화 없고 390만 고정 — 실시간·기준 환율 어느 쪽이어도 **48개 조합(8페이지×2뷰포트×normal/slow×3회) 전부 0.0000**입니다.
+- trip-split·tip-calc는 `fx.js` 실시간 환율이 도착하면 숫자만 바뀌고 높이는 그대로여서 CLS 0입니다.
+
+**검증**
+- 로컬 기능 회귀(`tmp/test_airpick_cls8_func.py`, 1280·390): insurance 권역/동반자/일수/체크·초기화, airport-access 터미널·지역·무료 발렛·예시·초기화, transit 공항·빠른 시간·수하물·터미널·초기화, trip-split 예시·인원 추가·이름 수정·지출 추가·초기화, dutyfree-compare 예시·품목 추가·초기화, lounge 방식·인원·공항 필터, mileage 예시·프로그램 전환·초기화, tip-calc 국가 전환·기본값·예시·초기화 모두 정상, JS/console 오류 0, 가로 넘침 0. JS를 막은 상태의 문서 높이와 JS 렌더 후 높이가 1280에서 전부 동일(390은 `retention.js` 스트립 72px만 차이).
+- `python3 tests/verify_site.py`: `check_cls_prerender`에 8종을 추가(마커 33개) — 통과 **2406** · 실패 0, JS 단위 테스트 **760건** 통과(직전 2387·740 + 16차 도구 검사·테스트).
+
+## 44. 51·52번째 도구 — 여권 유효기간·만료 D-day 체크 계산기 · 수하물 파손·분실·지연 보상 한도 계산기(SDR) (2026-12-23)
+
+기존 50개 도구와 전수 대조해 겹치지 않는 16차 도구 2종을 `travel.html`에 추가해 **에어픽 52도구**를 채웠습니다. 전용 페이지는 26종 그대로이고, 섹션 번호는 **51·52**(FAQ 53·출처 54), 목차는 54항목, FAQ는 59→**61문항**(도구별 1문항씩 추가, 화면↔`FAQPage` JSON-LD 글자까지 일치)입니다.
+
+**후보 중복 점검과 선정 이유 (지시서 예시 4종 대조)**
+- ① **여권 유효기간·만료 D-day 체크 계산기 → 선정.** 16번 입국서류 체크리스트·`entry-docs.html`은 국가별 '여권 유효기간 확인' 항목을 나열할 뿐 날짜를 넣어 계산하지 않으며, 6번 출국 D-Day 캘린더는 한 항공편의 여권 D-7 일정을 만드는 도구입니다. 여권 만료일·출국·귀국일로 **여행지별 규정(6개월·90일·3개월 등) 대비 필요 최소 만료일과 여유/부족 일수, 만료 D-day**를 계산하는 도구는 없었습니다(고검색량 키워드 '여권 유효기간 계산기·여권 만료일·여권 6개월').
+- ② **수하물 파손·분실·지연 보상 한도 계산기(SDR) → 선정.** 44번 지연·결항 보상금·대응 계산기는 항공편 자체의 지연·결항(EU261·소비자분쟁해결기준)이고, 26번 현장 대처·보상 청구 문구 생성기는 몬트리올 협약 제31조 통지 기한(파손 7일·지연 21일)과 청구 문구만 다룹니다. 몬트리올 협약 **1,519 SDR**·상법 **1,131 계산단위** 한도를 SDR 환율로 원화 환산해 입증 손해액 대비 예상 배상액·초과분·통지 마감일을 계산하는 도구는 없었습니다.
+- ③ **전자입국허가(ESTA·ETIAS·VJW·ETA) 비용·만료 비교기 → 제외.** §38에서도 적었듯 16번 입국서류·`entry-docs.html`이 ESTA 40.62달러·ETA·ETIAS·EES·Visit Japan Web·TDAC·TWAC 등을 이미 다뤄 중복입니다.
+- ④ **공항 주차 예약 vs 발렛 vs 공항버스 장기주차 손익 계산기 → 제외.** 49번 공항 가는 방법 총비용 비교(`airport-access.html`)가 자가용 장기·단기 주차·발렛·택시·리무진·공항철도를 이미 같은 조건으로 비교해 중복입니다.
+- ⑤ **항공권 환불·이름변경 수수료 계산기 → 제외.** 20번 여행자보험·항공권 취소수수료 체크기(`insurance.html`)가 24시간 무료취소·특가운임 환불불가·노쇼 위약금·유류할증료·공항세 환급과 항공사별 예시 금액(진에어·트리니티항공·제주항공·대한항공 장거리)을 이미 안내하고, 운임 규정(Fare Rules)이 최종 기준이라 항공사·운임 클래스별 표를 단일 계산기로 확정하기 어렵습니다.
+- ⑥ **환율·물가·항공권 가격 비교 → 제외(§40과 동일).** 수치 변동이 커서 기준값 확정이 어렵습니다.
+
+**데이터 — ICAO 몬트리올 협약 2024년 개정 · IMF SDR 바스켓 · 상법 항공운송편 · 외교부/각국 여권 안내**
+- ICAO 「2024 Revised Limits of Liability Under the Montreal Convention 1999」 (2024-12-28 시행): 사망·부상 **151,880 SDR** / 여객 지연 **6,303 SDR** / 수하물 **1,519 SDR** / 화물 **26 SDR/kg** (2019년 개정 128,821·5,346·1,288·22, 최초 100,000·4,150·1,000·17).
+- 상법 항공운송편(시행 2026-09-10, 법률 제21044호): 제905조 **113,100 계산단위** / 제907조 여객 연착 **4,694**(전부 국내 1,000) / 제910조 수하물 **1,131**(예정가액 신고 시 신고액) / 제915조 화물 **19 계산단위/kg**(국내 15) / 제911조 통지 기한 파손 즉시·7일, 연착 21일. 1 계산단위 = 1 SDR(제770조).
+- IMF SDR 평가 바스켓(Rule O-1, 2022-08-01~2027-07-31): 0.57813 USD + 0.37379 EUR + 1.0993 CNY + 13.452 JPY + 0.080870 GBP. 에어픽 환율 2026-12-17 09:02 KST 내장값으로 **1 SDR = 1,796.50원**(1,519 SDR ≈ 2,728,883원, 1,131 ≈ 2,031,841원). 실시간 환율이 들어오면 자동으로 다시 계산합니다(`AirpickOnFxRates` 래핑).
+- 여권 규정 14곳(13개국+기타)은 에어픽 취항지 데이터(`assets/destinations.js`, 2026-12-18 확인) 그대로: 일본·미국·영국·호주 '체류 기간 동안 유효', 대만·태국·베트남·필리핀·싱가포르·인도네시아 '입국일 기준 6개월 이상', 홍콩 '체류 기간 외 1개월', 마카오 '체류 종료 후 90일', 프랑스(솅겐) '출국일 기준 3개월 + 발급 10년 이내', 기타 '귀국일 기준 6개월(안전 기준)'.
+
+| 도구 | 섹션·모듈 | 주요 내용 | 검증 |
+| --- | --- | --- | --- |
+| 여권 유효기간·만료 D-day 체크 계산기 | `travel.html#passport-validity`, `assets/passport-validity.js?v=20261223a` (`DESTINATIONS` 14 · `PRESETS` 4 · `DEFAULTS`) | 여행지·여권 만료일·출국일·귀국일·(선택) 발급일 → 판정 배지(충분/6개월 권장 미만/규정 미달/여권 만료/발급 10년 초과), 여권 만료까지 D-day, 귀국일 기준 잔여 유효기간(개월·일), 필요 최소 만료일(귀국일·출국일+6개월·귀국일+1개월/90일/3개월/6개월)과 여유·부족 일수, 6개월 권장 기준, 만료 6개월 전 갱신 준비 시점, 솅겐 10년 규칙, 규정 표 14행, 결과 복사·공유·초기화, 예시 4종 | `tests/passport-validity.test.js` (11건) |
+| 수하물 파손·분실·지연 보상 한도 계산기 | `travel.html#baggage-comp-sdr`, `assets/baggage-comp-sdr.js?v=20261223a` (`LIMITS` · `KINDS` 2 · `SDR_BASKET` 5 · `PRESETS` 4) | 노선(국제선 몬트리올 협약 / 국내선 상법)·사고 유형(파손·분실 7일 / 도착 지연 21일)·손해액·수령일·(선택) 예정가액 신고액 → 적용 한도(1,519 SDR / 1,131 계산단위) 원화 환산, 예상 배상액·한도 초과분·여유, 예정가액 신고 시 신고액 한도, 통지 마감일·D-day, 관련 한도 표 5행, 결과 복사·공유·초기화, 예시 4종 | `tests/baggage-comp-sdr.test.js` (9건) |
+
+- **계산 예시(2026-12-23 실시간 환율 기준 로컬 실측)**: 1 SDR ≈ 1,776.93원 → 국제선 한도 **2,699,153원**, 국내선 **2,009,705원**. 기본 예시(캐리어 파손 35만원·국제선) = 한도 이내 350,000원, 300만원 입력 시 한도 초과(최대 2,699,153원·초과 300,847원). 여권 기본값(일본 4일·2028-03-31 만료, 2026-12-23 기준) = 충분·여유 411일·D-464, 방콕 예시 98일 부족, 파리 발급 2017-03-01은 '발급 10년 초과 — 솅겐 요건 미달', 뉴욕 예시 '규정 충족 · 6개월 권장 미만'.
+- `travel.html`: 지연 로딩 매니페스트 2줄(`data-src="assets/passport-validity.js?v=20261223a" data-section="passport-validity"`, `data-src="assets/baggage-comp-sdr.js?v=20261223a" data-section="baggage-comp-sdr"` → `TravelLazy.sections` 43→45), 접힌 목차 54항목, 섹션 51·52, FAQ 2문항 추가(화면↔JSON-LD 61문항 일치), 출처 2항목(ICAO 2024 개정·IMF SDR 바스켓·상법 조문)과 기준일 문장, 쿠팡 추천 블록 2개(`subId=ap-tr-passport-validity`·`ap-tr-baggage-comp-sdr`), title·description·keywords·OG/twitter·`WebApplication` description·featureList 갱신.
+- `index.html`: 기능 목록에 두 도구 링크 추가. `assets/retention.js`: `CATALOG` 43→**45종**에 `passport-validity → travel.html#passport-validity`, `baggage-comp-sdr → travel.html#baggage-comp-sdr` 추가(`retention.js?v=20261223e`, 28페이지). `tests/retention.test.js` 45종 기대값 갱신.
+- 캐시 버스팅: `style.css?v=20261223c` 전 31페이지 통일(`.pv__*`·`.bcs__*` 규칙과 §43 `#trc-rate-note` 줄 수 예약 추가).
+- **검증**: `tests/verify_site.py`에 `check_round16_tools()` 추가(섹션·요소 28개·목차 54·번호 51~54·표 14행/5행·매니페스트·subId·카탈로그·index 링크·JS/CSS 마커·FAQ 61문항) 및 기존 번호·버전 갱신. 통과 **2406** · 실패 0, JS 단위 테스트 **760건**(기존 740 + 신규 20) 모두 통과.
+- **로컬 Playwright(1280×900·390×844)**: `travel.html#passport-validity`·`#baggage-comp-sdr` 해시 진입 시 지연 로드·기본 결과, 예시 전환·여행지 변경·발급일 10년 초과·만료일 과거·초기화, 사고 유형 전환·손해액 초과·국내선·예정가액 신고·수령일 과거(통지 기한 지남)·초기화 동작, 가로 넘침 0(`scrollWidth = innerWidth`), JS/console error 0. 첫 로드(해시 없음)에서 두 모듈 미요청·`TravelLazy.sections` 45개 확인. 전수 31페이지×2뷰포트 가로 넘침 0·JS 오류 0(로컬 index의 Cloudflare Worker CORS·날씨 섹션 붕괴는 localhost 기존 특성).
