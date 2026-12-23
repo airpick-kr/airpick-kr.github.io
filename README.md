@@ -1275,3 +1275,45 @@ AdSense(`pub-2802554156227715`)·`ads.txt`·쿠팡 배너, FAQ·출처·안내 �
 - **라이브 31페이지×2뷰포트 62회**: 가로 넘침 0, JS/console 오류 0. `index.html` CLS 0.0015/0.0038, `travel.html` 0.0091/0 — 직전 라운드와 같습니다. (참고: 이번 범위 밖 기존 페이지 중 `baggage-fee.html@1280` 0.0401, `budget.html@1280` 0.0469 등은 이전부터 있던 값으로 손대지 않았습니다.)
 - **라이브 16차 도구 동작(1280·390)**: 여권 — 기본 '충분 — 규정 여유 411일'·D-464, 방콕 '규정 미달 — 98일 부족', 파리 '충분 — 규정 여유 95일', 발급 2017-03-01 '발급 10년 초과 — 솅겐 요건 미달', 뉴욕 '규정 충족 · 6개월 권장 미만', 초기화 복귀. 수하물 — 기본 350,000원 한도 이내(1 SDR = 1,776.93원, 적용 한도 2,699,153원), 300만원 '한도 초과', 국내선 2,009,705원, 예정가액 신고 260만원, 지연 21일 D-21, 초기화 복귀. 가로 넘침 0, 오류 0, `subId=ap-tr-passport-validity`·`ap-tr-baggage-comp-sdr` 확인.
 - **대표 라이브 스크린샷**: `downloads/airpick-round16-2026-12-23/live-1280-1.png`(여권 유효기간 계산기), `live-1280-2.png`(수하물 보상 한도 계산기), `live-390-insurance.png`(insurance.html 390 첫 화면 프리렌더) + `live-390-1.png`·`live-390-2.png`·`live_report.json`.
+
+## 46. 검색 전용 페이지 10차 2종 — 여권 유효기간·수하물 보상 한도 + 미세 CLS 4종 0 마감 (2026-12-23)
+
+§44에서 `travel.html`에 51·52번 도구로 추가한 **여권 유효기간·만료 D-day 체크 계산기**와 **수하물 파손·분실·지연 보상 한도 계산기(SDR)**를 검색 전용 페이지 2종으로 분리해 전용 페이지 **26→28종**, `sitemap.xml` **31→33 URL**(`lastmod 2026-12-23`)을 채웠습니다. §45에서 남겨 둔 미세 CLS 4종(`baggage-fee.html`·`budget.html`·`overseas-customs.html`·`carryon.html`)도 §42·§43과 같은 **초기 기본 결과 프리렌더**로 콜드로드 CLS **0.0000**으로 마감했습니다.
+
+**새 전용 페이지 2종 (`tmp/build_airpick_seo10.py` · `tmp/prerender_airpick_seo10.py`)**
+
+| 페이지 | 제목·도구 섹션 | 가이드 실데이터 표 | FAQ·OG·쿠팡 |
+| --- | --- | --- | --- |
+| `passport-validity.html` (64,534 B) | 여권 유효기간·만료 D-day 체크 계산기 — 6개월 규정·국가별 잔여 유효기간 판정 (`#passport-validity`, `pv-*` 13개) | 여행지 **14곳** 규정 비교 표(14행) · 규정 유형별 필요 최소 만료일 계산식 6행 · 판정 예시 6행 (`travel-table` 3개) | FAQ 6문항(화면↔FAQPage JSON-LD 일치) · `assets/og-passport-validity.png` 1200×630 · `subId=ap-passport-validity`(추천 3개·배너) + 공정위 고지 |
+| `baggage-comp.html` (65,902 B) | 수하물 파손·분실·지연 보상 한도 계산기 — 몬트리올 협약 SDR·국내선 상법 1,131 계산단위 (`#baggage-comp-sdr`, `bcs-*` 13개) | 한도 표 5행(1,519 SDR·1,131 계산단위·6,303·4,694·151,880·113,100·26·19) · 통지 기한 표(파손 7일·지연 21일) · SDR 원화 환산 표 9행 · 계산 예시 6행 (`travel-table` 4개) | FAQ 6문항(JSON-LD 일치) · `assets/og-baggage-comp.png` 1200×630 · `subId=ap-baggage-comp` + 공정위 고지 |
+
+- 두 페이지 모두 `trip-split.html` 뼈대로 크리스마스 시즌 배지·산타 장면·자동 원복(`Date.UTC(2026, 11, 26, 15, 0, 0)`)을 그대로 유지하고, 결과 영역(`#pv-result`·`#bcs-result`)·여행지 옵션(`#pv-dest` 14곳)·노선 옵션(`#bcs-route`)을 **초기 기본 결과로 프리렌더**했습니다. JS가 같은 내용으로 다시 그려 첫 페인트부터 높이가 같습니다.
+- `index.html`(기능 목록 링크 → 전용 페이지, 전용 페이지 목록·바닥글) · `travel.html`(목차 문단 스물여섯→**스물여덟**, 두 섹션 안내문에 "전용 페이지에서 크게 보기", 바닥글, 지연 로딩 매니페스트 `passport-validity.js?v=20261223b`·`baggage-comp-sdr.js?v=20261223b`) · `guide.html`(심화 L 여권 유효기간·심화 M 수하물 보상 한도 섹션·목차) · 기존 전용 26종 목록·바닥글에 두 페이지를 연결했습니다.
+- `assets/passport-validity.js`·`assets/baggage-comp-sdr.js`: 결과 복사 문구 링크를 전용 페이지 주소로 바꾸고, 수하물 결과 안의 교차 링크(26번 현장 대처·44번 지연 보상)를 `travel.html#…`로 고쳐 전용 페이지에서도 깨지지 않게 했습니다. `retention.js` CATALOG 두 도구 주소 → 전용 페이지, `retention.js?v=20261223f`(30페이지 통일), `style.css?v=20261223c` 그대로(스타일 변경 없음).
+- 계산 예시(2026-12-23 기준): 기본(일본 4일·2028-03-31 만료) '충분 — 규정 여유 411일'·D-464, 방콕 '규정 미달 — 98일 부족', 파리 '충분 — 규정 여유 95일', 발급 2017-03-01 파리 '발급 10년 초과 — 솅겐 요건 미달', 뉴욕 '규정 충족 · 6개월 권장 미만'. 수하물은 1 SDR = 1,796.50원(기준 환율) → 국제선 2,728,883원·국내선 2,031,841원, 300만원 입력 시 '한도 초과'·초과 271,117원, 지연 21일 D-21(마감 2027-01-13).
+
+**미세 CLS 4종 마감 — 초기 결과 프리렌더 (`tmp/prerender_airpick_cls4.py`)**
+- 원인: `baggage-fee` 0.0401(`#bfc-presets`·`#bfc-bags`·`#bfc-result`가 DOMContentLoaded에 채워지며 아래 폼·추천 블록이 밀림), `budget` 0.0469(`#tb-result`가 비어 있다가 결과로 채워지며 `ASIDE.shop-pick` 이하가 밀림), `overseas-customs` 0.0028(`#oc-rows`·`#oc-result`), `carryon` 390 0.0056(`#cb-result`·`#cb-airline-hint`).
+- 주입 컨테이너: baggage-fee 12개(`bfc-airline`·`bfc-region`·`bfc-passengers`·`bfc-free-kg-label`·`bfc-free-kg`·`bfc-free-pieces-field`·`bfc-free-pieces`·`bfc-allowance-hint`·`bfc-bags`·`bfc-bag-add`·`bfc-presets`·`bfc-result`), budget 8개(`tb-dest`·`tb-dest-hint`·`tb-styles`·`tb-style-hint`·`tb-days-hint`·`tb-night-chips`·`tb-rate-note`·`tb-result`), overseas-customs 5개(`oc-fx`·`oc-currency`·`oc-examples`·`oc-rows`·`oc-result`), carryon 4개(`cb-airline`·`cb-airline-hint`·`cb-mah-quick`·`cb-result`). JS·CSS 변경 없음.
+- 크기 변화: baggage-fee 61,752→66,768 B · budget 52,947→57,223 · overseas-customs 56,681→61,718 · carryon 61,224→65,783(프리렌더 증가분 각 +4,411·+3,671·+4,432·+3,954, 나머지는 목록·바닥글 두 링크).
+
+**CLS 전·후 (Playwright `layout-shift` PerformanceObserver, 각 3회 · normal=콜드로드 / slow=`assets/*.js` 600ms 지연 · 최댓값)**
+
+| 페이지 | 1280 normal 전→후 | 1280 slow 전→후 | 390 normal 전→후 | 390 slow 전→후 |
+| --- | ---: | ---: | ---: | ---: |
+| baggage-fee.html | 0.0401 → **0** | 0.0401 → **0** | 0.0058 → **0** | 0.0058 → **0** |
+| budget.html | 0.0469 → **0** | 0.0469 → **0** | 0 → **0** | 0 → **0** |
+| overseas-customs.html | 0.0028 → **0** | 0.0028 → **0** | 0 → **0** | 0 → **0** |
+| carryon.html | 0 → **0** | 0 → **0** | 0.0056 → **0** | 0.0056 → **0** |
+| passport-validity.html(신규) | 0 | 0 | 0 | 0 |
+| baggage-comp.html(신규) | 0 | 0 | 0 | 0 |
+
+- 로컬·라이브 모두 4종 48조합(4페이지×2뷰포트×normal/slow×3회) + 신규 2종 24조합 = **72회 전부 0.0000**(라이브 `measure_airpick_seo10_live.py`).
+
+**검증**
+- `python3 tests/verify_site.py`: **통과 2481 · 실패 0** (`check_seo_pages10()` 신규 — 두 페이지 도구 요소·프리렌더·표 행 수·핵심 문구·OG·FAQ 6·subId·상호 연결·guide 심화 L·M·JS 요약 링크·retention·sitemap 33 URL / `check_cls_prerender`에 4종 추가 / `check_round16_tools`·sitemap 33·`retention.js?v=20261223f`·스물여덟 가지 갱신), JS 단위 테스트 **760건** 모두 통과(`tests/passport-validity.test.js`·`baggage-comp-sdr.test.js`·`retention.test.js` 기대 링크 전용 페이지로 갱신).
+- 로컬 Playwright: 신규 2종 기능(기본·방콕·파리 발급 10년·만료일 과거·초기화 / 한도 초과·국내선·지연 21일·예정가액·초기화), CLS 4종 기능 회귀(가방 추가·무게 입력·초기화, 박수·여행지 전환·초기화, 주문 추가·예시·초기화, 항공사 전환·용량 칩·초기화) 모두 정상, 두 뷰포트 가로 넘침 0·JS/console 오류 0. 로컬 33페이지 전수는 기존 `index.html@390` 공항 버튼·localhost Worker CORS만 §45와 동일하게 남고 나머지 0.
+- **라이브 반영(커밋 `33749de` → `https://airpick-kr.github.io`)**: HTTP 200 — `passport-validity.html` **64,534 bytes** · `baggage-comp.html` **65,902 bytes** · `baggage-fee.html` 66,768 · `budget.html` 57,223 · `overseas-customs.html` 61,718 · `carryon.html` 65,783 · `travel.html` 639,882(FAQ 61) · `index.html` 112,023 · `guide.html` 149,340 · `assets/passport-validity.js` 25,782 · `assets/baggage-comp-sdr.js` 23,085 · `assets/retention.js` 15,124 · `og-passport-validity.png` 95,898 · `og-baggage-comp.png` 103,941 · `sitemap.xml` 33 URL(로컬과 바이트 동일).
+- **라이브 전수 33페이지×2뷰포트 66회**: 가로 넘침 0, JS/console 오류 0. 신규 2종 라이브 동작: 여권 기본 '충분 — 규정 여유 411일'·여행지 옵션 14곳·표 3개(규정 표 14행) / 방콕 '규정 미달 — 98일 부족' · 발급 2017-03-01 '발급 10년 초과 — 솅겐 요건 미달' · 만료일 과거 '여권 만료 — 여행 불가' · 초기화 복귀. 수하물 기본 '한도 이내'·한도 2,728,883원·1 SDR = 1,796.5원·표 4개(한도 표 5행) / 300만원 '한도 초과' · 국내선 2,031,841원 · 지연 '2027.01.13(수)까지 (21일) · D-21 남음' · 초기화 복귀. `subId=ap-passport-validity`·`ap-baggage-comp` 확인.
+- **대표 라이브 스크린샷**: `downloads/airpick-seo10-2026-12-23/live-1280-passport.png`, `live-1280-baggage-comp.png`, `live-390-passport.png` + `live-390-baggage-comp.png`·CLS 4종 `live-1280/390-*.png` 8장·`live_report.json`.
+- **구글 서치 콘솔 17:15 색인 대기열 추가 대상(신규 URL 2개)**: `https://airpick-kr.github.io/passport-validity.html`, `https://airpick-kr.github.io/baggage-comp.html` (`scheduled-actions/` 파일은 수정하지 않음).
