@@ -30,7 +30,7 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
 <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin />
 <link rel="preconnect" href="https://ads-partners.coupang.com" />
-<link rel="stylesheet" href="assets/style.css?v=20261223b" />
+<link rel="stylesheet" href="assets/style.css?v=20261223c" />
 
 <!-- Google AdSense -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2802554156227715" crossorigin="anonymous"></script>
@@ -384,13 +384,13 @@
       <div class="aac__row">
         <div class="field">
           <label class="field__label" for="aac-terminal">인천공항 터미널</label>
-          <select id="aac-terminal" class="input"></select>
+          <select id="aac-terminal" class="input"><option value="T1" selected="">인천공항 제1터미널 (T1)</option><option value="T2">인천공항 제2터미널 (T2)</option></select>
           <p class="field__hint">인천공항 T1·T2 기준입니다. T2는 택시 거리 3km·공항철도 일반열차 요금이 더 붙습니다.</p>
         </div>
         <div class="field">
           <label class="field__label" for="aac-zone">출발 지역 (서울·경기)</label>
-          <select id="aac-zone" class="input"></select>
-          <p class="field__hint" id="aac-zone-note"></p>
+          <select id="aac-zone" class="input"><option value="seoul" selected="">서울역·시청·광화문</option><option value="gangnam">강남·서초</option><option value="jamsil">잠실·송파·강동</option><option value="hongdae">홍대·신촌·마포</option><option value="bucheon">부천·시흥</option><option value="suwon">수원·경기 남부</option></select>
+          <p class="field__hint" id="aac-zone-note">택시 약 58km · 리무진 17,000원(6001·6005·6701번) · 공항철도 일반열차 4,750원·직통 13,000원(서울역 출발)</p>
         </div>
       </div>
 
@@ -434,7 +434,7 @@
       <p class="field__hint" id="aac-copy-status" role="status" aria-live="polite"></p>
     </form>
 
-    <aside id="aac-result" class="calc__result aac__result" aria-live="polite" aria-label="공항 가는 방법 총비용 비교 결과"></aside>
+    <aside id="aac-result" class="calc__result aac__result" aria-live="polite" aria-label="공항 가는 방법 총비용 비교 결과"><div class="aac__top aac__top--ok"><span class="aac__badge aac__badge--ok">가장 저렴 · 공항철도 일반열차 (서울역 출발)</span><p class="aac__headline">19,000원 · 1인 9,500원</p><p class="aac__desc">인천 T1 · 서울역·시청·광화문 · 4일 · 2명 · 왕복 기준 · 9가지 방법 비교</p><ul class="aac__numbers"><li><span>가장 저렴</span><strong>19,000원</strong><em>공항철도 일반열차 (서울역 출발)</em></li><li><span>가장 비싼 방법보다</span><strong>151,000원 절약</strong><em>인터내셔널택시 정액 (서울 C구간) 170,000원</em></li></ul><h3 class="aac__sub">총비용 순위 (왕복 · 낮은 순)</h3><ol class="aac__list"><li class="aac__item aac__item--best"><div class="aac__item-head"><span class="aac__rank">1</span><strong class="aac__label">공항철도 일반열차 (서울역 출발)</strong><span class="aac__total">19,000원</span></div><div class="aac__item-meta"><span>가장 저렴</span><span>1인 9,500원</span></div><p class="aac__note">성인 편도 4,750원 × 2명 × 2(왕복) · T1 59분(T2 66분) · 서울역까지 지하철 요금 별도</p></li><li class="aac__item"><div class="aac__item-head"><span class="aac__rank">2</span><strong class="aac__label">자가용 장기·예약주차장</strong><span class="aac__total">36,000원</span></div><div class="aac__item-meta"><span>+17,000원</span><span>1인 18,000원</span></div><p class="aac__note">24시간 상한 9,000원 × 4일 · 무료 셔틀(1~7번 승차장)로 터미널 이동 · 예약주차장도 같은 요금(보증금 10,000원)</p></li><li class="aac__item"><div class="aac__item-head"><span class="aac__rank">3</span><strong class="aac__label">공항철도 직통열차 (서울역 출발)</strong><span class="aac__total">52,000원</span></div><div class="aac__item-meta"><span>+33,000원</span><span>1인 26,000원</span></div><p class="aac__note">성인 편도 13,000원 × 2명 × 2(왕복) · T1 43분(T2 51분) · 지정좌석 · 서울역까지 지하철 요금 별도</p></li><li class="aac__item"><div class="aac__item-head"><span class="aac__rank">4</span><strong class="aac__label">발렛(주차대행)</strong><span class="aac__total">56,000원</span></div><div class="aac__item-meta"><span>+37,000원</span><span>1인 28,000원</span></div><p class="aac__note">대행료 20,000원 + 장기주차 요금 9,000원 × 4일 · 예약 필수(현장접수 불가) · T1 맥서브·T2 아마노코리아</p></li><li class="aac__item"><div class="aac__item-head"><span class="aac__rank">5</span><strong class="aac__label">공항 리무진버스</strong><span class="aac__total">68,000원</span></div><div class="aac__item-meta"><span>+49,000원</span><span>1인 34,000원</span></div><p class="aac__note">6001·6005·6701번 · 성인 편도 17,000원 × 2명 × 2(왕복) · 어린이 요금 별도 · 심야 N버스도 같은 요금대</p></li><li class="aac__item aac__item--warn"><div class="aac__item-head"><span class="aac__rank">6</span><strong class="aac__label">자가용 단기주차장</strong><span class="aac__total">96,000원</span></div><div class="aac__item-meta"><span>+77,000원</span><span>1인 48,000원</span></div><p class="aac__note">24시간 상한 24,000원 × 4일 · 터미널 바로 앞이지만 2일 이상은 장기주차장보다 60,000원 더 비쌉니다</p></li><li class="aac__item"><div class="aac__item-head"><span class="aac__rank">7</span><strong class="aac__label">택시 (주간 · 일반 중형)</strong><span class="aac__total">102,200원</span></div><div class="aac__item-meta"><span>+83,200원</span><span>1인 51,100원</span></div><p class="aac__note">약 58km 왕복 · 미터 47,900원 + 통행료 3,200원 = 편도 51,100원 · 정체 시 더 높음</p></li><li class="aac__item"><div class="aac__item-head"><span class="aac__rank">8</span><strong class="aac__label">택시 (심야 23~02시 · 40% 할증)</strong><span class="aac__total">140,480원</span></div><div class="aac__item-meta"><span>+121,480원</span><span>1인 70,240원</span></div><p class="aac__note">약 58km 왕복 · 기본 6,700원·131m당 140원 + 통행료 = 편도 70,240원 · 22~23시·02~04시는 20% 할증</p></li><li class="aac__item"><div class="aac__item-head"><span class="aac__rank">9</span><strong class="aac__label">인터내셔널택시 정액 (서울 C구간)</strong><span class="aac__total">170,000원</span></div><div class="aac__item-meta"><span>+151,000원</span><span>1인 85,000원</span></div><p class="aac__note">중형 편도 85,000원(통행료 포함) × 2 · 외국어 가능 지정 택시 · 예약 1644-2255 · 대상: 금천·관악·동작·용산·중·종로</p></li></ol><p class="aac__foot">기준일 2026-12-23 · 주차 상한(장기 9,000원·단기 24,000원/24h), 발렛 대행료 20,000원+장기주차, 서울 중형택시 미터+통행료 3,200원, 리무진 성인 편도, 공항철도 서울역 출발 일반열차·직통열차를 같은 조건(왕복 2명 · 4일)으로 계산한 참고용 추정입니다. 실제 요금은 입·출차 시각, 정체, 노선·할인에 따라 달라집니다.</p></div></aside>
   </div>
 
   <aside class="shop-pick" aria-label="상황별 쿠팡 추천 상품">
@@ -678,6 +678,6 @@
 <script src="assets/share-result.js?v=20261221a" defer></script>
 <script src="assets/airport-access-compare.js?v=20261223a" defer></script>
 <script src="assets/promo.js?v=20261218a" defer></script>
-<script src="assets/retention.js?v=20261223d" defer></script>
+<script src="assets/retention.js?v=20261223e" defer></script>
 </body>
 </html>

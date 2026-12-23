@@ -30,7 +30,7 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
 <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin />
 <link rel="preconnect" href="https://ads-partners.coupang.com" />
-<link rel="stylesheet" href="assets/style.css?v=20261223b" />
+<link rel="stylesheet" href="assets/style.css?v=20261223c" />
 
 <!-- Google AdSense -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2802554156227715" crossorigin="anonymous"></script>
@@ -386,19 +386,19 @@
         <form id="mvc-form" class="calc__form mvc__form" novalidate>
           <div class="field">
             <span class="field__label" id="mvc-program-label">마일리지 프로그램</span>
-            <div id="mvc-program" class="chips mvc__chips" role="radiogroup" aria-labelledby="mvc-program-label"></div>
+            <div id="mvc-program" class="chips mvc__chips" role="radiogroup" aria-labelledby="mvc-program-label"><button type="button" class="chip chip--filter is-active" role="radio" aria-checked="true" data-mvc-program="skypass">대한항공 스카이패스</button><button type="button" class="chip chip--filter" role="radio" aria-checked="false" data-mvc-program="asiana">아시아나 마일리지</button></div>
             <p class="field__hint" id="mvc-program-hint">한국 출발 편도 1인 기준 · 일반석·프레스티지석·일등석 · 평수기/성수기(약 1.5배)</p>
           </div>
 
           <div class="mvc__row">
             <div class="field">
               <label class="field__label" for="mvc-region">노선 지역 (한국 출발)</label>
-              <select id="mvc-region" class="input"></select>
+              <select id="mvc-region" class="input"><option value="dom">국내선 (김포–제주·부산 등)</option><option value="ne">일본·중국·동북아 (도쿄·오사카·타이베이·홍콩)</option><option value="sea" selected="">동남아·괌 (방콕·싱가포르·다낭·발리·괌)</option><option value="sw">서남아·타슈켄트 (델리·카트만두·타슈켄트)</option><option value="long">미주·유럽·중동·대양주 (LA·뉴욕·파리·런던·시드니)</option></select>
               <p class="field__hint">같은 지역 안에서는 도시가 달라도 공제 마일이 같습니다(예: 홍콩·타이베이는 동북아).</p>
             </div>
             <div class="field">
               <span class="field__label" id="mvc-cabin-label">좌석 등급</span>
-              <div id="mvc-cabin" class="chips mvc__chips" role="radiogroup" aria-labelledby="mvc-cabin-label"></div>
+              <div id="mvc-cabin" class="chips mvc__chips" role="radiogroup" aria-labelledby="mvc-cabin-label"><button type="button" class="chip chip--filter is-active" role="radio" aria-checked="true" data-mvc-cabin="eco">일반석</button><button type="button" class="chip chip--filter" role="radio" aria-checked="false" data-mvc-cabin="pre">프레스티지석</button><button type="button" class="chip chip--filter" role="radio" aria-checked="false" data-mvc-cabin="first">일등석</button></div>
               <p class="field__hint">아시아나 마일리지는 일반석·프레스티지석만 가능합니다(일등석·제휴 항공사 불가).</p>
             </div>
           </div>
@@ -406,12 +406,12 @@
           <div class="mvc__row">
             <div class="field">
               <span class="field__label" id="mvc-season-label">시즌 (탑승일 기준)</span>
-              <div id="mvc-season" class="chips mvc__chips" role="radiogroup" aria-labelledby="mvc-season-label"></div>
+              <div id="mvc-season" class="chips mvc__chips" role="radiogroup" aria-labelledby="mvc-season-label"><button type="button" class="chip chip--filter is-active" role="radio" aria-checked="true" data-mvc-season="off">평수기</button><button type="button" class="chip chip--filter" role="radio" aria-checked="false" data-mvc-season="peak">성수기</button></div>
               <p class="field__hint">성수기는 평수기의 약 1.5배(일부 구간은 고정값)입니다. 성수기 날짜는 노선·연도별로 달라 대한항공 공지를 확인하세요.</p>
             </div>
             <div class="field">
               <span class="field__label" id="mvc-trip-label">여정</span>
-              <div id="mvc-trip" class="chips mvc__chips" role="radiogroup" aria-labelledby="mvc-trip-label"></div>
+              <div id="mvc-trip" class="chips mvc__chips" role="radiogroup" aria-labelledby="mvc-trip-label"><button type="button" class="chip chip--filter" role="radio" aria-checked="false" data-mvc-trip="one">편도</button><button type="button" class="chip chip--filter is-active" role="radio" aria-checked="true" data-mvc-trip="round">왕복</button></div>
               <p class="field__hint">왕복은 편도 공제의 2배입니다. 가는 편·오는 편의 시즌이 다르면 구간을 나눠 따로 계산해 더하세요.</p>
             </div>
           </div>
@@ -431,7 +431,7 @@
                 <input id="mvc-taxes" class="input" type="number" inputmode="numeric" min="0" step="1000" placeholder="자동 계산" />
                 <span class="field__unit">원</span>
               </div>
-              <p class="field__hint" id="mvc-taxes-hint">노선을 고르면 2027년 1월 발권분 유류할증료와 인천공항 공항이용료·출국납부금으로 자동으로 채웁니다.</p>
+              <p class="field__hint" id="mvc-taxes-hint">비우면 방콕·싱가포르·괌 기준 2027년 1월 102,500원(편도) · 다낭·하노이 81,200원 · 발리 103,800원 + 인천공항 공항이용료·출국납부금 24,000원(17,000+7,000) 기준으로 253,000원을 자동으로 넣습니다.</p>
             </div>
           </div>
 
@@ -476,7 +476,7 @@
                 <span class="field__unit">마일</span>
               </div>
               <span class="field__label" id="mvc-asiana-type-label">아시아나 마일리지 적립 경로</span>
-              <div id="mvc-asiana-type" class="chips mvc__chips" role="radiogroup" aria-labelledby="mvc-asiana-type-label"></div>
+              <div id="mvc-asiana-type" class="chips mvc__chips" role="radiogroup" aria-labelledby="mvc-asiana-type-label"><button type="button" class="chip chip--filter is-active" role="radio" aria-checked="true" data-mvc-asiana-type="partner">카드·제휴 적립 (0.82)</button><button type="button" class="chip chip--filter" role="radio" aria-checked="false" data-mvc-asiana-type="flight">항공 탑승 적립 (1:1)</button></div>
               <p class="field__hint">스카이패스 전환 시 탑승 적립 1:1 · 카드·제휴 적립 0.82 (1마일 미만 올림, 전액 전환만 가능).</p>
             </div>
           </div>
@@ -489,7 +489,7 @@
           <p class="field__hint" id="mvc-copy-status" role="status" aria-live="polite"></p>
         </form>
 
-        <aside id="mvc-result" class="calc__result mvc__result" aria-live="polite" aria-label="항공 마일리지 가치 계산 결과"></aside>
+        <aside id="mvc-result" class="calc__result mvc__result" aria-live="polite" aria-label="항공 마일리지 가치 계산 결과"><div class="mvc__top mvc__top--mid"><span class="mvc__badge mvc__badge--mid">1마일 13.7원 · 보통</span><p class="mvc__headline">동남아·괌 왕복 일반석 · 평수기 — 40,000마일</p><p class="mvc__desc">대한항공 스카이패스 · 편도 20,000마일 × 2 · 유상가 800,000원 − 세금·유류할증료 253,000원 = 547,000원</p><ul class="mvc__numbers"><li><span>필요 마일리지</span><strong>40,000마일</strong><em>편도 20,000마일 × 2 · 평수기</em></li><li class=""><span>1마일 가치</span><strong>13.7원</strong><em>참고치 1마일 15원(비공식)</em></li><li><span>절약액</span><strong>547,000원</strong><em>유상가 − 세금·유류할증료</em></li><li><span>마일리지 발권 현금</span><strong>253,000원</strong><em>자동 계산(수정 가능)</em></li></ul><p class="mvc__desc">업계 비공식 참고치(1마일 15원)보다 낮습니다. 일정에 여유가 있으면 다른 노선·좌석을 비교해 보세요.</p><p class="mvc__sub">소멸 예정·보유 마일리지 활용 (42,000마일)</p><ul class="mvc__advice"><li class="mvc__advice-item mvc__advice-item--info">소멸 예정 8,000마일은 보너스 항공권 발권 시 유효기간이 짧은 마일리지부터 자동으로 빠집니다. 소멸 예정일을 넣으면 남은 일수(D-day)를 함께 보여 줍니다.</li><li class="mvc__advice-item mvc__advice-item--info">소멸 예정 8,000마일은 일본·동북아 편도(평수기 15,000마일)까지 7,000마일이 부족합니다. 보유 마일리지와 합쳐 왕복(30,000마일)으로 쓰거나 국내선·좌석 승급을 비교해 보세요.</li><li class="mvc__advice-item mvc__advice-item--info">유효기간: 스카이패스: 탑승일·적립일 기준 10년이 되는 해 12월 31일 소멸(한국 시각) · 2008-06-30까지 적립분은 유효기간 없음 · 아시아나: 등급에 따라 10년(다이아몬드·플래티넘 12년)째 해 12월 31일 소멸.</li><li class="mvc__advice-item mvc__advice-item--info">소멸이 가깝고 여행 계획이 없다면 캐시 앤 마일즈(최소 100마일·항공 운임의 최대 40%·10마일 단위·KRW/USD/JPY/CNY·전 여정 KE 편명·2028-12-31까지 시범 운영)로 유상 항공권 결제액을 줄일 수 있습니다. 결제 화면에서 현금 감소액 ÷ 사용 마일로 1마일 가치를 꼭 확인하세요.</li></ul><p class="mvc__sub">보유 마일리지로 받을 수 있는 보너스 항공권</p><ul class="mvc__awards"><li><span>동남아·괌 왕복 일반석 (평수기)</span><strong>40,000마일</strong><em>잔여 2,000마일</em></li><li><span>일본·중국·동북아 왕복 일반석 (평수기)</span><strong>30,000마일</strong><em>잔여 12,000마일</em></li><li><span>국내선 왕복 프레스티지석 (성수기)</span><strong>18,000마일</strong><em>잔여 24,000마일</em></li><li><span>국내선 왕복 일반석 (성수기)</span><strong>15,000마일</strong><em>잔여 27,000마일</em></li><li><span>서남아·타슈켄트 편도 일반석 (성수기)</span><strong>37,500마일</strong><em>잔여 4,500마일</em></li><li><span>동남아·괌 편도 프레스티지석 (평수기)</span><strong>35,000마일</strong><em>잔여 7,000마일</em></li></ul><p class="mvc__next">다음 목표 — <strong>서남아·타슈켄트 편도 프레스티지석 (평수기)</strong> 45,000마일 · <strong>3,000마일</strong> 더 모으면 됩니다.</p><ul class="mvc__flags"><li class="mvc__flag mvc__flag--info">세금·유류할증료 253,000원은 2027년 1월 발권분 대한항공 유류할증료(102,500원×2)와 인천공항 공항이용료·출국납부금 참고값(24,000원×2)으로 자동 채운 값입니다. 방콕·싱가포르·괌 기준 2027년 1월 102,500원(편도) · 다낭·하노이 81,200원 · 발리 103,800원. 예약 화면의 실제 금액으로 바꿔 보세요.</li><li class="mvc__flag mvc__flag--info">동남아·괌 지역에는 싱가포르 노선 한정 프리미엄석(평수기 30,000 / 성수기 45,000마일, 편도)이 따로 있습니다.</li></ul><p class="mvc__foot">기준일 2026-12-22 · 대한항공 스카이패스·아시아나 마일리지 공제표와 2027년 1월 발권분 유류할증료 공지를 바탕으로 한 <strong>참고용</strong> 계산입니다. 실제 공제 마일·세금·보너스 좌석은 대한항공 예약 화면에서 확인하세요. 세금·유류할증료 비교는 <a href="travel.html#fuel">29번 항공 유류할증료</a>에서도 볼 수 있습니다.</p></div></aside>
       </div>
 
       <aside class="shop-pick" aria-label="상황별 쿠팡 추천 상품">
@@ -717,6 +717,6 @@
 <script src="assets/share-result.js?v=20261221a" defer></script>
 <script src="assets/mileage-value-calc.js?v=20261222e" defer></script>
 <script src="assets/promo.js?v=20261218a" defer></script>
-<script src="assets/retention.js?v=20261223d" defer></script>
+<script src="assets/retention.js?v=20261223e" defer></script>
 </body>
 </html>

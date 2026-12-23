@@ -30,7 +30,7 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
 <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin />
 <link rel="preconnect" href="https://ads-partners.coupang.com" />
-<link rel="stylesheet" href="assets/style.css?v=20261223b" />
+<link rel="stylesheet" href="assets/style.css?v=20261223c" />
 
 <!-- Google AdSense -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2802554156227715" crossorigin="anonymous"></script>
@@ -383,11 +383,11 @@
       <div class="ic">
         <div class="ic__bar">
           <span class="ic__label" id="ic-region-label">여행 권역</span>
-          <div id="ic-regions" class="chips ic__chips" role="radiogroup" aria-labelledby="ic-region-label"></div>
+          <div id="ic-regions" class="chips ic__chips" role="radiogroup" aria-labelledby="ic-region-label"><button type="button" class="chip chip--filter ic__chip" role="radio" aria-checked="false" data-ic-region="domestic" title="국내선·제주·육지">국내</button><button type="button" class="chip chip--filter ic__chip is-active" role="radio" aria-checked="true" data-ic-region="asia" title="단거리 국제선">일본·동남아</button><button type="button" class="chip chip--filter ic__chip" role="radio" aria-checked="false" data-ic-region="west" title="장거리·환승">미주·유럽</button></div>
         </div>
         <div class="ic__bar">
           <span class="ic__label" id="ic-party-label">동반자</span>
-          <div id="ic-party" class="chips ic__chips" role="group" aria-labelledby="ic-party-label"></div>
+          <div id="ic-party" class="chips ic__chips" role="group" aria-labelledby="ic-party-label"><button type="button" class="chip chip--filter ic__chip is-active" aria-pressed="true" data-ic-party="solo" title="혼자 여행">혼자</button><button type="button" class="chip chip--filter ic__chip" aria-pressed="false" data-ic-party="child" title="영유아·어린이와 함께">아이 동반</button><button type="button" class="chip chip--filter ic__chip" aria-pressed="false" data-ic-party="senior" title="고령 동반자와 함께">부모님 동반</button><button type="button" class="chip chip--filter ic__chip" aria-pressed="false" data-ic-party="activity" title="물놀이·스키·등산 등">액티비티</button></div>
         </div>
         <div class="ic__daysrow">
           <label for="ic-days">여행 일수</label>
@@ -396,21 +396,21 @@
           <span class="ic__dayshint">동반자는 여러 개를 함께 고를 수 있고, ‘혼자’를 누르면 나머지가 해제됩니다.</span>
         </div>
 
-        <p id="ic-summary" class="ic__summary" aria-live="polite">여행 조건을 불러오는 중입니다…</p>
-        <ul id="ic-notes" class="ic__notes"></ul>
+        <p id="ic-summary" class="ic__summary" aria-live="polite"><strong>일본·동남아 · 4일 · 혼자</strong><span>꼭 챙길 특약 2개 · 전체 5개 · 체크리스트 10개 · 기준일 2026-12-20</span></p>
+        <ul id="ic-notes" class="ic__notes"><li>국내 실손보험은 원칙적으로 해외 의료기관 진료비를 보상하지 않습니다. 여행자보험의 해외 실손의료비 특약이 해외 병원비를 덮습니다.</li><li>혼자 여행이면 여권 사본과 보험사 긴급번호를 한곳에 저장해 두세요.</li></ul>
 
-        <div id="ic-covs" class="ic__covs"></div>
+        <div id="ic-covs" class="ic__covs"><article class="ic__cov ic__cov--must" data-ic-cov="overseas-medical"><header class="ic__cov-head"><h4 class="ic__cov-name">해외실손의료비</h4><span class="ic__badge ic__badge--must">필수</span></header><p class="ic__cov-reason">일본·동남아는 현지 병원비를 국내 실손보험이 보상하지 않습니다. 질병·상해 치료비를 모두 담은 해외 실손의료비 특약이 기본입니다.</p><p class="ic__cov-tip"><strong>팁</strong> 질병·상해를 모두 포함했는지, 자기부담금과 가입금액을 확인하세요. 국내 실손보험은 원칙적으로 해외 의료기관 진료비를 보상하지 않습니다.</p></article><article class="ic__cov ic__cov--must" data-ic-cov="baggage"><header class="ic__cov-head"><h4 class="ic__cov-name">휴대품 손해 (분실 제외)</h4><span class="ic__badge ic__badge--must">필수</span></header><p class="ic__cov-reason">도난·파손만 보상하고 단순 분실은 빠집니다. 물품 1개당 20만 원 한도와 자기부담금을 확인하세요.</p><p class="ic__cov-tip"><strong>팁</strong> 도난·파손만 보상하고 단순 분실은 빠집니다. 물품 1개(1조·1쌍)당 20만 원 한도, 자기부담금 1만 원이 보통입니다. 여권·현금·신용카드·안경·콘택트렌즈는 대상에서 빠지고, 도난은 현지 경찰 신고서(사고증명서)가 필요합니다.</p></article><article class="ic__cov ic__cov--recommend" data-ic-cov="delay"><header class="ic__cov-head"><h4 class="ic__cov-name">항공기·수하물 지연</h4><span class="ic__badge ic__badge--recommend">권장</span></header><p class="ic__cov-reason">우기·태풍·경유편 지연이 잦은 구간입니다. 2시간 또는 4시간부터 보상하는지, 지수형인지 실손형인지 확인하세요.</p><p class="ic__cov-tip"><strong>팁</strong> 항공기 지연은 상품에 따라 2시간 또는 4시간부터, 수하물 지연은 6시간부터 보상합니다. 지수형(정액)과 실손형(실제 지출)을 구분하고, 실손형은 영수증이 있어야 받습니다.</p></article><article class="ic__cov ic__cov--recommend" data-ic-cov="passport"><header class="ic__cov-head"><h4 class="ic__cov-name">여권 분실·재발급</h4><span class="ic__badge ic__badge--recommend">권장</span></header><p class="ic__cov-reason">여권은 휴대품 손해에서 빠집니다. 재발급 비용 특약이 있는지 확인하세요.</p><p class="ic__cov-tip"><strong>팁</strong> 여권 자체는 휴대품 손해에서 빠집니다. 재발급 비용을 보장하는 특약이 있는지 확인하고, 여권 사본·사진과 영사콜센터(+82-2-3210-0404) 번호를 저장하세요.</p></article><article class="ic__cov ic__cov--recommend" data-ic-cov="liability"><header class="ic__cov-head"><h4 class="ic__cov-name">배상책임</h4><span class="ic__badge ic__badge--recommend">권장</span></header><p class="ic__cov-reason">현지에서 남의 물건·몸에 손해를 입혔을 때 보장합니다.</p><p class="ic__cov-tip"><strong>팁</strong> 여행 중 남의 몸이나 물건에 손해를 입혀 배상 책임이 생겼을 때 보장합니다. 렌터카 사고는 차량 보험 조건과 함께 확인하세요.</p></article></div>
 
         <h3 class="ic__sub">출발 전 체크리스트</h3>
         <div class="ic__progressrow">
-          <span class="ic__bar-track"><span id="ic-bar" class="ic__bar-fill"></span></span>
-          <p id="ic-progress" class="ic__progress" aria-live="polite">0 / 0 완료</p>
-          <button type="button" id="ic-reset" class="ghost ic__reset" disabled>체크 초기화</button>
+          <span class="ic__bar-track"><span id="ic-bar" class="ic__bar-fill" style="width: 0%;"></span></span>
+          <p id="ic-progress" class="ic__progress" aria-live="polite">0 / 10 완료</p>
+          <button type="button" id="ic-reset" class="ghost ic__reset" disabled="">체크 초기화</button>
         </div>
-        <ul id="ic-checklist" class="ic__checklist"></ul>
+        <ul id="ic-checklist" class="ic__checklist"><li class="ic__checkitem"><label class="ic__checklabel"><input type="checkbox" class="ic__checkbox" data-ic-check="buy-before-departure" value="on"><span>보험은 출국 전에 가입 — 해외 도착 후 신규 가입이 안 되는 상품이 많습니다(상품별 상이)</span></label></li><li class="ic__checkitem"><label class="ic__checklabel"><input type="checkbox" class="ic__checkbox" data-ic-check="save-policy" value="on"><span>보험 증권과 보험사 긴급 연락처를 휴대폰·클라우드에 저장</span></label></li><li class="ic__checkitem"><label class="ic__checklabel"><input type="checkbox" class="ic__checkbox" data-ic-check="card-insurance" value="on"><span>보유 카드의 무료 여행자보험 조건 확인 — 그 카드로 국제선 왕복 항공권 전액 결제 등 조건이 카드마다 다릅니다</span></label></li><li class="ic__checkitem"><label class="ic__checklabel"><input type="checkbox" class="ic__checkbox" data-ic-check="baggage-limit" value="on"><span>휴대품 특약의 물품 1개당 한도(보통 20만 원)와 자기부담금(1만 원) 확인</span></label></li><li class="ic__checkitem"><label class="ic__checklabel"><input type="checkbox" class="ic__checkbox" data-ic-check="theft-report" value="on"><span>도난은 현지 경찰 신고서(사고증명서)와 구입 영수증, 파손은 사진·수리 견적서 준비</span></label></li><li class="ic__checkitem"><label class="ic__checklabel"><input type="checkbox" class="ic__checkbox" data-ic-check="delay-type" value="on"><span>항공기 지연 보상 기준(2시간·4시간)과 지수형·실손형 비교</span></label></li><li class="ic__checkitem"><label class="ic__checklabel"><input type="checkbox" class="ic__checkbox" data-ic-check="receipts" value="on"><span>지연 때 쓴 식사·숙박·교통비 영수증 보관 — 실손형은 영수증이 있어야 지급</span></label></li><li class="ic__checkitem"><label class="ic__checklabel"><input type="checkbox" class="ic__checkbox" data-ic-check="passport-copy" value="on"><span>여권 사본·사진을 휴대폰과 클라우드에 저장, 영사콜센터 +82-2-3210-0404 저장</span></label></li><li class="ic__checkitem"><label class="ic__checklabel"><input type="checkbox" class="ic__checkbox" data-ic-check="solo-backup" value="on"><span>혼자 여행이면 여권 사본·보험사 긴급번호를 한곳에 저장</span></label></li><li class="ic__checkitem"><label class="ic__checklabel"><input type="checkbox" class="ic__checkbox" data-ic-check="period-cover" value="on"><span>출국일 0시부터 귀국일 24시까지 보장 기간에 들어오게 설정</span></label></li></ul>
 
         <h3 class="ic__sub">항공권 취소·변경 수수료 확인 포인트</h3>
-        <ol id="ic-cancel" class="ic__cancel"></ol>
+        <ol id="ic-cancel" class="ic__cancel"><li class="ic__cpoint"><h4 class="ic__cpoint-title">일본·동남아 노선 — 항공사별 예시 (편도 1인)</h4><p class="ic__cpoint-body">진에어 지니 운임은 91일 전 무료·1일 전~당일 70,000원, 슈퍼로우는 91일 전에도 60,000원입니다. 트리니티항공 일반 운임(단·중거리)은 91일 전 무료·출발 5일 이내 70,000원, 이벤트 운임은 91일 전 70,000원입니다. 제주항공 BASIC(특가)은 91일 전 60,000원부터입니다.</p></li><li class="ic__cpoint"><h4 class="ic__cpoint-title">24시간 무료취소 — 항공사 직접 구매분</h4><p class="ic__cpoint-body">대한항공·아시아나·제주항공·진에어·트리니티항공 등은 구매 후 24시간 안에 한 번도 쓰지 않은 항공권을 취소하면 수수료를 면제합니다(자사 홈페이지·앱·지점 구매분). 재발행 항공권이나 출발 시각이 지난 뒤에는 적용되지 않습니다.</p></li><li class="ic__cpoint"><h4 class="ic__cpoint-title">미국 노선의 24시간 규정 (미국 DOT)</h4><p class="ic__cpoint-body">미국 출발·도착·경유 항공편을 출발 7일 이상 전에 항공사에서 직접 예약하면 24시간 안에 무료 취소·전액 환불 또는 무결제 보류를 할 수 있어야 합니다. 온라인 여행사(OTA) 구매분에는 이 의무가 적용되지 않습니다.</p></li><li class="ic__cpoint"><h4 class="ic__cpoint-title">출발 91일 전 무료는 일반 운임 이야기</h4><p class="ic__cpoint-body">한국 출발 국제선은 대한항공·아시아나 등 일반 운임이 출발 91일 전까지 환불 위약금이 없습니다. 다만 특가·프로모션 운임은 91일 전에도 수수료가 붙습니다.</p></li><li class="ic__cpoint"><h4 class="ic__cpoint-title">특가운임 환불불가·높은 수수료</h4><p class="ic__cpoint-body">제주항공 BASIC, 진에어 슈퍼로우, 트리니티항공 이벤트 등 특가 운임은 91일 전에도 60,000~90,000원(편도)을 떼거나 환불이 안 됩니다. 결제 전에 운임 이름(특가·BASIC·슈퍼로우·이벤트)부터 확인하세요.</p></li><li class="ic__cpoint"><h4 class="ic__cpoint-title">노쇼 위약금은 취소수수료와 별도</h4><p class="ic__cpoint-body">출발 전에 취소하지 않고 타지 않으면 취소수수료와 별도로 예약부도(노쇼) 위약금이 붙습니다(항공사별 편도 10만~20만 원 수준). 못 탈 것 같으면 탑승수속 마감 전에 먼저 취소하세요.</p></li><li class="ic__cpoint"><h4 class="ic__cpoint-title">유류할증료·공항세는 따로 환급</h4><p class="ic__cpoint-body">환불 불가 항공권이라도 미사용 구간의 공항세(공항시설사용료)·출국납부금 등 세금은 환급 대상입니다. 유류할증료는 항공사 운임 규정에 따라 환급되거나 운임과 묶여 불환급일 수 있어, 전자항공권에서 항목별 환급액을 확인하고 따로 요청하세요.</p></li><li class="ic__cpoint"><h4 class="ic__cpoint-title">OTA·여행사 구매분은 대행 수수료가 더해질 수 있음</h4><p class="ic__cpoint-body">항공사 환불 위약금에 여행사 환불 대행 수수료가 별도로 붙을 수 있고, 취소·환불도 구매처에 신청해야 합니다. 결제 화면이나 예약 확인 메일의 취소·환불 규정을 먼저 여세요.</p></li><li class="ic__cpoint"><h4 class="ic__cpoint-title">환불보다 변경이 쌀 수 있음 · 항공사 귀책이면 위약금 없음</h4><p class="ic__cpoint-body">일정만 바꾸는 경우 변경 수수료와 환불 후 재구매 가격을 비교하세요. 항공사 사정 결항·지연이면 위약금 없이 환불되고, 소비자분쟁해결기준에 따라 지연·결항 배상도 받을 수 있습니다.</p></li><li class="ic__cpoint"><h4 class="ic__cpoint-title">정부 고시에 “출발 며칠 전 몇 %” 표는 없음</h4><p class="ic__cpoint-body">공정거래위원회 소비자분쟁해결기준은 “구입금액 − 취소수수료(약관)”만 정하고 구체 금액은 항공사 운임 규정을 따릅니다. 내 표의 운임 규정(Fare Rules)이 최종 기준입니다.</p></li></ol>
 
         <div class="calc__actions ic__actions">
           <button type="button" id="ic-copy" class="ghost">특약·체크리스트 복사</button>
@@ -603,6 +603,6 @@
 <script src="assets/share-result.js?v=20261221a" defer></script>
 <script src="assets/insurance-check.js?v=20261221f" defer></script>
 <script src="assets/promo.js?v=20261218a" defer></script>
-<script src="assets/retention.js?v=20261223d" defer></script>
+<script src="assets/retention.js?v=20261223e" defer></script>
 </body>
 </html>

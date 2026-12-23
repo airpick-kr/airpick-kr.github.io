@@ -30,7 +30,7 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
 <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin />
 <link rel="preconnect" href="https://ads-partners.coupang.com" />
-<link rel="stylesheet" href="assets/style.css?v=20261223b" />
+<link rel="stylesheet" href="assets/style.css?v=20261223c" />
 
 <!-- Google AdSense -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2802554156227715" crossorigin="anonymous"></script>
@@ -405,7 +405,7 @@
 
           <fieldset class="calc__group">
             <legend>면세점에서 살 품목</legend>
-            <div id="dfc-rows" class="dfc__rows"></div>
+            <div id="dfc-rows" class="dfc__rows"><div class="dfc-row" data-kind="alcohol"><div class="dfc-row__head"><select class="input dfc-row__kind" aria-label="품목 종류"><option value="alcohol" selected="">주류</option><option value="perfume">향수</option><option value="tobacco">담배</option><option value="general">기타 물품</option></select><input class="input dfc-row__name" type="text" maxlength="60" placeholder="품명 (예: 위스키 700ml)" value="위스키 700ml" aria-label="품명"><button type="button" class="dfc-row__del" aria-label="이 품목 줄 삭제">✕</button></div><div class="dfc-row__grid"><label class="dfc-row__field dfc-row__field--subtype"><span class="dfc-row__k">주종</span><select class="input dfc-row__subtype" aria-label="주종"><option value="whisky" selected="">위스키</option><option value="brandy">브랜디·꼬냑</option><option value="spirits">보드카·럼·진</option><option value="soju">소주·고량주(중국 백주)</option><option value="wine">와인·사케·과실주</option><option value="beer">맥주</option></select></label><label class="dfc-row__field dfc-row__field--ml"><span class="dfc-row__k">용량 (ml)</span><input class="input dfc-row__ml" type="number" inputmode="numeric" min="0" step="10" placeholder="750" value="700"></label><label class="dfc-row__field dfc-row__field--count"><span class="dfc-row__k">병 수</span><input class="input dfc-row__count" type="number" inputmode="numeric" min="1" max="60" step="1" placeholder="1" value="1"></label><label class="dfc-row__field dfc-row__field--price"><span class="dfc-row__k">1병 가격 (USD)</span><input class="input dfc-row__price" type="number" inputmode="decimal" min="0" step="0.01" placeholder="예: 85" value="85"></label><label class="dfc-row__field dfc-row__field--retail"><span class="dfc-row__k">1병 시중가 (원)</span><input class="input dfc-row__retail" type="number" inputmode="numeric" min="0" step="1000" placeholder="예: 190000" value="190000"></label></div></div></div>
             <div class="calc__actions">
               <button type="button" id="dfc-add-alcohol" class="ghost">+ 주류 추가</button>
               <button type="button" id="dfc-add-perfume" class="ghost">+ 향수 추가</button>
@@ -429,7 +429,7 @@
           <p class="field__hint" id="dfc-copy-status" role="status" aria-live="polite"></p>
         </form>
 
-        <aside id="dfc-result" class="calc__result dfc__result" aria-live="polite" aria-label="면세 한도·절약액 비교 결과"></aside>
+        <aside id="dfc-result" class="calc__result dfc__result" aria-live="polite" aria-label="면세 한도·절약액 비교 결과"><div class="dfc__top dfc__top--ok"><span class="dfc__badge dfc__badge--ok">면세 범위 안 — 세금 0원</span><p class="dfc__headline">면세 한도 안입니다 · 세전 절약액 77,989원</p><p class="dfc__desc">자진신고(관세·간이세액 30% 경감, 최대 20만원) 반영 · 환율 1달러 1,317.78원</p></div><ul class="dfc__numbers"><li><span>면세점 구매가</span><strong>112,011원</strong><em>$85.00</em></li><li><span>국내 시중가</span><strong>190,000원</strong><em>비교 가격 합계</em></li><li><span>세전 절약액</span><strong>77,989원</strong><em>41%</em></li><li class="dfc__num--good"><span>세후 실제 절약액</span><strong>77,989원</strong><em>41%</em></li></ul><h3 class="dfc__sub">별도 면세 한도 체크</h3><ul class="dfc__checks"><li class="dfc__check-exempt"><div class="dfc__check-head"><strong>주류</strong><span class="dfc__pill dfc__pill--ok">면세</span></div><span class="dfc__check-main">면세 — 1병 · 700ml · $85</span><span class="dfc__check-note">한도: 합계 2L 이하 &amp; 총 가격 $400 이하 · 병 수 제한 없음(2025-03-21 폐지)</span></li><li class="dfc__check-none"><div class="dfc__check-head"><strong>향수</strong><span class="dfc__pill dfc__pill--none">없음</span></div><span class="dfc__check-main">없음</span><span class="dfc__check-note">한도: 100ml 이하 (병 수 무관) · 100ml를 넘는 병은 전체 가격에 간이세율 15%</span></li><li class="dfc__check-none"><div class="dfc__check-head"><strong>담배</strong><span class="dfc__pill dfc__pill--none">없음</span></div><span class="dfc__check-main">없음</span><span class="dfc__check-note">한도: 궐련 200개비(1보루) · 두 종류 이상 반입하면 한 종류만 면세</span></li><li class="dfc__check-none"><div class="dfc__check-head"><strong>기타 물품</strong><span class="dfc__pill dfc__pill--none">없음</span></div><span class="dfc__check-main">없음</span><span class="dfc__check-note">한도: 술·담배·향수를 뺀 나머지 물품 합계 $800 (1인) · 초과분 간이세율 15%</span></li></ul><h3 class="dfc__sub">품목별 절약액</h3><ul class="dfc__rows"><li class="dfc__rowitem"><div class="dfc__rowitem-main"><strong>위스키 700ml</strong><span class="dfc__rowitem-sub">주류 · $85.00 (112,011원)</span></div><div class="dfc__rowitem-side"><span>시중가 190,000원</span><strong class="dfc__save">+77,989원</strong></div></li></ul><ul class="dfc__flags"><li class="dfc__flag dfc__flag--ok">모두 면세 범위 안입니다. 세관 신고 없이 통과할 수 있습니다(성인 1인 기준, 술·담배는 만 19세 이상).</li><li class="dfc__flag dfc__flag--ok">국내 시중가·현지 가격 대비 세전 77,989원, 예상 세액까지 빼면 실제 77,989원(41%)를 아낍니다.</li><li class="dfc__flag dfc__flag--info">참고용 계산입니다. 실제 세액은 세관의 품목분류·과세가격 결정과 입국일의 관세청 고시환율에 따라 달라집니다.</li></ul><p class="dfc__foot">기준일 2026-12-21 · 관세법 시행규칙 제48조 · 관세법 시행령 별표2 간이세율 · 관세청 고시환율 2026-12-13 ~ 2026-12-19 기준. 실제 세액은 세관의 품목분류·과세가격과 입국일 고시환율에 따라 달라집니다.</p></aside>
       </div>
 
       <aside class="shop-pick" aria-label="상황별 쿠팡 추천 상품">
@@ -605,6 +605,6 @@
 <script src="assets/share-result.js?v=20261221a" defer></script>
 <script src="assets/dutyfree-compare.js?v=20261221c" defer></script>
 <script src="assets/promo.js?v=20261218a" defer></script>
-<script src="assets/retention.js?v=20261223d" defer></script>
+<script src="assets/retention.js?v=20261223e" defer></script>
 </body>
 </html>

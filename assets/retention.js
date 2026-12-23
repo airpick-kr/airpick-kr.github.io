@@ -69,7 +69,9 @@
     'tip-receipt-calc': { name: '팁·영수증 계산', href: 'tip-calc.html' },
     'trip-split-calc': { name: '여행 경비 정산', href: 'trip-split.html' },
     'airport-access-compare': { name: '공항 교통비 비교', href: 'airport-access.html' },
-    'leave-2027': { name: '2027 연차 조합', href: 'leave-2027.html' }
+    'leave-2027': { name: '2027 연차 조합', href: 'leave-2027.html' },
+    'passport-validity': { name: '여권 유효기간 체크', href: 'travel.html#passport-validity' },
+    'baggage-comp-sdr': { name: '수하물 보상 한도', href: 'travel.html#baggage-comp-sdr' }
   };
 
   var HAS = Object.prototype.hasOwnProperty;

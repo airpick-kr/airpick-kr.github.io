@@ -30,7 +30,7 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
 <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin />
 <link rel="preconnect" href="https://ads-partners.coupang.com" />
-<link rel="stylesheet" href="assets/style.css?v=20261223b" />
+<link rel="stylesheet" href="assets/style.css?v=20261223c" />
 
 <!-- Google AdSense -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2802554156227715" crossorigin="anonymous"></script>
@@ -383,8 +383,8 @@
         <form id="tl-form" class="calc__form" novalidate>
           <div class="field">
             <label class="field__label" for="tl-airport">경유 공항 (12곳)</label>
-            <select id="tl-airport" class="input"></select>
-            <p class="field__hint" id="tl-airport-hint">공항을 고르면 최소 권장 환승 시간과 시내 왕복 안내가 바뀝니다.</p>
+            <select id="tl-airport" class="input"><option value="icn" selected="">인천국제공항 (ICN) · 서울</option><option value="nrt">나리타국제공항 (NRT) · 도쿄</option><option value="hnd">하네다공항 (HND) · 도쿄</option><option value="tpe">타이완 타오위안국제공항 (TPE) · 타이베이</option><option value="hkg">홍콩국제공항 (HKG) · 홍콩</option><option value="sin">싱가포르 창이공항 (SIN) · 싱가포르</option><option value="bkk">방콕 수완나품공항 (BKK) · 방콕</option><option value="dxb">두바이국제공항 (DXB) · 두바이</option><option value="ist">이스탄불공항 (IST) · 이스탄불</option><option value="cdg">파리 샤를드골공항 (CDG) · 파리</option><option value="fra">프랑크푸르트공항 (FRA) · 프랑크푸르트</option><option value="lhr">런던 히스로공항 (LHR) · 런던</option></select>
+            <p class="field__hint" id="tl-airport-hint">인천국제공항(ICN) · 최소 권장 환승 1시간(45~70분(항공사별)) · 다른 터미널 이동 +30분 · 시내(서울역) 편도 43분</p>
           </div>
 
           <div class="tl__grid">
@@ -406,7 +406,7 @@
 
           <div class="field">
             <span class="field__label" id="tl-quick-label">빠른 대기 시간</span>
-            <div id="tl-quick" class="chips tl__chips" role="group" aria-labelledby="tl-quick-label"></div>
+            <div id="tl-quick" class="chips tl__chips" role="group" aria-labelledby="tl-quick-label"><button type="button" class="chip chip--filter" data-tl-min="120" aria-pressed="false">2시간</button><button type="button" class="chip chip--filter" data-tl-min="180" aria-pressed="false">3시간</button><button type="button" class="chip chip--filter" data-tl-min="240" aria-pressed="true">4시간</button><button type="button" class="chip chip--filter" data-tl-min="300" aria-pressed="false">5시간</button><button type="button" class="chip chip--filter" data-tl-min="360" aria-pressed="false">6시간</button><button type="button" class="chip chip--filter" data-tl-min="480" aria-pressed="false">8시간</button><button type="button" class="chip chip--filter" data-tl-min="720" aria-pressed="false">12시간</button></div>
           </div>
 
           <div class="field">
@@ -433,7 +433,7 @@
           <p class="field__hint" id="tl-copy-status" role="status" aria-live="polite"></p>
         </form>
 
-        <aside id="tl-result" class="calc__result tl__result" aria-live="polite" aria-label="환승 시간 안전도 판정"></aside>
+        <aside id="tl-result" class="calc__result tl__result" aria-live="polite" aria-label="환승 시간 안전도 판정"><div class="result__head"><p class="result__label">환승 판정 · 인천국제공항 (ICN)</p><p class="tl__verdict tl__badge tl__badge--easy">여유</p><p class="result__sub">최소 권장 환승 1시간 대비 <strong>+3시간</strong></p></div><ul class="result__lines tl__lines"><li><span>환승 대기 시간</span><strong>4시간</strong></li><li><span>기본 최소 권장 (45~70분(항공사별))</span><strong>1시간</strong></li><li><span>최소 권장 환승 시간 합계</span><strong>1시간</strong></li><li><span>여유 시간</span><strong>+3시간</strong></li></ul><p class="tl__desc">최소 권장 시간보다 1시간 이상 남습니다. 공항 안에서 여유 있게 쉬거나 라운지를 이용하기 좋습니다.</p><div class="tl__city tl__city--no"><div class="tl__cityhead"><h3 class="tl__sub">공항 밖 시내 나들이</h3><span class="tl__citybadge tl__citybadge--no">어려움 — 공항 안에서</span></div><ul class="result__lines tl__lines"><li><span>시내 왕복 (서울역)</span><strong>약 1시간 41분</strong></li><li><span>편도 최단 소요</span><strong>43분</strong></li><li><span>입국심사·수하물·세관</span><strong>약 45분</strong></li><li><span>출국심사·보안·탑승구 여유</span><strong>1시간 30분</strong></li><li><span>시내 체류 가능 시간</span><strong>없음</strong></li></ul><p class="tl__note">공항철도 직통열차 서울역 43분(13,000원, T2 51분) · 일반열차 59분(4,750원) · 리무진 60~90분</p><p class="tl__note">입국(출국) 가능 여부는 여권·비자(무비자) 조건에 따라 다릅니다. 짐을 자동 연결하지 않으면 짐을 들고 이동하거나 공항 보관소를 이용하세요.</p></div><div class="tl__tour"><p class="tl__tour-head"><strong>인천공항 환승투어 (Transit Tour)</strong><span class="tl__tour-flag is-no">최소 5시간 필요</span></p><p class="tl__note">무료~US$3 · 3~5시간 코스 · 체류 24시간 이하 · 여권과 도착·출발 탑승권 지참 · 출발 30분 전 등록. 경복궁·인사동 09:00~14:00(화~일), 홍대 14:00~18:00, 신포시장 15:00~18:00(매일), 인천 시장·소래포구 10:00~15:00 등.</p></div><div class="tl__inside"><h3 class="tl__sub">공항 안에서</h3><p class="tl__note">24시간 스카이허브라운지(T1·T2 동·서편, 21:30~22:00 정비) · 무료 냅존·코지존(T1 동편) · T1 동편 4층 환승라운지 K-Culture Zone(한복·공예 체험 09:00~20:00) · 유료 샤워실(일반 15,000원·환승객 7,000원)</p></div><div class="tl__inside"><h3 class="tl__sub">터미널·환승 메모</h3><p class="tl__note">T1↔T2는 환승 셔틀트레인으로 90분, 탑승동(100번대 게이트) 경유는 60~75분입니다. T2는 대한항공·아시아나·진에어·에어부산 등, T1은 제주항공·티웨이·외항사 대부분이 이용합니다. 인천공항은 공항이 정한 단일 최소 환승 시간이 없고 항공사·터미널 조합마다 다릅니다. 항공권을 따로 산 셀프 환승은 입국·수하물 수취·재체크인이 필요해 최소 3시간을 잡으세요.</p></div></aside>
       </div>
 
       <aside class="shop-pick" aria-label="상황별 쿠팡 추천 상품">
@@ -617,6 +617,6 @@
 <script src="assets/share-result.js?v=20261221a" defer></script>
 <script src="assets/transit-layover.js?v=20261221c" defer></script>
 <script src="assets/promo.js?v=20261218a" defer></script>
-<script src="assets/retention.js?v=20261223d" defer></script>
+<script src="assets/retention.js?v=20261223e" defer></script>
 </body>
 </html>
