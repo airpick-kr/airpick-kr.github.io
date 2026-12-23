@@ -1143,3 +1143,50 @@ AdSense(`pub-2802554156227715`)·`ads.txt`·쿠팡 배너, FAQ·출처·안내 �
 - 대표 라이브 스크린샷: `downloads/airpick-leave2027-audit-2026-12-23/live-1280-leave2027.png`, `live-390-leave2027.png`, `live_report.json`.
 
 **남은 일**: 오늘 `17:15` 구글 서치 콘솔 색인 대기열(기존 55개)에 `https://airpick-kr.github.io/leave-2027.html`을 추가(56개). `scheduled-actions/` 파일은 직접 수정하지 않았습니다.
+
+## 42. 전용 5종 콜드로드 CLS 0 보강 — 초기 기본 결과 프리렌더 (2026-12-23)
+
+§41 총점검에서 `checkin.html`·`terminal.html`·`emergency.html`·`entry-docs.html`·`safety.html` 5종이 첫 페인트보다 스크립트가 늦게 실행될 때 콜드로드에서 CLS **0.27~0.40**이 잡히던 문제를 없앴습니다. `leave-2027.html`과 같은 방식으로 **초기 기본 결과를 HTML에 미리 렌더(프리렌더)** 해 첫 페인트부터 컨테이너 높이를 잡았습니다.
+
+**원인 (layout-shift 출처 실측)**
+- 5종 모두 도구 JS(`checkin-guide.js`·`terminal-guide.js`·`emergency-phrase.js`·`entry-docs.js`·`safety-medical-guide.js`)가 `DOMContentLoaded`에 `innerHTML`로 빈 컨테이너를 한꺼번에 채우면서 그 아래 요소(폼·추천 블록·안내문 등)가 밀림.
+- 주요 컨테이너: `#cg-list`(항공사 52장, 22.7KB)·`#tg-list`(인천 T1 시설 22장, 15.2KB)·`#ed-panel`(일본, 4.6KB)·`#sm-result`(일본, 7.0KB)·`#ep-phrases`(수하물·영어, 3.2KB) + 칩 줄·카운트 문구·결과/시간표 블록.
+
+**적용 — Playwright 캡처 프리렌더 (`tmp/prerender_airpick_cls5.py`)**
+- 새 컨텍스트(localStorage 없음)에서 기본 상태(새 방문자)로 렌더된 `innerHTML`을 그대로 캡처해 각 컨테이너 안에 정적 주입. JS가 로드되면 같은 내용으로 다시 그려 **DOM 차이·높이 차이 0** → layout shift 0.
+- 주입 컨테이너: checkin 15개(`cg-terminals`·`cg-count`·`cg-list`·`cg-detail`·`cg-line`·`cg-baggage`·`cg-mobile`·`cg-smartpass`·`cg-pickup`·`cg-meal`·`cg-travel-chips`·`cg-result`·`cg-steps`·`cg-notes`·`cg-empty`), terminal 5개(`tg-terminals`·`tg-cats`·`tg-count`·`tg-list`·`tg-empty`), emergency 10개(`ep-sits`·`ep-langs`·`ep-intro`·`ep-lang-note`·`ep-count`·`ep-phrases`·`ep-steps`·`ep-checklist`·`ep-local-num`·`ep-empty`), entry-docs 5개(`ed-regions`·`ed-countries`·`ed-count`·`ed-panel`·`ed-empty`), safety 3개(`sm-langs`·`sm-lang-hint`·`sm-result`).
+- "불러오는 중입니다…" 자리표시 문구 제거(전 5페이지 0건), `hidden` 상태 유지. JS·CSS 변경 없음 → `style.css?v=20261223b` 31페이지·`retention.js?v=20261223d` 그대로, 캐시 버전 갱신 없음.
+
+| 페이지 | 이전 | 이후 | 증가 |
+| --- | ---: | ---: | ---: |
+| checkin.html | 55,044 | 88,262 | +33,218 |
+| terminal.html | 53,596 | 74,939 | +21,343 |
+| emergency.html | 54,509 | 62,459 | +7,950 |
+| entry-docs.html | 53,271 | 62,247 | +8,976 |
+| safety.html | 56,897 | 68,467 | +11,570 |
+
+**CLS 전·후 (Playwright `layout-shift` PerformanceObserver, 각 3회 · normal=콜드로드 / slow=`assets/*.js` 600ms 지연)**
+
+| 페이지 | 1280 전(최대) | 1280 후 | 390 전(최대) | 390 후 |
+| --- | ---: | ---: | ---: | ---: |
+| checkin.html | 0.3979 | **0** | 0.3383 | **0** |
+| terminal.html | 0.3907 | **0** | 0.3571 | **0** |
+| emergency.html | 0.3518 | **0** | 0.3884 | **0** |
+| entry-docs.html | 0.3695 | **0** | 0.3787 | **0** |
+| safety.html | 0.3958 | **0** | 0.2707 | **0** |
+| leave-2027.html(참고) | 0 | 0 | 0 | 0 |
+
+- 로컬·라이브 모두 동일하게 전 0.27~0.40 → 후 **12개 조합(5페이지×2뷰포트×normal/slow×3회) 전부 0.0000**.
+- 저장 상태(로컬스토리지)가 있는 복귀 방문자 시나리오로 다시 측정해도 0(5종 1280·390, normal/slow 3회).
+
+**검증**
+- `python3 tests/verify_site.py`: **통과 2387 · 실패 0**(§41 2381 + `check_cls_prerender()` 6건 — 5페이지 프리렌더 마커·'불러오는 중' 0건. `tests/`는 `.gitignore` 대상 로컬 파일), JS 단위 테스트 **740건** 통과.
+- 로컬 전수 Playwright 31페이지×2뷰포트: 5종 모두 가로 넘침 0(`scrollWidth == clientWidth`)·JS/console 오류 0, CLS 0. 기능 회귀 없음 — 항공사 카드 선택(대한항공→트리니티항공)·터미널 필터(전체 52곳→인천 T2 13곳)·검색(KE 1곳)·출발 시각 18:30(→15:00)·초기화(09:30), 시설 터미널/종류/검색/지우기, 상황·언어 전환·크게 보기 모달(日本語 문구), 지역·국가(영국)·체크·출발일·초기화, 여행지·언어 전환.
+- 툴 JS를 막고 프리렌더만 남긴 상태의 문서 높이가 JS 렌더 후 높이와 1280 동일(390은 `retention.js` 스트립 72px만 차이 — 도구 본문 차이 0).
+
+**라이브 반영·검증 (커밋 `13bb20b`)**
+- 라이브 HTTP 200: `checkin.html` 88,262 · `terminal.html` 74,939 · `emergency.html` 62,459 · `entry-docs.html` 62,247 · `safety.html` 68,467 bytes(로컬과 동일), 프리렌더 마커·'불러오는 중' 0건 확인.
+- 라이브 Playwright(1280×900·390×844): 5종 전부 **CLS 0**(normal/slow 각 3회), 가로 넘침 0, JS/console 오류 0, 상호작용 동일.
+- 대표 라이브 스크린샷: `downloads/airpick-cls-2026-12-23/live-1280-checkin.png`, `live-390-safety.png` 외 8장, `cls_report.json`.
+
+**남은 일(관찰)**: 같은 유형의 초기 렌더 CLS가 다른 전용 페이지에도 남아 있습니다 — `insurance.html` 0.38, `airport-access.html` 0.13, `transit.html` 0.09, 390에서 `trip-split.html` 0.04·`dutyfree-compare.html` 0.01, `lounge.html`·`mileage.html`·`tip-calc.html` 0.01~0.02. 이번 범위(5종)에는 포함되지 않아 손대지 않았습니다.
