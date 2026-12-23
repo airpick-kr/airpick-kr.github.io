@@ -391,7 +391,7 @@
     lines.push('항공권 성수기 회피 팁:');
     for (var t = 0; t < r.tips.length; t++) lines.push('- ' + r.tips[t]);
     lines.push('');
-    lines.push('airpick-kr.github.io/travel.html#leave-2027');
+    lines.push('airpick-kr.github.io/leave-2027.html');
     return lines.join('\n');
   }
 
