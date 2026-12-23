@@ -383,16 +383,16 @@
       <div class="ep">
         <div class="ep__bar">
           <span class="ep__label" id="ep-sit-label">상황</span>
-          <div id="ep-sits" class="chips ep__chips" role="radiogroup" aria-labelledby="ep-sit-label"></div>
+          <div id="ep-sits" class="chips ep__chips" role="radiogroup" aria-labelledby="ep-sit-label"><button type="button" class="chip chip--filter" role="radio" data-ep-sit="baggage" aria-checked="true">수하물 지연·파손<span class="chip__n">5</span></button><button type="button" class="chip chip--filter" role="radio" data-ep-sit="passport" aria-checked="false">여권 분실·도난<span class="chip__n">5</span></button><button type="button" class="chip chip--filter" role="radio" data-ep-sit="medical" aria-checked="false">현지 병원·약국<span class="chip__n">5</span></button><button type="button" class="chip chip--filter" role="radio" data-ep-sit="card" aria-checked="false">카드 분실·도난<span class="chip__n">5</span></button><button type="button" class="chip chip--filter" role="radio" data-ep-sit="flight" aria-checked="false">항공편 결항·탑승거부<span class="chip__n">5</span></button></div>
         </div>
         <div class="ep__bar">
           <span class="ep__label" id="ep-lang-label">현지 언어</span>
-          <div id="ep-langs" class="chips ep__chips" role="radiogroup" aria-labelledby="ep-lang-label"></div>
+          <div id="ep-langs" class="chips ep__chips" role="radiogroup" aria-labelledby="ep-lang-label"><button type="button" class="chip chip--filter" role="radio" data-ep-lang="en" aria-checked="true">영어</button><button type="button" class="chip chip--filter" role="radio" data-ep-lang="ja" aria-checked="false">일본어</button><button type="button" class="chip chip--filter" role="radio" data-ep-lang="zh" aria-checked="false">중국어</button><button type="button" class="chip chip--filter" role="radio" data-ep-lang="vi" aria-checked="false">베트남어</button><button type="button" class="chip chip--filter" role="radio" data-ep-lang="th" aria-checked="false">태국어</button></div>
         </div>
 
-        <p id="ep-intro" class="ep__intro">현장 대처 문구를 불러오는 중입니다…</p>
-        <p id="ep-lang-note" class="pb__note"></p>
-        <p id="ep-count" class="ep__count" aria-live="polite">현장 대처 문구를 불러오는 중입니다…</p>
+        <p id="ep-intro" class="ep__intro">짐이 나오지 않거나 파손됐을 때 — 공항 수하물 서비스 데스크에서 PIR(수하물 이상 보고서)를 먼저 만드세요.</p>
+        <p id="ep-lang-note" class="pb__note">영어 (English) · en-US — 한글 발음은 미국식 영어 기준 근사치입니다. 영어 음성은 웬만한 기기에 기본으로 들어 있습니다.</p>
+        <p id="ep-count" class="ep__count" aria-live="polite">수하물 지연·파손 · 영어 5문장 · 7개 증빙 항목 · 기준일 2026-12-20</p>
         <p id="ep-voice-status" class="pb__status" role="status" aria-live="polite" hidden></p>
 
         <div class="ep__actions">
@@ -401,17 +401,17 @@
           <span class="field__hint" id="ep-copy-status" role="status" aria-live="polite"></span>
         </div>
 
-        <div id="ep-phrases" class="ep__phrases" role="list"></div>
+        <div id="ep-phrases" class="ep__phrases" role="list"><article class="pb__card ep__card" role="listitem" data-ep-id="bag-report"><div class="pb__card-body"><p class="pb__ko">제 짐이 나오지 않았습니다. 분실 신고를 하고 싶어요.</p><p class="pb__native" lang="en">My baggage did not arrive. I'd like to file a missing baggage report.</p><p class="pb__pron"><span class="pb__pron-k">한글 발음</span>마이 배기지 디드 낫 어라이브. 아이드 라이크 투 파일 어 미싱 배기지 리포트</p></div><div class="pb__actions"><button type="button" class="pb__btn pb__btn--play" data-ep-play="bag-report" aria-label="제 짐이 나오지 않았습니다. 분실 신고를 하고 싶어요. 영어로 듣기">들려주기</button><button type="button" class="pb__btn" data-ep-big="bag-report" aria-label="제 짐이 나오지 않았습니다. 분실 신고를 하고 싶어요. 크게 보기">크게 보기</button></div></article><article class="pb__card ep__card" role="listitem" data-ep-id="bag-pir"><div class="pb__card-body"><p class="pb__ko">수하물 이상 보고서(PIR)를 작성하고 사본을 받을 수 있을까요?</p><p class="pb__native" lang="en">Could you fill out a Property Irregularity Report and give me a copy?</p><p class="pb__pron"><span class="pb__pron-k">한글 발음</span>쿠드 유 필 아웃 어 프라퍼티 이레귤래리티 리포트 앤드 기브 미 어 카피</p></div><div class="pb__actions"><button type="button" class="pb__btn pb__btn--play" data-ep-play="bag-pir" aria-label="수하물 이상 보고서(PIR)를 작성하고 사본을 받을 수 있을까요? 영어로 듣기">들려주기</button><button type="button" class="pb__btn" data-ep-big="bag-pir" aria-label="수하물 이상 보고서(PIR)를 작성하고 사본을 받을 수 있을까요? 크게 보기">크게 보기</button></div></article><article class="pb__card ep__card" role="listitem" data-ep-id="bag-damage"><div class="pb__card-body"><p class="pb__ko">제 캐리어가 파손되었습니다. 사진을 찍어 두었어요.</p><p class="pb__native" lang="en">My suitcase is damaged. I have photos.</p><p class="pb__pron"><span class="pb__pron-k">한글 발음</span>마이 슈트케이스 이즈 대미지드. 아이 해브 포토즈</p></div><div class="pb__actions"><button type="button" class="pb__btn pb__btn--play" data-ep-play="bag-damage" aria-label="제 캐리어가 파손되었습니다. 사진을 찍어 두었어요. 영어로 듣기">들려주기</button><button type="button" class="pb__btn" data-ep-big="bag-damage" aria-label="제 캐리어가 파손되었습니다. 사진을 찍어 두었어요. 크게 보기">크게 보기</button></div></article><article class="pb__card ep__card" role="listitem" data-ep-id="bag-claim"><div class="pb__card-body"><p class="pb__ko">보상 또는 수리비 청구는 어떻게 하나요?</p><p class="pb__native" lang="en">How do I claim compensation or repair costs?</p><p class="pb__pron"><span class="pb__pron-k">한글 발음</span>하우 두 아이 클레임 컴펜세이션 오어 리페어 코스츠</p></div><div class="pb__actions"><button type="button" class="pb__btn pb__btn--play" data-ep-play="bag-claim" aria-label="보상 또는 수리비 청구는 어떻게 하나요? 영어로 듣기">들려주기</button><button type="button" class="pb__btn" data-ep-big="bag-claim" aria-label="보상 또는 수리비 청구는 어떻게 하나요? 크게 보기">크게 보기</button></div></article><article class="pb__card ep__card" role="listitem" data-ep-id="bag-essentials"><div class="pb__card-body"><p class="pb__ko">짐이 도착할 때까지 필요한 생필품을 살 수 있나요?</p><p class="pb__native" lang="en">Can I buy essentials until my baggage arrives?</p><p class="pb__pron"><span class="pb__pron-k">한글 발음</span>캔 아이 바이 이센셜즈 언틸 마이 배기지 어라이브즈</p></div><div class="pb__actions"><button type="button" class="pb__btn pb__btn--play" data-ep-play="bag-essentials" aria-label="짐이 도착할 때까지 필요한 생필품을 살 수 있나요? 영어로 듣기">들려주기</button><button type="button" class="pb__btn" data-ep-big="bag-essentials" aria-label="짐이 도착할 때까지 필요한 생필품을 살 수 있나요? 크게 보기">크게 보기</button></div></article></div>
         <p id="ep-empty" class="state" hidden>표시할 문구가 없습니다.</p>
 
         <div class="ep__grid">
           <div class="ep__block">
             <h3 class="ep__sub">현장 대처 순서</h3>
-            <ol id="ep-steps" class="ep__steps"></ol>
+            <ol id="ep-steps" class="ep__steps"><li>출국장 밖으로 나가기 전에 도착장의 항공사 수하물 서비스 데스크로 가세요.</li><li>수하물 이상 보고서(PIR)를 작성하고 번호와 사본을 꼭 받으세요.</li><li>파손은 접수 전에 여러 각도로 사진을 찍고, 탑승권·수하물 태그(짐표)를 보관하세요.</li><li>항공사 보상 기준과 지출 한도를 확인한 뒤 영수증을 모아 청구하세요.</li></ol>
           </div>
           <div class="ep__block">
             <h3 class="ep__sub">현장 증빙 체크리스트</h3>
-            <ul id="ep-checklist" class="ep__checklist"></ul>
+            <ul id="ep-checklist" class="ep__checklist"><li class="ep__check"><strong>수하물 이상 보고서(PIR) 접수증·번호</strong><span>짐이 나오지 않으면 도착장 수하물 서비스 데스크에서 작성합니다. 사본과 접수 번호를 꼭 받으세요.</span></li><li class="ep__check"><strong>항공권·탑승권, 수하물 태그(짐표) 사진</strong><span>수하물 번호와 소유자를 확인하는 기본 서류입니다.</span></li><li class="ep__check"><strong>파손 사진</strong><span>공항을 떠나기 전, 접수 전 상태를 여러 각도로 촬영해 두세요.</span></li><li class="ep__check"><strong>항공사 지연·파손 확인서</strong><span>항공사 데스크 또는 앱에서 확인서를 받아 두면 보험 청구에 도움이 됩니다.</span></li><li class="ep__check"><strong>생필품·교통비 영수증</strong><span>항공사가 안내한 지출 한도 안에서 쓰고 영수증 원본을 보관하세요.</span></li><li class="ep__check"><strong>여행자보험 휴대품 손해·항공기 지연 특약 확인</strong><span>보험사에 사고 접수하고 필요 서류를 확인하세요.</span></li><li class="ep__check"><strong>신고 기한 확인 (몬트리올협약 기준 파손 7일·지연 21일)</strong><span>항공사 안내와 약관에 따라 다를 수 있으니 접수할 때 기한을 함께 확인하세요.</span></li></ul>
           </div>
         </div>
 
@@ -421,7 +421,7 @@
             <span>해외 어디서든 여권 분실·사고·체포 등 긴급 상황을 상담할 수 있습니다.</span>
           </div>
           <a class="ep__tel" href="tel:+82232100404">+82-2-3210-0404 전화 걸기</a>
-          <p id="ep-local-num" class="ep__localnum"></p>
+          <p id="ep-local-num" class="ep__localnum">현지 긴급번호 (영어 사용 국가 기준): 미국·캐나다 911 · 영국 999 · 호주 000 · 유럽 대부분 112 · 필리핀 911</p>
         </div>
       </div>
 
