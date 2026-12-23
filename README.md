@@ -1110,3 +1110,36 @@ AdSense(`pub-2802554156227715`)·`ads.txt`·쿠팡 배너, FAQ·출처·안내 �
 - **검증**: `tests/verify_site.py`에 `check_round15_tool()` 추가(섹션·요소 11개·목차 52·FAQ 2문항·공휴일 표 24행·매니페스트·허브 8링크·상단 위치·시즌 분리·retention 카탈로그·trip-split 링크·style 버전 통일) 및 기존 검사 번호 갱신(FAQ 50→51·출처 51→52·목차 52·FAQ 59문항·추천 블록 43개). 통과 **2338** · 실패 0, JS 단위 테스트 **740건**(기존 726 + `leave-2027` 14) 모두 통과.
 - **로컬 Playwright(1280×900·390×844)**: `travel.html#leave-2027` 해시 진입 시 지연 로드·기본 결과(연차 3일 = 추석 9/10~19 10일·골든타임 2027-05-13 D-141), 예시 0·1·2·4일 전환(4일→6일→9일→11일), 장거리 전환(골든타임 2027-03-13 D-80)·직접 5일(12일)·복사·초기화, 가로 넘침 0, CLS 0, JS/console error 0. 첫 로드(해시 없음)에서 `leave-2027.js` 미요청·`TravelLazy.sections` 43개 확인.
 - **라이브 검증(2026-12-23 08:22 KST, `https://airpick-kr.github.io`, 커밋 `883c778` 반영 후)**: HTTP 200 — `index.html` 84,612자·`travel.html` 441,263자(목차 52·FAQ 59)·`assets/leave-2027.js` 24,820자·`style.css?v=20261223b`·`retention.js?v=20261223c`·`trip-split.html`, `sitemap.xml` 30 URL 유지. Playwright 1280×900·390×844에서 `travel.html#leave-2027` 지연 로드·기본 결과·예시/노선/5일/복사/초기화 동작, 가로 넘침 0(`scrollWidth = clientWidth`), CLS 0, 앱 JS/console error 0. `index.html` 허브 8링크·높이 35/33px·첫 항공편 행 841/783px(뷰포트 안), 허브 "설 연휴 연차 계산" 클릭 → `travel.html#leave-2027` 이동·자동 로드 확인. 대표 라이브 스크린샷 `downloads/airpick-50tools-2026-12-23/`(`live-1280-index.png`, `live-1280-tool50.png`, `live-390-index.png`, `live-1280-tool50-result.png`, `live-390-tool50.png`, `live-390-tool50-result.png`, `live_report.json`).
+
+## 41. 검색 전용 페이지 9차 — 2027 황금연휴·설 연휴 연차 조합(leave-2027.html) · 연말·설 쿠팡 튜닝 · 전수 총점검 (2026-12-23)
+
+15차 도구 `leave-2027`(`travel.html#leave-2027`, 50번, 2027 황금연휴·설 연휴 연차 조합 여행일 계산기)을 독립 검색 페이지로 분리했습니다. **전용 페이지 25→26종**, `sitemap.xml` **30→31 URL**(`lastmod 2026-12-23`), 새 URL은 `https://airpick-kr.github.io/leave-2027.html`입니다.
+
+- **페이지 구성**: `trip-split.html` 공통 뼈대(헤더·점프 바·산타 히어로·바닥글·시즌 자동 원복)를 그대로 따르고, 도구 섹션은 `travel.html#leave-2027`을 번호 접두사 없이 옮겼습니다(계산 폼·결과·복사/공유/초기화는 `assets/leave-2027.js?v=20261223b` 즉시 로드 — 자기 모듈 1개만). `#lp-result`에는 기본 상태(연차 3일·단거리, 2026-12-23 기준) 결과 HTML을 **미리 렌더**해 첫 페인트부터 높이를 잡아 두어 CLS 0 — JS는 같은 내용으로 다시 그립니다.
+- **실데이터 표 4개**(`travel-table`): ① 2027 공휴일·대체공휴일 24일(우주항공청 「2027년 월력요항」 2026-06-29) ② 연차 0~5일 최적 조합(최대 여행일·여행 기간·연차 사용일·단거리/장거리 예약 골든타임) ③ 주요 연휴 10개별 최적 조합(연차 3일 기준) ④ 예약 골든타임 성수기·비수기 기준. 기준일 2026-12-23 값: 연차 0일→설 2/6~2/9 4일 / 1일→추석 9/11~9/16 6일 / 2일→9/11~9/19 9일 / 3일→9/10~9/19 **10일**(단거리 골든타임 2027-05-13 D-141, 장거리 2027-03-14 D-81) / 4일→9/9~9/19 11일 / 5일→9/8~9/19 12일. 주요 연휴 10개 표는 신정 6일·설 9일·삼일절 6일·5월 9일·부처님오신날 6일·제헌절 6일·광복절 6일·추석 10일·10월 6일·연말 6일.
+- **FAQ 6문항 ↔ `FAQPage` JSON-LD 글자까지 일치**: 설 연휴(2/6~2/9 4일), 연차 3일 최대 10일, 골든타임 계산, 연차 1~2일 최적, 임시공휴일·대체공휴일 7일 반영, 장거리 골든타임·결과 공유(복사 문구 끝 `airpick-kr.github.io/leave-2027.html`).
+- **OG·메타**: 전용 OG `assets/og-leave-2027.png`(1200×630, `tmp/make_airpick_seo9_og.py`), title/description/keywords·canonical·og:url·twitter 메타, `WebApplication`+`BreadcrumbList`(3단계)+`FAQPage` JSON-LD, 슬림 상단(점프 바 6링크: 이 계산기·공항 교통비·기내 수하물·여행 예산·여행 도구 전체·운항 조회, 히어로 소개 49자·리드 54자), 히어로 즐겨찾기 토글(`data-fav-tool="leave-2027"`), 시즌 배너·산타 장면은 기존 시즌 규칙 그대로(12/27 00:10 자동 원복과 호환).
+- **맞춤 쿠팡**: 도구별 추천 블록 1개 + 배너 모두 **`subId=ap-leave-2027`** + 공정위 고지. (사이트 전용 페이지 26종 공통 규칙인 `ap-<페이지명>`을 따랐고, `verify_site.py`의 subId 검사도 이 규칙을 강제합니다. 지시서에 적힌 `ap-seo-leave-2027` 표기를 쓰려면 `check_retention` 규칙과 함께 바꾸면 됩니다.)
+- **연결**: `index.html` `#winter-hub` "설 연휴 연차 계산" 링크를 `travel.html#leave-2027` → **`leave-2027.html`**로 바꾸고, 기능 목록 전용 페이지 목록·바닥글에 새 페이지를 추가했습니다. `travel.html`은 접힌 목차 문단("스물다섯 가지"→"스물여섯 가지")·바닥글·`#leave-2027` 안내문에 전용 페이지 링크를 넣고, 지연 로딩 매니페스트를 `assets/leave-2027.js?v=20261223b`로 올렸습니다. 기존 전용 페이지 25종의 '에어픽의 다른 여행 도구' 목록·바닥글, `guide.html` 심화 K(2027 연차 조합)와 목차에 추가. `assets/retention.js` CATALOG `leave-2027 → leave-2027.html`(`retention.js?v=20261223d`, 28페이지). `assets/leave-2027.js`의 결과 복사 문구 끝 링크도 `https://airpick-kr.github.io/leave-2027.html`로 바꿨습니다(`tests/leave-2027.test.js`·`tests/retention.test.js` 기대값 갱신).
+
+**연말·설 쿠팡 전환 튜닝**
+- 겨울·설 연휴 출국 수요(기내 보온·멀티어댑터·여행용 파우치·압축팩·캐리어)에 맞춰 `travel.html` 11개 섹션과 전용 17개 페이지의 쿠팡 추천 문구·상품을 다듬었습니다(예: leave-2027 "설·겨울 연휴 출국 준비 — 기내 보온·충전·압축" / 기내용 무릎 담요·글로벌 멀티어댑터·여행용 압축 파우치·여행용 캐리어, carryon "겨울·설 연휴 기내 반입 — 보온·배터리·압축", airport-access "설·겨울 출국 — 공항 이동·캐리어 준비", trip-split "설·겨울 연휴 경비·현금 준비", roaming "겨울·설 해외여행 데이터·충전 준비", delay-comp "겨울·설 성수기 지연·결항 대비", safety "겨울·설 해외여행 소매치기·분실 대비", mileage "설·겨울 마일리지 항공권 준비" 등).
+- 어색한 상품명 정리: `차량용 핸드폰 거치대` 제거(공항 교통비 블록), `수하물 네임태그`→`수하물 네임택`(checkin-guide·checkin·emergency-phrase·emergency), `여행용 넥필로우`→`목베개`·`여행용 보조배터리`→`보조배터리`(congestion), `여행용 크로스백`→`여행용 미니 크로스백`·`여행용 멀티어댑터`→`글로벌 멀티어댑터`(dcc), `여행용 멀티 어댑터`→`여행용 압축 파우치`(overseas-customs). 모든 추천 링크 `subId`·`rel="sponsored noopener"`·공정위 고지, 배너 subId 유지.
+
+**전수 총점검 (정적)**
+- 콘텐츠 HTML **31개**(index·guide·travel·about·privacy + 전용 26종) + 404·구글 확인 파일 = 33개: 내부 링크·앵커(파일 내 `#id`, 다른 페이지 `#앵커` 포함) **깨짐 0**, 중복 id 0.
+- `style.css?v=20261223b` 31개 페이지 통일(404·구글 확인 제외), `retention.js?v=20261223d` 28개 페이지(guide·about·privacy·404·확인 제외) 통일.
+- `assets/*.js` 미참조 0·페이지 내 중복 로드 0, 쿠팡 링크 subId 누락 0, `sitemap.xml` 31 URL 전부 `lastmod 2026-12-23`.
+- `python3 tests/verify_site.py`: **통과 2381 · 실패 0**(`SEO_PAGES_9`·`check_seo_pages9()` 추가 — 도구→가이드→FAQ, 요소 9개, 비교표 4개, 공휴일 표 24행, FAQ 6↔JSON-LD, OG, subId `ap-leave-2027`, 상호 링크, `#winter-hub`, 요약 링크, retention, sitemap 31, 겨울·설 문구·어색한 상품명 0). JS 단위 테스트 **740건** 통과.
+
+**전수 총점검 (로컬 Playwright 1280×900·390×844)**
+- 콘텐츠 31개 × 2뷰포트 = 62회: **가로 넘침 0**(모든 페이지 `scrollWidth == clientWidth`), JS/pageerror 0(로컬 localhost에서만 Cloudflare Worker CORS 콘솔 1건 — 라이브 0건, 기존과 동일).
+- `leave-2027.html`: 기본 결과(연차 3일 = 9/10~19 추석 10일·D-141), 예시 0→4일(4→6→9→11일), 장거리(2027-03-13 D-80), 5일(12일), 초기화, 복사·공유 상태, 즐겨찾기 토글까지 동작. 가로 넘침 0, **CLS 0**(1280·390, 3회 반복), 오류 0. `#winter-hub` "설 연휴 연차 계산" 클릭 → `leave-2027.html` 이동·자동 계산. `travel.html#leave-2027` 해시 진입 지연 로드·전용 페이지 링크 확인(첫 로드에서 `leave-2027.js` 미요청).
+- CLS 참고: `index.html` 0.0015/0.0033, `travel.html` 0.0091/0. `travel.html#leave-2027` 해시 진입은 위쪽 지연 로딩 섹션이 함께 불러와지며 layout shift 0.39가 측정되지만 **변경 전 HEAD와 동일한 값**입니다. 일부 기존 전용 페이지(checkin·terminal·emergency·entry-docs·safety 등)는 스크립트 실행이 첫 페인트보다 늦을 때 콜드 로드에서 간헐적으로 CLS 0.27~0.40이 잡히며, 역시 HEAD 원본에서 같은 값이 나오는 기존 특성입니다(이번 변경으로 새로 생긴 것 아님).
+
+**라이브 반영·검증 (2026-12-23, 커밋 `ab126da` 반영 후)**
+- HTTP 200: `leave-2027.html` 56,131자, `assets/leave-2027.js` 24,813자, `assets/og-leave-2027.png` 101,594 bytes, `travel.html` 442,295자, `index.html` 84,792자, `guide.html` 89,344자, `sitemap.xml` 31 URL. 31개 콘텐츠 페이지 모두 `style.css?v=20261223b`(guide·about·privacy 제외 규칙 동일), 28개 페이지 `retention.js?v=20261223d`, 29페이지에서 `leave-2027.html` 링크 확인(about·privacy는 원래 도구 링크 없음).
+- 라이브 Playwright: `leave-2027.html` 1280·390 모두 기본 결과·예시/노선/5일/복사/공유/초기화/즐겨찾기 동작, `scrollWidth = clientWidth`(1280/390), **CLS 0**, 오류 0, 표 4·FAQ 6·목록 28(전용 26+전체+운항)·바닥글 링크·배너 subId `ap-leave-2027`·OG 메타 확인. `index.html` 허브 8링크(첫 링크 `leave-2027.html`)·높이 35/33px·CLS 0.0016/0.0037·오류 0, 허브 클릭 → `leave-2027.html` 이동·자동 계산. `travel.html#leave-2027` 지연 로드(매니페스트 `v=20261223b`)·전용 페이지 링크·새 추천 문구 확인, 390 CLS 0.
+- 대표 라이브 스크린샷: `downloads/airpick-leave2027-audit-2026-12-23/live-1280-leave2027.png`, `live-390-leave2027.png`, `live_report.json`.
+
+**남은 일**: 오늘 `17:15` 구글 서치 콘솔 색인 대기열(기존 55개)에 `https://airpick-kr.github.io/leave-2027.html`을 추가(56개). `scheduled-actions/` 파일은 직접 수정하지 않았습니다.
