@@ -386,7 +386,7 @@
             <div class="field">
               <label class="field__label" for="oc-fx">과세 환율 (1 USD)</label>
               <div class="field__inline">
-                <input id="oc-fx" class="input" type="number" inputmode="decimal" min="1" step="0.01" value="1317.78" />
+                <input id="oc-fx" class="input" type="number" inputmode="decimal" min="1" step="0.01" value="1317.78">
                 <span class="field__unit">원</span>
               </div>
               <p class="field__hint">관세청 고시환율 2026-12-13~12-19 기준입니다. 통관일이 다르면 그 주 고시환율로 고쳐 넣으세요.</p>
@@ -415,7 +415,7 @@
 
           <fieldset class="calc__group">
             <legend>주문(물품) 목록</legend>
-            <div id="oc-rows" class="oc__rows"></div>
+            <div id="oc-rows" class="oc__rows"><div class="oc-row" data-oc-index="0"><div class="oc-row__head"><select class="input oc-row__cat" data-oc-field="category" aria-label="품목 분류"><option value="clothing" selected="">의류</option><option value="shoes">신발</option><option value="bag">가방·지갑</option><option value="watch">시계</option><option value="cosmetics">화장품</option><option value="supplement">영양제·건강기능식품</option><option value="it">전자제품 (스마트폰·노트북·태블릿)</option><option value="electronics">전자제품 (이어폰·카메라·TV·가전)</option><option value="toys">완구·스포츠·기타 잡화</option><option value="book">도서</option></select><input class="input oc-row__name" type="text" data-oc-field="name" maxlength="40" placeholder="품명 (예: 재킷)" aria-label="품명" value="미국 재킷"><button type="button" class="oc-row__del" data-oc-del="" aria-label="이 주문 삭제">✕</button></div><div class="oc-row__grid"><label class="oc-row__field"><span class="oc-row__k">물품 가격 <em class="oc-row__cur">USD</em></span><input class="input" type="number" inputmode="decimal" min="0" step="0.01" data-oc-field="price" value="180"></label><label class="oc-row__field"><span class="oc-row__k">국제 배송비 <em class="oc-row__cur">USD</em></span><input class="input" type="number" inputmode="decimal" min="0" step="0.01" data-oc-field="shipping" value="15"></label><label class="oc-row__field oc-row__field--bottles" hidden=""><span class="oc-row__k">영양제 병 수</span><input class="input" type="number" inputmode="numeric" min="0" step="1" data-oc-field="bottles" value="1"></label><label class="oc-row__field"><span class="oc-row__k">발송 국가</span><select class="input" data-oc-field="country" aria-label="발송 국가"><option value="US" selected="">미국</option><option value="other">그 외 국가</option></select></label></div><label class="oc-row__combine"><input type="checkbox" data-oc-field="combined" value="on"><span>합산 대상 — 같은 해외공급자에게 같은 날 구매해 나눠 받거나 한 운송장(합배송)으로 묶여 들어옴</span></label></div></div>
             <div class="calc__actions">
               <button type="button" id="oc-add" class="ghost">+ 주문 추가</button>
               <button type="button" id="oc-reset" class="ghost">입력 초기화</button>
@@ -430,7 +430,7 @@
           <p class="field__hint" id="oc-copy-status" role="status" aria-live="polite"></p>
         </form>
 
-        <aside id="oc-result" class="calc__result oc__result" aria-live="polite" aria-label="해외 직구 관세 계산 결과"></aside>
+        <aside id="oc-result" class="calc__result oc__result" aria-live="polite" aria-label="해외 직구 관세 계산 결과"><div class="oc__top oc__top--ok"><span class="oc__badge oc__badge--ok">면세 한도 안 — 세금 0원</span><p class="oc__headline">면세 수입 가능 — 물품 가격이 적용 한도 이하라 관세·부가세가 없습니다.</p><p class="oc__desc">과세 환율 1달러 1317.78원 · 입력 통화 달러(USD)</p></div><ul class="oc__numbers"><li class="oc__num--good"><span>예상 세액 합계</span><strong>0원</strong><em>관세 0원 · 부가세 0원</em></li><li><span>주문 판정</span><strong>1면세 · 0과세</strong><em>총 1건</em></li></ul><h3 class="oc__sub">주문별 판정</h3><ul class="oc__rows"><li class="oc__rowitem"><div class="oc__rowitem-head"><strong>미국 재킷</strong><span class="oc__pill oc__pill--ok">면세</span></div><p class="oc__rowitem-sub">의류 · 미국 · 관세율 13%</p><p class="oc__rowitem-line">물품 $180.00 + 국제 배송 $15.00 → 과세가격 256,967원 · 한도 미국 목록통관 $200</p><p class="oc__rowitem-line">면세 한도 이하 — 세금 0원</p></li></ul><ul class="oc__flags"><li class="oc__flag oc__flag--info">미국발 $200 목록통관 특례 — 한미 FTA 특송물품 통관 특례에 해당하는 물품에만 적용됩니다. 목록통관 배제 품목(영양제·건강기능식품 등)이거나 일반수입신고 대상이면 미국발이라도 $150 기준입니다.</li><li class="oc__flag oc__flag--info">면세 판정은 물품 가격(상품가 + 현지 세금·현지 배송비) 기준이고, 과세가격은 여기에 국제 배송비·보험료를 더해 계산합니다. 참고용 계산이므로 실제 세액은 세관의 품목분류·과세가격 결정과 입국일의 고시환율에 따라 달라집니다.</li></ul><p class="oc__foot">기준일 2026-12-21 · 관세법 시행규칙 제45조(2026-07-31 시행), 특송물품 수입통관 사무처리에 관한 고시(관세청고시 제2026-56호, 2026-09-29 시행) 제9조, 수입통관 사무처리에 관한 고시(관세청고시 제2025-66호) 제67·68조, 관세법 시행령 별표 2·관세율표 대표 세율. 실제 세액은 관세청 여행자 휴대품 예상세액 조회·해외직구물품 예상세액 조회 또는 관세청 고객지원센터(125)에서 확인하세요.</p></aside>
       </div>
 
       <aside class="shop-pick" aria-label="상황별 쿠팡 추천 상품">
@@ -557,6 +557,8 @@
         <li><a href="trip-split.html">여행 경비 N인 정산기 (다통화 13종·최소 송금)</a> <span class="muted">2~10명 · 엔·달러·유로 등 13통화 환율 환산 · 최소 송금 비트마스크 DP · 결과 복사·공유</span></li>
         <li><a href="airport-access.html">공항 가는 방법 총비용 비교 (인천 T1·T2)</a> <span class="muted">자가용 주차·발렛 vs 택시 vs 공항버스 vs 공항철도 · 출발 지역 6곳 · 1~30일 · 9가지 왕복 비용</span></li>
         <li><a href="leave-2027.html">2027 황금연휴·설 연휴 연차 조합 여행일 계산기</a> <span class="muted">공휴일 24일·대체공휴일 7일 · 연차 N일 최대 연휴 · 출국 추천일 · 예약 골든타임</span></li>
+        <li><a href="passport-validity.html">여권 유효기간·만료 D-day 체크 계산기</a> <span class="muted">여행지 14곳 규정 · 6개월 기준 · 만료 D-day · 필요 최소 만료일 · 솅겐 10년</span></li>
+        <li><a href="baggage-comp.html">수하물 파손·분실·지연 보상 한도 계산기 (SDR)</a> <span class="muted">몬트리올 협약 1,519 SDR · 상법 1,131 계산단위 · SDR 원화 환산 · 통지 기한 7일·21일</span></li>
         <li><a href="travel.html">면세·교통 도구 전체</a> <span class="muted">수하물·주차·환율·로밍·보험·세관·버스</span></li>
         <li><a href="index.html">국내공항 실시간 운항 조회</a> <span class="muted">인천·김포·김해 등 8개 공항 출발·도착</span></li>
       </ol>
@@ -603,6 +605,8 @@
       <a href="trip-split.html">여행 경비 정산</a>
       <a href="airport-access.html">공항 교통비</a>
       <a href="leave-2027.html">2027 연차 조합</a>
+      <a href="passport-validity.html">여권 유효기간</a>
+      <a href="baggage-comp.html">수하물 보상 한도</a>
       <a href="about.html">사이트 소개</a>
       <a href="privacy.html">개인정보처리방침</a>
     </nav>
@@ -615,6 +619,6 @@
 <script src="assets/share-result.js?v=20261221a" defer></script>
 <script src="assets/overseas-customs.js?v=20261221d" defer></script>
 <script src="assets/promo.js?v=20261218a" defer></script>
-<script src="assets/retention.js?v=20261223e" defer></script>
+<script src="assets/retention.js?v=20261223f" defer></script>
 </body>
 </html>

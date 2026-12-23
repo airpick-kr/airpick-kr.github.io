@@ -386,7 +386,7 @@
             <label class="field__label" for="cb-airline">항공사 (국내 12곳 · 외항사 9곳)</label>
             <select id="cb-airline" class="input">
               <optgroup label="국내 항공사">
-                <option value="korean-air" selected>대한항공 (KE)</option>
+                <option value="korean-air" selected="">대한항공 (KE)</option>
                 <option value="asiana">아시아나항공 (OZ)</option>
                 <option value="jejuair">제주항공 (7C)</option>
                 <option value="jinair">진에어 (LJ)</option>
@@ -411,7 +411,7 @@
                 <option value="vietjet">비엣젯항공 (VJ) · 베트남</option>
               </optgroup>
             </select>
-            <p class="field__hint" id="cb-airline-hint">공동운항편은 실제로 운항하는 항공사의 규정을 따릅니다.</p>
+            <p class="field__hint" id="cb-airline-hint">국내 항공사 일반석 기준 · 세 변 합 115cm · 무게 10kg(개인 소지품 합산)</p>
           </div>
 
           <fieldset class="calc__group">
@@ -457,7 +457,7 @@
             </div>
             <div id="cb-mah-quick" class="chips cb__chips" role="group" aria-label="자주 쓰는 보조배터리 용량">
               <button type="button" class="chip chip--filter" data-cb-mah="10000">10,000mAh</button>
-              <button type="button" class="chip chip--filter" data-cb-mah="20000">20,000mAh</button>
+              <button type="button" class="chip chip--filter is-active" data-cb-mah="20000">20,000mAh</button>
               <button type="button" class="chip chip--filter" data-cb-mah="27000">27,000mAh</button>
               <button type="button" class="chip chip--filter" data-cb-mah="30000">30,000mAh</button>
               <button type="button" class="chip chip--filter" data-cb-mah="43000">43,000mAh</button>
@@ -473,7 +473,7 @@
           <p class="field__hint" id="cb-copy-status" role="status" aria-live="polite"></p>
         </form>
 
-        <aside id="cb-result" class="calc__result cb__result" aria-live="polite" aria-label="기내 수하물·보조배터리 판정 결과"></aside>
+        <aside id="cb-result" class="calc__result cb__result" aria-live="polite" aria-label="기내 수하물·보조배터리 판정 결과"><div class="cb__top cb__top--ok"><span class="cb__badge cb__badge--ok">기내 반입 가능</span><p class="cb__headline">입력한 치수·무게·보조배터리 모두 기준 이내입니다</p><p class="cb__desc">대한항공 (KE) · 일반석 기준 · 기준일 2026-12-21</p></div><ul class="cb__numbers"><li><span>캐리어 세 변 합</span><strong>115 cm</strong><em>기준 115cm 이하 ✓</em></li><li><span>무게</span><strong>9 kg</strong><em>기준 10kg 이하 ✓</em></li><li><span>보조배터리</span><strong>74 Wh</strong><em>승인 불요 ✓</em></li><li><span>보조배터리 개수</span><strong>1개</strong><em>1인 최대 2개 이내 ✓</em></li></ul><h3 class="cb__sub">기내 캐리어 규격 판정</h3><ul class="cb__checks"><li class="cb__check cb__check--ok"><span class="cb__mark" aria-hidden="true">✓</span><span class="cb__checktext">세 변 합 115cm <em>/ 기준 115cm 이하</em></span></li><li class="cb__check cb__check--ok"><span class="cb__mark" aria-hidden="true">✓</span><span class="cb__checktext">가장 긴 변 55cm <em>/ 기준 55cm 이하</em></span></li><li class="cb__check cb__check--ok"><span class="cb__mark" aria-hidden="true">✓</span><span class="cb__checktext">중간 변 40cm <em>/ 기준 40cm 이하</em></span></li><li class="cb__check cb__check--ok"><span class="cb__mark" aria-hidden="true">✓</span><span class="cb__checktext">가장 짧은 변 20cm <em>/ 기준 20cm 이하</em></span></li></ul><h3 class="cb__sub">무게 판정</h3><p class="cb__flag cb__flag--ok">입력 9kg · 한도 10kg (가방 + 개인 소지품 합산) — 기준 이내</p><h3 class="cb__sub">보조배터리 판정 — 2026-04-20 시행 국토부·ICAO 기준</h3><p class="cb__flag cb__flag--ok">74Wh — 100Wh 이하, 별도 승인 없이 기내 반입 가능</p><p class="cb__muted">100Wh 이하는 승인 없이 1인 2개까지 기내에 들고 탈 수 있습니다. 단락 방지 조치와 보관 규정은 똑같이 지켜야 합니다.</p><h3 class="cb__sub">보조배터리 기내 반입 체크리스트</h3><ul class="cb__checklist"><li><strong>위탁 수하물 금지 — 보조배터리는 기내 휴대만</strong><em>용량과 상관없이 부치는 짐에 넣을 수 없습니다.</em></li><li><strong>단락 방지 조치 — 단자 절연테이프·보호캡·개별 파우치·지퍼백 1개씩</strong><em>네 가지 방법 중 하나를 택해 배터리마다 개별 보호합니다.</em></li><li><strong>기내 선반 보관 금지 — 몸에 소지하거나 좌석 앞주머니·앞좌석 아래</strong><em>머리 위 선반에 두면 화재 발견이 늦어집니다.</em></li><li><strong>기내에서 보조배터리 사용·충전 금지</strong><em>보조배터리로 다른 기기를 충전하거나 보조배터리 자체를 충전할 수 없습니다.</em></li><li><strong>100Wh 초과~160Wh는 항공사 사전 승인·스티커 부착</strong><em>체크인 카운터에서 승인받고 100Wh 이하와 합쳐 1인 2개까지입니다.</em></li><li><strong>과열·부풀어 오름 등 이상 징후가 보이면 즉시 승무원에게 신고</strong><em>충격·압력을 가하지 말고 주변에 알려 주세요.</em></li></ul><h3 class="cb__sub">대한항공 안내</h3><ul class="cb__notes"><li><strong>개인 소지품</strong> 개인 소지품 1개 40×30×15cm 이내(앞좌석 아래)</li><li><strong>수하물</strong> 일반석·프리미엄석 기준. 프레스티지·일등석은 캐리어 2개 합계 18kg. 수치는 바퀴·손잡이를 포함합니다.</li><li><strong>보조배터리</strong> 1인 2개(160Wh 이하) · 100Wh 초과는 항공사 승인 · 기내 사용·충전 금지</li></ul><p class="cb__foot">바퀴·손잡이 포함 치수 기준이며 공동운항편은 실제 운항하는 항공사의 규정을 따릅니다. 기준일 2026-12-21 · 출발 전 항공사 공식 안내를 다시 확인하세요.</p></aside>
       </div>
 
       <aside class="shop-pick" aria-label="상황별 쿠팡 추천 상품">
@@ -604,6 +604,8 @@
         <li><a href="trip-split.html">여행 경비 N인 정산기 (다통화 13종·최소 송금)</a> <span class="muted">2~10명 · 엔·달러·유로 등 13통화 환율 환산 · 최소 송금 비트마스크 DP · 결과 복사·공유</span></li>
         <li><a href="airport-access.html">공항 가는 방법 총비용 비교 (인천 T1·T2)</a> <span class="muted">자가용 주차·발렛 vs 택시 vs 공항버스 vs 공항철도 · 출발 지역 6곳 · 1~30일 · 9가지 왕복 비용</span></li>
         <li><a href="leave-2027.html">2027 황금연휴·설 연휴 연차 조합 여행일 계산기</a> <span class="muted">공휴일 24일·대체공휴일 7일 · 연차 N일 최대 연휴 · 출국 추천일 · 예약 골든타임</span></li>
+        <li><a href="passport-validity.html">여권 유효기간·만료 D-day 체크 계산기</a> <span class="muted">여행지 14곳 규정 · 6개월 기준 · 만료 D-day · 필요 최소 만료일 · 솅겐 10년</span></li>
+        <li><a href="baggage-comp.html">수하물 파손·분실·지연 보상 한도 계산기 (SDR)</a> <span class="muted">몬트리올 협약 1,519 SDR · 상법 1,131 계산단위 · SDR 원화 환산 · 통지 기한 7일·21일</span></li>
         <li><a href="travel.html">면세·교통 도구 전체</a> <span class="muted">수하물·주차·환율·로밍·보험·세관·버스</span></li>
         <li><a href="index.html">국내공항 실시간 운항 조회</a> <span class="muted">인천·김포·김해 등 8개 공항 출발·도착</span></li>
       </ol>
@@ -650,6 +652,8 @@
       <a href="trip-split.html">여행 경비 정산</a>
       <a href="airport-access.html">공항 교통비</a>
       <a href="leave-2027.html">2027 연차 조합</a>
+      <a href="passport-validity.html">여권 유효기간</a>
+      <a href="baggage-comp.html">수하물 보상 한도</a>
       <a href="about.html">사이트 소개</a>
       <a href="privacy.html">개인정보처리방침</a>
     </nav>
@@ -662,6 +666,6 @@
 <script src="assets/share-result.js?v=20261221a" defer></script>
 <script src="assets/carryon-battery-check.js?v=20261221g" defer></script>
 <script src="assets/promo.js?v=20261218a" defer></script>
-<script src="assets/retention.js?v=20261223e" defer></script>
+<script src="assets/retention.js?v=20261223f" defer></script>
 </body>
 </html>

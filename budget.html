@@ -384,7 +384,7 @@
           <div class="calc__settings">
             <div class="field">
               <label class="field__label" for="tb-dest">여행지</label>
-              <select id="tb-dest" class="input"></select>
+              <select id="tb-dest" class="input"><option value="japan" selected="">일본 (JPY)</option><option value="vietnam">베트남 (VND)</option><option value="thailand">태국 (THB)</option><option value="taiwan">대만 (TWD)</option><option value="usa">미국 (USD)</option><option value="europe">유럽 (유로존) (EUR)</option><option value="hongkong">홍콩 (HKD)</option><option value="singapore">싱가포르 (SGD)</option><option value="australia">호주 (AUD)</option><option value="philippines">필리핀 (PHP)</option></select>
               <p class="field__hint" id="tb-dest-hint">현재 환율과 현지 통화로 환산합니다.</p>
             </div>
             <div class="field">
@@ -431,7 +431,7 @@
             </label>
           </div>
 
-          <p class="field__hint" id="tb-rate-note">환율을 불러오는 중…</p>
+          <p class="field__hint" id="tb-rate-note">환율 1 JPY = 8.3491원 — 에어픽 기준 환율 2026-12-17 확인값</p>
 
           <div class="calc__actions">
             <button type="button" id="tb-copy" class="ghost">요약 복사</button>
@@ -441,7 +441,7 @@
           <p class="field__hint" id="tb-copy-status" role="status" aria-live="polite"></p>
         </form>
 
-        <aside id="tb-result" class="calc__result tb__result" aria-live="polite" aria-label="여행 예산 계산 결과"></aside>
+        <aside id="tb-result" class="calc__result tb__result" aria-live="polite" aria-label="여행 예산 계산 결과"><div class="result__head"><p class="result__label">1인 1일 예상 현지 경비</p><p class="result__big">120,000원</p><p class="result__sub">≈ ¥14,400 · 일본 · 3박 4일 · 2명 · 표준</p><p class="result__pill result__pill--ok">1인 총 480,000원 · 2명 전체 960,000원</p></div><h3 class="result__title">현금 환전 vs 트래블카드 충전</h3><div class="tb__split"><div class="tb__splitcard tb__splitcard--cash"><p class="tb__splitlabel">현금 환전 권장 · 55%</p><p class="tb__splitbig">528,000원</p><p class="tb__splitsub">≈ ¥63,200 · 1인 264,000원</p></div><div class="tb__splitcard tb__splitcard--card"><p class="tb__splitlabel">트래블카드 충전 권장 · 45%</p><p class="tb__splitbig">432,000원</p><p class="tb__splitsub">≈ ¥51,700 · 1인 216,000원</p></div></div><ul class="result__lines"><li><span>현지 체류비 (1인 1일 · 표준)</span><strong>120,000원</strong></li><li><span>숙박비 (1인 1박 · 미포함)</span><strong>85,000원</strong></li><li><span>현지 체류비 합계 (4일 · 2명)</span><strong>960,000원</strong></li><li><span>전체 예상 경비</span><strong>960,000원 ≈ ¥115,000</strong></li></ul><h3 class="result__title">항목별 비율 (현지 체류비 기준)</h3><ul class="tb__cats"><li class="tb__cat"><span class="tb__catlabel">식비 <b>40%</b></span><span class="tb__bar" aria-hidden="true"><span style="width:40%"></span></span><strong class="tb__catamount">384,000원</strong></li><li class="tb__cat"><span class="tb__catlabel">교통 <b>15%</b></span><span class="tb__bar" aria-hidden="true"><span style="width:15%"></span></span><strong class="tb__catamount">144,000원</strong></li><li class="tb__cat"><span class="tb__catlabel">입장료·체험 <b>15%</b></span><span class="tb__bar" aria-hidden="true"><span style="width:15%"></span></span><strong class="tb__catamount">144,000원</strong></li><li class="tb__cat"><span class="tb__catlabel">쇼핑 <b>20%</b></span><span class="tb__bar" aria-hidden="true"><span style="width:20%"></span></span><strong class="tb__catamount">192,000원</strong></li><li class="tb__cat"><span class="tb__catlabel">비상금 <b>10%</b></span><span class="tb__bar" aria-hidden="true"><span style="width:10%"></span></span><strong class="tb__catamount">96,000원</strong></li></ul><h3 class="result__title">1인당 예상 분담금</h3><p class="tb__share">1인 <strong>480,000원</strong> <span>≈ ¥57,500</span></p><ul class="result__lines"><li><span>1인 현금</span><strong>264,000원</strong></li><li><span>1인 트래블카드</span><strong>216,000원</strong></li></ul><ul class="result__flags"><li class="flag flag--info">사원·노포 식당, 버스, 교통카드 충전은 현금이 편합니다. 백화점·호텔·편의점은 카드도 됩니다.</li><li class="flag flag--info">항공권·숙소비는 제외한 현지 체류비 기준입니다. 숙소비를 더하려면 위의 ‘숙소비 포함’을 켜세요.</li><li class="flag flag--info">환율 1 JPY = 8.3491원 기준. 참고용 추정이라 실제 지출은 식사·쇼핑·환율에 따라 달라집니다.</li></ul></aside>
       </div>
 
       <aside class="shop-pick" aria-label="상황별 쿠팡 추천 상품">
@@ -574,6 +574,8 @@
         <li><a href="trip-split.html">여행 경비 N인 정산기 (다통화 13종·최소 송금)</a> <span class="muted">2~10명 · 엔·달러·유로 등 13통화 환율 환산 · 최소 송금 비트마스크 DP · 결과 복사·공유</span></li>
         <li><a href="airport-access.html">공항 가는 방법 총비용 비교 (인천 T1·T2)</a> <span class="muted">자가용 주차·발렛 vs 택시 vs 공항버스 vs 공항철도 · 출발 지역 6곳 · 1~30일 · 9가지 왕복 비용</span></li>
         <li><a href="leave-2027.html">2027 황금연휴·설 연휴 연차 조합 여행일 계산기</a> <span class="muted">공휴일 24일·대체공휴일 7일 · 연차 N일 최대 연휴 · 출국 추천일 · 예약 골든타임</span></li>
+        <li><a href="passport-validity.html">여권 유효기간·만료 D-day 체크 계산기</a> <span class="muted">여행지 14곳 규정 · 6개월 기준 · 만료 D-day · 필요 최소 만료일 · 솅겐 10년</span></li>
+        <li><a href="baggage-comp.html">수하물 파손·분실·지연 보상 한도 계산기 (SDR)</a> <span class="muted">몬트리올 협약 1,519 SDR · 상법 1,131 계산단위 · SDR 원화 환산 · 통지 기한 7일·21일</span></li>
         <li><a href="travel.html">면세·교통 도구 전체</a> <span class="muted">수하물·주차·환율·로밍·보험·세관·버스</span></li>
         <li><a href="index.html">국내공항 실시간 운항 조회</a> <span class="muted">인천·김포·김해 등 8개 공항 출발·도착</span></li>
       </ol>
@@ -620,6 +622,8 @@
       <a href="trip-split.html">여행 경비 정산</a>
       <a href="airport-access.html">공항 교통비</a>
       <a href="leave-2027.html">2027 연차 조합</a>
+      <a href="passport-validity.html">여권 유효기간</a>
+      <a href="baggage-comp.html">수하물 보상 한도</a>
       <a href="about.html">사이트 소개</a>
       <a href="privacy.html">개인정보처리방침</a>
     </nav>
@@ -633,6 +637,6 @@
 <script src="assets/share-result.js?v=20261221a" defer></script>
 <script src="assets/trip-budget.js?v=20261221c" defer></script>
 <script src="assets/promo.js?v=20261218a" defer></script>
-<script src="assets/retention.js?v=20261223e" defer></script>
+<script src="assets/retention.js?v=20261223f" defer></script>
 </body>
 </html>

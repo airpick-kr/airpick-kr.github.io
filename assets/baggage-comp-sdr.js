@@ -251,7 +251,7 @@
     }
     lines.push('통지 기한: 수령일 ' + formatDot(r.received) + ' → ' + noticeLine(r) + ' — ' + r.noticeRule);
     lines.push('근거: ' + r.basis + ' · 한도는 상한이며 입증된 손해액 범위에서 인정');
-    lines.push('airpick-kr.github.io/travel.html#baggage-comp-sdr');
+    lines.push('airpick-kr.github.io/baggage-comp.html');
     return lines.join('\n');
   }
 
@@ -288,7 +288,7 @@
     html += '<li><span class="bcs__row-name">신고 가액</span><strong>' + (r.usingDeclared ? esc(formatWon(r.declared)) + ' 신고 → 이 금액이 한도' : '신고 안 함 → 협약·법정 한도 적용') + '</strong><em>운임을 더 내고 예정가액을 신고하면 신고액이 배상 한도가 됩니다(협약 제22조·상법 제910조)</em></li>';
     html += '</ul>';
     html += '<p class="bcs__foot">기준일 ' + UPDATED + ' · 한도는 배상 상한이고 실제 배상은 영수증·사진 등으로 입증한 손해액 범위에서 정해집니다. 지연 때는 식비·숙박비·필수품 구입비도 같은 한도 안에서 합산됩니다. 항공사 자체 약관과 개별 사안에 따라 달라질 수 있으니 청구 전 항공사 안내를 확인하세요. 국제선 여객 지연 한도 6,303 SDR, 사망·부상 151,880 SDR, 화물 26 SDR/kg(2024-12-28 시행).</p>';
-    html += '<p class="bcs__foot">짐이 늦게 도착하면 <a href="#emergency-phrase">26번 현장 대처·보상 청구 문구</a>에서 PIR·통지 문장을 만들고, 항공사 귀책 결항·지연은 <a href="#flight-delay-comp">44번 지연·결항 보상 계산기</a>에서 확인하세요.</p>';
+    html += '<p class="bcs__foot">짐이 늦게 도착하면 <a href="travel.html#emergency-phrase">26번 현장 대처·보상 청구 문구</a>에서 PIR·통지 문장을 만들고, 항공사 귀책 결항·지연은 <a href="travel.html#flight-delay-comp">44번 지연·결항 보상 계산기</a>에서 확인하세요.</p>';
     return html;
   }
 

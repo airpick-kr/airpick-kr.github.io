@@ -277,7 +277,7 @@
       lines.push('솅겐 발급 10년 규칙: 발급 10년 되는 날 ' + formatDot(r.issued10yDate) + (r.issueTooOld ? ' — 귀국일보다 이릅니다(요건 미달)' : ' — 귀국일보다 늦어 충족'));
     }
     lines.push('출처: 외교부 해외안전여행·각국 대사관 안내(에어픽 2026-12-18 확인) · 참고용 판정');
-    lines.push('airpick-kr.github.io/travel.html#passport-validity');
+    lines.push('airpick-kr.github.io/passport-validity.html');
     return lines.join('\n');
   }
 
