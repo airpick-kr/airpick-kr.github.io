@@ -47,13 +47,13 @@
       "operatingSystem": "All",
       "inLanguage": "ko",
       "isAccessibleForFree": true,
-      "description": "여권 만료일·출국일·귀국일·여행지·(선택) 발급일을 넣으면 여행지별 여권 잔여 유효기간 규정(일본·미국·영국·호주 체류 기간 동안 유효, 대만·태국·베트남·필리핀·싱가포르·인도네시아 입국일 기준 6개월, 홍콩 1개월, 마카오 90일, 프랑스(솅겐) 출국일 기준 3개월+발급 10년, 기타 국가 귀국일 기준 6개월)에 맞는지 판정합니다. 여권 만료 D-day, 귀국일 기준 잔여 유효기간(개월·일), 필요 최소 만료일과 여유·부족 일수, 6개월 권장 기준, 만료 6개월 전 갱신 준비 시점, 솅겐 10년 규칙을 보여 주고 결과 복사·공유를 제공합니다.",
+      "description": "여권 만료일·출국일·귀국일·여행지·(선택) 발급일을 넣으면 여행지별 여권 잔여 유효기간 규정(일본·미국·영국·호주 체류 기간 동안 유효, 대만·태국·베트남·필리핀·싱가포르·인도네시아 입국일 기준 6개월, 홍콩 1개월, 마카오 90일, 프랑스(솅겐) 출국일 기준 3개월+발급 10년, 기타 국가 귀국일 기준 6개월)에 맞는지 판정합니다. 여권 만료 D-day, 귀국일 기준 잔여 유효기간(개월·일), 필요 최소 만료일과 여유·부족 일수, 6개월 권장 기준, 만료 6개월 전 갱신 준비 시점, 솅겐 10년 규칙을 보여 주고 결과 복사·공유·이미지 저장를 제공합니다.",
       "featureList": [
         "여행지 14곳 여권 잔여 유효기간 규정 비교 (일본·대만·홍콩·마카오·태국·베트남·필리핀·싱가포르·인도네시아·미국·프랑스(솅겐)·영국·호주·기타 국가)",
         "여권 만료일·출국일·귀국일·(선택) 발급일 입력 → 여권 만료 D-day, 귀국일 기준 잔여 유효기간(개월·일), 필요 최소 만료일과 여유·부족 일수 계산",
         "판정 배지: 충분 / 규정 충족 · 6개월 권장 미만 / 규정 미달 / 여권 만료 / 발급 10년 초과 — 솅겐 요건 미달",
         "6개월 권장 기준(귀국일 + 6개월)과 만료 6개월 전 갱신 준비 시점 안내 · 솅겐 발급 10년 규칙 판정",
-        "예시 4종(도쿄 4일 · 방콕 5일 · 파리 8일 · 뉴욕 7일) · 결과 복사·공유·입력 초기화 · 즐겨찾기 저장"
+        "예시 4종(도쿄 4일 · 방콕 5일 · 파리 8일 · 뉴욕 7일) · 결과 복사·공유·이미지 저장·입력 초기화 · 즐겨찾기 저장"
       ],
       "offers": {
         "@type": "Offer",
@@ -420,6 +420,7 @@
       <div class="calc__actions">
         <button type="button" id="pv-copy" class="ghost">결과 복사</button>
         <button type="button" id="pv-share" class="ghost">결과 공유</button>
+        <button type="button" id="pv-img" class="ghost" data-share-card="pv">이미지 저장</button>
         <button type="button" id="pv-reset" class="ghost">입력 초기화</button>
       </div>
       <p class="field__hint" id="pv-copy-status" role="status" aria-live="polite"></p>
@@ -680,6 +681,7 @@
 
 
 <script src="assets/share-result.js?v=20261221a" defer></script>
+<script src="assets/share-card.js?v=20261224a" defer></script>
 <script src="assets/passport-validity.js?v=20261223b" defer></script>
 <script src="assets/promo.js?v=20261218a" defer></script>
 <script src="assets/retention.js?v=20261224c" defer></script>

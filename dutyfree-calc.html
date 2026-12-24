@@ -54,7 +54,7 @@
         "적립금 사용 한도 초과 시 미사용 금액 안내, 할인 차례대로 계산한 단계별 금액",
         "국내 백화점·온라인 최저가(원)와 비교한 차액·우열 판정(1만원 안팎은 비슷함)과 실효 할인율",
         "손익분기 환율(원/$)과 현재 환율의 유리·불리 안내, 면세 정가 $800 초과 시 면세 한도 경고",
-        "품목 예시 4종(향수·화장품·선글라스·가방·시계), 결과 복사·공유(카톡·메모 저장)"
+        "품목 예시 4종(향수·화장품·선글라스·가방·시계), 결과 복사·공유·이미지 저장(카톡·메모 저장)"
       ],
       "offers": {
         "@type": "Offer",
@@ -445,6 +445,7 @@
           <div class="calc__actions">
             <button type="button" id="dfd-copy" class="ghost">결과 복사</button>
             <button type="button" id="dfd-share" class="ghost">결과 공유</button>
+        <button type="button" id="dfd-img" class="ghost" data-share-card="dfd">이미지 저장</button>
             <button type="button" id="dfd-reset" class="ghost">입력 초기화</button>
           </div>
           <p class="field__hint" id="dfd-copy-status" role="status" aria-live="polite"></p>
@@ -645,6 +646,7 @@
 </footer>
 
 <script src="assets/share-result.js?v=20261221a" defer></script>
+<script src="assets/share-card.js?v=20261224a" defer></script>
 <script src="assets/dutyfree-discount-calc.js?v=20261221i" defer></script>
 <script src="assets/promo.js?v=20261218a" defer></script>
 <script src="assets/retention.js?v=20261224c" defer></script>

@@ -55,7 +55,7 @@
         "국제선 결항: 운항 4시간(약 3,500km) 이내 USD 200/400·초과 USD 300/600·대체편 없음 운임 환급 + USD 600(숙식비 포함 최고한도)",
         "EU261: 최종 목적지 3시간 이상 지연 시 1,500km 이하 €250·1,500~3,500km €400·3,500km 초과 €600(3~4시간은 €300), 결항 14일·7~13일·7일 미만 통보별 면제 판정",
         "식음료·숙박 지원 여부(EU261 거리별 2·3·4시간 기준, 음료·식사·무료 연락 2회·1박 필요 시 호텔·교통·출발 5시간 이상 환급 선택, 국내 기준 체재비·기내 대기 2시간 음식물)",
-        "준비할 증빙(탑승권·지연·결항 확인서·안내 캡처·영수증·대체편 내역)과 대응 순서, 상황 예시 6종, 결과 복사·공유(카톡·메모 저장)"
+        "준비할 증빙(탑승권·지연·결항 확인서·안내 캡처·영수증·대체편 내역)과 대응 순서, 상황 예시 6종, 결과 복사·공유·이미지 저장(카톡·메모 저장)"
       ],
       "offers": {
         "@type": "Offer",
@@ -468,6 +468,7 @@
           <div class="calc__actions">
             <button type="button" id="fdc-copy" class="ghost">결과 복사</button>
             <button type="button" id="fdc-share" class="ghost">결과 공유</button>
+        <button type="button" id="fdc-img" class="ghost" data-share-card="fdc">이미지 저장</button>
             <button type="button" id="fdc-reset" class="ghost">입력 초기화</button>
           </div>
           <p class="field__hint" id="fdc-copy-status" role="status" aria-live="polite"></p>
@@ -703,6 +704,7 @@
 </footer>
 
 <script src="assets/share-result.js?v=20261221a" defer></script>
+<script src="assets/share-card.js?v=20261224a" defer></script>
 <script src="assets/flight-delay-comp.js?v=20261222b" defer></script>
 <script src="assets/promo.js?v=20261218a" defer></script>
 <script src="assets/retention.js?v=20261224c" defer></script>

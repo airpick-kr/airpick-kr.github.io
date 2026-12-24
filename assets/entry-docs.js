@@ -894,6 +894,7 @@
             '<div class="ed__actions">' +
               '<button type="button" class="ghost ed__copy" id="ed-copy" data-ed-copy="' + esc(c.id) + '">체크리스트 복사</button>' +
               '<button type="button" class="ghost ed__share" id="ed-share" data-ed-share="' + esc(c.id) + '">공유</button>' +
+              '<button type="button" class="ghost" id="ed-img" data-share-card="ed">이미지 저장</button>' +
               '<button type="button" class="ghost ed__reset" id="ed-reset" data-ed-reset="' + esc(c.id) + '"' + (prog.done ? '' : ' disabled') + '>체크 초기화</button>' +
             '</div>' +
           '</div>' +

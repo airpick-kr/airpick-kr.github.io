@@ -56,7 +56,7 @@
         "싱가포르 \"++\" 메뉴: 서비스차지 10%와 GST 9% 별도, GST가 서비스차지에도 붙는 계산(taxOnService) 반영",
         "팁률 빠른 선택 칩(0·5·10·15·18·20%), 함께 낸 인원수별 1인당 결제액과 현금 낼 때 단위 올림 금액",
         "원화 환산(open.er-api.com 하루 1회 실시간 환율, 실패 시 2026-12-17 기준 환율) · 예시 5종(미국 $100·4명 $240·일본 ¥8,000·영국 £90·싱가포르 S$100)",
-        "결과 복사·공유(카톡·메모 저장) · 카드 결제 시 DCC(원화결제) 대신 현지통화 선택 안내"
+        "결과 복사·공유·이미지 저장(카톡·메모 저장) · 카드 결제 시 DCC(원화결제) 대신 현지통화 선택 안내"
       ],
       "offers": {
         "@type": "Offer",
@@ -454,6 +454,7 @@
           <div class="calc__actions">
             <button type="button" id="trc-copy" class="ghost">결과 복사</button>
             <button type="button" id="trc-share" class="ghost">결과 공유</button>
+        <button type="button" id="trc-img" class="ghost" data-share-card="trc">이미지 저장</button>
             <button type="button" id="trc-reset" class="ghost">입력 초기화</button>
           </div>
           <p class="field__hint" id="trc-copy-status" role="status" aria-live="polite"></p>
@@ -704,6 +705,7 @@
 </footer>
 
 <script src="assets/share-result.js?v=20261221a" defer></script>
+<script src="assets/share-card.js?v=20261224a" defer></script>
 <script src="assets/fx.js?v=20261219a" defer></script>
 <script src="assets/tip-receipt-calc.js?v=20261222e" defer></script>
 <script src="assets/promo.js?v=20261218a" defer></script>

@@ -54,7 +54,7 @@
         "위탁 수하물·기내만, 자동출국심사(SES)·스마트패스 여부에 따른 대기 보정",
         "공항 도착 → 체크인·수하물 위탁 → 보안검색 → 출국심사 → 면세구역·탑승구 → 탑승 시작 → 탑승구 마감 → 출발 역산 타임라인",
         "혼잡도 한산·보통·혼잡·매우 혼잡 등급과 일반 권장 3시간 전 병기",
-        "결과 복사·공유(카톡·메모 저장)"
+        "결과 복사·공유·이미지 저장(카톡·메모 저장)"
       ],
       "offers": {
         "@type": "Offer",
@@ -462,6 +462,7 @@
           <div class="calc__actions">
             <button type="button" id="cf-copy" class="ghost">결과 복사</button>
             <button type="button" id="cf-share" class="ghost">결과 공유</button>
+        <button type="button" id="cf-img" class="ghost" data-share-card="cf">이미지 저장</button>
             <button type="button" id="cf-reset" class="ghost">입력 초기화</button>
           </div>
           <p class="field__hint" id="cf-copy-status" role="status" aria-live="polite"></p>
@@ -657,6 +658,7 @@
 </footer>
 
 <script src="assets/share-result.js?v=20261221a" defer></script>
+<script src="assets/share-card.js?v=20261224a" defer></script>
 <script src="assets/congestion-forecast.js?v=20261221d" defer></script>
 <script src="assets/promo.js?v=20261218a" defer></script>
 <script src="assets/retention.js?v=20261224c" defer></script>

@@ -55,7 +55,7 @@
         "③ 트래블카드·체크카드 외화결제: 환전 스프레드(기본 0.2%) + 해외이용수수료(대부분 0%)",
         "단말기에 찍힌 DCC 원화 금액을 넣으면 그 금액을 DCC 최종 청구액으로 사용",
         "기준 환율 대비 손실액·손실률, DCC와 현지통화의 차액, 가장 유리한 결제 방식, 수수료율 6종 직접 조정, 결제 예시 6종",
-        "현지 통화(Local Currency) 선택·DCC 차단 서비스·해외 ATM 원화 출금 안내, 결과 복사·공유(카톡·메모 저장)"
+        "현지 통화(Local Currency) 선택·DCC 차단 서비스·해외 ATM 원화 출금 안내, 결과 복사·공유·이미지 저장(카톡·메모 저장)"
       ],
       "offers": {
         "@type": "Offer",
@@ -468,6 +468,7 @@
           <div class="calc__actions">
             <button type="button" id="dcc-copy" class="ghost">결과 복사</button>
             <button type="button" id="dcc-share" class="ghost">결과 공유</button>
+        <button type="button" id="dcc-img" class="ghost" data-share-card="dcc">이미지 저장</button>
             <button type="button" id="dcc-reset" class="ghost">입력 초기화</button>
           </div>
           <p class="field__hint" id="dcc-copy-status" role="status" aria-live="polite"></p>
@@ -665,6 +666,7 @@
 </footer>
 
 <script src="assets/share-result.js?v=20261221a" defer></script>
+<script src="assets/share-card.js?v=20261224a" defer></script>
 <script src="assets/dcc-card-compare.js?v=20261221h" defer></script>
 <script src="assets/promo.js?v=20261218a" defer></script>
 <script src="assets/retention.js?v=20261224c" defer></script>

@@ -47,13 +47,13 @@
       "operatingSystem": "All",
       "inLanguage": "ko",
       "isAccessibleForFree": true,
-      "description": "노선(국제선 몬트리올 협약·국내선 상법)·사고 유형(파손·분실 7일 / 도착 지연 21일)·입증 손해액·수령일·예정가액 신고액을 넣으면 수하물 보상 한도(국제선 1,519 SDR·국내선 1,131 계산단위)를 IMF SDR 평가 바스켓과 에어픽 환율로 원화 환산하고 예상 배상액·한도 초과분·통지 마감일 D-day를 계산합니다. 한도 표·통지 기한 표·SDR 환산 표를 함께 보여 주고 결과 복사·공유를 제공합니다.",
+      "description": "노선(국제선 몬트리올 협약·국내선 상법)·사고 유형(파손·분실 7일 / 도착 지연 21일)·입증 손해액·수령일·예정가액 신고액을 넣으면 수하물 보상 한도(국제선 1,519 SDR·국내선 1,131 계산단위)를 IMF SDR 평가 바스켓과 에어픽 환율로 원화 환산하고 예상 배상액·한도 초과분·통지 마감일 D-day를 계산합니다. 한도 표·통지 기한 표·SDR 환산 표를 함께 보여 주고 결과 복사·공유·이미지 저장를 제공합니다.",
       "featureList": [
         "국제선 몬트리올 협약 2024년 개정 한도(여객 1명당 1,519 SDR, 2024-12-28 시행) · 국내선 상법 제910조 1,131 계산단위",
         "IMF SDR 평가 바스켓(Rule O-1, 2022-08-01~2027-07-31: 0.57813 USD + 0.37379 EUR + 1.0993 CNY + 13.452 JPY + 0.080870 GBP) × 에어픽 환율로 1 SDR 원화 환산 · 실시간 환율 자동 반영",
         "입증 손해액 입력 → 예상 배상액·한도 초과분·한도 여유 계산 · 예정가액 신고 시 신고액을 한도로 적용",
         "사고 유형별 통지 기한(파손·분실 7일 · 도착 지연 21일) 마감일과 D-day 계산",
-        "한도 표 5행·통지 기한 표·SDR 원화 환산 표·계산 예시 표 · 예시 4종 · 결과 복사·공유·입력 초기화 · 즐겨찾기 저장"
+        "한도 표 5행·통지 기한 표·SDR 원화 환산 표·계산 예시 표 · 예시 4종 · 결과 복사·공유·이미지 저장·입력 초기화 · 즐겨찾기 저장"
       ],
       "offers": {
         "@type": "Offer",
@@ -434,6 +434,7 @@
       <div class="calc__actions">
         <button type="button" id="bcs-copy" class="ghost">결과 복사</button>
         <button type="button" id="bcs-share" class="ghost">결과 공유</button>
+        <button type="button" id="bcs-img" class="ghost" data-share-card="bcs">이미지 저장</button>
         <button type="button" id="bcs-reset" class="ghost">입력 초기화</button>
       </div>
       <p class="field__hint" id="bcs-copy-status" role="status" aria-live="polite"></p>
@@ -705,6 +706,7 @@
 
 
 <script src="assets/share-result.js?v=20261221a" defer></script>
+<script src="assets/share-card.js?v=20261224a" defer></script>
 <script src="assets/fx.js?v=20261219a" defer></script>
 <script src="assets/baggage-comp-sdr.js?v=20261223b" defer></script>
 <script src="assets/promo.js?v=20261218a" defer></script>

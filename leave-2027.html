@@ -47,13 +47,13 @@
       "operatingSystem": "All",
       "inLanguage": "ko",
       "isAccessibleForFree": true,
-      "description": "2027년 공휴일 24일·대체공휴일 7일(우주항공청 「2027년 월력요항」, 2026-06-29)을 기준으로 연차 0~15일과 노선(단거리·장거리)을 넣으면, 주 5일(월~금) 근무·관공서 공휴일 휴무 가정 아래 연차를 앞뒤로 붙여 만들 수 있는 가장 긴 연속 휴무 구간을 전수 탐색해 최대 연속 여행일·연차 사용일·출국 추천일(구간 첫날)·예약 골든타임 D-day를 계산합니다. 주요 연휴 10개별 최적 조합, 연차 0~5일 한눈에 표, 항공권 성수기 회피 팁, 결과 복사·공유를 제공합니다.",
+      "description": "2027년 공휴일 24일·대체공휴일 7일(우주항공청 「2027년 월력요항」, 2026-06-29)을 기준으로 연차 0~15일과 노선(단거리·장거리)을 넣으면, 주 5일(월~금) 근무·관공서 공휴일 휴무 가정 아래 연차를 앞뒤로 붙여 만들 수 있는 가장 긴 연속 휴무 구간을 전수 탐색해 최대 연속 여행일·연차 사용일·출국 추천일(구간 첫날)·예약 골든타임 D-day를 계산합니다. 주요 연휴 10개별 최적 조합, 연차 0~5일 한눈에 표, 항공권 성수기 회피 팁, 결과 복사·공유·이미지 저장를 제공합니다.",
       "featureList": [
         "2027년 공휴일 24일·대체공휴일 7일 (우주항공청 「2027년 월력요항」 2026-06-29, 「관공서의 공휴일에 관한 규정」) — 2027년 임시공휴일 미정으로 미반영",
         "연차 0~15일·노선(단거리/장거리) 입력 → 최대 연속 여행일·연차 사용일·출국 추천일·예약 골든타임 D-day 계산 (주 5일 월~금 근무·관공서 공휴일 휴무 가정)",
         "예약 골든타임: 성수기(설·5월 초·여름·추석·10월·연말) 단거리 120일·장거리 180일 전, 비수기 단거리 60일·장거리 120일 전",
         "연휴(시즌)별 추천 조합, 주요 연휴 10개별 최적 조합, 연차 0~5일 한눈에 표, 항공권 성수기 회피 팁 4개",
-        "예시 5종(연차 0~4일) · 결과 복사·공유·입력 초기화 · 즐겨찾기 저장"
+        "예시 5종(연차 0~4일) · 결과 복사·공유·이미지 저장·입력 초기화 · 즐겨찾기 저장"
       ],
       "offers": {
         "@type": "Offer",
@@ -409,6 +409,7 @@
       <div class="calc__actions">
         <button type="button" id="lp-copy" class="ghost">결과 복사</button>
         <button type="button" id="lp-share" class="ghost">결과 공유</button>
+        <button type="button" id="lp-img" class="ghost" data-share-card="lp">이미지 저장</button>
         <button type="button" id="lp-reset" class="ghost">입력 초기화</button>
       </div>
       <p class="field__hint" id="lp-copy-status" role="status" aria-live="polite"></p>
@@ -711,6 +712,7 @@
 
 
 <script src="assets/share-result.js?v=20261221a" defer></script>
+<script src="assets/share-card.js?v=20261224a" defer></script>
 <script src="assets/leave-2027.js?v=20261223b" defer></script>
 <script src="assets/affiliate-config.js?v=20261224b" defer></script>
 <script src="assets/travel-affiliate.js?v=20261224b" defer></script>
