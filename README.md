@@ -1418,3 +1418,32 @@ AdSense(`pub-2802554156227715`)·`ads.txt`·쿠팡 배너, FAQ·출처·안내 �
 - 미성년자 규정의 최종 판정은 각국 입국심사·항공사 재량이며, 툴은 공개 안내를 정리한 참고 판정(캐나다·미국·남아공·필리핀·영국 중심, 기타 국가는 일반 안내). 미국 CBP·괌/사이판은 공증을 권고/요구 사례가 있어 목적지·항공사 확인 문구를 넣었습니다.
 - 라이브 `index.html` 390 빈 상태 CLS 0.0069~0.0362는 기존 공항 날씨·환율 스트립 이동으로 이번 변경과 무관(저장 상태 0.0038로 악화 없음).
 - `tests/`는 `.gitignore`라 저장소에 배포되지 않습니다(기존과 동일).
+
+## 50. 18차 — 결과 공유 이미지 카드(1080×1080 PNG) 생성기 · 이미지 저장 버튼 59개 · 애드센스·SEO 전수 감사 (2026-12-24)
+
+18차는 ① 애드센스 승인·SEO 구조화 데이터·CLS 전수 감사 및 즉시 수정, ② 결과 공유 이미지 카드(PNG) 생성기 추가를 함께 진행했습니다. `assets/affiliate-config.js` 는 **`enabled: false` 그대로**, 크리스마스 장식·`12/27` 원복 구조·즐겨찾기(최대 12개+×)·최근 6개 스트립·전용 페이지 콜드로드 CLS 0.0000 유지.
+
+**① 결과 공유 이미지 카드 — `assets/share-card.js?v=20261224a` (37,847 B)**
+- 외부 전송·외부 이미지 없는 **순수 Canvas 2D**(둥근 사각형·원·점선·비행기 폴리곤·텍스트). `fetch`/`XMLHttpRequest`/`new Image`/`drawImage`/`<img>` 0 → tainted canvas 불가.
+- **1080×1080 PNG**. 딥네이비 `#0b1a2b` 배경 · 클린 화이트 보딩패스 카드(좌우 펀치 노치 + 점선) · 항공 블루 `#0284c7` 마크/도구명 · 판정 톤 배지(ok `#15803d`·warn `#b45309`·need `#b91c1c`·info `#075985`). 카드 내용: 에어픽 브랜드 헤더 → 도구명 → **판정 배지** → **요약 결과(최대 2줄)** → **세부 항목 3~6줄** → `기준일 YYYY-MM-DD · 참고용 판정…` → 하단 **URL**(`airpick-kr.github.io/…`).
+- 데이터: **정밀 provider 5종**(`mtd` 미성년자 동반 출국 서류·`liq` 기내 액체류·`pv` 여권 유효기간·`bcs` 수하물 보상 한도·`lp` 2027 연차 — 각 모듈의 `currentResult()` 사용, 도구 모듈 수정 0) + **공용 패널 DOM 추출**(`ed`·`ic`·`ep`·`tg`·`cg`·`rwc`·`nb`·`cl`·`pack` 전용 추출기 + 나머지 도구 `__badge/__headline/__numbers/__rows/__lines/__foot` 공통 선택자, 배지 클래스 톤 추정).
+- 저장·공유: `navigator.canShare({files})` 참이면 `navigator.share({files…})` **이미지 파일 공유**, 미지원/실패 시 **`<a download>` PNG 저장**, 완료 후 하단 고정 **토스트**(`.share-card-toast`, JS 주입 CSS → style.css 무변경) + 기존 `#<prefix>-copy-status` 상태 문구.
+- 버튼: 기존 액션 줄의 '결과 공유' 바로 뒤에 `<button type="button" id="<prefix>-img" class="ghost" data-share-card="<prefix>">이미지 저장</button>` — **전용 29페이지**(dutyfree.html 제외) + `entry-docs.html` + `travel.html` 30패널 = **59개**. HTML 정적 삽입이라 **CLS 변화 0**. `entry-docs.js` 카드 템플릿에 `#ed-img` 추가(`?v=20261221c → 20261224d`). `share-card.js` 는 공유 패널 30페이지에만 연결(style.css·다른 모듈 버전 변경 없음).
+
+**② 애드센스·SEO 전수 감사 결과 (35 URL + 404)**
+- 애드센스: `ads.txt` 정상(`google.com, pub-2802554156227715, DIRECT, f08c47fec0942fa0`) · AdSense 스크립트 35/35(+about·privacy·404) · 광고 슬롯 33개 전부 `hidden`(화면에 보이는 빈 자리 0) · privacy 12절·about 면책/문의 완성 · 정책 위험 문구 스캔 64건 수동 검토 결과 **실제 위반 0** — 수정할 위반 없음.
+- SEO 수정: ① `travel.html` `og:title`·`twitter:title`·`og:description`·`twitter:description` 이 17차 이전 목록으로 남아 있던 것을 최신 `<title>`·`description` 으로 정렬 ② `index.html` `twitter:title` 정렬 ③ `privacy.html` `og:title`·`twitter:title` 정렬 ④ `airport-access.html` description 164→**146자** ⑤ JSON-LD `featureList` **41건(21페이지)** 에 '이미지 저장' 반영(같이 바뀐 `trip-split`·`travel` FAQ 1문항은 화면 FAQ 문구도 정렬) ⑥ `sitemap.xml` index·travel `lastmod 2026-12-24`.
+- 유지 확인: title 중복 0·10~70자, description 중복 0·60~160자(최대 158), canonical=og:url 35/35, robots·lang=ko·h1 1개, `og:image` 실측 **PNG 1200×630** 35/35, JSON-LD(WebApplication 32·BreadcrumbList 32·FAQPage 34·Article 1·AboutPage 1) 문법·필수 필드·canonical 정합, **FAQ 화면↔JSON-LD 283문항 글자 일치**, 깨진 내부 링크·앵커 0. 17차 2종(`minor-travel-docs`·`liquid-carryon`)은 홈(4·3곳)·travel(10회)·guide(1곳)·전용 30페이지 교차 목록에 모두 연결.
+
+**검증 (2026-12-24, 커밋 `9aee9c0` → `https://airpick-kr.github.io`)**
+- `python3 tests/verify_site.py`: **통과 2604 · 실패 0** — JS 테스트 **800건**(788 + `tests/share-card.test.js` 12건), `check_round18_share_card()` 추가(share-card.js 정적 검사·30페이지 스크립트·59버튼·메타/og·PNG 실측·JSON-LD·ads.txt·featureList·sitemap 35).
+- **라이브 스위프 35페이지(+404)×1280·390 = 72회**: HTTP 200 72/72 · 가로 넘침 0 · 화면 밖 요소 0 · JS/console 오류 0 · 이미지 저장 버튼 118회 확인. 로컬 72회도 넘침 0(로컬 기존 `index@390` Worker CORS만 동일).
+- **라이브 CLS**(광고·쿠폰 차단, normal 2회×2뷰포트): `minor-travel-docs`·`liquid-carryon`·`passport-validity`·`baggage-comp`·`leave-2027`·`lounge`·`entry-docs`·`carryon` **40회 전부 0.0000**(수정 전과 동일). `travel` 0.011/0.011 @1280 · 0.0008/0 @390(기존 `calc__group` 이동 — 버튼 숨긴 A/B 도 동일), `index` 0.0034/0.0186 @1280 · 0.0069/0.0362 @390(기존 `wx`·`bsum__cell`, 직전 기록과 같은 범위 — 안전 개선 범위 밖이라 유지). 로컬 대표 전용 11페이지 44회 전부 0.0000.
+- **실제 PNG 검증**: 라이브에서 `이미지 저장` 버튼 클릭→다운로드 캡처 — `downloads/round18-2026-12-24/airpick-card-minor.png`(1080×1080 RGBA·150,429 B·모서리 `#0b1a2b`)·`airpick-card-liquid.png`(1080×1080·135,532 B). 라이브 버튼 스크린샷 `airpick-live-1280-cardbtn.png`·`airpick-live-390-cardbtn.png`. 로컬 클릭 16페이지 전부 다운로드, travel 패널 3종 OK, Web Share(files) 스텁 시뮬레이션에서 파일 공유·"결과 이미지를 공유했습니다." 확인.
+- 라이브 HTTP: 전 페이지 200 · `assets/share-card.js` 37,847 B · `assets/entry-docs.js` 71,514 B · `sitemap.xml` 35 URL · `ads.txt` 정상. 상세 감사표: `downloads/round18-2026-12-24/airpick-audit.md`(+ `airpick-audit-before/after.json`·`airpick-live-sweep.json`·`airpick-live-cls.json`·`airpick-live-http.json`).
+- 12/27 원복 체크리스트(`downloads/xmas-rollback-checklist-2026-12-24/airpick.md`)에 18차 갱신 메모(새 파일·버튼은 모두 xmas 블록 아래 → xmas 줄 번호·style.css 영향 없음) 추가.
+
+**미확인·한계**
+- 애드센스 승인 결과는 Google 심사 영역(이번에도 광고 유닛은 넣지 않아 슬롯 `hidden` 유지). Rich Results Test·Search Console URL 검사 등 외부 도구는 실행하지 못했고 JSON-LD 는 로컬 파서로 검증했습니다.
+- Web Share API(files) 는 스텁 시뮬레이션으로만 검증(실기기 확인 필요). 생성 PNG 글꼴은 기기 시스템 한국어 폰트를 씁니다.
+- 정책 문구 스캔은 정규식 휴리스틱(64건 수동 오탐 판정). 라이브 스위프·CLS 는 광고 iframe 차단 상태 측정.
