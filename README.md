@@ -1317,3 +1317,36 @@ AdSense(`pub-2802554156227715`)·`ads.txt`·쿠팡 배너, FAQ·출처·안내 �
 - **라이브 전수 33페이지×2뷰포트 66회**: 가로 넘침 0, JS/console 오류 0. 신규 2종 라이브 동작: 여권 기본 '충분 — 규정 여유 411일'·여행지 옵션 14곳·표 3개(규정 표 14행) / 방콕 '규정 미달 — 98일 부족' · 발급 2017-03-01 '발급 10년 초과 — 솅겐 요건 미달' · 만료일 과거 '여권 만료 — 여행 불가' · 초기화 복귀. 수하물 기본 '한도 이내'·한도 2,728,883원·1 SDR = 1,796.5원·표 4개(한도 표 5행) / 300만원 '한도 초과' · 국내선 2,031,841원 · 지연 '2027.01.13(수)까지 (21일) · D-21 남음' · 초기화 복귀. `subId=ap-passport-validity`·`ap-baggage-comp` 확인.
 - **대표 라이브 스크린샷**: `downloads/airpick-seo10-2026-12-23/live-1280-passport.png`, `live-1280-baggage-comp.png`, `live-390-passport.png` + `live-390-baggage-comp.png`·CLS 4종 `live-1280/390-*.png` 8장·`live_report.json`.
 - **구글 서치 콘솔 17:15 색인 대기열 추가 대상(신규 URL 2개)**: `https://airpick-kr.github.io/passport-validity.html`, `https://airpick-kr.github.io/baggage-comp.html` (`scheduled-actions/` 파일은 수정하지 않음).
+
+## 47. 교차 유입 — 머니랩·푸드픽 연결 + 12/27 크리스마스 원복 사전 점검 (2026-12-24)
+
+§46까지의 10차 전용 2종·미세 CLS 마감 이후, 세 사이트(에어픽·머니랩·푸드픽) 사이의 자연스러운 교차 유입을 정비하고 12/27 00:10 크리스마스 시즌 원복을 미리 점검했습니다. 시즌 중(12/26까지)이라 장식은 하나도 지우지 않았습니다.
+
+**교차 링크 현황 조사**: 기존 에어픽 HTML·JS·CSS에 `moneylab-kr.github.io`·`today-food-pick.github.io`를 가리키는 링크는 **0건**이었습니다. 짧고 담백한 정적 HTML 링크만 신규로 추가했습니다(배너·이모지·카드 나열 없음).
+
+| 위치 | 범위 | 링크 |
+| --- | --- | --- |
+| 바닥글 `.site-footer__siblings` | 33페이지(404 제외 전부: 홈·guide·travel·전용 28·about·privacy) | 머니랩 `https://moneylab-kr.github.io/`(연봉·연말정산·세금 계산기 52종) · 푸드픽 `https://today-food-pick.github.io/`(메뉴 추천·모임 정산·식비 계산). 새 창 `target="_blank" rel="noopener"` |
+| 전용 페이지 `.see-also`("이어서 보기") | `leave-2027.html` | 머니랩 연차수당(`annual-leave-pay.html`) · 푸드픽 설 명절 상차림 장보기·예산(`seollal.html`) |
+| 〃 | `trip-split.html` | 푸드픽 회식·술자리 차등 정산기(`splitbill.html`) · 모임·홈파티 주문량·N빵(`party.html`) |
+| 〃 | `budget.html` | 푸드픽 월 식비 페이스(`monthbudget.html`) · 머니랩 예·적금 이자(`savings.html`) |
+| 〃 | `tip-calc.html` | 푸드픽 회식·술자리 차등 정산기(`splitbill.html`) |
+| 〃 | `dutyfree-compare.html` | 푸드픽 술 깨는 시간(`alcohol.html`) |
+| 〃 | `dutyfree-calc.html` | 머니랩 카드 할부 vs 일시불(`installment-vs-cash.html`) |
+
+- 교차 링크 대상 URL **10종**(바닥글 2 + 이어서 보기 8, `splitbill` 중복 포함 8링크 인스턴스) 모두 라이브 HTTP 200 확인. 위치는 `#seo-pages` 목록 바로 아래·`back-link` 위이며 바닥글은 저작권 줄 아래 1줄입니다. 상단 점프 바·히어로·첫 화면은 손대지 않았습니다.
+- CSS: `assets/style.css` 끝에 `53. 교차 링크` 규칙(`.site-footer__bottom .site-footer__siblings`·`.see-also`, 4757–4770행)을 추가하고 `style.css?v=20261224a`로 33페이지 통일. 바닥글 줄 높이 19px(1280)·38px(390), `.see-also` 41px(1280)·41~63px(390), 가로 넘침 0.
+- `tests/verify_site.py`: `check_cross_links()` 신규(바닥글 33페이지 2링크·새 창 속성, 이어서 보기 6페이지 링크·개수, 예상 밖 자매 사이트 URL 0, style.css 규칙). `check_leaks`는 자매 사이트 도메인(`moneylab-kr.github.io`·`today-food-pick.github.io`)만 검사에서 빼고 브랜드 문자열 검사는 유지했습니다.
+
+**12/27 원복 사전 점검 (`downloads/xmas-rollback-checklist-2026-12-24/airpick.md`)**
+- xmas 장식은 30페이지(홈·travel·전용 28)의 5블록(헤드 스크립트·산타 모자·전구 가랜드·시즌 배지·산타 장면, 페이지당 176~177줄)과 `assets/style.css` 1507–1692행(186줄)에 있으며 페이지별 줄 번호를 체크리스트에 전부 적었습니다.
+- **함정 ① 발견·분리**: xmas CSS 블록 안에 있던 상시 규칙 `.brand__mark { position: relative; }`(구 1552행)를 기본 `.brand__mark` 규칙(108–114행)으로 옮기고 블록의 중복 줄을 삭제했습니다 — 이제 블록을 통째로 지워도 안전하며, `check_cross_links()`가 블록 안 비-시즌 선택자 0을 검사합니다.
+- 원복 후에도 남는 것 확인: `#winter-hub`(index 281–296, CSS 4600–4620)·`⛽ 유류할증료`(index 716–722, CSS 1697~)·`#wx`(643–704, CSS 1298~)·`#skymap`(823–856)·FR24·`leave-2027.html`·AdSense·`ads.txt`·쿠팡 `AF5533407` 전부 xmas 블록 밖. `congestion`의 '연말·크리스마스' 성수기 계수와 `leave-2027.js`의 2027 공휴일 데이터는 기능 콘텐츠라 유지합니다.
+- 원복 시뮬레이션: 임시 사본에 제거 스크립트를 적용해 xmas 노드 0·보호 요소 유지·클래스만 뗀 현재와 높이 동일·가로 넘침 0 확인. 테스트 단언(`check_xmas` 1765–1841, 전용 5곳 시즌 단언, `check_cross_links` xmas 블록 점검)과 12/27 실행 순서를 체크리스트 §3-④·§4에 정리했습니다.
+
+**검증 (2026-12-24, 커밋 `8d4ecf9` → `https://airpick-kr.github.io`)**
+- `python3 tests/verify_site.py`: **통과 2493 · 실패 0** (JS 테스트 760건 포함, `check_cross_links` 신규분 통과).
+- 로컬 Playwright 33페이지×2뷰포트(1280×900·390×844): 가로 넘침 0·JS/콘솔 오류 0(로컬 기존 `index@390` 공항 버튼·Worker CORS만 동일), CLS는 변경 전과 같은 값.
+- 라이브 HTTP 200 — 새 링크 대상 10 URL 전부 200, 33페이지 `style.css?v=20261224a`·바닥글 2링크 확인.
+- 라이브 33페이지×2뷰포트 66회: 가로 넘침 0·콘솔 오류 0·바닥글 교차 링크 2개 확인. 수정 6페이지 CLS **72회 전부 0.0000**(2뷰포트×normal/slow×3회). 기존 비영점 페이지는 이전과 동일(`index` 0.0015/0.0033, `travel@1280` 0.0091, `jetlag@390` 0.0037).
+- 대표 라이브 스크린샷: `downloads/crosslink-audit-2026-12-24/airpick-live-1280.png`(leave-2027 이어서 보기+바닥글), `airpick-live-390.png`(trip-split), `airpick-live-1280-index-top.png`·`airpick-live-390-index-top.png`(홈 첫 화면 유지) + `airpick-live-report.json`.
