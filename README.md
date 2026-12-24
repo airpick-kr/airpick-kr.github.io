@@ -1376,3 +1376,45 @@ AdSense(`pub-2802554156227715`)·`ads.txt`·쿠팡 배너, FAQ·출처·안내 �
 - **라이브 34페이지×2뷰포트 68회**: 가로 넘침 0·화면 밖 요소 0·JS/console 오류 0·`.trip-aff` 0개(꺼짐 배포 확인). `#seo-pages` 28페이지 1280px 전부 4열·최소 간격 26px, 390px 전부 1열(높이 723px), `leave-2027` 1024px 3열·간격 26px.
 - **라이브 CLS**(10페이지×2뷰포트×2회, 광고·쿠폰 iframe 차단): normal **40회 전부 0.0000**. slow(500kbps·300ms·CPU 4배) **40회 중 37회 0.0000**, 3회가 0.0001~0.0002(전부 시프트 출처 `.xmas-scene` 계절 장식 — 이번 수정 블록과 무관, 12/27 원복 대상). 수정 6페이지(`leave-2027`·`budget`·`roaming`·`airport-access`·`insurance`·`terminal`) slow: `airport-access@390` 1회 0.0002 외 전부 0.
 - 대표 라이브 스크린샷: `downloads/polish-affiliate-2026-12-24/airpick-live-1280-seolist.png` · `airpick-live-390-seolist.png` · `airpick-live-1024-seolist.png` · `airpick-live-1280-index.png` + `live_report.json`.
+
+## 49. 17차 — 미성년자 동반 출국 서류 체크 · 기내 액체류 100ml·oz 계산 · 즐겨찾기 12개 상한·개별 해제 (2026-12-24)
+
+17차 지시서의 우선 후보 2종은 전수 대조 결과 **이미 있는 도구**였습니다 — ① 비행기 지연·결항 보상금 판정기는 44번 `#flight-delay-comp`·`delay-comp.html`, ② 보조배터리·전자기기 Wh 계산기는 40번 `#carryon-battery-check`·`carryon.html`(Wh 계산·100Wh/160Wh·1인 2개 포함)에 이미 있습니다. 지시서의 "중복이면 대체 선정"에 따라 대체 후보 중 **미성년자 동반 출국 서류 체크기**와 **기내 액체류 100ml·oz 환산 계산기**를 골라 신규 도구 2종(53·54번)과 검색 전용 페이지 2종(`minor-travel-docs.html`·`liquid-carryon.html`)으로 추가했습니다(전용 **28→30종**, `sitemap.xml` **33→35 URL**, 도구 52→54종).
+- 대체 후보 중 제외: 인천공항 장기주차·주차대행 비교(49번 `airport-access.html`·9번 `parking` 중복), 면세 주류·화장품 한도(37번 `dutyfree-compare.html` 중복).
+- 액체류 중복 점검: `carryon.html`은 수하물 크기·무게·보조배터리 Wh만 다루고 액체류 언급 0건, `packing`은 체크리스트 한 줄("100ml 이하 용기·1L 지퍼백"), `baggage.js`는 품목별 정적 설명만 있습니다. **용량을 넣어 100ml·1L 지퍼백·oz를 계산하는 도구는 없어** 겹치지 않습니다.
+
+**17차 도구 2종 (`travel.html` 53·54번, 전용 페이지 2종)**
+
+| 도구 | 섹션·모듈 | 주요 내용 | 검증 |
+| --- | --- | --- | --- |
+| 미성년자 동반 해외출국 서류 체크기 | `travel.html#minor-travel-docs`, `assets/minor-travel-docs.js?v=20261224a` (`DESTINATIONS` 6 · `WHO` 4 · `CUSTODY` 2 · `PRESETS` 4) | 자녀 만 나이·동반 형태(부모 모두·한 명·제3자·단독)·목적지(캐나다·미국(괌·사이판)·남아공·필리핀·영국·기타)·친권(공동·단독) → 여권·영문 가족관계증명서·부모 미동반 여행동의서·비동행 부모 여권 사본·친권 서류·필리핀 WEG·UM을 필수/권장/해당 없음으로 판정, 공증·아포스티유 안내, 준비 순서, 결과 복사·공유·초기화, 예시 4종 | `tests/minor-travel-docs.test.js` (10건) |
+| 기내 액체류 100ml·oz 환산·지퍼백 계산기 | `travel.html#liquid-carryon`, `assets/liquid-carryon.js?v=20261224a` (`ML_PER_OZ` 29.5735 · `CONTAINER_ML` 100 · `CONTAINER_OZ` 3.4 · `BAG_ML` 1000 · `TYPES` 6 · `ROUTES` 2 · `PRESETS` 5) | 용기 용량(ml/fl oz)·개수(1~20)·품목 유형(일반·인화성 없는 스프레이·인화성 스프레이·살충제·의약품·유아식·면세 STEB)·노선(국제선·국내선) → 100ml 이하 판정(내용물 아닌 용기 표시 용량), 1L 지퍼백 사용률(%)·최대 개수(100ml 10개·3.4oz 9개), 위탁 스프레이 1개 500ml·총 2kg(2L), 국내선 제한 없음, 결과 복사·공유·초기화, 예시 5종 | `tests/liquid-carryon.test.js` (9건) |
+
+**공식 수치·출처 (기준일 2026-12-24)**
+- 액체류: 국토교통부 고시 「액체·분무·겔류 등 항공기내 휴대 반입 금지물질 운영기준」 제5조(시행 2021-06-14) — 100ml(또는 3.4온스·100g) 이하 용기, 100ml 초과 용기에 일부만 담아도 불가, 1L 이하 투명 지퍼백(20.5×20.5cm 또는 15×25cm) 1인 1개. 인천국제공항공사 「제한물품」·보안검색 안내 — 국내선 제한 없음, 인화성 없는 스프레이 위탁 1개 500g(500ml)·총 2kg(2L), 인화성 살충제는 객실·위탁 모두 불가, 면세품 STEB 봉인봉투+영수증·최종 목적지까지 미개봉, 만 6세 이하 동반 유아식은 필요한 양 예외, 100ml 초과 액체 의약품은 처방전·소견서로 필요한 양만. 2026-12-11 보도로 인천공항 CT 장비(용기당 2L 판독) 도입에도 **국제선 기준은 아직 100ml**임을 확인. 미국 TSA 3-1-1(3.4oz·1쿼트 지퍼백, 의약품·유아식 예외, 환승 면세 STEB 48시간 내 영수증), EU 100ml·1L(2024-09-01 100ml 복귀), 영국은 공항별(대부분 100ml, 히스로·개트윅·버밍엄 등 2L — 2026-01 BBC·각 공항 안내).
+- 미성년자: 캐나다 IRCC·Global Affairs Canada(19세 미만, 부모 1명 동반 시 비동행 부모 서명 동의서(주소·전화 포함)·비동행 부모 여권/신분증 사본·출생증명서 사본, 양육권 서류), 미국 CBP·USAGov(부모 모두 동반이 아니면 상대 부모(제3자·단독은 양쪽 부모) 서명 동의서 강력 권고·공증 권고, 단독친권은 법원 양육권 서류), 주남아프리카공화국 대한민국 대사관(DHA 2019-11-11 개정 — 부모 1명·제3자 성인 동반은 여권만, 성인 없는 단독만 출생증명서 상당 영문 가족관계증명서·6개월 이내 부모동의서·공증 불요), 필리핀 이민국(BI) WEG 3,120페소·만 15세 미만 부모 미동반·도착 72시간 전 온라인 통지 가능, 필리핀 관광부(부모 1명 동반 시 성이 다르면 영문 가족관계증명서·영문 주민등록등본), 영국 GOV.UK(부모 책임자 동의 서한, 단독 방문은 서면 동의), 대한민국 외교부 여권안내(18세 미만 법정대리인 동의 — 여권법 제9조 제4항), 대법원 전자가족관계등록시스템(영문 가족관계증명서 인터넷 무료·방문 1통 1,000원, 자녀 이름으로 발급), 대한항공 국제선 UM(만 5세 미만 불가·5~11세 의무·12~16세 선택·출발 24시간 전), HCCH 아포스티유 협약(캐나다 2024-01-11·미국 1981-10-15·남아공 1995-04-30·필리핀 2019-05-14·영국 1965-01-24 시행, 대한민국 2007-07-14).
+
+**재방문 기능 점검·보강 (`assets/retention.js?v=20261224c`)**
+- §37에서 이미 만든 로컬 저장(`airpick.retention.v1`) 최근 6개·즐겨찾기·홈/`travel.html` 한 줄 스트립·전용 페이지 즐겨찾기 토글을 먼저 확인해 그대로 살렸습니다. 이번에는 ① 지시서의 "홈 즐겨찾기 최대 12개·개별 해제"에 맞춰 스트립에 보이는 즐겨찾기를 **앞 12개(`FAV_STRIP_MAX`)로 제한**하고 칩 옆 **×(data-fav-remove, `removeFav`)** 로 개별 해제(해제 후 `storage`가 아닌 같은 탭에서도 즉시 다시 그림·`aria-pressed` 동기화), ② 카탈로그에 새 두 도구 추가(**45→47종**)를 반영했습니다. 높이(42px·≤640px 40px)와 한 줄 가로 스크롤은 그대로라 CLS 변화 0.
+- CSS `.retention-chip__remove` 추가(블록 57). 인쇄 숨김은 기존 `.retention-strip` 규칙에 포함.
+
+**전용 페이지 2종 (`tmp/build_airpick_seo11.py` · `prerender_airpick_seo11.py` · `make_airpick_seo11_og.py`)**
+- `minor-travel-docs.html` · `liquid-carryon.html`: `trip-split.html` 뼈대로 크리스마스 시즌 배지·산타 장면·자동 원복(`Date.UTC(2026, 11, 26, 15, 0, 0)`)을 그대로 유지, 결과 영역(`#mtd-result`·`#liq-result`)을 **초기 기본 결과로 프리렌더**(JS 지연·차단에도 CLS 0). 두 페이지 모두 실데이터 비교표 4개(미성년자 4·6·5·5행 / 액체류 7·10·8·4행), FAQ 6문항↔`FAQPage` JSON-LD 글자 일치, 전용 OG `assets/og-minor-travel-docs.png`·`og-liquid-carryon.png`(1200×630), 쿠팡 추천(`subId=ap-minor-travel-docs`·`ap-liquid-carryon`) + 배너 + 공정위 고지, 전용 30종 목록·바닥글.
+- `index.html`(기능 목록·전용 페이지 목록·바닥글·2027 설·겨울 허브에 미성년자 출국 서류 추가) · `travel.html`(53·54번 섹션·FAQ 2문항·출처 2항목·목차 56항목·"서른 가지"·매니페스트 2줄·바닥글) · `guide.html`(심화 N·O + 목차, dateModified 2026-12-24) · 기존 전용 28종 목록·바닥글에 새 2페이지 추가 · `sitemap.xml` 35 URL(새 2페이지·guide `lastmod 2026-12-24`).
+- 캐시 버스팅: `style.css?v=20261224c` 전 페이지(33→35개) · `retention.js?v=20261224c`(30→32페이지).
+
+**검증**
+- `python3 tests/verify_site.py`: **통과 2591 · 실패 0**, JS 단위 테스트 **788건** 모두 통과(기존 767 + `minor-travel-docs` 10 + `liquid-carryon` 9 + `retention` 2). `check_round17_tools()`·`check_seo_pages11()` 추가, 기존 번호·개수(목차 56·FAQ 63·URL 35·전용 30종·카탈로그 47종) 갱신.
+- 로컬 Playwright(1280×800·390×844): 신규 2종 기능(예시·나이 4세 단독·남아공 단독·단독친권 / 150ml·3.4oz·3.5oz·100ml×11·스프레이 200/600ml·인화성·면세·국내선·초기화), 즐겨찾기 토글→새로고침 유지, JS 차단 시 프리렌더 배지 표시, 가로 넘침 0·오류 0. 홈 스트립: 첫 방문 `display:none`·높이 0 → 전용 페이지 2곳 방문·즐겨찾기 → 홈 42px(390 40px)·최근 2+즐겨찾기 2·× 해제 후 1개 유지·새로고침 유지·12개 상한 12개 확인.
+- **로컬 CLS**: 신규 2종 1280·390 × normal/slow × 3회 = **24회 전부 0.0000**.
+- **라이브 반영(커밋 `616ac75` → `https://airpick-kr.github.io`)**: HTTP 200 — `minor-travel-docs.html` **70,408 B** · `liquid-carryon.html` **64,480 B** · `travel.html` 666,331 · `index.html` 113,431 · `guide.html` 162,696 · `assets/minor-travel-docs.js` 31,100 · `assets/liquid-carryon.js` 26,424 · `assets/og-minor-travel-docs.png` 91,146 · `assets/og-liquid-carryon.png` 87,351 · `assets/retention.js` 17,059 · `assets/style.css` 303,543 · `sitemap.xml` **35 URL**.
+- **라이브 CLS**(광고·쿠팡 차단, normal/slow × 3): `minor-travel-docs.html`·`liquid-carryon.html` 1280·390 **24회 전부 0.0000**. `index.html` 빈 상태 1280 **0.0002** / 390 0.0069~0.0362(기존 날씨·환율 스트립 이동, 이번 변경 전부터 있던 값) · 저장 상태 1280 **0.0001** / 390 **0.0038**(스트립 이동 0).
+- **라이브 전수 33페이지×2뷰포트 66회**: 가로 넘침 0·JS/console 오류 0. 신규 2종 라이브 동작: 미성년자 캐나다 필수·필리핀 WEG(3,120페소)·미국 공증 권고·초기화 / 액체류 50ml 가능·150ml 위탁·3.4oz 가능·스프레이 200ml 위탁·국내선 제한 없음·초기화·즐겨찾기 저장.
+- 대표 라이브 스크린샷 `downloads/airpick-round17-2026-12-24/`: `live-1280-index-saved.png`(홈 즐겨찾기·최근 스트립 활성) · `live-390-index-saved.png` · `live-1280-index-empty.png`(빈 상태) · `live-1280-minor.png` · `live-390-minor.png` · `live-1280-liquid.png` · `live-390-liquid.png` (리포트 `.tmp/airpick-seo11/live_report.json`·`live_sweep.json`).
+- **구글 서치 콘솔 색인 대기열 추가 대상(신규 URL 2개)**: `https://airpick-kr.github.io/minor-travel-docs.html`, `https://airpick-kr.github.io/liquid-carryon.html` (예약 작업 파일은 수정하지 않음).
+- 12/27 원복 체크리스트(`downloads/xmas-rollback-checklist-2026-12-24/airpick.md`) 상단에 17차 갱신 메모(새 2페이지 xmas 블록 줄 번호 149–157·169·201–219·222–226·231–372, CSS 블록 1524–1709, 상시 요소 `.retention-chip__remove`·`.mtd__*`·`.liq__*`) 추가.
+
+**미확인·한계**
+- 미성년자 규정의 최종 판정은 각국 입국심사·항공사 재량이며, 툴은 공개 안내를 정리한 참고 판정(캐나다·미국·남아공·필리핀·영국 중심, 기타 국가는 일반 안내). 미국 CBP·괌/사이판은 공증을 권고/요구 사례가 있어 목적지·항공사 확인 문구를 넣었습니다.
+- 라이브 `index.html` 390 빈 상태 CLS 0.0069~0.0362는 기존 공항 날씨·환율 스트립 이동으로 이번 변경과 무관(저장 상태 0.0038로 악화 없음).
+- `tests/`는 `.gitignore`라 저장소에 배포되지 않습니다(기존과 동일).
