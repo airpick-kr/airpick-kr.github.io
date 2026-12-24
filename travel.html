@@ -30,7 +30,7 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
 <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin />
 <link rel="preconnect" href="https://ads-partners.coupang.com" />
-<link rel="stylesheet" href="assets/style.css?v=20261224c" />
+<link rel="stylesheet" href="assets/style.css?v=20261224d" />
 
 <script>
 /* 재방문 스트립(최근·즐겨찾기) 표시 여부를 첫 페인트 전에 정합니다 — 저장 내역이 없으면 숨김(높이 0px), 있으면 자리를 미리 잡아 CLS 0. */
@@ -898,68 +898,90 @@
   <div class="wrap page-body page-body--tool">
     <nav class="guide-toc guide-toc--compact" id="travel-toc" aria-labelledby="travel-toc-title">
       <h2 id="travel-toc-title">이 화면에서 확인할 수 있는 내용</h2>
+      <div class="tool-finder" id="tool-finder">
+        <div class="tool-search" role="search" aria-label="여행 도구 빠른 검색">
+          <span class="tool-search__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.3-3.3"/></svg>
+          </span>
+          <input type="search" class="tool-search__input" id="tool-search" name="q" placeholder="도구 검색 — 면세, 로밍, 수하물, 액체, 여권, 초성" aria-label="여행 도구 검색 (한글 키워드·초성)" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+          <button type="button" class="tool-search__clear" id="tool-search-clear" aria-label="검색어 지우기" hidden>×</button>
+        </div>
+        <div class="chips hs-filter" role="group" aria-label="분야별 도구 필터">
+          <button type="button" class="chip chip--filter" data-cat="all" aria-pressed="true">전체 <span class="chip__n">86</span></button>
+          <button type="button" class="chip chip--filter" data-cat="airport" aria-pressed="false">공항·출입국 <span class="chip__n">30</span></button>
+          <button type="button" class="chip chip--filter" data-cat="bag" aria-pressed="false">수하물·액체 <span class="chip__n">12</span></button>
+          <button type="button" class="chip chip--filter" data-cat="cost" aria-pressed="false">비용·면세 <span class="chip__n">39</span></button>
+          <button type="button" class="chip chip--filter" data-cat="flight" aria-pressed="false">항공·지연 <span class="chip__n">8</span></button>
+          <button type="button" class="chip chip--filter" data-cat="prep" aria-pressed="false">준비·안전 <span class="chip__n">30</span></button>
+        </div>
+        <p class="hs-note" id="filter-note" role="status" aria-live="polite">도구 86개를 모두 보여줍니다.</p>
+        <div class="tool-empty" id="tool-empty" hidden>
+          <p>조건에 맞는 도구를 찾지 못했습니다. 다른 키워드로 검색하거나 검색을 초기화해 보세요.</p>
+          <button type="button" class="ghost" id="tool-search-reset">검색 초기화</button>
+        </div>
+      </div>
       <details class="tocfold">
         <summary>전체 목차 56개 항목 펼쳐 보기</summary>
   <ol>
-          <li><a href="#duty-free">면세 한도·예상 관세 계산기</a> <span class="muted">(미화 800달러 + 별도 면세 · 달러·엔·유로·원 자동 환산)</span></li>
-          <li><a href="#rules">간이세율·자진신고 규칙</a></li>
-          <li><a href="#baggage-rules">기내 반입 vs 위탁 수하물 금지물품 검색기</a> <span class="muted">(100Wh/160Wh · STEB · 고데기 · 통조림 · 주제별 필터)</span></li>
-          <li><a href="#airline-baggage">항공사별 무료 수하물 비교</a></li>
-          <li><a href="#checklist">출국 D-day 체크리스트</a></li>
-          <li><a href="#dday-calendar">출국 D-Day 캘린더(.ics)</a> <span class="muted">(여권 D-7 · 모바일 체크인 D-24h · 공항 도착 D-3h · 주차 계산기 연동)</span></li>
-          <li><a href="#packing">스마트 패킹 체크리스트 &amp; 반입 판정</a> <span class="muted">(성격·일수별 자동 생성 · 50여 품목)</span></li>
-          <li><a href="#lounges">공항 라운지 &amp; 편의시설</a> <span class="muted">(인천 T1·탑승동·T2 / 김포 / 김해)</span></li>
-          <li><a href="#parking">공항 주차비 계산기</a> <span class="muted">(인천·김포·김해 요금표 · 감면 · 주차장별 비교)</span></li>
-          <li><a href="#smartpass">스마트패스·자동출입국심사·출국 우대</a> <span class="muted">(ICN SMARTPASS · SES · 혼잡 시간대 도착 권장)</span></li>
-          <li><a href="#compensation">항공권 지연·결항 보상 체크기</a> <span class="muted">(소비자분쟁해결기준 · EU261 · 현장 증빙)</span></li>
-          <li><a href="#fx">취항지 환율&amp; 환산기</a></li>
-          <li><a href="#travel-cards">트래블카드 vs 은행 환전</a></li>
-          <li><a href="#roaming-esim">해외 로밍 vs eSIM 비교</a> <span class="muted">(통신 3사·eSIM·포켓와이파이)</span></li>
-          <li><a href="#destinations">취항지 시차·입국서류</a></li>
-          <li><a href="#entry-docs">국가별 입국서류·비자 체크리스트</a> <span class="muted">(Visit Japan Web · ESTA 40.62달러 · ETIAS · TDAC · TWAC · 무비자 30일 · D-Day 체크)</span></li>
-          <li><a href="#phrasebook">5개국어 여행 필수 회화</a> <span class="muted">(영어·일본어·중국어·베트남어·태국어 · 한글 발음 · 들려주기 · 크게 보기)</span></li>
-          <li><a href="#local-guide">국가별 전압·어댑터·팁·긴급연락처</a> <span class="muted">(12개국 전압·플러그 · 팁 문화 · 유심·교통카드 · 영사콜센터 원탭 전화)</span></li>
-          <li><a href="#terminal-guide">공항 편의시설 위치 가이드</a> <span class="muted">(인천 T1·T2 / 김포 국내·국제 / 김해 · 샤워·수면 · 수유실·유모차 · 약국 · 유심 · 충전 · 물품보관)</span></li>
-          <li><a href="#insurance-check">여행자보험·항공권 취소수수료 체크기</a> <span class="muted">(권역·일수·동반자별 특약 · 24시간 무료취소 · 특가운임 · 세금 환급)</span></li>
-          <li><a href="#customs-quarantine">세관·검역·상비약 체크</a> <span class="muted">(해외 7개국 반입금지·처방약 · 한국 귀국 800달러·자진신고 30%·Q-CODE)</span></li>
-          <li><a href="#checkin-guide">항공사별 터미널·셀프백드랍·공항 도착 시각 계산기</a> <span class="muted">(인천 T1·T2·김포 국제선 · 체크인 카운터 · 공항·집 출발 역산)</span></li>
-          <li><a href="#trip-budget">해외여행 일별 예산·환전·트래블카드 배분 계산기</a> <span class="muted">(여행지 10곳 · 스타일 3종 · 현금 vs 트래블카드 · 1인 분담금)</span></li>
-          <li><a href="#dutyfree-taxrefund">면세 한도 초과 관세·텍스리펀(VAT 환급) 계산기</a> <span class="muted">(A $800 초과 세액·자진신고 30% / B 일본·유럽·태국·싱가포르·호주·대만 환급)</span></li>
-          <li><a href="#jetlag-planner">시차 적응·수면 스케줄 플래너</a> <span class="muted">(도착지 21곳 · 시차·동향/서향 판별 · 출발 2일 전~기내 수면~도착 후 3일 · 요약 복사)</span></li>
-          <li><a href="#emergency-phrase">현장 대처 &amp; 보상 청구 문구 생성기</a> <span class="muted">(수하물·여권·병원·카드·결항 5상황 · 5개국어 한글 발음·음성 · 증빙 체크리스트 · 영사콜센터 원탭)</span></li>
-          <li><a href="#transit-layover">경유·환승 시간 안전도 &amp; 공항 밖 시내 나들이 판정기</a> <span class="muted">(경유 공항 12곳 · 여유/적정/빠듯·주의/위험 · 무료 환승투어 · 시내 왕복 소요시간)</span></li>
-          <li><a href="#airport-lounge-card">공항 라운지 카드·PP 손익 계산기 &amp; 국내 공항 제휴 라운지</a> <span class="muted">(왕복 1~12회 · 연 N회 무료/PP 무제한/전월실적/정가 결제 비교 · 인천 T1·T2·김포·김해 14곳)</span></li>
-          <li><a href="#fuel">항공 유류할증료</a></li>
-          <li><a href="#arex">인천공항 ↔ 서울역 철도</a></li>
-          <li><a href="#bus">리무진·심야버스 시간표</a></li>
-          <li><a href="#bus-routes">노선·정류장 검색</a></li>
-          <li><a href="#gimpo">김포공항 철도 연결</a></li>
-          <li><a href="#roaming-wifi-compare">통신사 로밍 vs 해외 eSIM vs 포켓와이파이 3종 손익 비교기</a> <span class="muted">(여행지 9개국 · 1~30일 · 1~5명 · 하루 1GB/2~3GB/5GB+ · 한국 번호 인증 여부 · 1순위 추천)</span></li>
-          <li><a href="#rental-idp-check">해외 렌터카·국제운전면허·국가별 운전 규칙 체크기</a> <span class="muted">(13개국 · 좌우측 통행 · IDP · 필요 서류 · ZTL·저배출구역 · CDW·면책금 제로)</span></li>
-          <li><a href="#night-bus">심야·새벽 공항버스 &amp; 공항철도 첫차·막차 찾기</a> <span class="muted">(인천 T1·T2 · 김포 · 심야버스 14개 노선 · AREX 막차·첫차 · 택시 심야 할증 비교)</span></li>
-          <li><a href="#dutyfree-compare">공항 면세점 주류·향수·담배 한도 &amp; 시중가 비교 체크기</a> <span class="muted">(술 2L·$400 · 향수 100ml · 담배 200개비 · 예상 세액 · 세후 실제 절약액)</span></li>
-          <li><a href="#overseas-customs">해외 직구·면세 합산 관세 계산기</a> <span class="muted">(목록통관 $150 · 미국 $200 · 합산과세 · 영양제 6병 · 품목별 예상 세액)</span></li>
-          <li><a href="#congestion-forecast">공항 출국장·보안검색 혼잡도 예측 &amp; 최소 도착 타임라인</a> <span class="muted">(인천 T1·T2 · 김포 · 시간대별 대기 · 요일·성수기 · SES·스마트패스)</span></li>
-          <li><a href="#carryon-battery-check">기내 수하물·보조배터리 항공사별 규격 체크기</a> <span class="muted">(국내 12곳 · 외항사 9곳 · 세 변 합·무게 · Wh 계산 100Wh/160Wh · 1인 2개 · 단락 방지)</span></li>
-          <li><a href="#safety-medical-guide">해외 소매치기·분실·응급 병원/약국 대처 가이드</a> <span class="muted">(여행지 16곳 · 긴급 전화·대사관 · 소매치기 수법 · 증상별 5개국어 · 보험 청구 서류)</span></li>
-          <li><a href="#dcc-card-compare">해외 카드 결제 DCC vs 현지통화·트래블카드 비교기</a> <span class="muted">(결제 금액·통화 12종 · DCC 3~8% · 국제브랜드 1~1.4% · 해외이용 0.18~0.3% · 환전 스프레드 · 손실액 비교)</span></li>
-          <li><a href="#dutyfree-discount-calc">면세점·백화점 적립금·카드할인 실구매가 계산기</a> <span class="muted">(면세 정가 $ · 등급할인 · 제휴 적립금 30% 한도 · 카드 청구할인 · 국내 최저가 비교 · 손익분기 환율)</span></li>
-          <li><a href="#flight-delay-comp">항공 지연·결항 보상금·대응 계산기</a> <span class="muted">(국내선 · 국제선 한국 출발·도착 · EU261 €250/€400/€600 · 식음료·숙박 지원 · 준비 증빙)</span></li>
-          <li><a href="#baggage-fee-calc">항공사 초과 수하물 요금 &amp; 캐리어 분배 계산기</a> <span class="muted">(대표 항공사 8곳 무료 위탁 기준 · 노선별 초과 요금 · 인원수·가방 무게 재분배 제안)</span></li>
-          <li><a href="#mileage-value-calc">항공 마일리지 가치 계산기</a> <span class="muted">(대한항공 스카이패스·아시아나 공제표 · 편도/왕복 · 평수기/성수기 · 일반석/프레스티지/일등석 · 1마일당 원화 가치 · 소멸 예정 마일리지 활용 · 아시아나 전환 1:1·0.82)</span></li>
-          <li><a href="#tip-receipt-calc">해외 식당·카페 영수증 계산기</a> <span class="muted">(12개국 팁·세금·서비스차지 · 세금/봉사료 포함 여부 역산 · N인 분담 · 싱가포르 ++ · 원화 환산)</span></li>
-          <li><a href="#trip-split-calc">여행 경비 N인 정산기</a> <span class="muted">(다통화 13종 원화 환산 · 2~10명 · 1인 부담금 · 최소 송금 정산표)</span></li>
-          <li><a href="#airport-access-compare">공항 가는 방법 총비용 비교</a> <span class="muted">(인천 T1·T2 · 자가용 장기·단기 주차·발렛 vs 택시 vs 공항버스 vs 공항철도)</span></li>
-          <li><a href="#leave-2027">2027 황금연휴·설 연휴 연차 조합 여행일 계산기</a> <span class="muted">(공휴일 24일·대체공휴일 7일 · 연차 N일 최대 연휴 · 출국 추천일 · 예약 골든타임 D-day · 성수기 회피)</span></li>
-          <li><a href="#passport-validity">여권 유효기간·만료 D-day 체크 계산기</a> <span class="muted">(여행지 14곳 규정 · 6개월 기준 · 필요 최소 만료일 · 잔여 유효기간 · 갱신 준비 시점)</span></li>
-          <li><a href="#baggage-comp-sdr">수하물 파손·분실·지연 보상 한도 계산기</a> <span class="muted">(몬트리올 협약 1,519 SDR · 상법 1,131 계산단위 · SDR 원화 환산 · 통지 기한 7일·21일)</span></li>
-          <li><a href="#minor-travel-docs">미성년자 동반 해외출국 서류 체크기</a> <span class="muted">(부모동의서 · 영문 가족관계증명서 · 필리핀 WEG · 비동반 소아 UM)</span></li>
-          <li><a href="#liquid-carryon">기내 액체류 100ml·oz 환산 계산기</a> <span class="muted">(용기 용량 · 1L 지퍼백 · 면세 STEB · 스프레이 위탁)</span></li>
-          <li><a href="#faq">자주 묻는 질문</a></li>
-          <li><a href="#sources">자료 출처와 기준일</a></li>
+          <li data-hs-item data-hs-key="duty-free"><a href="#duty-free">면세 한도·예상 관세 계산기</a> <span class="muted">(미화 800달러 + 별도 면세 · 달러·엔·유로·원 자동 환산)</span></li>
+          <li data-hs-item data-hs-key="rules"><a href="#rules">간이세율·자진신고 규칙</a></li>
+          <li data-hs-item data-hs-key="baggage-rules"><a href="#baggage-rules">기내 반입 vs 위탁 수하물 금지물품 검색기</a> <span class="muted">(100Wh/160Wh · STEB · 고데기 · 통조림 · 주제별 필터)</span></li>
+          <li data-hs-item data-hs-key="airline-baggage"><a href="#airline-baggage">항공사별 무료 수하물 비교</a></li>
+          <li data-hs-item data-hs-key="checklist"><a href="#checklist">출국 D-day 체크리스트</a></li>
+          <li data-hs-item data-hs-key="dday-calendar"><a href="#dday-calendar">출국 D-Day 캘린더(.ics)</a> <span class="muted">(여권 D-7 · 모바일 체크인 D-24h · 공항 도착 D-3h · 주차 계산기 연동)</span></li>
+          <li data-hs-item data-hs-key="packing"><a href="#packing">스마트 패킹 체크리스트 &amp; 반입 판정</a> <span class="muted">(성격·일수별 자동 생성 · 50여 품목)</span></li>
+          <li data-hs-item data-hs-key="lounges"><a href="#lounges">공항 라운지 &amp; 편의시설</a> <span class="muted">(인천 T1·탑승동·T2 / 김포 / 김해)</span></li>
+          <li data-hs-item data-hs-key="parking"><a href="#parking">공항 주차비 계산기</a> <span class="muted">(인천·김포·김해 요금표 · 감면 · 주차장별 비교)</span></li>
+          <li data-hs-item data-hs-key="smartpass"><a href="#smartpass">스마트패스·자동출입국심사·출국 우대</a> <span class="muted">(ICN SMARTPASS · SES · 혼잡 시간대 도착 권장)</span></li>
+          <li data-hs-item data-hs-key="compensation"><a href="#compensation">항공권 지연·결항 보상 체크기</a> <span class="muted">(소비자분쟁해결기준 · EU261 · 현장 증빙)</span></li>
+          <li data-hs-item data-hs-key="fx"><a href="#fx">취항지 환율&amp; 환산기</a></li>
+          <li data-hs-item data-hs-key="travel-cards"><a href="#travel-cards">트래블카드 vs 은행 환전</a></li>
+          <li data-hs-item data-hs-key="roaming-esim"><a href="#roaming-esim">해외 로밍 vs eSIM 비교</a> <span class="muted">(통신 3사·eSIM·포켓와이파이)</span></li>
+          <li data-hs-item data-hs-key="destinations"><a href="#destinations">취항지 시차·입국서류</a></li>
+          <li data-hs-item data-hs-key="entry-docs"><a href="#entry-docs">국가별 입국서류·비자 체크리스트</a> <span class="muted">(Visit Japan Web · ESTA 40.62달러 · ETIAS · TDAC · TWAC · 무비자 30일 · D-Day 체크)</span></li>
+          <li data-hs-item data-hs-key="phrasebook"><a href="#phrasebook">5개국어 여행 필수 회화</a> <span class="muted">(영어·일본어·중국어·베트남어·태국어 · 한글 발음 · 들려주기 · 크게 보기)</span></li>
+          <li data-hs-item data-hs-key="local-guide"><a href="#local-guide">국가별 전압·어댑터·팁·긴급연락처</a> <span class="muted">(12개국 전압·플러그 · 팁 문화 · 유심·교통카드 · 영사콜센터 원탭 전화)</span></li>
+          <li data-hs-item data-hs-key="terminal-guide"><a href="#terminal-guide">공항 편의시설 위치 가이드</a> <span class="muted">(인천 T1·T2 / 김포 국내·국제 / 김해 · 샤워·수면 · 수유실·유모차 · 약국 · 유심 · 충전 · 물품보관)</span></li>
+          <li data-hs-item data-hs-key="insurance-check"><a href="#insurance-check">여행자보험·항공권 취소수수료 체크기</a> <span class="muted">(권역·일수·동반자별 특약 · 24시간 무료취소 · 특가운임 · 세금 환급)</span></li>
+          <li data-hs-item data-hs-key="customs-quarantine"><a href="#customs-quarantine">세관·검역·상비약 체크</a> <span class="muted">(해외 7개국 반입금지·처방약 · 한국 귀국 800달러·자진신고 30%·Q-CODE)</span></li>
+          <li data-hs-item data-hs-key="checkin-guide"><a href="#checkin-guide">항공사별 터미널·셀프백드랍·공항 도착 시각 계산기</a> <span class="muted">(인천 T1·T2·김포 국제선 · 체크인 카운터 · 공항·집 출발 역산)</span></li>
+          <li data-hs-item data-hs-key="trip-budget"><a href="#trip-budget">해외여행 일별 예산·환전·트래블카드 배분 계산기</a> <span class="muted">(여행지 10곳 · 스타일 3종 · 현금 vs 트래블카드 · 1인 분담금)</span></li>
+          <li data-hs-item data-hs-key="dutyfree-taxrefund"><a href="#dutyfree-taxrefund">면세 한도 초과 관세·텍스리펀(VAT 환급) 계산기</a> <span class="muted">(A $800 초과 세액·자진신고 30% / B 일본·유럽·태국·싱가포르·호주·대만 환급)</span></li>
+          <li data-hs-item data-hs-key="jetlag-planner"><a href="#jetlag-planner">시차 적응·수면 스케줄 플래너</a> <span class="muted">(도착지 21곳 · 시차·동향/서향 판별 · 출발 2일 전~기내 수면~도착 후 3일 · 요약 복사)</span></li>
+          <li data-hs-item data-hs-key="emergency-phrase"><a href="#emergency-phrase">현장 대처 &amp; 보상 청구 문구 생성기</a> <span class="muted">(수하물·여권·병원·카드·결항 5상황 · 5개국어 한글 발음·음성 · 증빙 체크리스트 · 영사콜센터 원탭)</span></li>
+          <li data-hs-item data-hs-key="transit-layover"><a href="#transit-layover">경유·환승 시간 안전도 &amp; 공항 밖 시내 나들이 판정기</a> <span class="muted">(경유 공항 12곳 · 여유/적정/빠듯·주의/위험 · 무료 환승투어 · 시내 왕복 소요시간)</span></li>
+          <li data-hs-item data-hs-key="airport-lounge-card"><a href="#airport-lounge-card">공항 라운지 카드·PP 손익 계산기 &amp; 국내 공항 제휴 라운지</a> <span class="muted">(왕복 1~12회 · 연 N회 무료/PP 무제한/전월실적/정가 결제 비교 · 인천 T1·T2·김포·김해 14곳)</span></li>
+          <li data-hs-item data-hs-key="fuel"><a href="#fuel">항공 유류할증료</a></li>
+          <li data-hs-item data-hs-key="arex"><a href="#arex">인천공항 ↔ 서울역 철도</a></li>
+          <li data-hs-item data-hs-key="bus"><a href="#bus">리무진·심야버스 시간표</a></li>
+          <li data-hs-item data-hs-key="bus-routes"><a href="#bus-routes">노선·정류장 검색</a></li>
+          <li data-hs-item data-hs-key="gimpo"><a href="#gimpo">김포공항 철도 연결</a></li>
+          <li data-hs-item data-hs-key="roaming-wifi-compare"><a href="#roaming-wifi-compare">통신사 로밍 vs 해외 eSIM vs 포켓와이파이 3종 손익 비교기</a> <span class="muted">(여행지 9개국 · 1~30일 · 1~5명 · 하루 1GB/2~3GB/5GB+ · 한국 번호 인증 여부 · 1순위 추천)</span></li>
+          <li data-hs-item data-hs-key="rental-idp-check"><a href="#rental-idp-check">해외 렌터카·국제운전면허·국가별 운전 규칙 체크기</a> <span class="muted">(13개국 · 좌우측 통행 · IDP · 필요 서류 · ZTL·저배출구역 · CDW·면책금 제로)</span></li>
+          <li data-hs-item data-hs-key="night-bus"><a href="#night-bus">심야·새벽 공항버스 &amp; 공항철도 첫차·막차 찾기</a> <span class="muted">(인천 T1·T2 · 김포 · 심야버스 14개 노선 · AREX 막차·첫차 · 택시 심야 할증 비교)</span></li>
+          <li data-hs-item data-hs-key="dutyfree-compare"><a href="#dutyfree-compare">공항 면세점 주류·향수·담배 한도 &amp; 시중가 비교 체크기</a> <span class="muted">(술 2L·$400 · 향수 100ml · 담배 200개비 · 예상 세액 · 세후 실제 절약액)</span></li>
+          <li data-hs-item data-hs-key="overseas-customs"><a href="#overseas-customs">해외 직구·면세 합산 관세 계산기</a> <span class="muted">(목록통관 $150 · 미국 $200 · 합산과세 · 영양제 6병 · 품목별 예상 세액)</span></li>
+          <li data-hs-item data-hs-key="congestion-forecast"><a href="#congestion-forecast">공항 출국장·보안검색 혼잡도 예측 &amp; 최소 도착 타임라인</a> <span class="muted">(인천 T1·T2 · 김포 · 시간대별 대기 · 요일·성수기 · SES·스마트패스)</span></li>
+          <li data-hs-item data-hs-key="carryon-battery-check"><a href="#carryon-battery-check">기내 수하물·보조배터리 항공사별 규격 체크기</a> <span class="muted">(국내 12곳 · 외항사 9곳 · 세 변 합·무게 · Wh 계산 100Wh/160Wh · 1인 2개 · 단락 방지)</span></li>
+          <li data-hs-item data-hs-key="safety-medical-guide"><a href="#safety-medical-guide">해외 소매치기·분실·응급 병원/약국 대처 가이드</a> <span class="muted">(여행지 16곳 · 긴급 전화·대사관 · 소매치기 수법 · 증상별 5개국어 · 보험 청구 서류)</span></li>
+          <li data-hs-item data-hs-key="dcc-card-compare"><a href="#dcc-card-compare">해외 카드 결제 DCC vs 현지통화·트래블카드 비교기</a> <span class="muted">(결제 금액·통화 12종 · DCC 3~8% · 국제브랜드 1~1.4% · 해외이용 0.18~0.3% · 환전 스프레드 · 손실액 비교)</span></li>
+          <li data-hs-item data-hs-key="dutyfree-discount-calc"><a href="#dutyfree-discount-calc">면세점·백화점 적립금·카드할인 실구매가 계산기</a> <span class="muted">(면세 정가 $ · 등급할인 · 제휴 적립금 30% 한도 · 카드 청구할인 · 국내 최저가 비교 · 손익분기 환율)</span></li>
+          <li data-hs-item data-hs-key="flight-delay-comp"><a href="#flight-delay-comp">항공 지연·결항 보상금·대응 계산기</a> <span class="muted">(국내선 · 국제선 한국 출발·도착 · EU261 €250/€400/€600 · 식음료·숙박 지원 · 준비 증빙)</span></li>
+          <li data-hs-item data-hs-key="baggage-fee-calc"><a href="#baggage-fee-calc">항공사 초과 수하물 요금 &amp; 캐리어 분배 계산기</a> <span class="muted">(대표 항공사 8곳 무료 위탁 기준 · 노선별 초과 요금 · 인원수·가방 무게 재분배 제안)</span></li>
+          <li data-hs-item data-hs-key="mileage-value-calc"><a href="#mileage-value-calc">항공 마일리지 가치 계산기</a> <span class="muted">(대한항공 스카이패스·아시아나 공제표 · 편도/왕복 · 평수기/성수기 · 일반석/프레스티지/일등석 · 1마일당 원화 가치 · 소멸 예정 마일리지 활용 · 아시아나 전환 1:1·0.82)</span></li>
+          <li data-hs-item data-hs-key="tip-receipt-calc"><a href="#tip-receipt-calc">해외 식당·카페 영수증 계산기</a> <span class="muted">(12개국 팁·세금·서비스차지 · 세금/봉사료 포함 여부 역산 · N인 분담 · 싱가포르 ++ · 원화 환산)</span></li>
+          <li data-hs-item data-hs-key="trip-split-calc"><a href="#trip-split-calc">여행 경비 N인 정산기</a> <span class="muted">(다통화 13종 원화 환산 · 2~10명 · 1인 부담금 · 최소 송금 정산표)</span></li>
+          <li data-hs-item data-hs-key="airport-access-compare"><a href="#airport-access-compare">공항 가는 방법 총비용 비교</a> <span class="muted">(인천 T1·T2 · 자가용 장기·단기 주차·발렛 vs 택시 vs 공항버스 vs 공항철도)</span></li>
+          <li data-hs-item data-hs-key="leave-2027"><a href="#leave-2027">2027 황금연휴·설 연휴 연차 조합 여행일 계산기</a> <span class="muted">(공휴일 24일·대체공휴일 7일 · 연차 N일 최대 연휴 · 출국 추천일 · 예약 골든타임 D-day · 성수기 회피)</span></li>
+          <li data-hs-item data-hs-key="passport-validity"><a href="#passport-validity">여권 유효기간·만료 D-day 체크 계산기</a> <span class="muted">(여행지 14곳 규정 · 6개월 기준 · 필요 최소 만료일 · 잔여 유효기간 · 갱신 준비 시점)</span></li>
+          <li data-hs-item data-hs-key="baggage-comp-sdr"><a href="#baggage-comp-sdr">수하물 파손·분실·지연 보상 한도 계산기</a> <span class="muted">(몬트리올 협약 1,519 SDR · 상법 1,131 계산단위 · SDR 원화 환산 · 통지 기한 7일·21일)</span></li>
+          <li data-hs-item data-hs-key="minor-travel-docs"><a href="#minor-travel-docs">미성년자 동반 해외출국 서류 체크기</a> <span class="muted">(부모동의서 · 영문 가족관계증명서 · 필리핀 WEG · 비동반 소아 UM)</span></li>
+          <li data-hs-item data-hs-key="liquid-carryon"><a href="#liquid-carryon">기내 액체류 100ml·oz 환산 계산기</a> <span class="muted">(용기 용량 · 1L 지퍼백 · 면세 STEB · 스프레이 위탁)</span></li>
+          <li data-hs-item data-hs-key="faq"><a href="#faq">자주 묻는 질문</a></li>
+          <li data-hs-item data-hs-key="sources"><a href="#sources">자료 출처와 기준일</a></li>
         </ol>
   <p class="muted guide-toc__more">오늘의 실제 출발·도착 시각은 <a href="index.html#board">에어픽 실시간 운항표</a>에서, 출발 시각에서 거꾸로 계산한 <strong>공항 도착·수속 마감·탑승 시각</strong>은 <a href="index.html#timeline">출국 타임라인 역산기</a>에서, 항공사별 카운터·셀프백드랍과 집 출발 시각까지는 이 화면의 <a href="#checkin-guide">항공사 도착 계산기(22)</a>에서 확인하세요.</p>
-  <p class="muted guide-toc__more">이 화면의 도구 중 자주 찾는 서른 가지는 검색용 전용 페이지로도 볼 수 있습니다 — <a href="lounge.html">공항 라운지 카드·PP 손익 계산기</a> · <a href="dutyfree.html">면세 한도 $800 초과 관세·텍스리펀 계산기</a> · <a href="budget.html">해외여행 일별 예산·환전·트래블카드 배분 계산기</a> · <a href="transit.html">경유·환승 시간 안전도 &amp; 시내 나들이 판정기</a> · <a href="entry-docs.html">국가별 입국서류·전자여행허가 D-Day 체크리스트</a> · <a href="night-bus.html">심야·새벽 공항버스·공항철도 첫차·막차 찾기</a> · <a href="overseas-customs.html">해외 직구·면세 합산 관세 계산기</a> · <a href="congestion.html">공항 출국장 혼잡도 예측·도착 타임라인</a> · <a href="dutyfree-compare.html">면세점 주류·향수·담배 한도 &amp; 시중가 비교 체크기</a> · <a href="roaming.html">로밍 vs eSIM vs 포켓와이파이 3종 손익 비교기</a> · <a href="checkin.html">항공사별 터미널·셀프백드랍·공항 도착 시각 계산기</a> · <a href="jetlag.html">시차 적응·수면 스케줄 플래너</a> · <a href="emergency.html">여권 분실·질병·수하물 지연 현장 대처 5개국어 문구</a> · <a href="insurance.html">여행자보험 보장·항공권 취소수수료 체크기</a> · <a href="terminal.html">인천·김포·김해 공항 편의시설 위치 가이드</a> · <a href="carryon.html">기내 수하물·보조배터리 항공사별 규격 체크기</a> · <a href="safety.html">해외 소매치기·분실·응급 병원/약국 대처 가이드</a> · <a href="dcc-compare.html">해외 카드 결제 DCC vs 현지통화·트래블카드 비교기</a> · <a href="dutyfree-calc.html">면세점 적립금·쿠폰·카드할인 실구매가 계산기</a> · <a href="delay-comp.html">항공 지연·결항 보상금 계산기 (국내선·국제선·EU261)</a> · <a href="baggage-fee.html">항공사 초과 수하물 요금·캐리어 분배 계산기</a> · <a href="mileage.html">항공 마일리지 가치·소멸 활용 계산기 (스카이패스·아시아나 공제표)</a> · <a href="tip-calc.html">해외 식당·카페 팁·영수증 계산기 (12개국)</a> · <a href="trip-split.html">여행 경비 N인 정산기 (다통화 13종)</a> · <a href="airport-access.html">공항 가는 방법 총비용 비교 (인천 T1·T2)</a> · <a href="leave-2027.html">2027 황금연휴·설 연휴 연차 조합 여행일 계산기</a> · <a href="passport-validity.html">여권 유효기간·만료 D-day 체크 계산기</a> · <a href="baggage-comp.html">수하물 파손·분실·지연 보상 한도 계산기</a> · <a href="minor-travel-docs.html">미성년자 동반 해외출국 서류 체크기</a> · <a href="liquid-carryon.html">기내 액체류 100ml·oz 환산 계산기</a>.</p>
+  <p class="muted guide-toc__more">이 화면의 도구 중 자주 찾는 서른 가지는 검색용 전용 페이지로도 볼 수 있습니다 — <span class="hs-seo-item" data-hs-item data-hs-key="lounge"><a href="lounge.html">공항 라운지 카드·PP 손익 계산기</a></span><span class="hs-seo-item" data-hs-item data-hs-key="dutyfree"><a href="dutyfree.html">면세 한도 $800 초과 관세·텍스리펀 계산기</a></span><span class="hs-seo-item" data-hs-item data-hs-key="budget"><a href="budget.html">해외여행 일별 예산·환전·트래블카드 배분 계산기</a></span><span class="hs-seo-item" data-hs-item data-hs-key="transit"><a href="transit.html">경유·환승 시간 안전도 &amp; 시내 나들이 판정기</a></span><span class="hs-seo-item" data-hs-item data-hs-key="entry-docs"><a href="entry-docs.html">국가별 입국서류·전자여행허가 D-Day 체크리스트</a></span><span class="hs-seo-item" data-hs-item data-hs-key="night-bus"><a href="night-bus.html">심야·새벽 공항버스·공항철도 첫차·막차 찾기</a></span><span class="hs-seo-item" data-hs-item data-hs-key="overseas-customs"><a href="overseas-customs.html">해외 직구·면세 합산 관세 계산기</a></span><span class="hs-seo-item" data-hs-item data-hs-key="congestion"><a href="congestion.html">공항 출국장 혼잡도 예측·도착 타임라인</a></span><span class="hs-seo-item" data-hs-item data-hs-key="dutyfree-compare"><a href="dutyfree-compare.html">면세점 주류·향수·담배 한도 &amp; 시중가 비교 체크기</a></span><span class="hs-seo-item" data-hs-item data-hs-key="roaming"><a href="roaming.html">로밍 vs eSIM vs 포켓와이파이 3종 손익 비교기</a></span><span class="hs-seo-item" data-hs-item data-hs-key="checkin"><a href="checkin.html">항공사별 터미널·셀프백드랍·공항 도착 시각 계산기</a></span><span class="hs-seo-item" data-hs-item data-hs-key="jetlag"><a href="jetlag.html">시차 적응·수면 스케줄 플래너</a></span><span class="hs-seo-item" data-hs-item data-hs-key="emergency"><a href="emergency.html">여권 분실·질병·수하물 지연 현장 대처 5개국어 문구</a></span><span class="hs-seo-item" data-hs-item data-hs-key="insurance"><a href="insurance.html">여행자보험 보장·항공권 취소수수료 체크기</a></span><span class="hs-seo-item" data-hs-item data-hs-key="terminal"><a href="terminal.html">인천·김포·김해 공항 편의시설 위치 가이드</a></span><span class="hs-seo-item" data-hs-item data-hs-key="carryon"><a href="carryon.html">기내 수하물·보조배터리 항공사별 규격 체크기</a></span><span class="hs-seo-item" data-hs-item data-hs-key="safety"><a href="safety.html">해외 소매치기·분실·응급 병원/약국 대처 가이드</a></span><span class="hs-seo-item" data-hs-item data-hs-key="dcc-compare"><a href="dcc-compare.html">해외 카드 결제 DCC vs 현지통화·트래블카드 비교기</a></span><span class="hs-seo-item" data-hs-item data-hs-key="dutyfree-calc"><a href="dutyfree-calc.html">면세점 적립금·쿠폰·카드할인 실구매가 계산기</a></span><span class="hs-seo-item" data-hs-item data-hs-key="delay-comp"><a href="delay-comp.html">항공 지연·결항 보상금 계산기 (국내선·국제선·EU261)</a></span><span class="hs-seo-item" data-hs-item data-hs-key="baggage-fee"><a href="baggage-fee.html">항공사 초과 수하물 요금·캐리어 분배 계산기</a></span><span class="hs-seo-item" data-hs-item data-hs-key="mileage"><a href="mileage.html">항공 마일리지 가치·소멸 활용 계산기 (스카이패스·아시아나 공제표)</a></span><span class="hs-seo-item" data-hs-item data-hs-key="tip-calc"><a href="tip-calc.html">해외 식당·카페 팁·영수증 계산기 (12개국)</a></span><span class="hs-seo-item" data-hs-item data-hs-key="trip-split"><a href="trip-split.html">여행 경비 N인 정산기 (다통화 13종)</a></span><span class="hs-seo-item" data-hs-item data-hs-key="airport-access"><a href="airport-access.html">공항 가는 방법 총비용 비교 (인천 T1·T2)</a></span><span class="hs-seo-item" data-hs-item data-hs-key="leave-2027"><a href="leave-2027.html">2027 황금연휴·설 연휴 연차 조합 여행일 계산기</a></span><span class="hs-seo-item" data-hs-item data-hs-key="passport-validity"><a href="passport-validity.html">여권 유효기간·만료 D-day 체크 계산기</a></span><span class="hs-seo-item" data-hs-item data-hs-key="baggage-comp"><a href="baggage-comp.html">수하물 파손·분실·지연 보상 한도 계산기</a></span><span class="hs-seo-item" data-hs-item data-hs-key="minor-travel-docs"><a href="minor-travel-docs.html">미성년자 동반 해외출국 서류 체크기</a></span><span class="hs-seo-item" data-hs-item data-hs-key="liquid-carryon"><a href="liquid-carryon.html">기내 액체류 100ml·oz 환산 계산기</a></span>.</p>
       </details>
     </nav>
 
@@ -1307,6 +1329,7 @@
             <button type="button" id="cl-copy" class="ghost">체크리스트 복사</button>
             <button type="button" id="cl-share" class="ghost">공유</button>
         <button type="button" id="cl-img" class="ghost" data-share-card="cl">이미지 저장</button>
+        <button type="button" id="cl-cmp-save" class="ghost" data-compare-save="cl">비교함에 저장</button>
             <button type="button" id="cl-reset" class="ghost cl__reset" disabled>체크 초기화</button>
           </div>
         </div>
@@ -1465,6 +1488,7 @@
             <button type="button" id="pack-copy" class="ghost">체크리스트 복사</button>
             <button type="button" id="pack-share" class="ghost">공유</button>
         <button type="button" id="pack-img" class="ghost" data-share-card="pack">이미지 저장</button>
+        <button type="button" id="pack-cmp-save" class="ghost" data-compare-save="pack">비교함에 저장</button>
             <button type="button" id="pack-reset" class="ghost pk__reset" disabled>체크 초기화</button>
           </div>
         </div>
@@ -2639,6 +2663,7 @@
           <button type="button" id="tg-copy" class="ghost">시설 목록 복사</button>
           <button type="button" id="tg-share" class="ghost">결과 공유</button>
         <button type="button" id="tg-img" class="ghost" data-share-card="tg">이미지 저장</button>
+        <button type="button" id="tg-cmp-save" class="ghost" data-compare-save="tg">비교함에 저장</button>
         </div>
         <p class="field__hint" id="tg-copy-status" role="status" aria-live="polite"></p>
       </div>
@@ -2709,6 +2734,7 @@
           <button type="button" id="ic-copy" class="ghost">특약·체크리스트 복사</button>
           <button type="button" id="ic-share" class="ghost">결과 공유</button>
         <button type="button" id="ic-img" class="ghost" data-share-card="ic">이미지 저장</button>
+        <button type="button" id="ic-cmp-save" class="ghost" data-compare-save="ic">비교함에 저장</button>
         </div>
         <p class="field__hint" id="ic-copy-status" role="status" aria-live="polite"></p>
 
@@ -2886,6 +2912,7 @@
           <button type="button" id="cg-copy" class="ghost">결과 복사</button>
           <button type="button" id="cg-share" class="ghost">결과 공유</button>
         <button type="button" id="cg-img" class="ghost" data-share-card="cg">이미지 저장</button>
+        <button type="button" id="cg-cmp-save" class="ghost" data-compare-save="cg">비교함에 저장</button>
         </div>
         <p class="field__hint" id="cg-copy-status" role="status" aria-live="polite"></p>
       </div>
@@ -2979,6 +3006,7 @@
             <button type="button" id="tb-copy" class="ghost">요약 복사</button>
             <button type="button" id="tb-share" class="ghost">요약 공유</button>
         <button type="button" id="tb-img" class="ghost" data-share-card="tb">이미지 저장</button>
+        <button type="button" id="tb-cmp-save" class="ghost" data-compare-save="tb">비교함에 저장</button>
             <button type="button" id="tb-reset" class="ghost">입력 초기화</button>
           </div>
           <p class="field__hint" id="tb-copy-status" role="status" aria-live="polite"></p>
@@ -3257,6 +3285,7 @@
             <button type="button" id="jl-copy" class="ghost">요약 복사</button>
             <button type="button" id="jl-share" class="ghost">결과 공유</button>
         <button type="button" id="jl-img" class="ghost" data-share-card="jl">이미지 저장</button>
+        <button type="button" id="jl-cmp-save" class="ghost" data-compare-save="jl">비교함에 저장</button>
             <button type="button" id="jl-reset" class="ghost">입력 초기화</button>
           </div>
           <p class="field__hint" id="jl-copy-status" role="status" aria-live="polite"></p>
@@ -3317,6 +3346,7 @@
           <button type="button" id="ep-copy" class="ghost">문구·체크리스트 복사</button>
           <button type="button" id="ep-share" class="ghost">결과 공유</button>
         <button type="button" id="ep-img" class="ghost" data-share-card="ep">이미지 저장</button>
+        <button type="button" id="ep-cmp-save" class="ghost" data-compare-save="ep">비교함에 저장</button>
           <span class="field__hint" id="ep-copy-status" role="status" aria-live="polite"></span>
         </div>
 
@@ -3435,6 +3465,7 @@
             <button type="button" id="tl-copy" class="ghost">결과 복사</button>
             <button type="button" id="tl-share" class="ghost">결과 공유</button>
         <button type="button" id="tl-img" class="ghost" data-share-card="tl">이미지 저장</button>
+        <button type="button" id="tl-cmp-save" class="ghost" data-compare-save="tl">비교함에 저장</button>
             <button type="button" id="tl-reset" class="ghost">입력 초기화</button>
           </div>
           <p class="field__hint" id="tl-copy-status" role="status" aria-live="polite"></p>
@@ -3549,6 +3580,7 @@
             <button type="button" id="lc-copy" class="ghost">계산 결과 복사</button>
             <button type="button" id="lc-share" class="ghost">결과 공유</button>
         <button type="button" id="lc-img" class="ghost" data-share-card="lc">이미지 저장</button>
+        <button type="button" id="lc-cmp-save" class="ghost" data-compare-save="lc">비교함에 저장</button>
             <button type="button" id="lc-reset" class="ghost">입력 초기화</button>
           </div>
           <p class="field__hint" id="lc-copy-status" role="status" aria-live="polite"></p>
@@ -4009,6 +4041,7 @@
             <button type="button" id="rwc-copy" class="ghost">비교 결과 복사</button>
             <button type="button" id="rwc-share" class="ghost">결과 공유</button>
         <button type="button" id="rwc-img" class="ghost" data-share-card="rwc">이미지 저장</button>
+        <button type="button" id="rwc-cmp-save" class="ghost" data-compare-save="rwc">비교함에 저장</button>
             <button type="button" id="rwc-reset" class="ghost">입력 초기화</button>
           </div>
           <p class="field__hint" id="rwc-copy-status" role="status" aria-live="polite"></p>
@@ -4192,6 +4225,7 @@
             <button type="button" id="nb-copy" class="ghost">결과 복사</button>
             <button type="button" id="nb-share" class="ghost">결과 공유</button>
         <button type="button" id="nb-img" class="ghost" data-share-card="nb">이미지 저장</button>
+        <button type="button" id="nb-cmp-save" class="ghost" data-compare-save="nb">비교함에 저장</button>
             <button type="button" id="nb-reset" class="ghost">입력 초기화</button>
           </div>
           <p class="field__hint" id="nb-copy-status" role="status" aria-live="polite"></p>
@@ -4281,6 +4315,7 @@
             <button type="button" id="dfc-copy" class="ghost">결과 복사</button>
             <button type="button" id="dfc-share" class="ghost">결과 공유</button>
         <button type="button" id="dfc-img" class="ghost" data-share-card="dfc">이미지 저장</button>
+        <button type="button" id="dfc-cmp-save" class="ghost" data-compare-save="dfc">비교함에 저장</button>
           </div>
           <p class="field__hint" id="dfc-copy-status" role="status" aria-live="polite"></p>
         </form>
@@ -4364,6 +4399,7 @@
             <button type="button" id="oc-copy" class="ghost">결과 복사</button>
             <button type="button" id="oc-share" class="ghost">결과 공유</button>
         <button type="button" id="oc-img" class="ghost" data-share-card="oc">이미지 저장</button>
+        <button type="button" id="oc-cmp-save" class="ghost" data-compare-save="oc">비교함에 저장</button>
           </div>
           <p class="field__hint" id="oc-copy-status" role="status" aria-live="polite"></p>
         </form>
@@ -4489,6 +4525,7 @@
             <button type="button" id="cf-copy" class="ghost">결과 복사</button>
             <button type="button" id="cf-share" class="ghost">결과 공유</button>
         <button type="button" id="cf-img" class="ghost" data-share-card="cf">이미지 저장</button>
+        <button type="button" id="cf-cmp-save" class="ghost" data-compare-save="cf">비교함에 저장</button>
             <button type="button" id="cf-reset" class="ghost">입력 초기화</button>
           </div>
           <p class="field__hint" id="cf-copy-status" role="status" aria-live="polite"></p>
@@ -4621,6 +4658,7 @@
             <button type="button" id="cb-copy" class="ghost">결과 복사</button>
             <button type="button" id="cb-share" class="ghost">결과 공유</button>
         <button type="button" id="cb-img" class="ghost" data-share-card="cb">이미지 저장</button>
+        <button type="button" id="cb-cmp-save" class="ghost" data-compare-save="cb">비교함에 저장</button>
             <button type="button" id="cb-reset" class="ghost">입력 초기화</button>
           </div>
           <p class="field__hint" id="cb-copy-status" role="status" aria-live="polite"></p>
@@ -4713,6 +4751,7 @@
             <button type="button" id="sm-copy" class="ghost">가이드 복사</button>
             <button type="button" id="sm-share" class="ghost">결과 공유</button>
         <button type="button" id="sm-img" class="ghost" data-share-card="sm">이미지 저장</button>
+        <button type="button" id="sm-cmp-save" class="ghost" data-compare-save="sm">비교함에 저장</button>
           </div>
           <p class="field__hint" id="sm-copy-status" role="status" aria-live="polite"></p>
         </form>
@@ -4843,6 +4882,7 @@
             <button type="button" id="dcc-copy" class="ghost">결과 복사</button>
             <button type="button" id="dcc-share" class="ghost">결과 공유</button>
         <button type="button" id="dcc-img" class="ghost" data-share-card="dcc">이미지 저장</button>
+        <button type="button" id="dcc-cmp-save" class="ghost" data-compare-save="dcc">비교함에 저장</button>
             <button type="button" id="dcc-reset" class="ghost">입력 초기화</button>
           </div>
           <p class="field__hint" id="dcc-copy-status" role="status" aria-live="polite"></p>
@@ -4951,6 +4991,7 @@
             <button type="button" id="dfd-copy" class="ghost">결과 복사</button>
             <button type="button" id="dfd-share" class="ghost">결과 공유</button>
         <button type="button" id="dfd-img" class="ghost" data-share-card="dfd">이미지 저장</button>
+        <button type="button" id="dfd-cmp-save" class="ghost" data-compare-save="dfd">비교함에 저장</button>
             <button type="button" id="dfd-reset" class="ghost">입력 초기화</button>
           </div>
           <p class="field__hint" id="dfd-copy-status" role="status" aria-live="polite"></p>
@@ -5081,6 +5122,7 @@
             <button type="button" id="fdc-copy" class="ghost">결과 복사</button>
             <button type="button" id="fdc-share" class="ghost">결과 공유</button>
         <button type="button" id="fdc-img" class="ghost" data-share-card="fdc">이미지 저장</button>
+        <button type="button" id="fdc-cmp-save" class="ghost" data-compare-save="fdc">비교함에 저장</button>
             <button type="button" id="fdc-reset" class="ghost">입력 초기화</button>
           </div>
           <p class="field__hint" id="fdc-copy-status" role="status" aria-live="polite"></p>
@@ -5182,6 +5224,7 @@
             <button type="button" id="bfc-copy" class="ghost">결과 복사</button>
             <button type="button" id="bfc-share" class="ghost">결과 공유</button>
         <button type="button" id="bfc-img" class="ghost" data-share-card="bfc">이미지 저장</button>
+        <button type="button" id="bfc-cmp-save" class="ghost" data-compare-save="bfc">비교함에 저장</button>
             <button type="button" id="bfc-reset" class="ghost">입력 초기화</button>
           </div>
           <p class="field__hint" id="bfc-copy-status" role="status" aria-live="polite"></p>
@@ -5327,6 +5370,7 @@
             <button type="button" id="mvc-copy" class="ghost">결과 복사</button>
             <button type="button" id="mvc-share" class="ghost">결과 공유</button>
         <button type="button" id="mvc-img" class="ghost" data-share-card="mvc">이미지 저장</button>
+        <button type="button" id="mvc-cmp-save" class="ghost" data-compare-save="mvc">비교함에 저장</button>
             <button type="button" id="mvc-reset" class="ghost">입력 초기화</button>
           </div>
           <p class="field__hint" id="mvc-copy-status" role="status" aria-live="polite"></p>
@@ -5442,6 +5486,7 @@
             <button type="button" id="trc-copy" class="ghost">결과 복사</button>
             <button type="button" id="trc-share" class="ghost">결과 공유</button>
         <button type="button" id="trc-img" class="ghost" data-share-card="trc">이미지 저장</button>
+        <button type="button" id="trc-cmp-save" class="ghost" data-compare-save="trc">비교함에 저장</button>
             <button type="button" id="trc-reset" class="ghost">입력 초기화</button>
           </div>
           <p class="field__hint" id="trc-copy-status" role="status" aria-live="polite"></p>
@@ -5542,6 +5587,7 @@
             <button type="button" id="tsc-copy" class="ghost">결과 복사</button>
             <button type="button" id="tsc-share" class="ghost">결과 공유</button>
         <button type="button" id="tsc-img" class="ghost" data-share-card="tsc">이미지 저장</button>
+        <button type="button" id="tsc-cmp-save" class="ghost" data-compare-save="tsc">비교함에 저장</button>
             <button type="button" id="tsc-reset" class="ghost">입력 초기화</button>
           </div>
           <p class="field__hint" id="tsc-copy-status" role="status" aria-live="polite"></p>
@@ -5634,6 +5680,7 @@
             <button type="button" id="aac-copy" class="ghost">결과 복사</button>
             <button type="button" id="aac-share" class="ghost">결과 공유</button>
         <button type="button" id="aac-img" class="ghost" data-share-card="aac">이미지 저장</button>
+        <button type="button" id="aac-cmp-save" class="ghost" data-compare-save="aac">비교함에 저장</button>
             <button type="button" id="aac-reset" class="ghost">입력 초기화</button>
           </div>
           <p class="field__hint" id="aac-copy-status" role="status" aria-live="polite"></p>
@@ -5708,6 +5755,7 @@
             <button type="button" id="lp-copy" class="ghost">결과 복사</button>
             <button type="button" id="lp-share" class="ghost">결과 공유</button>
         <button type="button" id="lp-img" class="ghost" data-share-card="lp">이미지 저장</button>
+        <button type="button" id="lp-cmp-save" class="ghost" data-compare-save="lp">비교함에 저장</button>
             <button type="button" id="lp-reset" class="ghost">입력 초기화</button>
           </div>
           <p class="field__hint" id="lp-copy-status" role="status" aria-live="polite"></p>
@@ -5827,6 +5875,7 @@
             <button type="button" id="pv-copy" class="ghost">결과 복사</button>
             <button type="button" id="pv-share" class="ghost">결과 공유</button>
         <button type="button" id="pv-img" class="ghost" data-share-card="pv">이미지 저장</button>
+        <button type="button" id="pv-cmp-save" class="ghost" data-compare-save="pv">비교함에 저장</button>
             <button type="button" id="pv-reset" class="ghost">입력 초기화</button>
           </div>
           <p class="field__hint" id="pv-copy-status" role="status" aria-live="polite"></p>
@@ -5950,6 +5999,7 @@
             <button type="button" id="bcs-copy" class="ghost">결과 복사</button>
             <button type="button" id="bcs-share" class="ghost">결과 공유</button>
         <button type="button" id="bcs-img" class="ghost" data-share-card="bcs">이미지 저장</button>
+        <button type="button" id="bcs-cmp-save" class="ghost" data-compare-save="bcs">비교함에 저장</button>
             <button type="button" id="bcs-reset" class="ghost">입력 초기화</button>
           </div>
           <p class="field__hint" id="bcs-copy-status" role="status" aria-live="polite"></p>
@@ -6058,6 +6108,7 @@
             <button type="button" id="mtd-copy" class="ghost">결과 복사</button>
             <button type="button" id="mtd-share" class="ghost">결과 공유</button>
         <button type="button" id="mtd-img" class="ghost" data-share-card="mtd">이미지 저장</button>
+        <button type="button" id="mtd-cmp-save" class="ghost" data-compare-save="mtd">비교함에 저장</button>
             <button type="button" id="mtd-reset" class="ghost">입력 초기화</button>
           </div>
           <p class="field__hint" id="mtd-copy-status" role="status" aria-live="polite"></p>
@@ -6172,6 +6223,7 @@
             <button type="button" id="liq-copy" class="ghost">결과 복사</button>
             <button type="button" id="liq-share" class="ghost">결과 공유</button>
         <button type="button" id="liq-img" class="ghost" data-share-card="liq">이미지 저장</button>
+        <button type="button" id="liq-cmp-save" class="ghost" data-compare-save="liq">비교함에 저장</button>
             <button type="button" id="liq-reset" class="ghost">입력 초기화</button>
           </div>
           <p class="field__hint" id="liq-copy-status" role="status" aria-live="polite"></p>
@@ -6675,6 +6727,8 @@
 <script src="assets/promo.js?v=20261218a" defer></script>
 <script src="assets/travel-lazy.js?v=20261222a" defer></script>
 <script src="assets/retention.js?v=20261224c" defer></script>
+<script src="assets/compare-box.js?v=20261224a" defer></script>
+<script src="assets/home-search.js?v=20261224a" defer></script>
 <script>
 /* 해시 직접 이동 보강 — 스크립트가 섹션 내용을 그리며 페이지 높이가 바뀌어도
    주소창의 #앵커 위치로 다시 맞춰 줍니다. 지연 로드된 도구 스크립트가 초기화를 마치면

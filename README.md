@@ -1447,3 +1447,32 @@ AdSense(`pub-2802554156227715`)·`ads.txt`·쿠팡 배너, FAQ·출처·안내 �
 - 애드센스 승인 결과는 Google 심사 영역(이번에도 광고 유닛은 넣지 않아 슬롯 `hidden` 유지). Rich Results Test·Search Console URL 검사 등 외부 도구는 실행하지 못했고 JSON-LD 는 로컬 파서로 검증했습니다.
 - Web Share API(files) 는 스텁 시뮬레이션으로만 검증(실기기 확인 필요). 생성 PNG 글꼴은 기기 시스템 한국어 폰트를 씁니다.
 - 정책 문구 스캔은 정규식 휴리스틱(64건 수동 오탐 판정). 라이브 스위프·CLS 는 광고 iframe 차단 상태 측정.
+
+## 51. 19차 — 홈·여행 도구 빠른 검색·분야 필터 + 비교함(결과 저장·최대 3개 나란히 비교) (2026-12-24)
+
+19차는 ① 54개 여행 도구와 전용 페이지 30종을 한글 부분일치·초성·동의어 키워드로 바로 찾는 **실시간 빠른 검색·분야 필터**, ② 도구 결과를 브라우저에 저장해 나란히 비교하는 **비교함**을 더했습니다. 둘 다 순수 클라이언트(외부 요청 0)이고, `assets/affiliate-config.js`는 `enabled: false` 그대로입니다.
+
+**① 빠른 검색·분야 필터 — `assets/home-search.js?v=20261224a` (18,656 B)**
+- 검색창 `#tool-search`(높이 46px / 390 42px) + 분야 칩 6개: `전체` · `공항·출입국` · `수하물·액체` · `비용·면세` · `항공·지연` · `준비·안전` (`.chips.hs-filter` 한 줄 가로 스크롤, 390에서 높이 고정).
+- 실시간: 띄어쓰기 무시 부분일치 + 한글 초성(`ㅁㅅ`→면세, `ㅇㄱ`→여권) + 도구별 동의어 키워드(면세·로밍·수하물·액체·미성년자·여권·연차·보상·공항버스·환율·지퍼백·보조배터리 등). 분야 이름은 검색 대상 글에 넣지 않아 `면세`가 비용 분야 전체를 끌고 오지 않습니다.
+- `index.html`: `section.features`의 도구 목록(`ul.hero__points`) **바로 위**(운항표·날씨·환율 아래 → 첫 화면 운항 조회를 밀지 않음). 검색 대상 83개 = 홈 기능 8 + 여행 도구 45 + 전용 30. 목록 아래쪽에 중복으로 있던 `minor-travel-docs.html`·`liquid-carryon.html` 항목 2개는 정리.
+- `travel.html`: `#travel-toc` 제목 바로 아래(접힌 `details.tocfold` 바깥). 검색 대상 86개 = 목차 56(도구 54 + FAQ·출처) + 전용 페이지 30(문단의 링크 30개를 `span.hs-seo-item`으로 감싸 필터). 검색·칩 선택 시 접힌 목차 자동 펼침, 초기화 시 다시 접힘.
+- 0건이면 `#tool-empty` 안내 + `검색 초기화` 버튼(`#tool-search-reset`). 검색어는 브라우저 안에서만 쓰고 저장·전송하지 않습니다. 라이브 결과 예: 면세 10 · 로밍 3 · 수하물 9 · 액체 3 · 미성년자 1 · 여권 5 · 연차 2 · 보상 5 · 공항버스 5 · 환율 5.
+
+**② 비교함 — `assets/compare-box.js?v=20261224a` (823행)**
+- `localStorage` 키 `airpick_saved_results_v1` 최대 20건(초과 시 오래된 것부터 정리), 외부 전송 0. 프라이빗 모드 등 저장소를 못 쓰면 메모리 보관 + 드로어 안내.
+- 스냅샷은 기존 `share-card.js`의 `AirPickShareCard.resolveData(prefix, btn)`(정밀 provider 5종 + DOM 추출기)을 재사용해 **도구명·판정 배지·요약 결과·세부 3~6항목·기준일·tone**을 담고, `다시 열기` 링크(전용 페이지 파일명 또는 `travel.html#섹션`)를 붙입니다. `pv`·`bcs`·`lp` provider 줄은 앞머리 라벨을 정확히 떼어내 같은 항목이 같은 행에 오게 했고, 라벨 없는 줄은 순번(`세부 1`…)으로 맞춥니다.
+- `비교함에 저장` 버튼(`data-compare-save="<prefix>"`)을 기존 액션 줄에 **정적 삽입**(CLS 0): 전용 29페이지의 `이미지 저장` 바로 뒤 + `dutyfree.html` 두 패널(면세 계산 `dr-import`·텍스리펀 `dr-refund`, `share-card.js` 새 연결) + `travel.html` 30패널 = **총 61개**.
+- 저장된 결과가 없으면 칩·드로어 모두 없음(높이 0). 있으면 오른쪽 아래 고정 `비교함 N` 칩 → 아래에서 올라오는 드로어: 같은 도구 결과 **2~3개를 A·B·C로 골라 나란히 비교표**(판정·핵심 결과·세부 항목·기준일, 다른 값 강조), 다른 도구는 함께 비교 불가 안내 후 선택 새로 시작, 개별 `삭제`, `전체 비우기`(2회 확인), `다시 열기`. `index.html`·`travel.html`·전용 30페이지에서 칩을 열 수 있습니다.
+- `privacy.html`: 표에 `airpick.retention.v1`(최근 본 도구·즐겨찾기)과 `airpick_saved_results_v1`(비교함, 최대 20건)를 추가하고 삭제 방법(항목별 삭제·전체 비우기·브라우저 사이트 데이터·프라이빗 모드)을 동기화.
+
+**캐시 버스팅·검증**
+- `assets/style.css?v=20261224c → 20261224d` 전 페이지(35개) 통일. CSS 블록 58(검색·필터, 4896행~)·59(비교함, 4937행~)는 `style.css` 맨 끝(xmas 블록 1525–1711행 밖)이라 12/27 원복과 무관.
+- `python3 tests/verify_site.py`: **통과 2617 · 실패 0** — JS 단위 테스트 **821건**(800 + `tests/compare-box.test.js` 13 + `tests/home-search.test.js` 8), `check_round19_search_compare()` 추가.
+- 로컬 Playwright E2E(1280·390): **131/131 통과** — 홈 검색(면세·액체·초성 ㅁㅅ/ㅇㄱ·0건·검색 초기화·칩 6개), 여행 검색(로밍·미성년자·목차 자동 펼침), `liquid-carryon.html` 2건 저장 → A vs B 비교표 → B 해제/재선택 → 삭제 → 새로고침 유지 → 전체 비우기, `baggage-comp.html`·`passport-validity.html` 비교표, `travel.html` 패널 저장(`다시 열기` = `travel.html#liquid-carryon`), `index.html`에서 비교함 칩 열기, `dutyfree.html` 저장, 가로 넘침 0·콘솔 오류 0.
+- 로컬 CLS(외부 광고·API 차단, 3회 최대): 대표 전용 페이지 `liquid-carryon`·`baggage-comp`·`passport-validity`·`leave-2027`·`minor-travel-docs`·`lounge` 1280·390 **전부 0.0000**(전후 동일). `travel.html` 1280 0.0110 → 0.0054, 390 0.0000. `index.html` 390 0.0000, 1280은 로컬에서 외부 날씨 스트립 실패 상태 높이 변화로 전후 동일 0.4768(이번 변경과 무관 — 라이브 CLS 별도 측정).
+- 변경 파일: 새 `assets/compare-box.js`·`assets/home-search.js`(배포 대상, `.gitignore`의 `tests/`는 저장소에 포함되지 않음), HTML 35개(`?v=`·버튼·스크립트·검색 블록·privacy), `tests/verify_site.py`·신규 테스트 2개.
+
+**미확인·한계**
+- 비교함은 이 브라우저에만 저장됩니다(로그인·기기 간 동기화 없음). 저장 시점의 결과 스냅샷이며, 도구 입력값 자체를 복원하지는 않습니다(`다시 열기`는 도구 페이지로 이동).
+- 라이브 홈 1280 CLS는 배포 후 재측정값을 `downloads/round19-2026-12-24/`에 남깁니다.

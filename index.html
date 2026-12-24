@@ -31,7 +31,7 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
 <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin />
 <link rel="preconnect" href="https://ads-partners.coupang.com" />
-<link rel="stylesheet" href="assets/style.css?v=20261224c" />
+<link rel="stylesheet" href="assets/style.css?v=20261224d" />
 
 <script>
 /* 재방문 스트립(최근·즐겨찾기) 표시 여부를 첫 페인트 전에 정합니다 — 저장 내역이 없으면 숨김(높이 0px), 있으면 자리를 미리 잡아 CLS 0. */
@@ -736,92 +736,112 @@
     <!-- 핵심 기능 바로가기 — 상단 히어로에서 분리해 운항표 아래에 정리 (검색·안내 문구 유지) -->
     <section class="features" aria-labelledby="features-title">
       <h2 id="features-title" class="features__title">에어픽에서 할 수 있는 것</h2>
+      <div class="tool-finder" id="tool-finder">
+        <div class="tool-search" role="search" aria-label="여행 도구 빠른 검색">
+          <span class="tool-search__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.3-3.3"/></svg>
+          </span>
+          <input type="search" class="tool-search__input" id="tool-search" name="q" placeholder="도구 검색 — 면세, 로밍, 수하물, 액체, 여권, 초성" aria-label="여행 도구 검색 (한글 키워드·초성)" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+          <button type="button" class="tool-search__clear" id="tool-search-clear" aria-label="검색어 지우기" hidden>×</button>
+        </div>
+        <div class="chips hs-filter" role="group" aria-label="분야별 도구 필터">
+          <button type="button" class="chip chip--filter" data-cat="all" aria-pressed="true">전체 <span class="chip__n">83</span></button>
+          <button type="button" class="chip chip--filter" data-cat="airport" aria-pressed="false">공항·출입국 <span class="chip__n">32</span></button>
+          <button type="button" class="chip chip--filter" data-cat="bag" aria-pressed="false">수하물·액체 <span class="chip__n">10</span></button>
+          <button type="button" class="chip chip--filter" data-cat="cost" aria-pressed="false">비용·면세 <span class="chip__n">34</span></button>
+          <button type="button" class="chip chip--filter" data-cat="flight" aria-pressed="false">항공·지연 <span class="chip__n">15</span></button>
+          <button type="button" class="chip chip--filter" data-cat="prep" aria-pressed="false">준비·안전 <span class="chip__n">29</span></button>
+        </div>
+        <p class="hs-note" id="filter-note" role="status" aria-live="polite">도구 83개를 모두 보여줍니다.</p>
+        <div class="tool-empty" id="tool-empty" hidden>
+          <p>조건에 맞는 도구를 찾지 못했습니다. 다른 키워드로 검색하거나 검색을 초기화해 보세요.</p>
+          <button type="button" class="ghost" id="tool-search-reset">검색 초기화</button>
+        </div>
+      </div>
       <ul class="hero__points">
-        <li>편명 검색 <span>KE081 · OZ102 · 7C1104 · LJ501</span></li>
-        <li>지금 ±3시간 <span>한 화면에 꼭 필요한 편만</span></li>
-        <li>인기 취항지 <span>도쿄·오사카·방콕 한 번에</span></li>
-        <li>공동운항 묶기 <span>중복 편명 접어 보기</span></li>
-        <li>터미널 빠른 찾기 <span>항공사만으로 T1·T2·김포</span></li>
-        <li><a href="#skymap">하늘길 라이브 항로 지도</a> <span>비행 중 위치 · FR24 연결</span></li>
-        <li>내 항공편 핀 고정 <span>남은 시간 카운트다운</span></li>
-        <li><a href="#timeline">출국 타임라인 역산기</a> <span>도착·수속·탑승 시각 계산</span></li>
-        <li><a href="travel.html#dday-calendar">출국 D-Day 캘린더(.ics)</a> <span>여권 D-7·체크인 D-24h·공항 도착 D-3h</span></li>
-        <li><a href="travel.html#duty-free">면세·관세 계산기</a> <span>달러·엔·유로·원 환산 · 자진신고 30% 감면</span></li>
-        <li><a href="travel.html#trip-budget">여행 예산·환전 배분 계산기</a> <span>여행지 10곳 · 현금 vs 트래블카드 · 1인 분담금</span></li>
-        <li><a href="travel.html#dutyfree-taxrefund">면세 초과 세액·텍스리펀</a> <span>$800 초과 관세 · 일본·유럽·태국·싱가포르 VAT 환급</span></li>
-        <li><a href="travel.html#jetlag-planner">시차 적응·수면 스케줄 플래너</a> <span>출발 2일 전~기내 수면~도착 후 3일 · 요약 복사</span></li>
-        <li><a href="travel.html#emergency-phrase">현장 대처·보상 청구 문구</a> <span>수하물·여권·병원·카드·결항 · 5개국어 음성 · 증빙 체크리스트</span></li>
-        <li><a href="travel.html#carryon-battery-check">기내 수하물·보조배터리 항공사별 규격 체크기</a> <span>국내 12곳·외항사 9곳 · 세 변 합·무게 · Wh 계산 100Wh/160Wh · 1인 2개 · 단락 방지</span></li>
-        <li><a href="travel.html#safety-medical-guide">해외 소매치기·분실·응급 병원/약국 대처 가이드</a> <span>여행지 16곳 · 긴급 전화·대사관 · 소매치기 수법 · 증상별 5개국어 · 보험 청구 서류</span></li>
-        <li><a href="travel.html#dcc-card-compare">해외 카드 결제 DCC vs 현지통화·트래블카드 비교기</a> <span>결제 금액·통화 12종 · DCC 3~8% · 국제브랜드 1~1.4% · 해외이용 0.18~0.3% · 손실액 비교</span></li>
-        <li><a href="travel.html#dutyfree-discount-calc">면세점·백화점 적립금·카드할인 실구매가 계산기</a> <span>등급할인 · 제휴 적립금 30% 한도 · 카드 청구할인 · 국내 최저가·손익분기 환율</span></li>
-        <li><a href="travel.html#flight-delay-comp">항공 지연·결항 보상금·대응 계산기</a> <span>국내선·국제선·EU261 €250/€400/€600 · 식음료·숙박 지원 · 준비 증빙</span></li>
-        <li><a href="travel.html#baggage-fee-calc">항공사 초과 수하물 요금 &amp; 캐리어 분배 계산기</a> <span>대표 항공사 8곳 무료 위탁 기준 · 초과 요금 · 가방 무게 재분배 제안</span></li>
-        <li><a href="travel.html#mileage-value-calc">항공 마일리지 가치 계산기</a> <span>스카이패스·아시아나 공제표 · 1마일당 원화 가치 · 소멸 예정 마일리지 활용</span></li>
-        <li><a href="travel.html#tip-receipt-calc">해외 식당·카페 영수증 계산기</a> <span>12개국 팁·세금·서비스차지 · N인 분담 · 원화 환산</span></li>
-        <li><a href="travel.html#trip-split-calc">여행 경비 N인 정산기</a> <span>다통화 13종 원화 환산 · 2~10명 · 1인 부담금 · 최소 송금 정산표</span></li>
-        <li><a href="travel.html#airport-access-compare">공항 가는 방법 총비용 비교</a> <span>인천 T1·T2 · 자가용 주차·발렛 vs 택시 vs 공항버스 vs 공항철도</span></li>
-        <li><a href="travel.html#leave-2027">2027 황금연휴·설 연휴 연차 조합 계산기</a> <span>공휴일 24일·대체공휴일 7일 · 연차 N일 최대 연휴 · 출국 추천일 · 예약 골든타임</span></li>
-        <li><a href="passport-validity.html">여권 유효기간·만료 D-day 체크 계산기</a> <span>여행지 14곳 규정 · 6개월 기준 · 필요 최소 만료일 · 잔여 유효기간 · 갱신 준비 시점</span></li>
-        <li><a href="baggage-comp.html">수하물 파손·분실·지연 보상 한도 계산기</a> <span>몬트리올 협약 1,519 SDR · 상법 1,131 계산단위 · SDR 원화 환산 · 통지 기한 7일/21일</span></li>
-        <li><a href="minor-travel-docs.html">미성년자 동반 해외출국 서류 체크기</a> <span>부모동의서 · 영문 가족관계증명서 · 필리핀 WEG · 비동반 소아 UM · 공증·아포스티유</span></li>
-        <li><a href="liquid-carryon.html">기내 액체류 100ml·oz 환산 계산기</a> <span>용기 용량 · 1L 지퍼백 · 면세 STEB · 스프레이 위탁 · 국내선</span></li>
-        <li><a href="travel.html#transit-layover">경유·환승 시간 안전도 &amp; 시내 나들이 판정</a> <span>경유 공항 12곳 · 여유/적정/빠듯·주의/위험 · 무료 환승투어</span></li>
-        <li><a href="travel.html#airport-lounge-card">공항 라운지 카드·PP 손익 계산기</a> <span>왕복 1~12회 · 정가 기준 이용 가치 vs 연회비 · 인천·김포·김해 14곳</span></li>
-        <li><a href="travel.html#airline-baggage">항공사 수하물 비교</a> <span>무게·초과요금 7곳 비교</span></li>
-        <li><a href="travel.html#checklist">출국 D-day 체크리스트</a> <span>여권·액체류·보조배터리 점검</span></li>
-        <li><a href="travel.html#packing">스마트 짐싸기·반입 판정</a> <span>성격·일수별 체크리스트와 50여 품목</span></li>
-        <li><a href="travel.html#lounges">공항 라운지·편의시설</a> <span>인천 T1·탑승동·T2 / 김포 / 김해</span></li>
-        <li><a href="travel.html#terminal-guide">공항 편의시설 위치 가이드</a> <span>샤워·수면 · 수유실·유모차 · 약국 · 유심 · 물품보관</span></li>
-        <li><a href="travel.html#insurance-check">여행자보험·항공권 취소수수료 체크</a> <span>권역·동반자별 특약 · 24시간 무료취소 · 세금 환급</span></li>
-        <li><a href="travel.html#destinations">취항지 시차·입국서류</a> <span>20곳 현지 시각·비자·전압</span></li>
-        <li><a href="travel.html#entry-docs">국가별 입국서류·비자 체크리스트</a> <span>Visit Japan Web·ESTA·TDAC·TWAC·D-Day 체크</span></li>
-        <li><a href="travel.html#baggage-rules">기내 반입·위탁 수하물 규정 검색</a> <span>보조배터리·STEB·고데기·통조림 주제별 필터</span></li>
-        <li><a href="travel.html#bus-routes">공항 리무진 노선 검색</a> <span>동네로 찾는 첫차·막차·승차장</span></li>
-        <li><a href="travel.html#travel-cards">트래블카드 vs 은행 환전</a> <span>예산별 수수료 차이 계산</span></li>
-        <li><a href="travel.html#roaming-esim">로밍 vs eSIM 비교</a> <span>통신 3사·포켓와이파이 비용</span></li>
-        <li><a href="travel.html#roaming-wifi-compare">로밍·eSIM·포켓와이파이 3종 손익 비교</a> <span>여행지 9개국 · 1~30일 · 1~5명 · 1인/전체 비용 · 1순위 추천</span></li>
-        <li><a href="travel.html#rental-idp-check">해외 렌터카·국제운전면허 체크</a> <span>13개국 좌우측 통행 · 필요 서류 · ZTL·보험 체크리스트</span></li>
-        <li><a href="travel.html#night-bus">심야·새벽 공항버스 &amp; 공항철도 막차·첫차</a> <span>인천 T1·T2·김포 · 심야버스 14개 노선 · 택시 심야 할증 비교</span></li>
-        <li><a href="travel.html#dutyfree-compare">면세 주류·향수·담배 한도 &amp; 시중가 비교</a> <span>술 2L·$400 · 향수 100ml · 담배 200개비 · 세후 절약액</span></li>
-        <li><a href="travel.html#overseas-customs">해외 직구·면세 합산 관세 계산기</a> <span>목록통관 $150·미국 $200 · 합산과세 · 영양제 6병 · 예상 세액</span></li>
-        <li><a href="travel.html#congestion-forecast">공항 출국장 혼잡도 예측·도착 타임라인</a> <span>인천 T1·T2·김포 · 시간대별 대기 · 요일·성수기 · SES·스마트패스</span></li>
-        <li><a href="travel.html#parking">공항 주차비 예상 계산기</a> <span>인천·김포·김해 요금표 · 감면 · 주차장별 비교</span></li>
-        <li><a href="travel.html#smartpass">스마트패스·자동출입국심사(SES)·출국 우대</a> <span>ICN SMARTPASS · SES · 혼잡 시간대 도착 권장</span></li>
-        <li><a href="travel.html#compensation">항공권 지연·결항 보상 체크</a> <span>소비자분쟁해결기준 · EU261 · 현장 증빙</span></li>
-        <li><a href="travel.html#phrasebook">5개국어 여행 필수 회화</a> <span>영어·일본어·중국어·베트남어·태국어 · 한글 발음 · 들려주기</span></li>
-        <li><a href="travel.html#local-guide">국가별 전압·어댑터·팁·긴급연락처</a> <span>12개국 전압·플러그 · 팁 문화 · 유심·교통카드 · 영사콜센터</span></li>
-        <li><a href="travel.html#customs-quarantine">세관·검역·상비약 체크</a> <span>해외 7개국 반입금지·처방약 · 한국 귀국 800달러·자진신고 30%·Q-CODE</span></li>
-        <li><a href="travel.html#checkin-guide">항공사별 터미널·공항 도착 시각 계산</a> <span>인천 T1·T2·김포 국제선 · 체크인 카운터 · 집 출발 역산</span></li>
-        <li><a href="travel.html#fuel">항공 유류할증료</a> <span>2027년 1월 국제선 25→17단계 인하 · 대한항공 최대 12만 900원↓(편도)</span></li>
-        <li><a href="lounge.html">라운지 카드·PP 손익 — 전용 페이지</a> <span>연회비 본전 계산 · 인천·김포·김해 14곳</span></li>
-        <li><a href="dutyfree.html">면세 한도 $800·텍스리펀 — 전용 페이지</a> <span>초과 관세·자진신고 30% · 9개국 VAT 환급</span></li>
-        <li><a href="budget.html">여행 예산·환전 배분 — 전용 페이지</a> <span>1인 1일 경비 · 현금 vs 트래블카드</span></li>
-        <li><a href="transit.html">환승 시간 판정 — 전용 페이지</a> <span>경유 공항 12곳 · 시내 나들이·환승투어</span></li>
-        <li><a href="entry-docs.html">입국서류 D-Day 체크 — 전용 페이지</a> <span>ESTA·Visit Japan Web·ETIAS 15개국</span></li>
-        <li><a href="night-bus.html">심야버스·공항철도 막차 — 전용 페이지</a> <span>인천 T1·T2·김포 · 심야버스 14개 노선 · 택시 심야 할증</span></li>
-        <li><a href="overseas-customs.html">해외 직구 관세 계산 — 전용 페이지</a> <span>목록통관 $150·미국 $200 · 합산과세 · 영양제 6병</span></li>
-        <li><a href="congestion.html">공항 혼잡도·도착 타임라인 — 전용 페이지</a> <span>인천 T1·T2·김포 · 시간대별 대기 · SES·스마트패스</span></li>
-        <li><a href="dutyfree-compare.html">면세 주류·향수·담배 비교 — 전용 페이지</a> <span>술 2L·$400 · 향수 100ml · 담배 200개비 · 세후 절약액</span></li>
-        <li><a href="roaming.html">로밍·eSIM·포켓와이파이 비교 — 전용 페이지</a> <span>여행지 9개국 · 1~30일 · 1~5명 · 1순위 추천</span></li>
-        <li><a href="checkin.html">항공사 터미널·공항 도착 계산 — 전용 페이지</a> <span>인천 T1·T2·김포 52개 항공사 · 셀프백드랍 · 집 출발 역산</span></li>
-        <li><a href="jetlag.html">시차 적응·수면 스케줄 — 전용 페이지</a> <span>도착 도시 21곳 · 동향·서향 · 출발 2일 전~도착 후 3일</span></li>
-        <li><a href="emergency.html">해외 현장 대처 5개국어 문구 — 전용 페이지</a> <span>수하물·여권·병원·카드·결항 5상황 · 25문장 · 증빙 체크리스트</span></li>
-        <li><a href="insurance.html">여행자보험·항공권 취소수수료 체크 — 전용 페이지</a> <span>권역 3곳 · 동반자 4종 · 필수 특약 · 24시간 무료취소</span></li>
-        <li><a href="terminal.html">공항 편의시설 위치 가이드 — 전용 페이지</a> <span>인천 T1·T2·김포·김해 5개 터미널 · 73개 시설</span></li>
-        <li><a href="carryon.html">기내 수하물·보조배터리 규격 체크 — 전용 페이지</a> <span>국내 12곳·외항사 9곳 · 세 변 합·무게 · Wh 계산 100Wh/160Wh · 1인 2개</span></li>
-        <li><a href="safety.html">해외 소매치기·안전·의료 가이드 — 전용 페이지</a> <span>여행지 16곳 · 긴급 전화·대사관 · 증상별 5개국어 · 보험 청구 서류</span></li>
-        <li><a href="dcc-compare.html">해외 카드 결제 DCC 원화결제 vs 현지통화 비교 — 전용 페이지</a> <span>결제 금액·통화 12종 · DCC 3~8% · 국제브랜드 1~1.4% · 해외이용 0.18~0.3% · 손실액 비교</span></li>
-        <li><a href="dutyfree-calc.html">면세점 적립금·카드할인 실구매가 계산기 — 전용 페이지</a> <span>등급할인 · 제휴 적립금 30% 한도 · 카드 청구할인 · 국내 최저가·손익분기 환율</span></li>
-        <li><a href="delay-comp.html">항공 지연·결항 보상금 계산기 (국내선·국제선·EU261) — 전용 페이지</a> <span>소비자분쟁해결기준 10~30% · EU261 €250/€400/€600 · USD 200~600 · 식음료·숙박 지원</span></li>
-        <li><a href="baggage-fee.html">항공사 초과 수하물 요금·캐리어 분배 계산기 — 전용 페이지</a> <span>항공사 8곳 · 무료 위탁 15~23kg · 1kg 초과 12,000~30,000원 · 무게 나누기</span></li>
-        <li><a href="mileage.html">항공 마일리지 가치·소멸 활용 계산기 — 전용 페이지</a> <span>스카이패스·아시아나 공제표 · 1마일 원화 가치 · 소멸 예정 마일리지</span></li>
-        <li><a href="tip-calc.html">해외 식당·카페 팁·영수증 계산기 — 전용 페이지</a> <span>12개국 팁·세금·서비스차지 · 세전 역산 · N인 분담 · 원화 환산</span></li>
-        <li><a href="trip-split.html">여행 경비 N인 정산기 — 전용 페이지</a> <span>다통화 13종 원화 환산 · 2~10명 · 1인 부담금 · 최소 송금 정산표</span></li>
-        <li><a href="airport-access.html">공항 가는 방법 총비용 비교 — 전용 페이지</a> <span>인천 T1·T2 · 자가용 주차·발렛 vs 택시 vs 공항버스 vs 공항철도</span></li>
-        <li><a href="leave-2027.html">2027 황금연휴·설 연휴 연차 조합 — 전용 페이지</a> <span>공휴일 24일·대체공휴일 7일 · 연차 N일 최대 연휴 · 출국 추천일 · 예약 골든타임</span></li>
-        <li><a href="minor-travel-docs.html">미성년자 동반 해외출국 서류 체크기 — 전용 페이지</a> <span>부모동의서 · 영문 가족관계증명서 · 필리핀 WEG · 비동반 소아 UM · 공증·아포스티유</span></li>
-        <li><a href="liquid-carryon.html">기내 액체류 100ml·oz 환산 계산기 — 전용 페이지</a> <span>용기 용량 · 1L 지퍼백 · 면세 STEB · 스프레이 위탁 · 국내선</span></li>
+        <li data-hs-item data-hs-key="index-feat">편명 검색 <span>KE081 · OZ102 · 7C1104 · LJ501</span></li>
+        <li data-hs-item data-hs-key="index-feat">지금 ±3시간 <span>한 화면에 꼭 필요한 편만</span></li>
+        <li data-hs-item data-hs-key="index-feat">인기 취항지 <span>도쿄·오사카·방콕 한 번에</span></li>
+        <li data-hs-item data-hs-key="index-feat">공동운항 묶기 <span>중복 편명 접어 보기</span></li>
+        <li data-hs-item data-hs-key="index-feat">터미널 빠른 찾기 <span>항공사만으로 T1·T2·김포</span></li>
+        <li data-hs-item data-hs-key="index-skymap"><a href="#skymap">하늘길 라이브 항로 지도</a> <span>비행 중 위치 · FR24 연결</span></li>
+        <li data-hs-item data-hs-key="index-feat">내 항공편 핀 고정 <span>남은 시간 카운트다운</span></li>
+        <li data-hs-item data-hs-key="index-timeline"><a href="#timeline">출국 타임라인 역산기</a> <span>도착·수속·탑승 시각 계산</span></li>
+        <li data-hs-item data-hs-key="dday-calendar"><a href="travel.html#dday-calendar">출국 D-Day 캘린더(.ics)</a> <span>여권 D-7·체크인 D-24h·공항 도착 D-3h</span></li>
+        <li data-hs-item data-hs-key="duty-free"><a href="travel.html#duty-free">면세·관세 계산기</a> <span>달러·엔·유로·원 환산 · 자진신고 30% 감면</span></li>
+        <li data-hs-item data-hs-key="trip-budget"><a href="travel.html#trip-budget">여행 예산·환전 배분 계산기</a> <span>여행지 10곳 · 현금 vs 트래블카드 · 1인 분담금</span></li>
+        <li data-hs-item data-hs-key="dutyfree-taxrefund"><a href="travel.html#dutyfree-taxrefund">면세 초과 세액·텍스리펀</a> <span>$800 초과 관세 · 일본·유럽·태국·싱가포르 VAT 환급</span></li>
+        <li data-hs-item data-hs-key="jetlag-planner"><a href="travel.html#jetlag-planner">시차 적응·수면 스케줄 플래너</a> <span>출발 2일 전~기내 수면~도착 후 3일 · 요약 복사</span></li>
+        <li data-hs-item data-hs-key="emergency-phrase"><a href="travel.html#emergency-phrase">현장 대처·보상 청구 문구</a> <span>수하물·여권·병원·카드·결항 · 5개국어 음성 · 증빙 체크리스트</span></li>
+        <li data-hs-item data-hs-key="carryon-battery-check"><a href="travel.html#carryon-battery-check">기내 수하물·보조배터리 항공사별 규격 체크기</a> <span>국내 12곳·외항사 9곳 · 세 변 합·무게 · Wh 계산 100Wh/160Wh · 1인 2개 · 단락 방지</span></li>
+        <li data-hs-item data-hs-key="safety-medical-guide"><a href="travel.html#safety-medical-guide">해외 소매치기·분실·응급 병원/약국 대처 가이드</a> <span>여행지 16곳 · 긴급 전화·대사관 · 소매치기 수법 · 증상별 5개국어 · 보험 청구 서류</span></li>
+        <li data-hs-item data-hs-key="dcc-card-compare"><a href="travel.html#dcc-card-compare">해외 카드 결제 DCC vs 현지통화·트래블카드 비교기</a> <span>결제 금액·통화 12종 · DCC 3~8% · 국제브랜드 1~1.4% · 해외이용 0.18~0.3% · 손실액 비교</span></li>
+        <li data-hs-item data-hs-key="dutyfree-discount-calc"><a href="travel.html#dutyfree-discount-calc">면세점·백화점 적립금·카드할인 실구매가 계산기</a> <span>등급할인 · 제휴 적립금 30% 한도 · 카드 청구할인 · 국내 최저가·손익분기 환율</span></li>
+        <li data-hs-item data-hs-key="flight-delay-comp"><a href="travel.html#flight-delay-comp">항공 지연·결항 보상금·대응 계산기</a> <span>국내선·국제선·EU261 €250/€400/€600 · 식음료·숙박 지원 · 준비 증빙</span></li>
+        <li data-hs-item data-hs-key="baggage-fee-calc"><a href="travel.html#baggage-fee-calc">항공사 초과 수하물 요금 &amp; 캐리어 분배 계산기</a> <span>대표 항공사 8곳 무료 위탁 기준 · 초과 요금 · 가방 무게 재분배 제안</span></li>
+        <li data-hs-item data-hs-key="mileage-value-calc"><a href="travel.html#mileage-value-calc">항공 마일리지 가치 계산기</a> <span>스카이패스·아시아나 공제표 · 1마일당 원화 가치 · 소멸 예정 마일리지 활용</span></li>
+        <li data-hs-item data-hs-key="tip-receipt-calc"><a href="travel.html#tip-receipt-calc">해외 식당·카페 영수증 계산기</a> <span>12개국 팁·세금·서비스차지 · N인 분담 · 원화 환산</span></li>
+        <li data-hs-item data-hs-key="trip-split-calc"><a href="travel.html#trip-split-calc">여행 경비 N인 정산기</a> <span>다통화 13종 원화 환산 · 2~10명 · 1인 부담금 · 최소 송금 정산표</span></li>
+        <li data-hs-item data-hs-key="airport-access-compare"><a href="travel.html#airport-access-compare">공항 가는 방법 총비용 비교</a> <span>인천 T1·T2 · 자가용 주차·발렛 vs 택시 vs 공항버스 vs 공항철도</span></li>
+        <li data-hs-item data-hs-key="leave-2027"><a href="travel.html#leave-2027">2027 황금연휴·설 연휴 연차 조합 계산기</a> <span>공휴일 24일·대체공휴일 7일 · 연차 N일 최대 연휴 · 출국 추천일 · 예약 골든타임</span></li>
+        <li data-hs-item data-hs-key="passport-validity"><a href="passport-validity.html">여권 유효기간·만료 D-day 체크 계산기</a> <span>여행지 14곳 규정 · 6개월 기준 · 필요 최소 만료일 · 잔여 유효기간 · 갱신 준비 시점</span></li>
+        <li data-hs-item data-hs-key="baggage-comp"><a href="baggage-comp.html">수하물 파손·분실·지연 보상 한도 계산기</a> <span>몬트리올 협약 1,519 SDR · 상법 1,131 계산단위 · SDR 원화 환산 · 통지 기한 7일/21일</span></li>
+        <li data-hs-item data-hs-key="minor-travel-docs"><a href="minor-travel-docs.html">미성년자 동반 해외출국 서류 체크기</a> <span>부모동의서 · 영문 가족관계증명서 · 필리핀 WEG · 비동반 소아 UM · 공증·아포스티유</span></li>
+        <li data-hs-item data-hs-key="liquid-carryon"><a href="liquid-carryon.html">기내 액체류 100ml·oz 환산 계산기</a> <span>용기 용량 · 1L 지퍼백 · 면세 STEB · 스프레이 위탁 · 국내선</span></li>
+        <li data-hs-item data-hs-key="transit-layover"><a href="travel.html#transit-layover">경유·환승 시간 안전도 &amp; 시내 나들이 판정</a> <span>경유 공항 12곳 · 여유/적정/빠듯·주의/위험 · 무료 환승투어</span></li>
+        <li data-hs-item data-hs-key="airport-lounge-card"><a href="travel.html#airport-lounge-card">공항 라운지 카드·PP 손익 계산기</a> <span>왕복 1~12회 · 정가 기준 이용 가치 vs 연회비 · 인천·김포·김해 14곳</span></li>
+        <li data-hs-item data-hs-key="airline-baggage"><a href="travel.html#airline-baggage">항공사 수하물 비교</a> <span>무게·초과요금 7곳 비교</span></li>
+        <li data-hs-item data-hs-key="checklist"><a href="travel.html#checklist">출국 D-day 체크리스트</a> <span>여권·액체류·보조배터리 점검</span></li>
+        <li data-hs-item data-hs-key="packing"><a href="travel.html#packing">스마트 짐싸기·반입 판정</a> <span>성격·일수별 체크리스트와 50여 품목</span></li>
+        <li data-hs-item data-hs-key="lounges"><a href="travel.html#lounges">공항 라운지·편의시설</a> <span>인천 T1·탑승동·T2 / 김포 / 김해</span></li>
+        <li data-hs-item data-hs-key="terminal-guide"><a href="travel.html#terminal-guide">공항 편의시설 위치 가이드</a> <span>샤워·수면 · 수유실·유모차 · 약국 · 유심 · 물품보관</span></li>
+        <li data-hs-item data-hs-key="insurance-check"><a href="travel.html#insurance-check">여행자보험·항공권 취소수수료 체크</a> <span>권역·동반자별 특약 · 24시간 무료취소 · 세금 환급</span></li>
+        <li data-hs-item data-hs-key="destinations"><a href="travel.html#destinations">취항지 시차·입국서류</a> <span>20곳 현지 시각·비자·전압</span></li>
+        <li data-hs-item data-hs-key="entry-docs"><a href="travel.html#entry-docs">국가별 입국서류·비자 체크리스트</a> <span>Visit Japan Web·ESTA·TDAC·TWAC·D-Day 체크</span></li>
+        <li data-hs-item data-hs-key="baggage-rules"><a href="travel.html#baggage-rules">기내 반입·위탁 수하물 규정 검색</a> <span>보조배터리·STEB·고데기·통조림 주제별 필터</span></li>
+        <li data-hs-item data-hs-key="bus-routes"><a href="travel.html#bus-routes">공항 리무진 노선 검색</a> <span>동네로 찾는 첫차·막차·승차장</span></li>
+        <li data-hs-item data-hs-key="travel-cards"><a href="travel.html#travel-cards">트래블카드 vs 은행 환전</a> <span>예산별 수수료 차이 계산</span></li>
+        <li data-hs-item data-hs-key="roaming-esim"><a href="travel.html#roaming-esim">로밍 vs eSIM 비교</a> <span>통신 3사·포켓와이파이 비용</span></li>
+        <li data-hs-item data-hs-key="roaming-wifi-compare"><a href="travel.html#roaming-wifi-compare">로밍·eSIM·포켓와이파이 3종 손익 비교</a> <span>여행지 9개국 · 1~30일 · 1~5명 · 1인/전체 비용 · 1순위 추천</span></li>
+        <li data-hs-item data-hs-key="rental-idp-check"><a href="travel.html#rental-idp-check">해외 렌터카·국제운전면허 체크</a> <span>13개국 좌우측 통행 · 필요 서류 · ZTL·보험 체크리스트</span></li>
+        <li data-hs-item data-hs-key="night-bus"><a href="travel.html#night-bus">심야·새벽 공항버스 &amp; 공항철도 막차·첫차</a> <span>인천 T1·T2·김포 · 심야버스 14개 노선 · 택시 심야 할증 비교</span></li>
+        <li data-hs-item data-hs-key="dutyfree-compare"><a href="travel.html#dutyfree-compare">면세 주류·향수·담배 한도 &amp; 시중가 비교</a> <span>술 2L·$400 · 향수 100ml · 담배 200개비 · 세후 절약액</span></li>
+        <li data-hs-item data-hs-key="overseas-customs"><a href="travel.html#overseas-customs">해외 직구·면세 합산 관세 계산기</a> <span>목록통관 $150·미국 $200 · 합산과세 · 영양제 6병 · 예상 세액</span></li>
+        <li data-hs-item data-hs-key="congestion-forecast"><a href="travel.html#congestion-forecast">공항 출국장 혼잡도 예측·도착 타임라인</a> <span>인천 T1·T2·김포 · 시간대별 대기 · 요일·성수기 · SES·스마트패스</span></li>
+        <li data-hs-item data-hs-key="parking"><a href="travel.html#parking">공항 주차비 예상 계산기</a> <span>인천·김포·김해 요금표 · 감면 · 주차장별 비교</span></li>
+        <li data-hs-item data-hs-key="smartpass"><a href="travel.html#smartpass">스마트패스·자동출입국심사(SES)·출국 우대</a> <span>ICN SMARTPASS · SES · 혼잡 시간대 도착 권장</span></li>
+        <li data-hs-item data-hs-key="compensation"><a href="travel.html#compensation">항공권 지연·결항 보상 체크</a> <span>소비자분쟁해결기준 · EU261 · 현장 증빙</span></li>
+        <li data-hs-item data-hs-key="phrasebook"><a href="travel.html#phrasebook">5개국어 여행 필수 회화</a> <span>영어·일본어·중국어·베트남어·태국어 · 한글 발음 · 들려주기</span></li>
+        <li data-hs-item data-hs-key="local-guide"><a href="travel.html#local-guide">국가별 전압·어댑터·팁·긴급연락처</a> <span>12개국 전압·플러그 · 팁 문화 · 유심·교통카드 · 영사콜센터</span></li>
+        <li data-hs-item data-hs-key="customs-quarantine"><a href="travel.html#customs-quarantine">세관·검역·상비약 체크</a> <span>해외 7개국 반입금지·처방약 · 한국 귀국 800달러·자진신고 30%·Q-CODE</span></li>
+        <li data-hs-item data-hs-key="checkin-guide"><a href="travel.html#checkin-guide">항공사별 터미널·공항 도착 시각 계산</a> <span>인천 T1·T2·김포 국제선 · 체크인 카운터 · 집 출발 역산</span></li>
+        <li data-hs-item data-hs-key="fuel"><a href="travel.html#fuel">항공 유류할증료</a> <span>2027년 1월 국제선 25→17단계 인하 · 대한항공 최대 12만 900원↓(편도)</span></li>
+        <li data-hs-item data-hs-key="lounge"><a href="lounge.html">라운지 카드·PP 손익 — 전용 페이지</a> <span>연회비 본전 계산 · 인천·김포·김해 14곳</span></li>
+        <li data-hs-item data-hs-key="dutyfree"><a href="dutyfree.html">면세 한도 $800·텍스리펀 — 전용 페이지</a> <span>초과 관세·자진신고 30% · 9개국 VAT 환급</span></li>
+        <li data-hs-item data-hs-key="budget"><a href="budget.html">여행 예산·환전 배분 — 전용 페이지</a> <span>1인 1일 경비 · 현금 vs 트래블카드</span></li>
+        <li data-hs-item data-hs-key="transit"><a href="transit.html">환승 시간 판정 — 전용 페이지</a> <span>경유 공항 12곳 · 시내 나들이·환승투어</span></li>
+        <li data-hs-item data-hs-key="entry-docs"><a href="entry-docs.html">입국서류 D-Day 체크 — 전용 페이지</a> <span>ESTA·Visit Japan Web·ETIAS 15개국</span></li>
+        <li data-hs-item data-hs-key="night-bus"><a href="night-bus.html">심야버스·공항철도 막차 — 전용 페이지</a> <span>인천 T1·T2·김포 · 심야버스 14개 노선 · 택시 심야 할증</span></li>
+        <li data-hs-item data-hs-key="overseas-customs"><a href="overseas-customs.html">해외 직구 관세 계산 — 전용 페이지</a> <span>목록통관 $150·미국 $200 · 합산과세 · 영양제 6병</span></li>
+        <li data-hs-item data-hs-key="congestion"><a href="congestion.html">공항 혼잡도·도착 타임라인 — 전용 페이지</a> <span>인천 T1·T2·김포 · 시간대별 대기 · SES·스마트패스</span></li>
+        <li data-hs-item data-hs-key="dutyfree-compare"><a href="dutyfree-compare.html">면세 주류·향수·담배 비교 — 전용 페이지</a> <span>술 2L·$400 · 향수 100ml · 담배 200개비 · 세후 절약액</span></li>
+        <li data-hs-item data-hs-key="roaming"><a href="roaming.html">로밍·eSIM·포켓와이파이 비교 — 전용 페이지</a> <span>여행지 9개국 · 1~30일 · 1~5명 · 1순위 추천</span></li>
+        <li data-hs-item data-hs-key="checkin"><a href="checkin.html">항공사 터미널·공항 도착 계산 — 전용 페이지</a> <span>인천 T1·T2·김포 52개 항공사 · 셀프백드랍 · 집 출발 역산</span></li>
+        <li data-hs-item data-hs-key="jetlag"><a href="jetlag.html">시차 적응·수면 스케줄 — 전용 페이지</a> <span>도착 도시 21곳 · 동향·서향 · 출발 2일 전~도착 후 3일</span></li>
+        <li data-hs-item data-hs-key="emergency"><a href="emergency.html">해외 현장 대처 5개국어 문구 — 전용 페이지</a> <span>수하물·여권·병원·카드·결항 5상황 · 25문장 · 증빙 체크리스트</span></li>
+        <li data-hs-item data-hs-key="insurance"><a href="insurance.html">여행자보험·항공권 취소수수료 체크 — 전용 페이지</a> <span>권역 3곳 · 동반자 4종 · 필수 특약 · 24시간 무료취소</span></li>
+        <li data-hs-item data-hs-key="terminal"><a href="terminal.html">공항 편의시설 위치 가이드 — 전용 페이지</a> <span>인천 T1·T2·김포·김해 5개 터미널 · 73개 시설</span></li>
+        <li data-hs-item data-hs-key="carryon"><a href="carryon.html">기내 수하물·보조배터리 규격 체크 — 전용 페이지</a> <span>국내 12곳·외항사 9곳 · 세 변 합·무게 · Wh 계산 100Wh/160Wh · 1인 2개</span></li>
+        <li data-hs-item data-hs-key="safety"><a href="safety.html">해외 소매치기·안전·의료 가이드 — 전용 페이지</a> <span>여행지 16곳 · 긴급 전화·대사관 · 증상별 5개국어 · 보험 청구 서류</span></li>
+        <li data-hs-item data-hs-key="dcc-compare"><a href="dcc-compare.html">해외 카드 결제 DCC 원화결제 vs 현지통화 비교 — 전용 페이지</a> <span>결제 금액·통화 12종 · DCC 3~8% · 국제브랜드 1~1.4% · 해외이용 0.18~0.3% · 손실액 비교</span></li>
+        <li data-hs-item data-hs-key="dutyfree-calc"><a href="dutyfree-calc.html">면세점 적립금·카드할인 실구매가 계산기 — 전용 페이지</a> <span>등급할인 · 제휴 적립금 30% 한도 · 카드 청구할인 · 국내 최저가·손익분기 환율</span></li>
+        <li data-hs-item data-hs-key="delay-comp"><a href="delay-comp.html">항공 지연·결항 보상금 계산기 (국내선·국제선·EU261) — 전용 페이지</a> <span>소비자분쟁해결기준 10~30% · EU261 €250/€400/€600 · USD 200~600 · 식음료·숙박 지원</span></li>
+        <li data-hs-item data-hs-key="baggage-fee"><a href="baggage-fee.html">항공사 초과 수하물 요금·캐리어 분배 계산기 — 전용 페이지</a> <span>항공사 8곳 · 무료 위탁 15~23kg · 1kg 초과 12,000~30,000원 · 무게 나누기</span></li>
+        <li data-hs-item data-hs-key="mileage"><a href="mileage.html">항공 마일리지 가치·소멸 활용 계산기 — 전용 페이지</a> <span>스카이패스·아시아나 공제표 · 1마일 원화 가치 · 소멸 예정 마일리지</span></li>
+        <li data-hs-item data-hs-key="tip-calc"><a href="tip-calc.html">해외 식당·카페 팁·영수증 계산기 — 전용 페이지</a> <span>12개국 팁·세금·서비스차지 · 세전 역산 · N인 분담 · 원화 환산</span></li>
+        <li data-hs-item data-hs-key="trip-split"><a href="trip-split.html">여행 경비 N인 정산기 — 전용 페이지</a> <span>다통화 13종 원화 환산 · 2~10명 · 1인 부담금 · 최소 송금 정산표</span></li>
+        <li data-hs-item data-hs-key="airport-access"><a href="airport-access.html">공항 가는 방법 총비용 비교 — 전용 페이지</a> <span>인천 T1·T2 · 자가용 주차·발렛 vs 택시 vs 공항버스 vs 공항철도</span></li>
+        <li data-hs-item data-hs-key="leave-2027"><a href="leave-2027.html">2027 황금연휴·설 연휴 연차 조합 — 전용 페이지</a> <span>공휴일 24일·대체공휴일 7일 · 연차 N일 최대 연휴 · 출국 추천일 · 예약 골든타임</span></li>
       </ul>
     </section>
 
@@ -1407,5 +1427,7 @@
 <script src="assets/app.js?v=20261222g"></script>
 <script src="assets/promo.js?v=20261218a"></script>
 <script src="assets/retention.js?v=20261224c" defer></script>
+<script src="assets/compare-box.js?v=20261224a" defer></script>
+<script src="assets/home-search.js?v=20261224a" defer></script>
 </body>
 </html>

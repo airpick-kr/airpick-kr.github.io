@@ -1,0 +1,319 @@
+/* =========================================================
+   에어픽 홈·여행 도구 — 빠른 검색 · 분야 필터
+   ---------------------------------------------------------
+   · 실시간 검색: 띄어쓰기 무시 부분일치 + 한글 초성(ㅇㄱ → 여권) + 동의어 키워드
+   · 분야 필터 칩 6개: 전체 / 공항·출입국 / 수하물·액체 / 비용·면세 / 항공·지연 / 준비·안전
+     (한 도구가 두 분야에 걸칠 수 있음 — TOOLS[key].c)
+   · 대상: [data-hs-item] 요소. data-hs-key 로 TOOLS 를 찾고, 없으면 전체에서만 보입니다.
+     index.html 은 기능 목록(li 83개), travel.html 은 목차(li 56개) + 전용 페이지 30개.
+   · 검색·필터 결과가 0건이면 안내 + '검색 초기화' 버튼
+   · 외부 요청 없음. 검색어는 브라우저 안에서만 쓰고 어디에도 저장·전송하지 않음
+   ========================================================= */
+(function (global) {
+  'use strict';
+
+  var CATS = {
+    "airport": "공항·출입국",
+    "bag": "수하물·액체",
+    "cost": "비용·면세",
+    "flight": "항공·지연",
+    "prep": "준비·안전"
+  };
+
+  /* key → { c: 분류(cats), k: 검색 동의어·보조 키워드 } */
+  var TOOLS = {
+    "duty-free": { c: "cost", k: "면세 관세 한도 800달러 $800 초과 세액 텍스리펀 환급 간이세율 자진신고 관부가세" },
+    "rules": { c: "cost", k: "간이세율 자진신고 규칙 면세 관세 기본공제" },
+    "baggage-rules": { c: "bag", k: "기내 위탁 수하물 반입 금지 품목 보조배터리 steb 고데기 통조림 액체 스프레이" },
+    "airline-baggage": { c: "bag", k: "항공사 수하물 무게 초과요금 위탁 기내 무료" },
+    "checklist": { c: "prep bag", k: "출국 d-day 체크리스트 여권 액체류 보조배터리 준비물" },
+    "dday-calendar": { c: "prep", k: "출국 d-day 캘린더 ics 일정 알림 여권 체크인" },
+    "packing": { c: "bag prep", k: "스마트 짐싸기 패킹 짐 체크리스트 반입 판정 여행 준비물" },
+    "lounges": { c: "airport prep", k: "공항 라운지 편의시설 샤워 수면" },
+    "parking": { c: "cost airport", k: "공항 주차비 주차 요금 감면 주차장" },
+    "smartpass": { c: "airport", k: "스마트패스 자동출입국심사 ses 출국 우대 셀프" },
+    "compensation": { c: "flight", k: "항공권 지연 결항 보상 소비자분쟁해결기준 eu261 현장 증빙" },
+    "fx": { c: "cost", k: "환율 환전 환산 달러 엔화 유로 위안 원화 취항지" },
+    "travel-cards": { c: "cost", k: "트래블카드 은행 환전 환율 수수료 카드 수수료" },
+    "roaming-esim": { c: "cost prep", k: "로밍 esim 유심 포켓와이파이 와이파이 데이터 통신 휴대폰" },
+    "destinations": { c: "airport prep", k: "취항지 시차 입국서류 비자 전압 현지 시각 도시" },
+    "entry-docs": { c: "airport prep", k: "입국서류 비자 전자여행허가 esta visit japan web etias tdac twac d-day" },
+    "phrasebook": { c: "prep", k: "회화 여행 필수 회화 영어 일본어 중국어 베트남어 태국어 번역 말하기" },
+    "local-guide": { c: "prep", k: "전압 어댑터 팁 긴급연락처 유심 교통카드 영사콜센터 국가별 콘센트" },
+    "terminal-guide": { c: "airport prep", k: "공항 편의시설 위치 가이드 샤워 수면 수유실 유모차 약국 유심 물품보관 충전" },
+    "insurance-check": { c: "prep flight", k: "여행자보험 항공권 취소수수료 취소 보험 특약 무료취소 세금 환급" },
+    "customs-quarantine": { c: "airport prep", k: "세관 검역 상비약 반입금지 처방약 q-code 검역대" },
+    "checkin-guide": { c: "airport", k: "항공사 터미널 셀프백드랍 공항 도착 시각 계산 체크인 카운터 집 출발" },
+    "trip-budget": { c: "cost", k: "여행 예산 환전 환율 트래블카드 배분 경비 1일 예산" },
+    "dutyfree-taxrefund": { c: "cost", k: "면세 한도 초과 관세 텍스리펀 vat 환급 세금" },
+    "jetlag-planner": { c: "prep", k: "시차 적응 수면 스케줄 플래너 시차병 비행기 잠" },
+    "emergency-phrase": { c: "prep", k: "해외 현장 대처 문구 여권 분실 병원 카드 결항 수하물 지연 5개국어 응급" },
+    "transit-layover": { c: "airport", k: "경유 환승 시간 안전도 시내 나들이 환승투어 경유지" },
+    "airport-lounge-card": { c: "airport cost", k: "공항 라운지 카드 pp 손익 계산 연회비 라운지 프라이오리티패스" },
+    "fuel": { c: "flight cost", k: "항공 유류할증료 유류비 유류 할증료 유가" },
+    "arex": { c: "airport cost", k: "공항철도 인천공항 서울역 철도 arex 직통 일반열차" },
+    "bus": { c: "airport cost", k: "리무진 공항버스 심야버스 시간표 버스 노선" },
+    "bus-routes": { c: "airport", k: "공항 리무진 노선 검색 공항버스 정류장 승차장 첫차 막차" },
+    "gimpo": { c: "airport", k: "김포공항 철도 연결 공항철도 김포" },
+    "roaming-wifi-compare": { c: "cost prep", k: "로밍 esim 포켓와이파이 와이파이 3종 비교 통신 데이터" },
+    "rental-idp-check": { c: "airport prep", k: "렌터카 국제운전면허 운전 idp 좌우측 통행 ztl 보험 운전면허" },
+    "night-bus": { c: "airport cost", k: "심야 공항버스 공항철도 막차 첫차 심야버스 택시 심야 할증 새벽" },
+    "dutyfree-compare": { c: "cost", k: "면세 주류 향수 담배 한도 시중가 비교 술 2l 200개비" },
+    "overseas-customs": { c: "cost", k: "해외 직구 관세 목록통관 합산과세 영양제 면세 통관" },
+    "congestion-forecast": { c: "airport", k: "공항 출국장 혼잡도 예측 도착 타임라인 대기 시간 성수기 보안검색" },
+    "carryon-battery-check": { c: "bag", k: "기내 수하물 보조배터리 규격 체크 wh 100wh 160wh 세 변 합 무게 항공사" },
+    "safety-medical-guide": { c: "prep", k: "해외 소매치기 분실 응급 병원 약국 안전 의료 대사관 치안" },
+    "dcc-card-compare": { c: "cost", k: "해외 카드 결제 dcc 원화결제 현지통화 트래블카드 환전 수수료" },
+    "dutyfree-discount-calc": { c: "cost", k: "면세점 적립금 카드할인 실구매가 등급할인 쿠폰 백화점 할인" },
+    "flight-delay-comp": { c: "flight", k: "항공 지연 결항 보상금 eu261 계산기 식음료 숙박 지원 보상" },
+    "baggage-fee-calc": { c: "bag cost", k: "항공사 초과 수하물 요금 캐리어 분배 무게 위탁 초과요금" },
+    "mileage-value-calc": { c: "flight cost", k: "항공 마일리지 가치 소멸 스카이패스 아시아나 공제표" },
+    "tip-receipt-calc": { c: "cost", k: "해외 식당 카페 팁 영수증 팁 계산 서비스차지 분담 봉사료" },
+    "trip-split-calc": { c: "cost", k: "여행 경비 정산 n인 정산 더치페이 다통화 송금 분담" },
+    "airport-access-compare": { c: "airport cost", k: "공항 가는 방법 총비용 비교 주차 발렛 택시 공항버스 공항철도 교통비" },
+    "leave-2027": { c: "prep", k: "2027 황금연휴 설 연휴 연차 조합 휴가 공휴일 대체공휴일 연차 계산" },
+    "passport-validity": { c: "airport prep", k: "여권 유효기간 만료 d-day 여권 만료 6개월 갱신 잔여" },
+    "baggage-comp-sdr": { c: "bag cost", k: "수하물 파손 분실 지연 보상 한도 몬트리올 협약 sdr 상법 배상" },
+    "minor-travel-docs": { c: "airport prep", k: "미성년자 동반 해외출국 서류 부모동의서 가족관계증명서 weg 비동반 소아 um 공증 아포스티유 아이 어린이" },
+    "liquid-carryon": { c: "bag", k: "기내 액체류 100ml oz 지퍼백 화장품 스프레이 면세 steb 액체" },
+    "faq": { c: "", k: "자주 묻는 질문 faq" },
+    "sources": { c: "", k: "자료 출처 기준일 sources" },
+    "lounge": { c: "airport cost", k: "공항 라운지 카드 pp 손익 계산 연회비 라운지 프라이오리티패스" },
+    "dutyfree": { c: "cost", k: "면세 한도 800달러 텍스리펀 관세 초과 세액 환급" },
+    "budget": { c: "cost", k: "여행 예산 환전 환율 트래블카드 배분 경비 1일 예산" },
+    "transit": { c: "airport", k: "경유 환승 시간 판정 시내 나들이 환승투어 경유지" },
+    "congestion": { c: "airport", k: "공항 출국장 혼잡도 도착 타임라인 대기 시간" },
+    "roaming": { c: "cost prep", k: "로밍 esim 포켓와이파이 와이파이 비교 통신 데이터" },
+    "checkin": { c: "airport", k: "항공사 터미널 공항 도착 계산 체크인 카운터 셀프백드랍" },
+    "jetlag": { c: "prep", k: "시차 적응 수면 스케줄 플래너 시차병" },
+    "emergency": { c: "prep", k: "해외 현장 대처 문구 5개국어 여권 분실 병원 결항 응급" },
+    "insurance": { c: "prep flight", k: "여행자보험 항공권 취소수수료 취소 보험 특약" },
+    "terminal": { c: "airport prep", k: "공항 편의시설 위치 가이드 샤워 수면 수유실 약국 유심" },
+    "carryon": { c: "bag", k: "기내 수하물 보조배터리 규격 체크 wh 세 변 합 무게" },
+    "safety": { c: "prep", k: "해외 소매치기 안전 의료 가이드 응급 병원 대사관" },
+    "dcc-compare": { c: "cost", k: "해외 카드 결제 dcc 원화결제 현지통화 트래블카드" },
+    "dutyfree-calc": { c: "cost", k: "면세점 적립금 카드할인 실구매가 등급할인 쿠폰" },
+    "delay-comp": { c: "flight", k: "항공 지연 결항 보상금 eu261 계산기 식음료 숙박" },
+    "baggage-fee": { c: "bag cost", k: "항공사 초과 수하물 요금 캐리어 분배 무게 위탁" },
+    "mileage": { c: "flight cost", k: "항공 마일리지 가치 소멸 스카이패스 아시아나 공제표" },
+    "tip-calc": { c: "cost", k: "해외 식당 카페 팁 영수증 팁 계산 서비스차지 분담" },
+    "trip-split": { c: "cost", k: "여행 경비 정산 n인 정산 더치페이 다통화 송금" },
+    "airport-access": { c: "airport cost", k: "공항 가는 방법 총비용 비교 주차 발렛 택시 공항버스 공항철도 교통비" },
+    "baggage-comp": { c: "bag cost", k: "수하물 파손 분실 지연 보상 한도 몬트리올 협약 sdr 배상" },
+    "index-feat": { c: "airport flight", k: "편명 검색 지금 ±3시간 인기 취항지 공동운항 터미널 빠른 찾기 내 항공편 핀 고정 실시간 운항표 도착 출발" },
+    "index-skymap": { c: "flight", k: "하늘길 라이브 항로 지도 비행 위치 fr24 항로" },
+    "index-timeline": { c: "airport prep", k: "출국 타임라인 역산기 도착 수속 탑승 시각 계산" }
+  };
+
+  /* ---------- 한글 초성 ---------- */
+  var CHO = ['ㄱ', 'ㄲ', 'ㄴ', 'ㄷ', 'ㄸ', 'ㄹ', 'ㅁ', 'ㅂ', 'ㅃ', 'ㅅ', 'ㅆ', 'ㅇ', 'ㅈ', 'ㅉ', 'ㅊ', 'ㅋ', 'ㅌ', 'ㅍ', 'ㅎ'];
+
+  function choseong(s) {
+    var out = '';
+    var str = String(s == null ? '' : s).toLowerCase();
+    for (var i = 0; i < str.length; i++) {
+      var c = str.charCodeAt(i);
+      if (c >= 0xac00 && c <= 0xd7a3) out += CHO[Math.floor((c - 0xac00) / 588)];
+      else if (c >= 0x3131 && c <= 0x314e) out += str.charAt(i);
+      else if (c === 32 || c === 9 || c === 10 || c === 13) continue;
+      else out += str.charAt(i);
+    }
+    return out;
+  }
+
+  function norm(s) {
+    return String(s == null ? '' : s).toLowerCase().replace(/[\s\u00a0]+/g, '');
+  }
+
+  function isJamo(s) { return /^[ㄱ-ㅎ]+$/.test(s); }
+
+  function tokensOf(query) {
+    var q = String(query == null ? '' : query).toLowerCase().replace(/[\u00a0]+/g, ' ').trim();
+    if (!q) return [];
+    var parts = q.split(/\s+/);
+    var out = [];
+    for (var i = 0; i < parts.length; i++) if (parts[i]) out.push(parts[i]);
+    return out;
+  }
+
+  /** entry = {hay, cho} — 모든 토큰이 부분일치 또는 초성일치해야 통과 */
+  function matches(query, entry) {
+    if (!entry) return false;
+    var toks = tokensOf(query);
+    if (!toks.length) return true;
+    for (var i = 0; i < toks.length; i++) {
+      var t = norm(toks[i]);
+      if (!t) continue;
+      if (entry.hay.indexOf(t) >= 0) continue;
+      if (isJamo(t) && entry.cho.indexOf(t) >= 0) continue;
+      return false;
+    }
+    return true;
+  }
+
+  function catsOf(key) {
+    var t = TOOLS[key];
+    if (!t || !t.c) return [];
+    var parts = String(t.c).split(/\s+/);
+    var out = [];
+    for (var i = 0; i < parts.length; i++) if (parts[i] && CATS[parts[i]]) out.push(parts[i]);
+    return out;
+  }
+
+  function keywordsOf(key) {
+    var t = TOOLS[key];
+    return t && t.k ? t.k : '';
+  }
+
+  /* 검색 대상 글 = 화면 문구 + 동의어 키워드. 분야 이름은 넣지 않습니다 —
+     분야는 칩으로 고르고, '면세' 같은 검색어가 비용 분야 전체(34개)를 끌고 오지 않게. */
+  function buildEntry(key, text) {
+    var cats = catsOf(key);
+    var hay = String(text || '') + ' ' + keywordsOf(key);
+    return { key: key, cats: cats, hay: norm(hay), cho: choseong(hay) };
+  }
+
+  function init(d) {
+    d = d || global.document;
+    if (!d || typeof d.querySelectorAll !== 'function') return null;
+    var finder = d.getElementById ? d.getElementById('tool-finder') : null;
+    var input = d.getElementById ? d.getElementById('tool-search') : null;
+    if (!finder || !input) return null;
+    var nodes = d.querySelectorAll('[data-hs-item]');
+    var chips = finder.querySelectorAll('[data-cat]');
+    var note = d.getElementById('filter-note');
+    var emptyBox = d.getElementById('tool-empty');
+    var clearBtn = d.getElementById('tool-search-clear');
+    var resetBtn = d.getElementById('tool-search-reset');
+    if (!nodes || !nodes.length || !chips || !chips.length) return null;
+
+    var entries = [];
+    for (var i = 0; i < nodes.length; i++) {
+      var el = nodes[i];
+      var key = el.getAttribute('data-hs-key') || '';
+      entries.push({ el: el, entry: buildEntry(key, el.textContent || '') });
+    }
+    var total = entries.length;
+    var activeCat = 'all';
+    var details = finder.parentNode && typeof finder.parentNode.querySelector === 'function'
+      ? finder.parentNode.querySelector('details.tocfold') : null;
+    if (details && typeof finder.parentNode.querySelector === 'function' && !details) {
+      details = d.querySelector('details.tocfold');
+    }
+    var detailsInitOpen = details ? !!details.open : false;
+    var touched = false;
+
+    function catLabel(cat) { return cat === 'all' ? '전체' : (CATS[cat] || cat); }
+
+    function countFor(cat) {
+      if (cat === 'all') return total;
+      var n = 0;
+      for (var k = 0; k < entries.length; k++) if (entries[k].entry.cats.indexOf(cat) >= 0) n++;
+      return n;
+    }
+
+    function refreshCounts() {
+      for (var c = 0; c < chips.length; c++) {
+        var chip = chips[c];
+        var cat = chip.getAttribute('data-cat') || 'all';
+        var n = chip.querySelector ? chip.querySelector('.chip__n') : null;
+        if (n) n.textContent = String(countFor(cat));
+      }
+    }
+
+    function apply() {
+      var q = String(input.value || '').trim();
+      var shown = 0;
+      for (var n = 0; n < entries.length; n++) {
+        var e = entries[n];
+        var catOK = activeCat === 'all' || e.entry.cats.indexOf(activeCat) >= 0;
+        var qOK = matches(q, e.entry);
+        var on = catOK && qOK;
+        e.el.hidden = !on;
+        if (on) shown++;
+      }
+      for (var c = 0; c < chips.length; c++) {
+        var chip = chips[c];
+        var on2 = (chip.getAttribute('data-cat') || 'all') === activeCat;
+        if (typeof chip.setAttribute === 'function') chip.setAttribute('aria-pressed', on2 ? 'true' : 'false');
+      }
+      if (clearBtn) clearBtn.hidden = !q;
+      if (emptyBox) emptyBox.hidden = shown > 0;
+      if (note) {
+        if (shown === 0) {
+          note.textContent = '조건에 맞는 도구를 찾지 못했습니다.';
+        } else if (q) {
+          note.textContent = '‘' + q + '’ 검색 결과 ' + shown + '개' + (activeCat === 'all' ? '' : ' · ' + catLabel(activeCat));
+        } else if (activeCat !== 'all') {
+          note.textContent = catLabel(activeCat) + ' 도구 ' + shown + '개';
+        } else {
+          note.textContent = '도구 ' + total + '개를 모두 보여줍니다.';
+        }
+      }
+      if (details && (q || activeCat !== 'all') && shown > 0) {
+        details.open = true;
+        touched = true;
+      }
+      return shown;
+    }
+
+    function reset() {
+      input.value = '';
+      activeCat = 'all';
+      apply();
+      if (details && detailsInitOpen === false) details.open = false;
+      touched = false;
+      if (typeof input.focus === 'function') { try { input.focus(); } catch (e) { /* 무시 */ } }
+    }
+
+    function onInput() { apply(); }
+    if (typeof input.addEventListener === 'function') {
+      input.addEventListener('input', onInput);
+      input.addEventListener('search', onInput);
+    }
+    if (clearBtn && typeof clearBtn.addEventListener === 'function') {
+      clearBtn.addEventListener('click', function () {
+        input.value = '';
+        apply();
+        if (typeof input.focus === 'function') { try { input.focus(); } catch (e) { /* 무시 */ } }
+      });
+    }
+    if (resetBtn && typeof resetBtn.addEventListener === 'function') {
+      resetBtn.addEventListener('click', reset);
+    }
+    for (var k = 0; k < chips.length; k++) {
+      (function (chip) {
+        if (typeof chip.addEventListener !== 'function') return;
+        chip.addEventListener('click', function () {
+          activeCat = chip.getAttribute('data-cat') || 'all';
+          apply();
+        });
+      })(chips[k]);
+    }
+
+    refreshCounts();
+    apply();
+    return { apply: apply, reset: reset, state: function () { return { cat: activeCat, total: total }; }, countFor: countFor };
+  }
+
+  global.AirPickHomeSearch = {
+    CATS: CATS,
+    TOOLS: TOOLS,
+    choseong: choseong,
+    norm: norm,
+    tokensOf: tokensOf,
+    matches: matches,
+    catsOf: catsOf,
+    keywordsOf: keywordsOf,
+    buildEntry: buildEntry,
+    init: init
+  };
+
+  if (global.document) {
+    if (typeof global.document.addEventListener === 'function' && global.document.readyState === 'loading') {
+      global.document.addEventListener('DOMContentLoaded', function () { init(global.document); });
+    } else if (typeof global.document.querySelectorAll === 'function') {
+      init(global.document);
+    }
+  }
+})(typeof globalThis !== 'undefined' ? globalThis : this);
