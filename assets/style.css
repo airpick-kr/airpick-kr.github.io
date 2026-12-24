@@ -106,6 +106,7 @@ strong { font-weight: 700; }
 .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; }
 .brand:hover { text-decoration: none; }
 .brand__mark {
+  position: relative;
   display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px;
   background: linear-gradient(145deg, #0b1a2b, #1d4e6f 60%, #0ea5e9);
   color: #e6f6ff;
@@ -1549,7 +1550,6 @@ html.xmas-season .xmas-lights__bulb:nth-child(4n) { animation-duration: 5.8s; an
 @keyframes xmas-twinkle { 0%, 100% { opacity: 1; } 50% { opacity: .58; } }
 
 /* ---------------------------------------------- 로고 산타 모자 */
-.brand__mark { position: relative; }
 .xmas-hat { display: none; position: absolute; top: -10px; right: -8px; width: 24px; height: 19px; transform: rotate(14deg); pointer-events: none; }
 html.xmas-season .xmas-hat { display: block; }
 
@@ -4753,3 +4753,18 @@ html.has-airpick-history .retention-strip {
 @media (min-width: 700px) { .bcs__row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; } }
 @media (max-width: 400px) { .bcs__numbers { gap: 6px; } }
 @media print { .bcs__table { min-width: 0; } }
+
+/* ===== 53. 교차 링크 — 바닥글 '함께 쓰는 도구' · 전용 페이지 '이어서 보기' ===== */
+.site-footer__bottom .site-footer__siblings {
+  margin-top: 6px; font-size: 12px; line-height: 1.6; color: #93a8bd; word-break: keep-all;
+}
+.site-footer__siblings a { color: #9fd8ff; font-weight: 700; }
+.site-footer__siblings a:hover { color: #fff; }
+.see-also {
+  margin: 0 0 14px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 10px;
+  background: #f8fafc; font-size: 13px; line-height: 1.65; color: var(--ink-2); word-break: keep-all;
+}
+.see-also__label { margin-right: 6px; font-size: 12px; font-weight: 800; color: var(--ink); }
+.see-also a { font-weight: 700; }
+.see-also .see-also__sep { color: var(--muted); }
+@media print { .see-also { display: none !important; } }
