@@ -4,13 +4,14 @@
    · 로그인 없이 이 브라우저(localStorage airpick.retention.v1)에만 저장합니다.
        { recent: [도구 id ...], favs: [도구 id ...] }
      recent 는 최근 쓴 것이 앞(최대 6개), favs 는 최근에 저장한 것이 앞입니다.
-   · 전용 페이지(28종)
+   · 전용 페이지(30종)
        - 페이지를 열면 그 도구를 recent 에 기록합니다.
        - 히어로의 .fav-toggle[data-fav-tool] 버튼으로 즐겨찾기(저장)를 켜고 끕니다.
    · travel.html
        - 도구 섹션 안에서 입력·변경·클릭하거나 해시로 이동하면 그 섹션을 recent 에 기록합니다.
    · index.html · travel.html
        - #retention-strip 이 비어 있지 않으면 '최근 · 즐겨찾기' 한 줄 스트립을 그립니다.
+         즐겨찾기는 앞의 12개까지 보여 주고, 칩 옆 ×(data-fav-remove)로 개별 해제합니다.
          스트립 표시 여부(html.has-airpick-history)는 <head> 인라인 스크립트가 첫 페인트 전에
          정하므로 첫 방문자는 높이 0px, 재방문자도 레이아웃 이동(CLS)이 없습니다.
    · 순수 함수(CATALOG·normalizeState·pushRecent·toggleFav·visibleItems)는
@@ -22,10 +23,11 @@
   var STORE_KEY = 'airpick.retention.v1';
   var RECENT_MAX = 6;
   var FAVS_MAX = 30;
+  var FAV_STRIP_MAX = 12;
   var HTML_CLASS = 'has-airpick-history';
 
   /* 도구 id(섹션 id) → 스트립에 보여 줄 짧은 이름과 이동 주소.
-     전용 페이지가 있는 28종은 그 페이지로, 나머지는 travel.html#섹션으로 보냅니다. */
+     전용 페이지가 있는 30종은 그 페이지로, 나머지는 travel.html#섹션으로 보냅니다. */
   var CATALOG = {
     'duty-free': { name: '면세 한도 계산', href: 'travel.html#duty-free' },
     'baggage': { name: '수하물 검색', href: 'travel.html#baggage' },
@@ -71,7 +73,9 @@
     'airport-access-compare': { name: '공항 교통비 비교', href: 'airport-access.html' },
     'leave-2027': { name: '2027 연차 조합', href: 'leave-2027.html' },
     'passport-validity': { name: '여권 유효기간 체크', href: 'passport-validity.html' },
-    'baggage-comp-sdr': { name: '수하물 보상 한도', href: 'baggage-comp.html' }
+    'baggage-comp-sdr': { name: '수하물 보상 한도', href: 'baggage-comp.html' },
+    'minor-travel-docs': { name: '미성년자 출국 서류', href: 'minor-travel-docs.html' },
+    'liquid-carryon': { name: '기내 액체류 100ml', href: 'liquid-carryon.html' }
   };
 
   var HAS = Object.prototype.hasOwnProperty;
@@ -141,6 +145,15 @@
     return cur;
   }
 
+  /* 즐겨찾기 하나만 해제합니다(홈 스트립의 × 버튼). */
+  function removeFav(state, id) {
+    var cur = normalizeState(state);
+    if (!isKnown(id)) return cur;
+    var at = cur.favs.indexOf(id);
+    if (at >= 0) cur.favs.splice(at, 1);
+    return cur;
+  }
+
   function resolve(ids) {
     var out = [];
     for (var i = 0; i < ids.length; i++) {
@@ -195,6 +208,19 @@
       '<span class="retention-strip__label' + labelCls + '">' + esc(label) + '</span>' + links + '</div>';
   }
 
+  function favGroupHTML(items) {
+    var links = '';
+    var shown = items.slice(0, FAV_STRIP_MAX);
+    for (var i = 0; i < shown.length; i++) {
+      links += '<span class="retention-chip-wrap">' +
+        '<a class="retention-chip retention-chip--fav" href="' + esc(shown[i].href) + '">' + esc(shown[i].name) + '</a>' +
+        '<button type="button" class="retention-chip__remove" data-fav-remove="' + esc(shown[i].id) + '"' +
+        ' aria-label="즐겨찾기 해제: ' + esc(shown[i].name) + '" title="즐겨찾기 해제">×</button></span>';
+    }
+    return '<div class="retention-strip__group" role="group" aria-label="즐겨찾기 도구">' +
+      '<span class="retention-strip__label retention-strip__label--fav">★ 즐겨찾기</span>' + links + '</div>';
+  }
+
   function stripHTML(state) {
     var cur = normalizeState(state);
     var items = visibleItems(cur);
@@ -204,7 +230,7 @@
       parts.push(groupHTML('최근', '', '최근 본 여행 도구', items.recent, 'retention-chip'));
     }
     if (items.favs.length) {
-      parts.push(groupHTML('★ 즐겨찾기', ' retention-strip__label--fav', '즐겨찾기 도구', items.favs, 'retention-chip retention-chip--fav'));
+      parts.push(favGroupHTML(items.favs));
     }
     var html = '<div class="wrap retention-strip__inner">';
     for (var i = 0; i < parts.length; i++) {
@@ -310,6 +336,21 @@
       g.addEventListener('hashchange', noteHash);
     }
 
+    /* 4) 홈 스트립 즐겨찾기 개별 해제(×) */
+    var stripNode = d.getElementById('retention-strip');
+    if (stripNode) {
+      stripNode.addEventListener('click', function (event) {
+        var t = event.target;
+        while (t && t !== stripNode && !(t.getAttribute && t.getAttribute('data-fav-remove'))) t = t.parentNode;
+        if (!t || t === stripNode || !t.getAttribute) return;
+        var favId = t.getAttribute('data-fav-remove');
+        var next = removeFav(readState(), favId);
+        writeState(next);
+        renderStrip(next);
+        syncAllToggles(next);
+      });
+    }
+
     /* 다른 탭에서 바뀐 저장값과 뒤로 가기(bfcache) 복원도 다시 그립니다. */
     g.addEventListener('storage', function (event) {
       if (!event || event.key === null || event.key === STORE_KEY) {
@@ -329,6 +370,7 @@
     STORE_KEY: STORE_KEY,
     RECENT_MAX: RECENT_MAX,
     FAVS_MAX: FAVS_MAX,
+    FAV_STRIP_MAX: FAV_STRIP_MAX,
     HTML_CLASS: HTML_CLASS,
     CATALOG: CATALOG,
     isKnown: isKnown,
@@ -337,6 +379,7 @@
     pushRecent: pushRecent,
     isFav: isFav,
     toggleFav: toggleFav,
+    removeFav: removeFav,
     visibleItems: visibleItems,
     hasItems: hasItems,
     readState: readState,

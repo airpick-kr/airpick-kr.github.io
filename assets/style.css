@@ -4805,3 +4805,90 @@ html.has-airpick-history .retention-strip {
 .trip-aff__link:hover { border-color: var(--accent); background: var(--accent-soft); }
 .trip-aff__disclosure { margin: 0; font-size: 11.5px; line-height: 1.6; color: var(--muted); word-break: keep-all; }
 @media print { .trip-aff { display: none !important; } }
+
+/* ===== 55. 미성년자 동반 해외출국 서류 체크기 (mtd) ===== */
+.mtd__form { display: grid; gap: 14px; }
+.mtd__row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.mtd__chips { margin: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.mtd__result { font-size: 13px; min-width: 0; margin-top: 16px; }
+.mtd__top { padding: 12px 13px; border-radius: 13px; border: 1px solid var(--line); background: #f8fafc; }
+.mtd__top--ok { border-color: #bbf7d0; background: #f6fdf9; }
+.mtd__top--warn { border-color: #fde68a; background: #fffbeb; }
+.mtd__top--need { border-color: #fecaca; background: #fef2f2; }
+.mtd__badge { display: inline-block; padding: 4px 11px; border-radius: 999px; font-size: 12px; font-weight: 800; border: 1px solid transparent; word-break: keep-all; }
+.mtd__badge--ok { background: var(--green-soft); color: var(--green); border-color: #bbf7d0; }
+.mtd__badge--warn { background: var(--amber-soft); color: var(--amber); border-color: #fde68a; }
+.mtd__badge--need { background: #fee2e2; color: #b91c1c; border-color: #fecaca; }
+.mtd__headline { margin: 8px 0 0; font-size: 15px; font-weight: 800; color: var(--ink); word-break: keep-all; overflow-wrap: anywhere; }
+.mtd__desc { margin: 4px 0 0; font-size: 11.5px; line-height: 1.55; color: var(--muted); word-break: keep-all; overflow-wrap: anywhere; }
+.mtd__numbers { list-style: none; margin: 10px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.mtd__numbers li { border: 1px solid var(--line-2); border-radius: 11px; padding: 8px 10px; background: #fff; min-width: 0; }
+.mtd__numbers span { display: block; font-size: 10.5px; font-weight: 800; color: var(--muted); word-break: keep-all; }
+.mtd__numbers strong { display: block; margin-top: 2px; font-size: 14px; color: var(--ink); overflow-wrap: anywhere; }
+.mtd__numbers em { display: block; margin-top: 1px; font-style: normal; font-size: 10.5px; color: var(--muted); overflow-wrap: anywhere; }
+.mtd__rows { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 5px; }
+.mtd__rows li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; border: 1px solid var(--line-2); border-radius: 10px; padding: 7px 9px; background: #fff; font-size: 11.5px; line-height: 1.5; color: var(--ink-2); min-width: 0; }
+.mtd__rows li.mtd__row--need { border-color: #fecaca; background: #fff7f7; }
+.mtd__rows li.mtd__row--none { opacity: .62; }
+.mtd__row-name { flex: none; font-weight: 800; color: var(--ink); word-break: keep-all; }
+.mtd__rows strong { flex: 1 1 auto; min-width: 0; color: var(--ink); overflow-wrap: anywhere; }
+.mtd__rows em { flex: 1 1 100%; font-style: normal; font-size: 10.5px; color: var(--muted); overflow-wrap: anywhere; }
+.mtd__steps { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 5px; }
+.mtd__steps li { border: 1px dashed var(--line); border-radius: 10px; padding: 7px 9px; background: #fff; font-size: 11.5px; line-height: 1.55; color: var(--ink-2); overflow-wrap: anywhere; }
+.mtd__foot { margin: 12px 0 0; font-size: 10.5px; line-height: 1.6; color: var(--muted); word-break: keep-all; overflow-wrap: anywhere; }
+.mtd__table { min-width: 620px; font-size: 12px; }
+.mtd__table caption { caption-side: top; text-align: left; padding: 0 0 6px; font-size: 11.5px; font-weight: 700; color: var(--muted); }
+.mtd__table th, .mtd__table td { padding: 6px 9px; border-bottom: 1px solid var(--line-2); text-align: left; }
+.mtd__table thead th { background: var(--line-2); font-size: 11px; color: var(--muted); }
+.mtd__table tbody tr:last-child td { border-bottom: 0; }
+@media (min-width: 700px) { .mtd__row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; } }
+@media (max-width: 400px) { .mtd__numbers { gap: 6px; } }
+@media print { .mtd__table { min-width: 0; } }
+
+/* ===== 56. 기내 액체류 100ml·oz 환산·지퍼백 계산기 (liq) ===== */
+.liq__form { display: grid; gap: 14px; }
+.liq__row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.liq__chips { margin: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.liq__result { font-size: 13px; min-width: 0; margin-top: 16px; }
+.liq__top { padding: 12px 13px; border-radius: 13px; border: 1px solid var(--line); background: #f8fafc; }
+.liq__top--ok { border-color: #bbf7d0; background: #f6fdf9; }
+.liq__top--warn { border-color: #fde68a; background: #fffbeb; }
+.liq__top--need { border-color: #fecaca; background: #fef2f2; }
+.liq__badge { display: inline-block; padding: 4px 11px; border-radius: 999px; font-size: 12px; font-weight: 800; border: 1px solid transparent; word-break: keep-all; }
+.liq__badge--ok { background: var(--green-soft); color: var(--green); border-color: #bbf7d0; }
+.liq__badge--warn { background: var(--amber-soft); color: var(--amber); border-color: #fde68a; }
+.liq__badge--need { background: #fee2e2; color: #b91c1c; border-color: #fecaca; }
+.liq__headline { margin: 8px 0 0; font-size: 15px; font-weight: 800; color: var(--ink); word-break: keep-all; overflow-wrap: anywhere; }
+.liq__desc { margin: 4px 0 0; font-size: 11.5px; line-height: 1.55; color: var(--muted); word-break: keep-all; overflow-wrap: anywhere; }
+.liq__numbers { list-style: none; margin: 10px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.liq__numbers li { border: 1px solid var(--line-2); border-radius: 11px; padding: 8px 10px; background: #fff; min-width: 0; }
+.liq__numbers span { display: block; font-size: 10.5px; font-weight: 800; color: var(--muted); word-break: keep-all; }
+.liq__numbers strong { display: block; margin-top: 2px; font-size: 14px; color: var(--ink); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.liq__numbers em { display: block; margin-top: 1px; font-style: normal; font-size: 10.5px; color: var(--muted); overflow-wrap: anywhere; }
+.liq__rows { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 5px; }
+.liq__rows li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; border: 1px solid var(--line-2); border-radius: 10px; padding: 7px 9px; background: #fff; font-size: 11.5px; line-height: 1.5; color: var(--ink-2); min-width: 0; }
+.liq__row-name { flex: none; font-weight: 800; color: var(--ink); word-break: keep-all; }
+.liq__rows strong { flex: 1 1 auto; min-width: 0; font-variant-numeric: tabular-nums; color: var(--ink); overflow-wrap: anywhere; }
+.liq__rows em { flex: 1 1 100%; font-style: normal; font-size: 10.5px; color: var(--muted); overflow-wrap: anywhere; }
+.liq__foot { margin: 12px 0 0; font-size: 10.5px; line-height: 1.6; color: var(--muted); word-break: keep-all; overflow-wrap: anywhere; }
+.liq__table { min-width: 560px; font-size: 12px; }
+.liq__table caption { caption-side: top; text-align: left; padding: 0 0 6px; font-size: 11.5px; font-weight: 700; color: var(--muted); }
+.liq__table th, .liq__table td { padding: 6px 9px; border-bottom: 1px solid var(--line-2); text-align: left; }
+.liq__table thead th { background: var(--line-2); font-size: 11px; color: var(--muted); }
+.liq__table tbody tr:last-child td { border-bottom: 0; }
+@media (min-width: 700px) { .liq__row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; } }
+@media (max-width: 400px) { .liq__numbers { gap: 6px; } }
+@media print { .liq__table { min-width: 0; } }
+
+/* ===== 57. 재방문 스트립 즐겨찾기 개별 해제(×) 버튼 ===== */
+.retention-chip-wrap { display: inline-flex; align-items: center; flex: none; }
+.retention-chip-wrap .retention-chip--fav { padding-right: 8px; border-top-right-radius: 0; border-bottom-right-radius: 0; }
+.retention-chip__remove {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 28px; min-height: 30px; margin-left: -1px; padding: 0;
+  border: 1px solid #fde68a; border-radius: 0 999px 999px 0;
+  background: #fffbeb; color: #92400e; font-size: 14px; line-height: 1; font-weight: 800; cursor: pointer;
+}
+.retention-chip__remove:hover { background: #fde68a; }
+.retention-chip__remove:focus-visible { outline: 2px solid var(--sky); outline-offset: 2px; }
+@media (max-width: 640px) { .retention-chip__remove { min-height: 32px; width: 30px; } }
