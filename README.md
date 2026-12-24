@@ -1350,3 +1350,29 @@ AdSense(`pub-2802554156227715`)·`ads.txt`·쿠팡 배너, FAQ·출처·안내 �
 - 라이브 HTTP 200 — 새 링크 대상 10 URL 전부 200, 33페이지 `style.css?v=20261224a`·바닥글 2링크 확인.
 - 라이브 33페이지×2뷰포트 66회: 가로 넘침 0·콘솔 오류 0·바닥글 교차 링크 2개 확인. 수정 6페이지 CLS **72회 전부 0.0000**(2뷰포트×normal/slow×3회). 기존 비영점 페이지는 이전과 동일(`index` 0.0015/0.0033, `travel@1280` 0.0091, `jetlag@390` 0.0037).
 - 대표 라이브 스크린샷: `downloads/crosslink-audit-2026-12-24/airpick-live-1280.png`(leave-2027 이어서 보기+바닥글), `airpick-live-390.png`(trip-split), `airpick-live-1280-index-top.png`·`airpick-live-390-index-top.png`(홈 첫 화면 유지) + `airpick-live-report.json`.
+
+## 48. 여행 제휴(클룩·아고다·트립닷컴) 꺼짐 기본 슬롯 + #seo-pages 번호 겹침·모바일 터치 타깃 (2026-12-24)
+
+§47 이후, 여행 제휴 3곳(클룩·아고다·트립닷컴)을 **승인받는 날 설정 한 파일만 채우면 켜지는 구조**로 준비하고, 12-24 라이브 스크린샷에서 확인된 `#seo-pages` 3~4열 번호 겹침과 모바일 작은 터치 타깃을 다듬었습니다. **배포 상태는 전부 꺼짐(enabled: false, 빈 ID)** 이며 가짜 ID·미승인 링크는 넣지 않았습니다.
+
+**① 여행 제휴 준비**
+- `assets/affiliate-config.js` 신규: `AFFILIATE_CONFIG = { enabled: false, disclosure: '', partners: { klook{enabled,id,url}, agoda{enabled,id,url}, trip{enabled,aid,sid,url} } }`. 기본값은 전체·파트너 모두 `false`, 슬롯 빈 문자열.
+- `assets/travel-affiliate.js` 신규: 전체+파트너 스위치와 ID(트립은 aid·sid 둘 다)가 준비된 경우에만 `<section class="promo">` 앞에 `.trip-aff` 블록을 한 번 삽입. 꺼져 있으면 DOM·숨김 요소 0(높이·CLS 변화 0). 링크는 `rel="sponsored noopener" target="_blank" data-partner`, 아래에 공정위 고지문 자동 생성(노출 파트너 이름만 포함, `disclosure` 의 `{partners}` 로 문구 변경 가능). 자동 링크 형식: 클룩 `https://www.klook.com/ko/?aid=<id>` · 아고다 `https://www.agoda.com/?cid=<id>` · 트립닷컴 `https://www.trip.com/?Allianceid=<aid>&SID=<sid>` (`url` 을 채우면 포털 추적 링크를 그대로 우선 사용).
+- 고의도 6페이지에만 스크립트 연결: `leave-2027.html`(트립·아고다·클룩) · `budget.html`(아고다·클룩·트립) · `roaming.html`(클룩) · `airport-access.html`(클룩·트립) · `insurance.html`(클룩) · `terminal.html`(클룩). 문구·순서는 `PLACEMENTS` 한 곳에서 수정.
+- `assets/style.css` 에 `.trip-aff` 규칙 추가(54번 블록, 렌더될 때만 의미).
+- 공식 확인 결과(2026-12-24): 클룩 "최대 5% + 목표 달성 보너스"(정확한 요율표는 로그인 후 포털, 30일 쿠키·호텔 7일, 이용 확인 3개월 후 지급, 최소 US$150, 웹사이트 필수) / 아고다 무료·웹사이트 필수·최대 7% 구간제(4~7%, 문서별 차이)·최소 US$200·체크아웃 뒤 정산 / 트립닷컴 무료·웹사이트 불필요·호텔 5~7%·국제선 0.5~0.8%·투어 4%·웹 30일/앱 7일 쿠키·최소 US$200·완료 후 40~60영업일. 무료 `*.github.io` 승인·심사기간·아고다 쿠키 기간 등 공식에 없는 항목은 **"가입 시 확인 필요"** 로 남김.
+- 5분 가입·활성화 가이드: `downloads/airpick-travel-affiliate-2026-12-24/SETUP_GUIDE.md` (플랫폼별 공식 주소·조건 표·출처, `affiliate-config.js` 어느 줄에 무엇을 넣는지, 페이지별 노출 표, 켜기 전 체크리스트).
+
+**② 시각·UX 다듬기**
+- `#seo-pages`(전용 28페이지 `.guide-toc--compact ol`): `list-style: none` + `li` 카운터(`::before`)로 번호를 li 안쪽에 그려 열 간격과 겹치지 않게 변경. `column-gap` 16→**26px**, 행 간격 2→7px, `line-height` 1.45→1.5. 1280px 4열(최소 열 간격 26px) · 1024px 3열(26px) · 481~760px 2열(16px) · **≤480px 1열(4px)**. 번호 `tabular-nums`.
+- 모바일(≤559px) 터치 타깃: `.site-footer__nav a` 22→**34px**(패딩 6px, gap 6→0), `.back-link` 22→**34px**.
+- 유지 확인: `#winter-hub`·`.site-footer__siblings`·`.see-also`·크리스마스 장식(12/26까지)·`⛽ 유류할증료`·`#wx`·하늘길 지도·FR24·AdSense·`ads.txt`·소유확인 메타·쿠팡 `AF5533407`/`subId`. 쿠팡·시즌 문구는 12/23 튜닝 상태 그대로 적절해 수정 없음.
+
+**검증 (2026-12-24, 커밋 `364b41e` → `https://airpick-kr.github.io`)**
+- `python3 tests/verify_site.py`: **통과 2500 · 실패 0** (JS 테스트 **767건**, `tests/affiliate-config.test.js` 9건 신규 — 기본 꺼짐·isReady·buildLink·activeLinks·disclosure·render on/off·홈/빈 값 안전장치 / `check_travel_affiliate()` 신규 — `enabled: false`·빈 ID·`enabled: true` 부재·6페이지 연결·대상 외 페이지 미포함. `style.css?v=20261224b` 로 기대 버전 갱신).
+- 로컬 Playwright 33페이지+404 ×2뷰포트(68회): 가로 넘침 0, `#seo-pages` 28페이지 1280px 4열·최소 간격 26px(이전 16px)·390px 1열. 로컬 `index@390` 공항 버튼·Worker CORS는 기존과 동일.
+- 제휴 on/off 브라우저 실측(로컬, 설정만 응답 교체): **꺼짐** 6페이지×2뷰포트 모두 `.trip-aff` 0개·삽입 0·오류 0 / **켜짐**(테스트 ID) `section.promo` 바로 앞 1개 삽입, 페이지별 링크 1~3개, `rel="sponsored noopener"`·`target="_blank"`·고지문 파트너 이름 일치, 가로 넘침 0, 콘솔 오류 0.
+- **라이브 HTTP 200**: 33페이지 전부 `style.css?v=20261224b`, 제휴 6페이지에 `affiliate-config.js?v=20261224b`·`travel-affiliate.js?v=20261224b`, 나머지 페이지에는 미포함. `assets/affiliate-config.js` 라이브 2,511 bytes(`enabled: false`·`enabled: true` 없음·빈 ID 슬롯), `travel-affiliate.js` 200, `sitemap.xml` 33 URL. `leave-2027.html` 73,248 · `budget.html` 58,107 · `index.html` 112,360 bytes.
+- **라이브 34페이지×2뷰포트 68회**: 가로 넘침 0·화면 밖 요소 0·JS/console 오류 0·`.trip-aff` 0개(꺼짐 배포 확인). `#seo-pages` 28페이지 1280px 전부 4열·최소 간격 26px, 390px 전부 1열(높이 723px), `leave-2027` 1024px 3열·간격 26px.
+- **라이브 CLS**(10페이지×2뷰포트×2회, 광고·쿠폰 iframe 차단): normal **40회 전부 0.0000**. slow(500kbps·300ms·CPU 4배) **40회 중 37회 0.0000**, 3회가 0.0001~0.0002(전부 시프트 출처 `.xmas-scene` 계절 장식 — 이번 수정 블록과 무관, 12/27 원복 대상). 수정 6페이지(`leave-2027`·`budget`·`roaming`·`airport-access`·`insurance`·`terminal`) slow: `airport-access@390` 1회 0.0002 외 전부 0.
+- 대표 라이브 스크린샷: `downloads/polish-affiliate-2026-12-24/airpick-live-1280-seolist.png` · `airpick-live-390-seolist.png` · `airpick-live-1024-seolist.png` · `airpick-live-1280-index.png` + `live_report.json`.
