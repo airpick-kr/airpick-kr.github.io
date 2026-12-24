@@ -180,7 +180,12 @@
   }
 
   function currentUrl() {
-    try { return String(g.location.href); } catch (e) { return ''; }
+    try {
+      var l = g.location;
+      /* 리포트에는 추적·캐시 쿼리(?v=·?cb=)를 뺀 깔끔한 주소를 적습니다. 해시(#섹션)는 유지. */
+      if (l && l.origin && l.pathname) return String(l.origin + l.pathname + (l.hash || ''));
+      return String(l.href);
+    } catch (e) { return ''; }
   }
 
   function updateHead(title, date) {
@@ -277,6 +282,7 @@
     FOOT_TEXT: FOOT_TEXT,
     stamp: stamp,
     clean: clean,
+    currentUrl: currentUrl,
     pageTitle: pageTitle,
     toolTitle: toolTitle,
     findScope: findScope,
