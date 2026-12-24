@@ -1476,3 +1476,38 @@ AdSense(`pub-2802554156227715`)·`ads.txt`·쿠팡 배너, FAQ·출처·안내 �
 **미확인·한계**
 - 비교함은 이 브라우저에만 저장됩니다(로그인·기기 간 동기화 없음). 저장 시점의 결과 스냅샷이며, 도구 입력값 자체를 복원하지는 않습니다(`다시 열기`는 도구 페이지로 이동).
 - 라이브 홈 1280 CLS는 배포 후 재측정값을 `downloads/round19-2026-12-24/`에 남깁니다.
+
+## 52. 20차 — 기내 액체류 '초과 0ml' 버그 수정 · 인쇄/PDF A4 리포트 · 순수 클라이언트 QR·링크 공유 모달 (2026-12-24)
+
+20차는 ① 19차 비교함 스크린샷에서 눈으로 잡힌 **기내 액체류 `100ml 기준: 초과 0ml` 표기 버그**를 고치고(경계값 회귀 테스트 추가), ② 전용 30종·`dutyfree.html`·`travel.html`·`index.html`에서 깔끔한 **A4 세로 인쇄/PDF 리포트**(`@media print` + `인쇄·PDF` 버튼 61개), ③ **외부 QR API 없이** 브라우저 안에서만 만드는 **QR·링크 공유 모달**(`assets/qr-share.js`)을 더했습니다.
+
+**① 액체류 100ml 기준 버그 — 원인과 수정 (`assets/liquid-carryon.js`)**
+- 원인: `marginMl = round1(100 - rawMl)`(초과일 때 음수)을 표시할 때 `'초과 ' + fmt(Math.max(0, marginMl) * -1) + 'ml'`로 계산해, 초과 시 `Math.max(0, -50) = 0` → **`초과 0ml`**가 출력됐습니다(19차 비교함 스크린샷 150ml 열). 비교함·공유 카드(`share-card.js` providers.liq → `resolveData`)는 `liquid-carryon.js`의 `numbers`를 그대로 쓰므로 이 한 곳이 원인이었습니다.
+- 수정: `var overMl = round1(rawMl - CONTAINER_ML); if (overMl <= 0) overMl = 0.1;` 뒤 `'초과 ' + fmt(overMl) + 'ml'`.
+- 표시 규칙(회귀 테스트 `tests/liquid-carryon.test.js` 추가): 50ml → `여유 50ml` · 100ml → `기준 이내` · 101ml → `초과 1ml` · 120ml → `초과 20ml` · 150ml → `초과 50ml` · 200ml×2 → `초과 100ml`(용기당 기준, 총 400ml) · 3.5oz → `초과 3.5ml`. 결과 HTML·요약 문구에 `초과 0ml`가 없음을 함께 고정.
+
+**② 인쇄 / PDF 리포트 — `assets/print-report.js?v=20261224b` + `style.css` 블록 60**
+- 버튼: 기존 액션 줄 `비교함에 저장` 바로 옆에 `<button type="button" class="ghost" data-print-report="1">인쇄·PDF</button>` **정적 삽입 61개**(전용 29페이지 1개 + `dutyfree.html` 2개 + `travel.html` 30패널, CLS 0). `entry-docs.js` 동적 카드 템플릿에도 같이 넣어 재렌더 후에도 유지(`entry-docs.js?v=20261224e`, `compare-save` 버튼도 함께 복원).
+- 리포트 헤더(인쇄에서만 표시, 화면 `display:none` → CLS 0): `에어픽 · AirPick — 여행 도구 리포트` · 도구명(`h1`, 여러 도구 페이지는 섹션 `h2`) · `출력 YYYY-MM-DD HH:MM` · 현재 URL(`origin+pathname+hash`, `?v=·?cb=` 쿼리 제외). 하단 `.print-report__foot`에 면책·기준 안내.
+- 범위 인쇄: 전용 페이지=버튼 1개 → `<main>` 전체. `travel.html`·`dutyfree.html`처럼 버튼이 여러 개면 누른 버튼이 속한 `<section>`만 인쇄(`collectSiblings`로 경로 밖 형제에 `print-hide`, 인쇄 후 `afterprint`/`matchMedia('print')`로 복원). `travel.html#섹션`에서 브라우저 인쇄를 바로 눌러도 그 섹션만 인쇄.
+- `@media print` + `@page { size: A4 portrait; margin: 13mm 12mm 14mm; }`: 숨김 — 내비·점프바·크리스마스 장식(`xmas-lights`·`xmas-scene`·`xmas-badge`·`xmas-hat`)·배너/애드센스/쿠팡·여행 제휴(`trip-aff`·`see-also`)·푸터(자매 링크 포함)·검색/필터(`tool-finder`·`tool-search`)·비교함 칩/드로어(`cmp-chip`·`cmp-overlay`·`cmp-drawer`)·QR 모달·토스트·입력 폼/액션 버튼/칩·목차(`guide-toc`·`seo-pages`)·히어로·FAQ. 표시 — 리포트 헤더, 판정/결과/세부 항목, 표(`break-inside: avoid`), 기준일·면책, 하단 안내.
+
+**③ QR · 링크 공유 모달 — `assets/qr-share.js?v=20261224a` (외부 QR API 0)**
+- 자체 QR 인코더: 바이트 모드(UTF-8) · 오류정정 M · 버전 1~9 자동(14~180바이트, 181바이트 이상은 null) · GF(256) Reed–Solomon · 마스크 8종 페널티 선택 · quiet zone 4모듈 · SVG/Canvas(12px/모듈) 렌더. `http(s)://`·`fetch`·`XMLHttpRequest`·`sendBeacon`·`localStorage` 없음.
+- 버튼 `<button type="button" class="ghost" data-qr-share="1">QR · 공유</button>` **정적 61개**(같은 위치). 모달: ① 현재 URL + `링크 복사`(Clipboard API → execCommand 폴백) ② 스캔용 SVG QR(aria-label) ③ `QR 이미지 저장`(PNG `airpick-qr-<page>[-<hash>].png`) ④ `navigator.share` 지원 시에만 `공유하기` 표시. ESC·배경 클릭·닫기로 닫힘, 390에서는 하단 시트.
+- 공유 URL: `origin+pathname`(쿼리·해시 제거). 여러 도구 페이지에서는 섹션 해시(`travel.html#liquid-carryon`, `dutyfree.html#dutyfree-taxrefund`).
+- `privacy.html`: QR·인쇄가 기기에서만 처리되고 외부 QR 서비스로 전송되지 않는다는 안내 문단 추가.
+
+**캐시 버스팅·검증**
+- `assets/style.css?v=20261224d → 20261224e` 전 페이지(35개) 통일, `print-report.js?v=20261224b`, `qr-share.js?v=20261224a`, `entry-docs.js?v=20261224e`. CSS 블록 60은 파일 끝(xmas 블록 1525–1711행·블록 59 밖)이라 12/27 원복과 무관. `assets/affiliate-config.js` `enabled: false`·크리스마스 장식·54도구·전용 30종·`sitemap.xml` 35 URL·비교함 61버튼·`share-card.js` 59버튼 무변경.
+- `python3 tests/verify_site.py`: **통과 2628 · 실패 0** — JS 단위 테스트 **834건**(821 + `liquid-carryon` +1 + `print-report` 5 + `qr-share` 7), `check_round20_print_qr()` 추가.
+- 로컬 Playwright(1280·390): E2E **56/56** · 35페이지×2 스위프 **70/70**(HTTP 200·가로 넘침 0·콘솔 오류 0).
+- 라이브 Playwright: E2E **31/31** · 35페이지×2 스위프 **70/70** · 라이브 CLS 대표 전용 5종(`liquid-carryon`·`baggage-comp`·`passport-validity`·`leave-2027`·`minor-travel-docs`) **전부 0.0000**(1280·390×3회, 30회), `travel` 0.0054·`index` 0.0186(19차 기준선과 동일, 날씨 위젯).
+- QR 스캔 검증: 모달 SVG 스크린샷·저장 PNG 모두 `zxing-cpp` 디코드 = 현재 URL(전용·travel 해시). 14/15/26/27/42/43/62/63/84/85/106/107/122/123/152/153/180바이트 경계 버전 1~9 전부 디코드 확인.
+- 스크린샷·PDF(`downloads/round20-2026-12-24/`): `airpick-liquid-fixed-1280.png`(150ml vs 50ml 비교표 — **100ml 기준 초과 50ml**), `airpick-compare-390.png`, `airpick-print-liquid.png`·`.pdf`(4쪽), `airpick-print-minor.png`·`.pdf`(5쪽), `airpick-qr-1280.png`, `airpick-qr-390.png`, `airpick-qr-saved-1280.png`, `local-*` 사본·`local-e2e.json`·`local-sweep.json`·`live-e2e-airpick.json`·`airpick-live-sweep.json`·`airpick-live-cls.json`.
+- 변경 파일: 새 `assets/print-report.js`·`assets/qr-share.js`, 수정 `assets/liquid-carryon.js`·`assets/entry-docs.js`·`assets/style.css`, HTML 35개(`?v=`·버튼·스크립트·privacy), `tests/verify_site.py`·신규 테스트 2개·`liquid-carryon.test.js`.
+
+**미확인·한계**
+- QR은 현재 URL만 담습니다(계산기 입력값·결과는 URL에 담지 않음 — 결과를 남기려면 `이미지 저장`·`인쇄·PDF`·비교함 사용).
+- 인쇄 여백·머리글/바닥글은 브라우저 인쇄 설정에 따르며, Chrome `page.pdf`로 A4 4~5쪽 생성만 확인했습니다(실물 프린터·모바일 브라우저 인쇄 대화상자는 미확인).
+- Web Share는 지원 기기(모바일 등)에서만 버튼이 보입니다. 헤드리스에서는 `navigator.share` 스텁으로 호출 경로만 검증했습니다.
