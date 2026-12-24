@@ -263,7 +263,11 @@
     } else if (perOk) {
       pushNum('100ml 기준', marginMl > 0 ? '여유 ' + fmt(marginMl) + 'ml' : '기준 이내', '용기 표시 용량 기준');
     } else {
-      pushNum('100ml 기준', '초과 ' + fmt(Math.max(0, marginMl) * -1) + 'ml', '기내 반입 불가');
+      /* 20차 수정: marginMl은 초과일 때 음수다. 예전 코드는 Math.max(0, marginMl)로 0을 만든 뒤
+         -1을 곱해 150ml 용기도 '초과 0ml'로 표시했다. 실제 초과량(rawMl - 100)을 그대로 쓴다. */
+      var overMl = round1(rawMl - CONTAINER_ML);
+      if (overMl <= 0) overMl = 0.1;
+      pushNum('100ml 기준', '초과 ' + fmt(overMl) + 'ml', '기내 반입 불가');
     }
     pushNum('전체 용량 (' + count + '개)', fmt(totalMl) + ' ml', totalOz + ' fl oz · 지퍼백 ' + bagPct + '%');
     pushNum('1L 지퍼백 최대', (perOk && route.id !== 'domestic' ? maxInBag + '개' : (route.id === 'domestic' ? '제한 없음' : '0개')), '1인 1개 · 1,000ml 기준');
