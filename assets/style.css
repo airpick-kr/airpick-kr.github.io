@@ -904,7 +904,9 @@ strong { font-weight: 700; }
   .board { border-radius: 18px; margin-top: -14px; }
   .board__jump { display: none; }
   .brand__tag { display: none; }
-  .site-footer__nav { gap: 6px 14px; }
+  .site-footer__nav { gap: 0 14px; }
+  .site-footer__nav a { display: inline-block; padding: 6px 0; }
+  .back-link { padding-block: 6px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -933,18 +935,33 @@ strong { font-weight: 700; }
   padding: 11px 14px 10px; margin: 0 0 14px;
 }
 .guide-toc--compact h2 { font-size: .92rem; margin: 0 0 7px; }
+/* 번호는 li 안쪽 카운터로 그려 열 간격(gap)과 절대 겹치지 않게 합니다. */
 .guide-toc--compact ol {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-  gap: 2px 16px; margin: 0; padding-left: 1.15em; font-size: 12.5px; line-height: 1.45;
+  gap: 7px 26px; margin: 0; padding-left: 0; list-style: none;
+  counter-reset: toc-item; font-size: 12.5px; line-height: 1.5;
 }
-.guide-toc--compact li { margin: 0; }
+.guide-toc--compact li {
+  position: relative; margin: 0; padding-left: 1.7em; min-width: 0;
+  counter-increment: toc-item;
+}
+.guide-toc--compact li::before {
+  content: counter(toc-item) ".";
+  position: absolute; left: 0; top: 0;
+  font-weight: 600; font-variant-numeric: tabular-nums; color: var(--ink-2);
+}
 .guide-toc--compact li .muted { font-size: 11.5px; }
 .guide-toc--compact .guide-toc__more { margin: 8px 0 0; font-size: 11.5px; line-height: 1.55; }
 @media (max-width: 760px) {
-  .guide-toc--compact ol { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px 10px; font-size: 11.5px; }
+  .guide-toc--compact ol { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px 16px; font-size: 11.5px; }
+  .guide-toc--compact li { padding-left: 1.75em; }
   .guide-toc--compact li .muted { display: none; }
   .guide-toc--compact .guide-toc__more { font-size: 11px; }
+}
+@media (max-width: 480px) {
+  .guide-toc--compact ol { grid-template-columns: 1fr; gap: 4px; font-size: 12px; }
+  .guide-toc--compact li { padding-left: 1.7em; }
 }
 
 /* travel 상단 목차 접기 — 첫 도구(면세 계산기)가 먼저 보이도록 전체 목차는 접어 둡니다 */
@@ -4768,3 +4785,23 @@ html.has-airpick-history .retention-strip {
 .see-also a { font-weight: 700; }
 .see-also .see-also__sep { color: var(--muted); }
 @media print { .see-also { display: none !important; } }
+
+/* ===== 54. 여행 제휴(클룩·아고다·트립닷컴) — affiliate-config.js enabled: true 일 때만 JS가 렌더 ===== */
+.trip-aff {
+  margin-top: clamp(30px, 5vw, 48px);
+  padding: clamp(15px, 2.2vw, 22px);
+  background: #fff; border: 1px solid var(--line); border-radius: 18px;
+  box-shadow: var(--shadow);
+}
+.trip-aff__title { margin: 0 0 10px; font-size: clamp(1.02rem, 2.9vw, 1.2rem); }
+.trip-aff__list { list-style: none; margin: 0 0 10px; padding: 0; display: grid; gap: 8px; }
+.trip-aff__link {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  min-height: 44px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 12px;
+  background: var(--slate-soft); color: var(--accent-ink); font-weight: 700; font-size: 14px;
+  text-decoration: none;
+}
+.trip-aff__link::after { content: "→"; }
+.trip-aff__link:hover { border-color: var(--accent); background: var(--accent-soft); }
+.trip-aff__disclosure { margin: 0; font-size: 11.5px; line-height: 1.6; color: var(--muted); word-break: keep-all; }
+@media print { .trip-aff { display: none !important; } }
