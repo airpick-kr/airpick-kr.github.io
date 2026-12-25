@@ -1584,3 +1584,10 @@ AdSense(`pub-2802554156227715`)·`ads.txt`·쿠팡 배너, FAQ·출처·안내 �
 - 엣지(`edge-tests.json`): 기본값 QR 링크 `?s=` 없음·QR SVG 있음 / 잘못된 `?s=` 값은 무시(숫자 아닌 값·없는 옵션·모르는 버전) / 오프라인 새로고침 → `offline.html`(제목·h1·style.css 2시트 적용·noindex) · 오프라인에서 캐시 자산 fetch 200 · 온라인 복귀 시 network-first 정상 · 캐시 8개 전부 same-origin(외부 0).
 - 스크린샷(`downloads/round22-2026-12-25/`): `airpick-new1-1280.png`·`airpick-new2-1280.png`·`airpick-footer-fixed-390.png`·`airpick-home-390.png`(라이브) + 로컬 `local-*.png`.
 - **미확인·한계**: 180바이트를 넘는 `?s=` 링크는 QR 그림 대신 "링크 복사"로만 공유(라운드20 설계 그대로, 이번 검증 최대 175자). 카카오톡 등 앱 인앱 브라우저의 실제 홈 화면 추가(PWA install) 흐름은 헤드리스에서 재현 불가 — manifest 파싱·SW 등록·오프라인 폴백·아이콘 응답까지 확인. iOS Safari의 standalone 설치 아이콘 적용·아이폰 스플래시는 실기기 확인 필요.
+
+**⑥ 배포·라이브 검증 (커밋 `afe5a4b`, 2026-12-25)**
+- 신규 URL: **https://airpick-kr.github.io/infant-child-fare.html** · **https://airpick-kr.github.io/passport-issuance.html** (둘 다 HTTP 200). `sw.js`·`manifest.webmanifest`·`offline.html`·`assets/url-state.js`·`assets/pwa.js`·아이콘 3종·OG 2종 200.
+- 라이브 Playwright 스위프 37페이지 × 1280/390(`live-sweep-1280.json`·`live-sweep-390.json`): 전부 HTTP 200 · 가로 넘침 0 · 콘솔 오류 0 · manifest 링크 있음 · **SW active**.
+- 라이브 CLS(`live-cls.json`): 신규 2종 1280·390 **0.0000**, `?s=` 복원 상태 **0.0000**, index 0.0029/0.0083 · travel 0.0053/0(라운드21과 같은 수준).
+- 라이브 입력값 복원 표본 10개(`restore-sweep-live.json`): dutyfree-compare·tip-calc·liquid-carryon·infant-child-fare·passport-issuance·travel 섹션(dutyfree-compare·tip-receipt-calc·infant-child-fare·passport-issuance)·dutyfree.html — **10/10 결과·입력값 일치**.
+- 스크린샷: `downloads/round22-2026-12-25/airpick-new1-1280.png`·`airpick-new2-1280.png`·`airpick-footer-fixed-390.png`·`airpick-home-390.png`(라이브).
