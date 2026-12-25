@@ -6,7 +6,7 @@
 :root {
   --ink: #0f172a;
   --ink-2: #334155;
-  --muted: #64748b;
+  --muted: #5b6b80;
   --line: #e2e8f0;
   --line-2: #edf1f7;
   --bg: #f4f6fb;
@@ -87,7 +87,7 @@ strong { font-weight: 700; }
 [hidden] { display: none !important; }
 
 :focus-visible {
-  outline: 3px solid var(--sky);
+  outline: 3px solid #0369a1;
   outline-offset: 2px;
   border-radius: 6px;
 }
@@ -265,7 +265,7 @@ strong { font-weight: 700; }
   transition: border-color .15s ease, box-shadow .15s ease;
   -webkit-appearance: none; appearance: none;
 }
-.search input::placeholder { color: #9aa8ba; font-weight: 500; }
+.search input::placeholder { color: #5b6b80; font-weight: 500; }
 .search input:focus {
   outline: none; border-color: var(--sky);
   box-shadow: 0 0 0 4px rgba(56, 189, 248, .18);
@@ -494,7 +494,7 @@ strong { font-weight: 700; }
 .fcell--info { grid-area: info; display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; justify-content: flex-start; }
 .fmeta { font-size: 12px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
 .fmeta__k { font-size: 11px; color: var(--muted); font-weight: 600; margin-right: 4px; }
-.fmeta--empty { color: #9aa8ba; font-size: 12px; }
+.fmeta--empty { color: #5b6b80; font-size: 12px; }
 .fstops {
   font-size: 10.5px; font-weight: 700; color: #6d28d9;
   background: #f3e8ff; border-radius: 5px; padding: 1px 5px; white-space: nowrap; flex: none;
@@ -672,7 +672,7 @@ strong { font-weight: 700; }
   background: var(--navy); border-radius: 999px; padding: 2px 9px; margin-bottom: 6px;
 }
 .tquick__card--t2 .tquick__tag { background: #0369a1; }
-.tquick__card--t1 .tquick__tag { background: #0284c7; }
+.tquick__card--t1 .tquick__tag { background: #0369a1; }
 .tquick__card--gmp .tquick__tag { background: #6d28d9; }
 .tquick__air { margin: 0; font-size: 13.5px; font-weight: 700; color: var(--ink); word-break: keep-all; }
 .tquick__sub { margin: 2px 0 0; font-size: 12.5px; color: var(--muted); word-break: keep-all; }
@@ -688,7 +688,7 @@ strong { font-weight: 700; }
   background: #fff; border: 1.5px solid var(--line); border-radius: 13px;
   -webkit-appearance: none; appearance: none;
 }
-.tsearch input::placeholder { color: #9aa8ba; font-weight: 500; }
+.tsearch input::placeholder { color: #5b6b80; font-weight: 500; }
 .tsearch input:focus { outline: none; border-color: var(--sky); box-shadow: 0 0 0 4px rgba(56, 189, 248, .18); }
 .tsearch input::-webkit-search-cancel-button { -webkit-appearance: none; }
 .tfilters { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
@@ -2783,7 +2783,7 @@ html.xmas-season .page-hero .xmas-lights { margin-bottom: 2px; }
 /* 수하물 검색기 — 주제별 필터와 핵심 주의사항 배지 */
 .bag__topics { margin-top: 8px; padding-bottom: 2px; flex-wrap: wrap; overflow: visible; }
 .bag__topics .chip { padding: 7px 11px; font-size: 12.5px; background: #f0f9ff; border-color: #bae6fd; }
-.bag__topics .chip[aria-checked="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.bag__topics .chip[aria-checked="true"] { background: #0369a1; border-color: #0369a1; color: #fff; }
 .bag__warn {
   display: inline-flex; align-items: center; padding: 2px 9px; border-radius: 999px;
   background: #eef2ff; color: #3730a3; border: 1px solid #c7d2fe;
@@ -3975,7 +3975,7 @@ body.pb-modal-open { overflow: hidden; }
 .cf__hour--depart { background: #e0f2fe; outline: 1px solid #bae6fd; }
 .cf__hour--sec { background: #f1f5f9; }
 .cf__hourclock { font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.cf__hourclock b { font-size: 9px; font-weight: 800; padding: 1px 4px; border-radius: 5px; background: var(--accent); color: #fff; vertical-align: 1px; }
+.cf__hourclock b { font-size: 10px; font-weight: 800; padding: 1px 4px; border-radius: 5px; background: #0369a1; color: #fff; vertical-align: 1px; }
 .cf__hourbar { display: block; height: 8px; border-radius: 999px; background: #eef2f7; overflow: hidden; }
 .cf__hourbar i { display: block; height: 100%; border-radius: 999px; background: #94a3b8; }
 .cf__hour--low .cf__hourbar i { background: #4ade80; }
@@ -3986,7 +3986,7 @@ body.pb-modal-open { overflow: hidden; }
 .cf__hourlevel { font-size: 10px; font-weight: 800; text-align: right; white-space: nowrap; color: var(--muted); }
 .cf__hour--low .cf__hourlevel { color: var(--green); }
 .cf__hour--mid .cf__hourlevel { color: var(--accent-ink); }
-.cf__hour--high .cf__hourlevel { color: var(--amber); }
+.cf__hour--high .cf__hourlevel { color: #92400e; }
 .cf__hour--very .cf__hourlevel { color: var(--red); }
 .cf__flags { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 6px; }
 .cf__flag { padding: 8px 10px; border-radius: 10px; font-size: 11.5px; line-height: 1.6; word-break: keep-all; overflow-wrap: anywhere; border: 1px solid var(--line-2); background: #f8fafc; color: var(--ink-2); }
@@ -5033,7 +5033,7 @@ td.cmp-cell.is-badge.cmp-tone--info { background: var(--accent-soft); }
 }
 .cmp-pick { min-width: 36px; padding: 0 10px; }
 .cmp-open-link:hover, .cmp-pick:hover, .cmp-del:hover { background: var(--bg); color: var(--ink); text-decoration: none; }
-.cmp-pick--a[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.cmp-pick--a[aria-pressed="true"] { background: #0369a1; border-color: #0369a1; color: #fff; }
 .cmp-pick--b[aria-pressed="true"] { background: var(--green); border-color: var(--green); color: #fff; }
 .cmp-pick--c[aria-pressed="true"] { background: var(--amber); border-color: var(--amber); color: #fff; }
 .cmp-del { color: var(--red); border-color: #fecaca; }
@@ -5060,6 +5060,124 @@ td.cmp-cell.is-badge.cmp-tone--info { background: var(--accent-soft); }
 }
 @media print { .cmp-chip, .cmp-overlay, .cmp-drawer, .tool-finder, .tool-empty { display: none !important; } }
 @media (prefers-reduced-motion: reduce) { .cmp-chip, .cmp-drawer, .cmp-overlay { transition: none; } }
+
+/* ===== 61. 21차: 접근성(대비·포커스 링) · 터치 타깃 36px · 11px 미만 라벨 (시즌 블록 밖) ===== */
+
+/* --- 1) 색 대비 WCAG AA --- */
+/* 시즌 배지 색 보정으로 스킵 링크 글자가 남색 위 남색(1.02:1)이 되던 문제 → 흰색(17:1) */
+html.xmas-season .skip-link { color: #fff; }
+/* 바닥글 '문의' 보조 문구: 남색 위 #64748b 3.69:1 → 9.1:1 */
+.site-footer .muted,
+.site-footer__brand p.muted { color: #a9bdd1; }
+
+/* --- 2) 포커스 링: 밝은 배경은 진한 파랑(#0369a1, 흰 배경 5.93:1), 어두운 배경은 밝은 하늘색 --- */
+html.xmas-season .hero .hero__points li a:focus-visible,
+html.xmas-season .page-hero :focus-visible,
+.skip-link:focus-visible,
+.site-footer :focus-visible,
+.cmp-chip:focus-visible { outline-color: #7dd3fc; outline-offset: 2px; }
+.fav-toggle:focus-visible,
+.retention-chip__remove:focus-visible,
+.shop-pick__link:focus-visible { outline: 3px solid #0369a1; outline-offset: 2px; }
+
+/* --- 3) 터치 타깃 ≥ 36px (390px 모바일 기준, 인라인 문장 링크 제외) --- */
+.chip { min-height: 36px; }
+.tcard__btn,
+.ghost,
+.seg__btn,
+.ed__link,
+.fxstrip__more,
+.tocfold > summary,
+.retention-chip,
+.cmp-pick,
+.cmp-del,
+.cmp-open-link { min-height: 36px; }
+.tcard__btn,
+.ghost,
+.seg__btn,
+.ed__link,
+.fxstrip__more,
+.tocfold > summary { display: inline-flex; align-items: center; justify-content: center; }
+.tocfold > summary { padding: 0 12px; }
+.ffr24 { display: inline-flex; align-items: center; min-height: 36px; padding-block: 0; }
+
+/* 원형·정사각 아이콘 버튼(지우기 ×, 줄 삭제, 복사) */
+.search__clear,
+.bag__clear,
+.cg__clear,
+.ed__clear,
+.pb__clear,
+.lg__clear,
+.tg__clear,
+.bus__clear,
+.abf__clear,
+.dest__clear,
+.tool-search__clear,
+.crow__del,
+.oc-row__del,
+.dfc-row__del,
+.tsc__expense-del,
+.tsc__member-del,
+.fcopy {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 36px; min-width: 36px; height: 36px; min-height: 36px;
+}
+.retention-chip__remove { min-width: 36px; min-height: 36px; width: 36px; height: 36px; }
+.tsc__name { min-height: 36px; }
+.cmp-pick, .cmp-del, .cmp-open-link { min-height: 36px; }
+
+/* 바닥글·자매 사이트·점프 바·설 허브 링크 */
+.jumpbar a { display: inline-flex; align-items: center; min-height: 36px; padding-block: 0; }
+.site-footer__nav a { display: inline-block; padding: 8px 0; }
+.site-footer__siblings a { display: inline-block; padding-block: 9px; }
+.site-footer__brand a { display: inline-block; padding-block: 9px; }
+.winter-hub__inner { height: 40px; }
+.winter-hub a { display: inline-flex; align-items: center; min-height: 36px; }
+
+/* 목차·전용 페이지 목록(#seo-pages)·가이드 목차 */
+.guide-toc a { display: inline-block; padding-block: 8px; }
+.guide-toc li { margin: 0; }
+.guide-toc--compact li > a { display: inline-block; padding-block: 9px; }
+.guide-toc--compact li::before { top: 9px; }
+@media (max-width: 760px) {
+  .guide-toc--compact ol { gap: 0 16px; }
+}
+@media (max-width: 480px) {
+  .guide-toc--compact ol { gap: 0; }
+}
+
+/* 하늘길 지도 마커: 보이지 않는 넓은 터치 판(390px에서 34px 상당) */
+.sky-hit { fill: transparent; pointer-events: all; }
+@media (max-width: 760px) { .sky-hit { r: 22px; } }
+@media (max-width: 480px) { .sky-hit { r: 34px; } }
+
+/* --- 4) 11px 미만 모바일 보조 라벨 → 11px --- */
+@media (max-width: 640px) {
+  .tag-sample, .ffr24, .stamp, .fcopy, .fcopy span,
+  .airport__note, .bsum__k, .bsum__u, .bsum__rate,
+  .wx__k, .wx__s, .wx__sep, .wx__note,
+  .wx-day__date, .wx-day__lo, .wx-day__hi, .wx-day__pop, .wx-day__pcp,
+  .jl__k, .jl__zone, .cf__hourlevel, .cf__hourclock b,
+  .ed__step-day, .ed__doc-badge, .ed__fact-k,
+  .dfc-row__k, .dfc__pill, .dfc__check-note, .dfc__rowitem-sub,
+  .oc-row__k, .oc-row__cur, .oc__pill, .oc__rowitem-sub,
+  .pb__pron-k, .rwc__chip-sub, .roam__chip-sub, .rwc__note, .rwc__tag,
+  .lc__best, .dcc__pill, .tsc__expense-meta,
+  .liq__numbers li span, .liq__numbers li em, .liq__rows li em,
+  [class$="__foot"], [class$="__numbers"] span, [class$="__numbers"] em,
+  .lc__table, .nb__table, .nb__table thead th, .result__table thead th,
+  .cf__stepbody em, .cf__steptime em, .cf__hour--head, .cb__checklist em, .sm__ck-body em,
+  .dfd__step em, .fdc__sup-body em, .fdc__evidence span, .bfc__compare-col > span,
+  .mvc__awards li em, .lp__rows em, .lp__item-meta, .aac__item-meta, .pv__rows em,
+  .bcs__rows em, .mtd__rows em, .dfc__lines .dfc__line-sub span, .dfc__rowitem-side,
+  .tsc__expense-amt span, .tsc__expense-meta, .lg__term, .lg__kind, .lg__cost,
+  .bus__fare-unit, .bus__fact dt, .bus__stops-label, .tc__note, .roam__note,
+  .dday__badge, .park-cmp__badge, .ric__st, .nb__tiny, .dfc__tiny, .tl__day,
+  .skypop__note, .skypop__foot, .skypop__demo, .bag__badge-k, .fshare, .fcodeshare, .fstops { font-size: 11px; }
+  /* 요약 띠: 글자를 키운 만큼 한 줄 고정 대신 줄바꿈 허용 */
+  .bsum { flex-wrap: wrap; overflow: visible; row-gap: 2px; }
+  .bsum__grid { flex-wrap: wrap; row-gap: 2px; }
+}
 
 /* ===== 60. 20차: 인쇄/PDF 리포트 · QR 링크 공유 (xmas 블록 밖) ===== */
 
@@ -5106,7 +5224,7 @@ td.cmp-cell.is-badge.cmp-tone--info { background: var(--accent-soft); }
   background: #fff; color: var(--ink-2); font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer;
 }
 .qr-modal__btn:hover { background: var(--bg); color: var(--ink); }
-.qr-modal__btn--primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.qr-modal__btn--primary { background: #0369a1; border-color: #0369a1; color: #fff; }
 .qr-modal__btn--primary:hover { background: var(--accent-ink); color: #fff; }
 .qr-modal__actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .qr-modal__actions .qr-modal__btn { flex: 1 1 140px; }

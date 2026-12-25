@@ -727,6 +727,7 @@
           '<g class="sky-plane' + (sel ? ' is-sel' : '') + (plan2.phase === 'landed' ? ' is-landed' : '') +
             '" data-sky-flight="' + escapeHtml(plan2.id) + '" transform="translate(' + it.x.toFixed(1) + ' ' + it.y.toFixed(1) + ')"' +
             ' tabindex="0" role="button" aria-label="' + escapeHtml(plan2.flightNo + ' ' + (plan2.flight.city || plan2.to.code) + ' ' + phaseLabel(plan2)) + '">' +
+            '<circle class="sky-hit" r="12"></circle>' +
             '<circle class="sky-plane__halo" r="11"></circle>' +
             '<path class="sky-plane__body" d="M0 -7 L5 5.6 L0 2.9 L-5 5.6 Z" transform="rotate(' + plan2.heading.toFixed(1) + ')"></path>' +
             (lbl ? '<text class="sky-plane__label" x="' + lbl.x.toFixed(1) + '" y="' + lbl.y.toFixed(1) + '">' + escapeHtml(plan2.flightNo) + '</text>' : '') +
@@ -738,6 +739,7 @@
           '<g class="sky-soon' + (sel ? ' is-sel' : '') + '" data-sky-flight="' + escapeHtml(plan2.id) + '"' +
             ' transform="translate(' + it.x.toFixed(1) + ' ' + it.y.toFixed(1) + ')" tabindex="0" role="button"' +
             ' aria-label="' + escapeHtml(plan2.flightNo + ' ' + (plan2.flight.city || plan2.to.code) + ' 출발 예정') + '">' +
+            '<circle class="sky-hit" r="12"></circle>' +
             '<circle r="3.2"></circle>' +
             '<title>' + escapeHtml(plan2.flightNo + ' · ' + phaseLabel(plan2)) + '</title>' +
           '</g>'

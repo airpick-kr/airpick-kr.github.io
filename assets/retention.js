@@ -240,6 +240,25 @@
     return html + '</div>';
   }
 
+  /* 화면 읽기 프로그램용 안내(보이지 않는 라이브 영역). */
+  function announce(msg) {
+    var d = doc();
+    if (!d || !d.body || typeof d.createElement !== 'function') return;
+    var box = d.getElementById('retention-status');
+    if (!box) {
+      box = d.createElement('p');
+      box.id = 'retention-status';
+      box.className = 'sr-only';
+      box.setAttribute('role', 'status');
+      box.setAttribute('aria-live', 'polite');
+      d.body.appendChild(box);
+    }
+    box.textContent = '';
+    if (typeof g.setTimeout === 'function') {
+      g.setTimeout(function () { box.textContent = msg || ''; }, 30);
+    } else { box.textContent = msg || ''; }
+  }
+
   function renderStrip(state) {
     var d = doc();
     if (!d || !d.getElementById) return;
@@ -305,6 +324,8 @@
             writeState(cur);
             syncToggle(btn, cur);
             renderStrip(cur);
+            var item = CATALOG[id];
+            announce((item ? item.name + ' ' : '') + (isFav(cur, id) ? '즐겨찾기에 저장했습니다.' : '즐겨찾기에서 해제했습니다.'));
           });
         })(toggles[i]);
       }
@@ -344,10 +365,22 @@
         while (t && t !== stripNode && !(t.getAttribute && t.getAttribute('data-fav-remove'))) t = t.parentNode;
         if (!t || t === stripNode || !t.getAttribute) return;
         var favId = t.getAttribute('data-fav-remove');
+        var hadFocus = (d.activeElement === t);
+        var removeBtns = stripNode.querySelectorAll('.retention-chip__remove');
+        var idx = 0;
+        for (var ri = 0; ri < removeBtns.length; ri++) if (removeBtns[ri] === t) idx = ri;
         var next = removeFav(readState(), favId);
         writeState(next);
         renderStrip(next);
         syncAllToggles(next);
+        if (hadFocus) {
+          var left = stripNode.querySelectorAll('.retention-chip__remove');
+          var target = left.length ? left[Math.min(idx, left.length - 1)]
+            : (stripNode.querySelector('.retention-chip--fav') || stripNode.querySelector('.retention-chip') || d.querySelector('.fav-toggle'));
+          if (target && target.focus) { try { target.focus(); } catch (e) { /* 무시 */ } }
+        }
+        var removedItem = CATALOG[favId];
+        announce((removedItem ? removedItem.name + ' ' : '') + '즐겨찾기에서 해제했습니다.');
       });
     }
 

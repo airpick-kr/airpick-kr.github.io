@@ -994,7 +994,7 @@
     box.innerHTML = '' +
       '<header class="cg__detail-head">' +
         '<div>' +
-          '<h4 class="cg__detail-name">' + esc(a.name) + ' <span class="cg__detail-en">' + esc(a.en) + ' · ' + esc(a.code) + '</span></h4>' +
+          '<h3 class="cg__detail-name">' + esc(a.name) + ' <span class="cg__detail-en">' + esc(a.en) + ' · ' + esc(a.code) + '</span></h3>' +
           '<p class="cg__detail-sub">' + esc(terminalLabels(a).join(' / ')) + (t ? ' · ' + esc(t.note) : '') + '</p>' +
         '</div>' +
         '<span class="cg__badge cg__badge--term">' + esc(t ? t.label : '') + '</span>' +

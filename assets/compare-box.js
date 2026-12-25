@@ -531,11 +531,40 @@
 
     if (typeof d.addEventListener === 'function') {
       d.addEventListener('keydown', function (ev) {
-        if (state.open && ev && (ev.key === 'Escape' || ev.key === 'Esc')) closeDrawer();
+        if (!state.open || !ev) return;
+        if (ev.key === 'Escape' || ev.key === 'Esc') { closeDrawer(); return; }
+        if (ev.key === 'Tab') trapTab(ev, refs.drawer);
       });
     }
 
     refs = { overlay: overlay, drawer: drawer, note: note, cmp: cmp, listBox: listBox, clearBtn: clearBtn, closeBtn: close };
+  }
+
+  /* 키보드 접근성: 비교함 드로어 안에서 Tab 포커스가 빠져나가지 않도록 순환시킵니다. */
+  function focusables(root) {
+    if (!root || !root.querySelectorAll) return [];
+    var list = root.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])');
+    var out = [];
+    for (var i = 0; i < list.length; i++) {
+      var el = list[i];
+      if (el.hidden || el.getAttribute('hidden') !== null) continue;
+      if (typeof el.getClientRects === 'function' && !el.getClientRects().length) continue;
+      out.push(el);
+    }
+    return out;
+  }
+
+  function trapTab(event, root) {
+    var list = focusables(root);
+    if (!list.length) return;
+    var first = list[0], last = list[list.length - 1];
+    var active = doc() && doc().activeElement;
+    var inside = !!(active && root.contains && root.contains(active));
+    if (event.shiftKey) {
+      if (!inside || active === first) { if (event.preventDefault) event.preventDefault(); try { last.focus(); } catch (e) {} }
+    } else if (!inside || active === last) {
+      if (event.preventDefault) event.preventDefault(); try { first.focus(); } catch (e) {}
+    }
   }
 
   function setNote(msg) {
@@ -800,6 +829,8 @@
     onSave: onSave,
     openDrawer: openDrawer,
     closeDrawer: closeDrawer,
+    focusables: focusables,
+    trapTab: trapTab,
     refreshChip: refreshChip,
     bind: bind,
     setStorage: function (s) { storageOverride = s || null; return storageOverride; },

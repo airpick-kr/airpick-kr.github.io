@@ -455,7 +455,7 @@
     return '' +
       '<article class="ic__cov ic__cov--' + esc(c.level) + '" data-ic-cov="' + esc(c.id) + '">' +
         '<header class="ic__cov-head">' +
-          '<h4 class="ic__cov-name">' + esc(c.name) + '</h4>' +
+          '<h3 class="ic__cov-name">' + esc(c.name) + '</h3>' +
           '<span class="ic__badge ic__badge--' + esc(c.level) + '">' + esc(c.levelLabel) + '</span>' +
         '</header>' +
         '<p class="ic__cov-reason">' + esc(c.reason) + '</p>' +
@@ -506,7 +506,7 @@
     if (!box || !current) return;
     box.innerHTML = current.cancelPoints.map(function (p) {
       return '<li class="ic__cpoint">' +
-        '<h4 class="ic__cpoint-title">' + esc(p.title) + '</h4>' +
+        '<h3 class="ic__cpoint-title">' + esc(p.title) + '</h3>' +
         '<p class="ic__cpoint-body">' + esc(p.body) + '</p>' +
       '</li>';
     }).join('');

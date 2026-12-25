@@ -655,6 +655,33 @@
     openModal(url, title);
   }
 
+  /* 키보드 접근성: 모달 안에서 Tab 포커스가 빠져나가지 않도록 순환시킵니다. */
+  function focusables(root) {
+    if (!root || !root.querySelectorAll) return [];
+    var list = root.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])');
+    var out = [];
+    for (var i = 0; i < list.length; i++) {
+      var el = list[i];
+      if (el.hidden || el.getAttribute('hidden') !== null) continue;
+      if (typeof el.getClientRects === 'function' && !el.getClientRects().length) continue;
+      out.push(el);
+    }
+    return out;
+  }
+
+  function trapTab(event, root) {
+    var list = focusables(root);
+    if (!list.length) return;
+    var first = list[0], last = list[list.length - 1];
+    var active = document.activeElement;
+    var inside = !!(active && root.contains && root.contains(active));
+    if (event.shiftKey) {
+      if (!inside || active === first) { if (event.preventDefault) event.preventDefault(); try { last.focus(); } catch (e) {} }
+    } else if (!inside || active === last) {
+      if (event.preventDefault) event.preventDefault(); try { first.focus(); } catch (e) {}
+    }
+  }
+
   var bound = false;
   function init() {
     if (bound || typeof document === 'undefined' || !document.addEventListener) return;
@@ -667,7 +694,9 @@
       handleClick(t);
     });
     document.addEventListener('keydown', function (event) {
-      if ((event.key === 'Escape' || event.key === 'Esc') && modal && !modal.hidden) closeModal();
+      if (!modal || modal.hidden || !event) return;
+      if (event.key === 'Escape' || event.key === 'Esc') { closeModal(); return; }
+      if (event.key === 'Tab') trapTab(event, modal);
     });
   }
 
@@ -690,6 +719,8 @@
     currentShareUrl: currentShareUrl,
     openModal: openModal,
     closeModal: closeModal,
+    focusables: focusables,
+    trapTab: trapTab,
     handleClick: handleClick,
     init: init
   };

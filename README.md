@@ -1511,3 +1511,36 @@ AdSense(`pub-2802554156227715`)·`ads.txt`·쿠팡 배너, FAQ·출처·안내 �
 - QR은 현재 URL만 담습니다(계산기 입력값·결과는 URL에 담지 않음 — 결과를 남기려면 `이미지 저장`·`인쇄·PDF`·비교함 사용).
 - 인쇄 여백·머리글/바닥글은 브라우저 인쇄 설정에 따르며, Chrome `page.pdf`로 A4 4~5쪽 생성만 확인했습니다(실물 프린터·모바일 브라우저 인쇄 대화상자는 미확인).
 - Web Share는 지원 기기(모바일 등)에서만 버튼이 보입니다. 헤드리스에서는 `navigator.share` 스텁으로 호출 경로만 검증했습니다.
+
+## 53. 21차 — 접근성(대비·포커스·스킵링크·모달 트랩) · 터치 타깃 36px · 11px 라벨 · CLS 회귀 점검 (2026-12-25)
+
+21차는 새 기능을 더하지 않고 기존 35개 URL(+`404`·`about`·`privacy`)을 **화면 읽기·키보드·터치** 기준으로 전수 감사해 다듬은 회차입니다. 크리스마스 장식(`12/27 00:10` 원복 예정)과 `assets/affiliate-config.js`(`enabled: false`)는 그대로 두었습니다.
+
+**① 접근성(A11y) — 정적 감사 + 로컬 Playwright 실측**
+- **스킵 링크**: `index.html`이 `#board`(메인 밖)로 가던 것 + `404.html`에 없던 것을 `href="#content"` + `<main id="content" tabindex="-1">`로 통일(36개 HTML 전부). 이제 Tab→Enter 후 포커스가 실제로 `<main>`으로 이동합니다(실측: activeElement `MAIN#content`, `tabindex="-1"`).
+- **제목 단계**: `checkin.html`(항공사 상세 `cg__detail-name`)과 `insurance.html`(보장 5종 `ic__cov-name`·취소 포인트 10개 `ic__cpoint-title`)의 `h4`를 `h3`로 바꿔 h2→h4 건너뛰기 0(JS 템플릿 `checkin-guide.js`·`insurance-check.js`도 동일 수정). 정적 감사: 중복 id 0 · 라벨 없는 입력 0 · 빈 버튼/링크 0 · `img` alt 누락 0 · 양수 `tabindex` 0.
+- **포커스 링**: 전역 `:focus-visible`을 하늘색 `var(--sky)`(흰 배경 2.14:1)에서 진한 파랑 `#0369a1`(5.93:1) 3px로 강화. 어두운 배경(바닥글·비교함 칩·시즌 히어로·스킵 링크)은 `#7dd3fc`로 따로 지정. `fav-toggle`·`retention-chip__remove`·`shop-pick__link`의 2px 하늘색 링도 3px `#0369a1`로 통일. 실측 7개 대표 페이지(109~359개 포커스 요소)에서 실제 컨트롤 링 누락 0(남은 2건은 쿠팡 배너 iframe과 Tab 순환 끝의 BODY).
+- **모달 키보드**: `qr-share.js`(QR·링크 공유)·`compare-box.js`(비교함 드로어)에 `focusables()`·`trapTab()`를 추가 — Tab/Shift+Tab이 모달 안에서만 순환(수정 전 3~6번째 Tab에서 빠져나감 → 수정 후 10~12회 연속 모달 안 유지), Escape 닫기·포커스 복귀 유지. 모달 버튼 36~42px.
+- **`aria-live` 안내**: 결과 영역은 이미 `aria-live="polite"`(정적 173곳). 즐겨찾기 저장/해제(`retention.js`)는 `#retention-status`(sr-only, role=status, aria-live=polite)로 "○○ 즐겨찾기에 저장했습니다/해제했습니다."를 읽어 주고, 홈 스트립에서 `×`로 해제하면 포커스가 다음 `×` 버튼(없으면 칩·즐겨찾기 토글)으로 옮겨집니다.
+- **`prefers-reduced-motion: reduce`**: 기존 전역 규칙 확인 — 실측 `scroll-behavior: auto`, 애니메이션·전환 `0s`, 시즌 전구 `animation: none`.
+
+**② 색 대비 WCAG AA(4.5:1, 큰 글씨 3:1) — 36페이지×2뷰포트 실측 1,840곳 위반 → 0**
+- `--muted` `#64748b` → `#5b6b80` (회색 보조 글자가 `--bg` 4.40·`--slate-soft` 4.23·`--line-2` 4.20으로 살짝 미달 → 5.28~5.44 통과). 표 머리글(`th`)·`chip__n`·`cg__badge`·`dfc__pill`·`seg__btn`·`tab`·`fcode`·`travel-note` 등 대부분 한 토큰으로 해결.
+- 바닥글 `문의`(남색 위 3.69) → `#a9bdd1`(9.1). **시즌 중 스킵 링크**가 `var(--ink)`가 되어 남색 위 남색(1.02)이던 문제 → `#fff`(17:1), 21차 블록에서 덮어씀.
+- 흰 글자 버튼 5곳: `tquick__tag`(T1)·`cf__hourclock b`·`bag__topics` 선택 칩·`cmp-pick--a`·`qr-modal__btn--primary` 배경 `#0284c7`(4.10) → `#0369a1`(5.93). `cf__hour--high .cf__hourlevel` 앰버 4.38 → `#92400e`(6.18). `404.html` 바닥글 `#94a3b8`(2.37) → `#526075`. `::placeholder`·`fmeta--empty` `#9aa8ba` → `#5b6b80`.
+- 그라디언트 배경(시즌 히어로) 위 글자는 계산 불가로 제외하고 별도 확인했습니다.
+
+**③ 터치 타깃 390px 실측 — 비인라인 34px 미만 1,652곳 → 0(31개는 큰 라벨 안 체크박스)**
+- CSS 블록 61(`/* ===== 61. 21차 ... */`, 시즌 블록 밖 · 블록 60 앞): `.chip`·`.tcard__btn`·`.ghost`·`.seg__btn`·`.ed__link`·`.fxstrip__more`·`.tocfold>summary`·`.retention-chip`·`.cmp-pick/-del/-open-link` ≥36px, 지우기 `×`·줄 삭제·`.fcopy` 36×36, `.tsc__name` 36px, `.ffr24` 36px.
+- 바닥글 내비 32링크 `padding: 8px 0`(37.6px), 자매 사이트(머니랩·푸드픽) `padding-block: 9px`, 점프 바 36px, 2027 설·겨울 허브 40px, `#seo-pages`/목차 링크 `padding-block: 9px`(36px, 모바일 간격 0), 가이드 목차 37px, 즐겨찾기 `×` 36×36.
+- 하늘길 지도 마커: `.sky-hit`(투명 원) 추가 — 390px에서 지름 34px 상당(`r: 34px`), 761px 이상은 기존 크기 유지.
+- 체크박스 31개(`swich`·`ic__checklabel`·`ed__step-label`)는 실제 터치 대상인 `<label>`이 39~80px라 그대로 두었습니다.
+
+**④ 11px 미만 모바일 보조 라벨(541 → 64, 남은 64는 크리스마스 배지·장면 캡션)**
+- `@media (max-width: 640px)`에서 `*__foot`·`*__numbers span/em`·표 머리글(`result__table`·`lc__table`·`nb__table`)·결과 부가설명(`em`)·`.stamp`·`.ffr24`·`.fcopy`·`.bsum__k/u/rate`·`.tag-sample` 등 9~10.5px 라벨을 11px로. 요약 띠 `.bsum`은 한 줄 고정 대신 줄바꿈 허용.
+
+**⑤ CLS 회귀 — 대표 12페이지 × 2뷰포트 × 3회 Cold load(로컬) 전부 0.0000~0.0001**
+- `index`·`travel`·`dutyfree`·`liquid-carryon`·`minor-travel-docs`·`leave-2027`·`passport-validity`·`airport-access`·`budget`·`roaming`·`baggage-comp`·`congestion`. (로컬 `index@1280`만 0.0375로 잡히는데, 이는 API를 차단한 테스트 환경에서 오류 배너(48px)가 늦게 삽입된 탓이며 라이브 실측에서 확인합니다.)
+- 변경 파일: `assets/style.css`(블록 61 + 토큰·대비 수정), `assets/qr-share.js`·`assets/compare-box.js`(포커스 트랩), `assets/retention.js`(aria-live·포커스 유지), `assets/sky-map.js`(터치 판), `assets/checkin-guide.js`·`assets/insurance-check.js`(h3), `404.html`(스킵 링크·포커스·36px), HTML 35개(`<main tabindex="-1">`), `tests/verify_site.py`(`check_round21_a11y()`).
+- 캐시 버스팅: `style.css`·`qr-share.js`·`compare-box.js`·`retention.js`·`sky-map.js`·`checkin-guide.js`·`insurance-check.js` → `?v=20261225a`.
+- `python3 tests/verify_site.py`: **통과 2637 · 실패 0** (JS 단위 테스트 834건 포함).
