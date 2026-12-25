@@ -31,7 +31,20 @@
 <link rel="manifest" href="manifest.webmanifest" />
 <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin />
 <link rel="preconnect" href="https://ads-partners.coupang.com" />
-<link rel="stylesheet" href="assets/style.css?v=20261225b" />
+<link rel="stylesheet" href="assets/style.css?v=20261225c" />
+<!-- 23차: 다크모드 · 글자 크기 — 첫 페인트 전에 저장값(없으면 시스템 다크)을 즉시 적용합니다(FOUC 0). -->
+<script>
+(function () {
+  try {
+    var d = document.documentElement;
+    var t = localStorage.getItem('theme');
+    if (t !== 'light' && t !== 'dark') t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+    d.setAttribute('data-theme', t);
+    var f = localStorage.getItem('fontScale');
+    if (f === 'large' || f === 'xlarge') d.setAttribute('data-font', f);
+  } catch (e) {}
+})();
+</script>
 
 <!-- Google AdSense -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2802554156227715" crossorigin="anonymous"></script>
@@ -183,6 +196,10 @@
       <a href="about.html">소개</a>
       <a href="privacy.html">개인정보</a>
     </nav>
+    <div class="prefs" role="group" aria-label="화면 설정">
+      <button type="button" class="prefs__btn prefs__theme" data-pref-theme aria-label="다크 모드로 전환" aria-pressed="false" title="다크 모드로 전환">🌙</button>
+      <button type="button" class="prefs__btn prefs__font" data-pref-font data-font="normal" aria-label="글자 크기: 보통 (누르면 크게)" title="글자 크기: 보통">가</button>
+    </div>
   </div>
 </header>
 
@@ -447,11 +464,11 @@
             <div class="field">
               <label class="field__label" for="fdc-reason">지연·결항 사유</label>
               <select id="fdc-reason" class="input">
-                <option value="airline">항공사 귀책 (승무원·운항계획·과실·초과판매 등)</option>
-                <option value="maintenance">항공기 정비·기술 결함 (기체결함)</option>
+                <option value="airline">항공사 귀책 (승무원·운항 등)</option>
+                <option value="maintenance">항공기 정비·기술 결함</option>
                 <option value="weather">기상악화·천재지변 (불가항력)</option>
-                <option value="airport">공항 사정·항공교통관제(ATC)·보안</option>
-                <option value="connection">앞 편 지연 (항공기 접속관계)</option>
+                <option value="airport">공항 사정·항공교통관제(ATC)</option>
+                <option value="connection">앞 편 지연 (항공기 접속)</option>
                 <option value="unknown">사유 미확인 · 기타</option>
               </select>
             </div>
@@ -721,5 +738,6 @@
 <script src="assets/qr-share.js?v=20261225b" defer></script>
 <script src="assets/url-state.js?v=20261225a" defer></script>
 <script src="assets/pwa.js?v=20261225a" defer></script>
+<script src="assets/prefs.js?v=20261225c" defer></script>
 </body>
 </html>

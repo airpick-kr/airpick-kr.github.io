@@ -352,7 +352,7 @@
     if (!sel.options || !sel.options.length) {
       var html = '';
       for (var i = 0; i < DESTINATIONS.length; i++) {
-        html += '<option value="' + esc(DESTINATIONS[i].id) + '">' + esc(DESTINATIONS[i].label) + ' — ' + esc(DESTINATIONS[i].rule) + '</option>';
+        html += '<option value="' + esc(DESTINATIONS[i].id) + '">' + esc(DESTINATIONS[i].label) + '</option>';
       }
       sel.innerHTML = html;
     }

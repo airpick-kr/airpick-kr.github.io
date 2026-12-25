@@ -635,7 +635,7 @@
     if (!sel) return;
     if (!sel.options || !sel.options.length) {
       sel.innerHTML = REGIONS.map(function (r) {
-        return '<option value="' + r.id + '">' + esc(r.label) + '</option>';
+        return '<option value="' + r.id + '">' + esc(r.short || r.label) + '</option>';
       }).join('');
     }
     sel.value = state.region;

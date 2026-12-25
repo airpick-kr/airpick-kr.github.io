@@ -287,7 +287,7 @@
     var select = el('fx-currency');
     if (!select) return;
     select.innerHTML = CURRENCIES.map(function (item) {
-      return '<option value="' + item.code + '">' + item.country + ' (' + item.code + ')</option>';
+      return '<option value="' + item.code + '">' + item.label + ' (' + item.code + ')</option>';
     }).join('');
     select.value = state.currency;
   }

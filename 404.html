@@ -59,10 +59,59 @@
   :focus-visible { outline: 3px solid #0369a1; outline-offset: 2px; border-radius: 6px; }
   .btn:focus-visible { outline: 3px solid #7dd3fc; outline-offset: 3px; }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+  /* 23차: 다크모드 · 글자 크기 · 헤더 설정 버튼 (404 는 자체 스타일이라 여기서 함께 처리) */
+  header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .prefs { display: inline-flex; align-items: center; gap: 4px; flex: none; }
+  .prefs__btn {
+    display: inline-grid; place-items: center; width: 36px; height: 36px; padding: 0; border-radius: 999px;
+    border: 1px solid #cbd5e1; background: #fff; color: #334155; font: inherit; font-size: 15px; font-weight: 800; line-height: 1; cursor: pointer;
+  }
+  .prefs__btn:hover { border-color: #0284c7; color: #0f172a; }
+  .prefs__font { font-size: 14px; letter-spacing: -.02em; }
+  .prefs__font[data-font="large"] { background: #e0f2fe; color: #075985; border-color: #0284c7; }
+  .prefs__font[data-font="xlarge"] { background: #0b1a2b; color: #fff; border-color: #0b1a2b; }
+  html[data-theme="dark"] { color-scheme: dark; }
+  html[data-theme="dark"] body {
+    color: #edf3fa;
+    background:
+      radial-gradient(700px 320px at 20% 0%, rgba(56,189,248,.16), transparent 70%),
+      radial-gradient(600px 300px at 90% 10%, rgba(14,165,233,.10), transparent 65%),
+      #0a1725;
+  }
+  html[data-theme="dark"] .brand { color: #edf3fa; }
+  html[data-theme="dark"] .brand span small { color: #9db3c9; }
+  html[data-theme="dark"] .code { color: #7dd3fc; }
+  html[data-theme="dark"] p { color: #b9c8d9; }
+  html[data-theme="dark"] footer { color: #9db3c9; }
+  html[data-theme="dark"] .btn { background: #0369a1; color: #fff; }
+  html[data-theme="dark"] .btn:hover { background: #075985; }
+  html[data-theme="dark"] .links a { color: #7dd3fc; }
+  html[data-theme="dark"] .prefs__btn { background: #102233; border-color: #2a4560; color: #e8f0f8; }
+  html[data-theme="dark"] .prefs__font[data-font="large"] { background: #10314c; color: #7dd3fc; border-color: #38bdf8; }
+  html[data-theme="dark"] .prefs__font[data-font="xlarge"] { background: #e8f0f8; color: #0a1725; border-color: #e8f0f8; }
+  html[data-theme="dark"] .prefs__theme { color: #fde68a; }
+  html[data-theme="dark"] :focus-visible { outline-color: #7dd3fc; }
+  html[data-font="large"] { zoom: 1.12; }
+  html[data-font="xlarge"] { zoom: 1.25; }
+  @media print { html[data-theme="dark"] { color-scheme: light; } html[data-font] { zoom: 1; } }
 </style>
 <!-- Google AdSense -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2802554156227715" crossorigin="anonymous"></script>
 <link rel="manifest" href="manifest.webmanifest" />
+<!-- 23차: 다크모드 · 글자 크기 — 첫 페인트 전에 저장값(없으면 시스템 다크)을 즉시 적용합니다(FOUC 0). -->
+<script>
+(function () {
+  try {
+    var d = document.documentElement;
+    var t = localStorage.getItem('theme');
+    if (t !== 'light' && t !== 'dark') t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+    d.setAttribute('data-theme', t);
+    var f = localStorage.getItem('fontScale');
+    if (f === 'large' || f === 'xlarge') d.setAttribute('data-font', f);
+  } catch (e) {}
+})();
+</script>
 </head>
 <body>
 <a class="skip-link" href="#content">본문으로 바로 가기</a>
@@ -71,6 +120,10 @@
     <span class="mark" aria-hidden="true">✈</span>
     <span><strong>에어픽</strong><small>AirPick · 국내공항 운항조회</small></span>
   </a>
+  <div class="prefs" role="group" aria-label="화면 설정">
+    <button type="button" class="prefs__btn prefs__theme" data-pref-theme aria-label="다크 모드로 전환" aria-pressed="false" title="다크 모드로 전환">🌙</button>
+    <button type="button" class="prefs__btn prefs__font" data-pref-font data-font="normal" aria-label="글자 크기: 보통 (누르면 크게)" title="글자 크기: 보통">가</button>
+  </div>
 </header>
 
 <main id="content" tabindex="-1">
@@ -94,5 +147,44 @@
   © 2026 에어픽(AirPick). 운항정보 출처: 인천국제공항공사 · 한국공항공사 · 공공데이터포털.
 </footer>
 <script src="assets/pwa.js?v=20261225a" defer></script>
+<script>
+/* 23차: 404 는 어느 경로에서 열려도 버튼이 동작하도록 자체 스크립트로 처리합니다. (assets/prefs.js 와 같은 규칙) */
+(function () {
+  var d = document.documentElement, r = document.documentElement;
+  var ORDER = ['normal', 'large', 'xlarge'], LABEL = { normal: '보통', large: '크게', xlarge: '아주 크게' };
+  function theme() { return r.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'; }
+  function font() { var v = r.getAttribute('data-font'); return ORDER.indexOf(v) > -1 ? v : 'normal'; }
+  function sync() {
+    var t = theme(), f = font();
+    var tb = document.querySelectorAll('[data-pref-theme]');
+    for (var i = 0; i < tb.length; i++) {
+      tb[i].setAttribute('aria-pressed', t === 'dark' ? 'true' : 'false');
+      tb[i].setAttribute('aria-label', t === 'dark' ? '라이트 모드로 전환' : '다크 모드로 전환');
+      tb[i].textContent = t === 'dark' ? '☀️' : '🌙';
+    }
+    var fb = document.querySelectorAll('[data-pref-font]');
+    for (var j = 0; j < fb.length; j++) {
+      fb[j].setAttribute('data-font', f);
+      fb[j].setAttribute('aria-label', '글자 크기: ' + LABEL[f] + ' (누르면 ' + LABEL[ORDER[(ORDER.indexOf(f) + 1) % 3]] + ')');
+    }
+  }
+  document.addEventListener('click', function (ev) {
+    var el = ev.target && ev.target.closest ? ev.target.closest('[data-pref-theme],[data-pref-font]') : null;
+    if (!el) return;
+    try {
+      if (el.hasAttribute('data-pref-theme')) {
+        var nt = theme() === 'dark' ? 'light' : 'dark';
+        r.setAttribute('data-theme', nt); localStorage.setItem('theme', nt);
+      } else {
+        var nf = ORDER[(ORDER.indexOf(font()) + 1) % 3];
+        if (nf === 'normal') r.removeAttribute('data-font'); else r.setAttribute('data-font', nf);
+        localStorage.setItem('fontScale', nf);
+      }
+    } catch (e) {}
+    sync();
+  });
+  sync();
+})();
+</script>
 </body>
 </html>

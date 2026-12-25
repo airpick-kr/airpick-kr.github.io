@@ -31,7 +31,20 @@
 <link rel="manifest" href="manifest.webmanifest" />
 <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin />
 <link rel="preconnect" href="https://ads-partners.coupang.com" />
-<link rel="stylesheet" href="assets/style.css?v=20261225b" />
+<link rel="stylesheet" href="assets/style.css?v=20261225c" />
+<!-- 23차: 다크모드 · 글자 크기 — 첫 페인트 전에 저장값(없으면 시스템 다크)을 즉시 적용합니다(FOUC 0). -->
+<script>
+(function () {
+  try {
+    var d = document.documentElement;
+    var t = localStorage.getItem('theme');
+    if (t !== 'light' && t !== 'dark') t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+    d.setAttribute('data-theme', t);
+    var f = localStorage.getItem('fontScale');
+    if (f === 'large' || f === 'xlarge') d.setAttribute('data-font', f);
+  } catch (e) {}
+})();
+</script>
 
 <!-- Google AdSense -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2802554156227715" crossorigin="anonymous"></script>
@@ -181,6 +194,10 @@
       <a href="about.html">소개</a>
       <a href="privacy.html">개인정보</a>
     </nav>
+    <div class="prefs" role="group" aria-label="화면 설정">
+      <button type="button" class="prefs__btn prefs__theme" data-pref-theme aria-label="다크 모드로 전환" aria-pressed="false" title="다크 모드로 전환">🌙</button>
+      <button type="button" class="prefs__btn prefs__font" data-pref-font data-font="normal" aria-label="글자 크기: 보통 (누르면 크게)" title="글자 크기: 보통">가</button>
+    </div>
   </div>
 </header>
 
@@ -402,11 +419,11 @@
           <select id="pvi-reason" class="input">
             <option value="new">최초 발급 (여권이 없음)</option>
             <option value="expire" selected>유효기간 만료 재발급</option>
-            <option value="early">만료 전 자발적 재발급 (새 유효기간)</option>
+            <option value="early">만료 전 자발적 재발급</option>
             <option value="lost">분실·훼손 재발급</option>
-            <option value="change">수록정보 변경 재발급 (이름·사진 등)</option>
-            <option value="remain">남은 유효기간만 부여해 재발급 (27,000원)</option>
-            <option value="urgent">긴급여권 (출국 임박 · 비전자 1년)</option>
+            <option value="change">수록정보 변경 재발급</option>
+            <option value="remain">남은 기간만 재발급(27,000원)</option>
+            <option value="urgent">긴급여권 (비전자 1년)</option>
             <option value="travel">여행증명서 (긴급 · 1회)</option>
           </select>
         </div>
@@ -424,16 +441,16 @@
         <div class="field">
           <label class="field__label" for="pvi-way">신청 방법</label>
           <select id="pvi-way" class="input">
-            <option value="visit" selected>방문 접수 — 시·도청·시·군·구청 여권사무 대행기관</option>
-            <option value="online">온라인 재발급 — 정부24·KB스타뱅킹 앱</option>
-            <option value="abroad">재외공관 — 재외동포365민원포털·공관 방문</option>
+            <option value="visit" selected>방문 접수 — 시·군·구청</option>
+            <option value="online">온라인 재발급 — 정부24·KB</option>
+            <option value="abroad">재외공관 — 365민원·공관</option>
           </select>
         </div>
         <div class="field">
           <label class="field__label" for="pvi-receive">수령 방법</label>
           <select id="pvi-receive" class="input">
             <option value="visit" selected>신청 기관 방문 수령</option>
-            <option value="mail">개별 우편배송 (5,500원 · 카드만)</option>
+            <option value="mail">개별 우편배송 (5,500원·카드)</option>
           </select>
           <p class="field__hint">온라인 재발급과 긴급여권은 방문 수령만 됩니다. 우편배송은 영업일 3~4일이 더 걸립니다.</p>
         </div>
@@ -473,7 +490,7 @@
       <p class="field__hint" id="pvi-copy-status" role="status" aria-live="polite"></p>
     </form>
 
-    <aside id="pvi-result" class="calc__result pvi__result" aria-live="polite" aria-label="여권 발급 기간·수수료 결과"><div class="pvi__top pvi__top--ok"><span class="pvi__badge pvi__badge--ok">출발 29일 전 수령 가능</span><p class="pvi__headline">예상 수령일 1월 7일(목) · 출발까지 29일 여유</p><p class="pvi__desc">접수 예정일 12월 28일(월)부터 영업일 기준 8일 뒤에 발급됩니다. 온라인 신청은 방문 수령만 가능하고 수령 기관을 바꿀 수 없습니다.</p><ul class="pvi__numbers"><li><span>대상 여권</span><strong>10년 복수여권 · 58면</strong><em>만 18세 이상 · 유효기간 10년</em></li><li><span>발급 수수료</span><strong>52,000원</strong><em>발급수수료 40,000원 + 국제교류기여금 12,000원</em></li><li><span>예상 수령일</span><strong>1월 7일(목)</strong><em>접수 12월 28일(월) · 영업일 기준 8일</em></li><li><span>출발일 여유</span><strong>출발 29일 전</strong><em>출발 2월 5일(금)</em></li></ul><ul class="pvi__rows"><li><span class="pvi__row-name">수수료</span><strong>52,000원</strong><em>만 18세 이상은 유효기간 10년으로 발급(기간 선택 불가)</em></li><li><span class="pvi__row-name">온라인 재발급</span><strong>온라인 재발급 가능</strong><em>정부24·KB스타뱅킹 앱(18세 미만 KB스타뱅킹은 준비 중 → 정부24) · 해외 거주는 재외동포365민원포털</em></li><li><span class="pvi__row-name">국제교류기여금</span><strong>12,000원</strong><em>10년 복수 12,000원 · 5년(만 8세 이상) 9,000원 — 수수료에 포함</em></li><li><span class="pvi__row-name">온라인 결제 이용료</span><strong>발급 수수료의 1.32~3.63%</strong><em>정부24 등에서 카드·간편결제로 낼 때 별도</em></li><li><span class="pvi__row-name">우편배송</span><strong>방문 수령 선택</strong><em>개별우편배송서비스 · 카드만 · 근무일 3~4일(지역에 따라 10일 이상)</em></li><li><span class="pvi__row-name">접수 방법</span><strong>방문 접수 — 시·도청·시·군·구청 여권사무 대행기관</strong><em>최초 발급·분실·훼손·정보 변경은 방문만 가능</em></li><li><span class="pvi__row-name">수령 지연 공휴일</span><strong>01/01 신정</strong><em>주말·법정공휴일은 처리하지 않습니다</em></li><li><span class="pvi__row-name">준비 서류</span><strong>신분증 · 여권용 사진 1매(6개월 이내 촬영 · AI 편집·필터 보정 불가) · 유효기간이 남은 기존 여권(재발급 시 반납)</strong><em>가족관계·주민등록표 등은 행정정보 공동이용으로 확인 → 제출 생략 가능(미동의 시 제출)</em></li><li><span class="pvi__row-name">유의사항</span><strong>발급일부터 6개월 이내 수령</strong><em>미수령 시 직권 폐기 · 수수료 환급 없음 · 기존 여권은 반납</em></li></ul><p class="pvi__foot">기준일 2026-12-25 · 외교부 여권안내(2026-03-01 수수료 개정)·정부24 여권 발급 처리기간(총 8일)을 정리한 참고값입니다. 지자체 안내는 4~10일(도서 지역은 더 걸릴 수 있음)로 달라 실제 발급일은 접수처·성수기 상황에 따라 다를 수 있습니다. 공휴일은 2027년 월력요항 기준이며 임시공휴일은 반영하지 않았습니다.</p></div></aside>
+    <aside id="pvi-result" class="calc__result pvi__result" aria-live="polite" aria-label="여권 발급 기간·수수료 결과"><div class="pvi__top pvi__top--ok"><span class="pvi__badge pvi__badge--ok">출발 29일 전 수령 가능</span><p class="pvi__headline">예상 수령일 1월 7일(목) · 출발까지 29일 여유</p><p class="pvi__desc">접수 예정일 12월 28일(월)부터 영업일 기준 8일 뒤에 발급됩니다. 온라인 신청은 방문 수령만 가능하고 수령 기관을 바꿀 수 없습니다.</p><ul class="pvi__numbers"><li><span>대상 여권</span><strong>10년 복수여권 · 58면</strong><em>만 18세 이상 · 유효기간 10년</em></li><li><span>발급 수수료</span><strong>52,000원</strong><em>발급수수료 40,000원 + 국제교류기여금 12,000원</em></li><li><span>예상 수령일</span><strong>1월 7일(목)</strong><em>접수 12월 28일(월) · 영업일 기준 8일</em></li><li><span>출발일 여유</span><strong>출발 29일 전</strong><em>출발 2월 5일(금)</em></li></ul><ul class="pvi__rows"><li><span class="pvi__row-name">수수료</span><strong>52,000원</strong><em>만 18세 이상은 유효기간 10년으로 발급(기간 선택 불가)</em></li><li><span class="pvi__row-name">온라인 재발급</span><strong>온라인 재발급 가능</strong><em>정부24·KB스타뱅킹 앱(18세 미만 KB스타뱅킹은 준비 중 → 정부24) · 해외 거주는 재외동포365민원포털</em></li><li><span class="pvi__row-name">국제교류기여금</span><strong>12,000원</strong><em>10년 복수 12,000원 · 5년(만 8세 이상) 9,000원 — 수수료에 포함</em></li><li><span class="pvi__row-name">온라인 결제 이용료</span><strong>발급 수수료의 1.32~3.63%</strong><em>정부24 등에서 카드·간편결제로 낼 때 별도</em></li><li><span class="pvi__row-name">우편배송</span><strong>방문 수령 선택</strong><em>개별우편배송서비스 · 카드만 · 근무일 3~4일(지역에 따라 10일 이상)</em></li><li><span class="pvi__row-name">접수 방법</span><strong>방문 접수 — 시·군·구청</strong><em>최초 발급·분실·훼손·정보 변경은 방문만 가능</em></li><li><span class="pvi__row-name">수령 지연 공휴일</span><strong>01/01 신정</strong><em>주말·법정공휴일은 처리하지 않습니다</em></li><li><span class="pvi__row-name">준비 서류</span><strong>신분증 · 여권용 사진 1매(6개월 이내 촬영 · AI 편집·필터 보정 불가) · 유효기간이 남은 기존 여권(재발급 시 반납)</strong><em>가족관계·주민등록표 등은 행정정보 공동이용으로 확인 → 제출 생략 가능(미동의 시 제출)</em></li><li><span class="pvi__row-name">유의사항</span><strong>발급일부터 6개월 이내 수령</strong><em>미수령 시 직권 폐기 · 수수료 환급 없음 · 기존 여권은 반납</em></li></ul><p class="pvi__foot">기준일 2026-12-25 · 외교부 여권안내(2026-03-01 수수료 개정)·정부24 여권 발급 처리기간(총 8일)을 정리한 참고값입니다. 지자체 안내는 4~10일(도서 지역은 더 걸릴 수 있음)로 달라 실제 발급일은 접수처·성수기 상황에 따라 다를 수 있습니다. 공휴일은 2027년 월력요항 기준이며 임시공휴일은 반영하지 않았습니다.</p></div></aside>
   </div>
   <aside class="shop-pick" aria-label="상황별 쿠팡 추천 상품">
   <p class="shop-pick__head"><strong class="shop-pick__title">쿠팡 추천 상품</strong> <span class="shop-pick__sub">출국 전 여권 준비 — 여권 케이스·여권 사진·캐리어</span></p>
@@ -766,5 +783,8 @@
 <script src="assets/qr-share.js?v=20261225b" defer></script>
 <script src="assets/url-state.js?v=20261225a" defer></script>
 <script src="assets/pwa.js?v=20261225a" defer></script>
+<script src="assets/prefs.js?v=20261225c" defer></script>
+<script src="assets/affiliate-config.js?v=20261225c" defer></script>
+<script src="assets/travel-affiliate.js?v=20261225c" defer></script>
 </body>
 </html>

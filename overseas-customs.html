@@ -31,7 +31,20 @@
 <link rel="manifest" href="manifest.webmanifest" />
 <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin />
 <link rel="preconnect" href="https://ads-partners.coupang.com" />
-<link rel="stylesheet" href="assets/style.css?v=20261225b" />
+<link rel="stylesheet" href="assets/style.css?v=20261225c" />
+<!-- 23차: 다크모드 · 글자 크기 — 첫 페인트 전에 저장값(없으면 시스템 다크)을 즉시 적용합니다(FOUC 0). -->
+<script>
+(function () {
+  try {
+    var d = document.documentElement;
+    var t = localStorage.getItem('theme');
+    if (t !== 'light' && t !== 'dark') t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+    d.setAttribute('data-theme', t);
+    var f = localStorage.getItem('fontScale');
+    if (f === 'large' || f === 'xlarge') d.setAttribute('data-font', f);
+  } catch (e) {}
+})();
+</script>
 
 <!-- Google AdSense -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2802554156227715" crossorigin="anonymous"></script>
@@ -182,6 +195,10 @@
       <a href="about.html">소개</a>
       <a href="privacy.html">개인정보</a>
     </nav>
+    <div class="prefs" role="group" aria-label="화면 설정">
+      <button type="button" class="prefs__btn prefs__theme" data-pref-theme aria-label="다크 모드로 전환" aria-pressed="false" title="다크 모드로 전환">🌙</button>
+      <button type="button" class="prefs__btn prefs__font" data-pref-font data-font="normal" aria-label="글자 크기: 보통 (누르면 크게)" title="글자 크기: 보통">가</button>
+    </div>
   </div>
 </header>
 
@@ -416,7 +433,7 @@
 
           <fieldset class="calc__group">
             <legend>주문(물품) 목록</legend>
-            <div id="oc-rows" class="oc__rows"><div class="oc-row" data-oc-index="0"><div class="oc-row__head"><select class="input oc-row__cat" data-oc-field="category" aria-label="품목 분류"><option value="clothing" selected="">의류</option><option value="shoes">신발</option><option value="bag">가방·지갑</option><option value="watch">시계</option><option value="cosmetics">화장품</option><option value="supplement">영양제·건강기능식품</option><option value="it">전자제품 (스마트폰·노트북·태블릿)</option><option value="electronics">전자제품 (이어폰·카메라·TV·가전)</option><option value="toys">완구·스포츠·기타 잡화</option><option value="book">도서</option></select><input class="input oc-row__name" type="text" data-oc-field="name" maxlength="40" placeholder="품명 (예: 재킷)" aria-label="품명" value="미국 재킷"><button type="button" class="oc-row__del" data-oc-del="" aria-label="이 주문 삭제">✕</button></div><div class="oc-row__grid"><label class="oc-row__field"><span class="oc-row__k">물품 가격 <em class="oc-row__cur">USD</em></span><input class="input" type="number" inputmode="decimal" min="0" step="0.01" data-oc-field="price" value="180"></label><label class="oc-row__field"><span class="oc-row__k">국제 배송비 <em class="oc-row__cur">USD</em></span><input class="input" type="number" inputmode="decimal" min="0" step="0.01" data-oc-field="shipping" value="15"></label><label class="oc-row__field oc-row__field--bottles" hidden=""><span class="oc-row__k">영양제 병 수</span><input class="input" type="number" inputmode="numeric" min="0" step="1" data-oc-field="bottles" value="1"></label><label class="oc-row__field"><span class="oc-row__k">발송 국가</span><select class="input" data-oc-field="country" aria-label="발송 국가"><option value="US" selected="">미국</option><option value="other">그 외 국가</option></select></label></div><label class="oc-row__combine"><input type="checkbox" data-oc-field="combined" value="on"><span>합산 대상 — 같은 해외공급자에게 같은 날 구매해 나눠 받거나 한 운송장(합배송)으로 묶여 들어옴</span></label></div></div>
+            <div id="oc-rows" class="oc__rows"><div class="oc-row" data-oc-index="0"><div class="oc-row__head"><select class="input oc-row__cat" data-oc-field="category" aria-label="품목 분류"><option value="clothing" selected="">의류</option><option value="shoes">신발</option><option value="bag">가방·지갑</option><option value="watch">시계</option><option value="cosmetics">화장품</option><option value="supplement">영양제·건강식품</option><option value="it">전자제품(IT)</option><option value="electronics">전자제품(가전)</option><option value="toys">완구·스포츠·잡화</option><option value="book">도서</option></select><input class="input oc-row__name" type="text" data-oc-field="name" maxlength="40" placeholder="품명 (예: 재킷)" aria-label="품명" value="미국 재킷"><button type="button" class="oc-row__del" data-oc-del="" aria-label="이 주문 삭제">✕</button></div><div class="oc-row__grid"><label class="oc-row__field"><span class="oc-row__k">물품 가격 <em class="oc-row__cur">USD</em></span><input class="input" type="number" inputmode="decimal" min="0" step="0.01" data-oc-field="price" value="180"></label><label class="oc-row__field"><span class="oc-row__k">국제 배송비 <em class="oc-row__cur">USD</em></span><input class="input" type="number" inputmode="decimal" min="0" step="0.01" data-oc-field="shipping" value="15"></label><label class="oc-row__field oc-row__field--bottles" hidden=""><span class="oc-row__k">영양제 병 수</span><input class="input" type="number" inputmode="numeric" min="0" step="1" data-oc-field="bottles" value="1"></label><label class="oc-row__field"><span class="oc-row__k">발송 국가</span><select class="input" data-oc-field="country" aria-label="발송 국가"><option value="US" selected="">미국</option><option value="other">그 외 국가</option></select></label></div><label class="oc-row__combine"><input type="checkbox" data-oc-field="combined" value="on"><span>합산 대상 — 같은 해외공급자에게 같은 날 구매해 나눠 받거나 한 운송장(합배송)으로 묶여 들어옴</span></label></div></div>
             <div class="calc__actions">
               <button type="button" id="oc-add" class="ghost">+ 주문 추가</button>
               <button type="button" id="oc-reset" class="ghost">입력 초기화</button>
@@ -632,7 +649,7 @@
 
 <script src="assets/share-result.js?v=20261221a" defer></script>
 <script src="assets/share-card.js?v=20261225a" defer></script>
-<script src="assets/overseas-customs.js?v=20261221d" defer></script>
+<script src="assets/overseas-customs.js?v=20261225c" defer></script>
 <script src="assets/promo.js?v=20261218a" defer></script>
 <script src="assets/retention.js?v=20261225b" defer></script>
 <script src="assets/compare-box.js?v=20261225b" defer></script>
@@ -640,5 +657,6 @@
 <script src="assets/qr-share.js?v=20261225b" defer></script>
 <script src="assets/url-state.js?v=20261225a" defer></script>
 <script src="assets/pwa.js?v=20261225a" defer></script>
+<script src="assets/prefs.js?v=20261225c" defer></script>
 </body>
 </html>

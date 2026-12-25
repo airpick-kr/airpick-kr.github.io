@@ -41,16 +41,16 @@
     fallbackRates: { JPY: 8.3491, EUR: 1449.2754 },
     /* 간이세율(관세법 시행령 별표2). bracket 은 '정액 + 기준금액 초과분 45%' 구조입니다. */
     categories: [
-      { id: 'general', label: '일반 물품 (대부분)', rate: 15 },
-      { id: 'apparel', label: '의류·신발·가방(가죽/섬유)', rate: 18 },
-      { id: 'fur', label: '모피 의류·모피 제품', rate: 19 },
+      { id: 'general', label: '일반 물품', rate: 15 },
+      { id: 'apparel', label: '의류·신발·가방', rate: 18 },
+      { id: 'fur', label: '모피 제품', rate: 19 },
       { id: 'antler', label: '녹용', rate: 21 },
       {
-        id: 'watchbag', label: '고급 시계·고급 가방', rate: 15,
+        id: 'watchbag', label: '고급 시계·가방', rate: 15,
         bracket: { base: 288450, threshold: 1923000, margin: 45 }
       },
       {
-        id: 'jewelry', label: '보석·귀금속 제품', rate: 15,
+        id: 'jewelry', label: '보석·귀금속', rate: 15,
         bracket: { base: 721200, threshold: 4808000, margin: 45 }
       }
     ]

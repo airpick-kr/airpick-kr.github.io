@@ -52,14 +52,14 @@
     { id: 'whisky', label: '위스키', duty: 0.20, liquor: 0.72, edu: 0.30, totalRate: 155.55 },
     { id: 'brandy', label: '브랜디·꼬냑', duty: 0.15, liquor: 0.72, edu: 0.30, totalRate: 144.90 },
     { id: 'spirits', label: '보드카·럼·진', duty: 0.20, liquor: 0.72, edu: 0.30, totalRate: 155.55 },
-    { id: 'soju', label: '소주·고량주(중국 백주)', duty: 0.30, liquor: 0.72, edu: 0.30, totalRate: 176.85 },
+    { id: 'soju', label: '소주·고량주', duty: 0.30, liquor: 0.72, edu: 0.30, totalRate: 176.85 },
     { id: 'wine', label: '와인·사케·과실주', duty: 0.15, liquor: 0.30, edu: 0.10, totalRate: 68.25 },
     { id: 'beer', label: '맥주', duty: 0.30, liquor: null, beerPerLiter: 885.7, edu: 0.30, totalRate: null }
   ];
 
   var TOBACCO_TYPES = [
     { id: 'cigarette', label: '궐련 (일반 담배)', maxSticks: 200, excisePer20: 594, localPer20: 1007, dutyRate: 0.40 },
-    { id: 'heated', label: '궐련형 전자담배 스틱', maxSticks: 200, excisePer20: 529, localPer20: 897, dutyRate: 0.40 }
+    { id: 'heated', label: '궐련형 전자담배', maxSticks: 200, excisePer20: 529, localPer20: 897, dutyRate: 0.40 }
   ];
 
   var KINDS = [

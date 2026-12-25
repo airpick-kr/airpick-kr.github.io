@@ -371,7 +371,7 @@
     var select = el('park-airport');
     if (!select) return;
     select.innerHTML = AIRPORTS.map(function (item) {
-      return '<option value="' + item.id + '">' + item.label + ' (' + item.note + ')</option>';
+      return '<option value="' + item.id + '">' + item.label + '</option>';
     }).join('');
     select.value = state.airport;
   }
@@ -381,7 +381,7 @@
     if (!select) return;
     var list = lotsFor(state.airport);
     select.innerHTML = list.map(function (lot) {
-      return '<option value="' + lot.id + '">' + lot.label + '</option>';
+      return '<option value="' + lot.id + '">' + (lot.short || lot.label) + '</option>';
     }).join('');
     var exists = false;
     for (var i = 0; i < list.length; i++) {

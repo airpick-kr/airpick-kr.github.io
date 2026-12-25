@@ -7,4 +7,5 @@ Disallow: /404.html
 # 개발 문서(README)는 검색 결과에 노출하지 않습니다.
 Disallow: /README.md
 
+# AI·LLM용 사이트 안내 파일(전용 도구 32종 목록): https://airpick-kr.github.io/llms.txt
 Sitemap: https://airpick-kr.github.io/sitemap.xml

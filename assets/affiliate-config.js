@@ -45,6 +45,34 @@ var AFFILIATE_CONFIG = {
       sid: '',   // SID
       url: ''
     }
+  },
+
+  /* 23차 — 전용 도구 페이지별 '준비물 추천' 상품 슬롯(준비만, 꺼짐).
+     · 지금은 productSlots.enabled = false 이고 items[].url 이 비어 있어 화면에 아무것도 그리지 않습니다.
+     · 상품 제휴(쿠팡 파트너스 등) 추적 링크를 받으면 items[].url 에 https 링크를 넣고
+       productSlots.enabled = true, 맨 위 enabled 도 true 로 바꾸면 travel-affiliate.js 가
+       section.promo 앞에 공정위 고지문과 함께 .trip-aff--products 로 노출합니다.
+     · 승인 전에 가짜 링크를 넣지 마세요. */
+  productSlots: {
+    enabled: false,
+    pages: {
+      'infant-child-fare': {
+        title: '아이와의 여행 준비물',
+        items: [
+          { key: 'stroller', label: '유아 휴대용 유모차 (기내 반입 세 변 합 115cm 이하)', note: '항공사별 기내 반입 기준 확인', url: '' },
+          { key: 'carseat', label: '카시트 (기내·위탁 기준 확인)', note: '항공사 좌석·위탁 기준 확인', url: '' },
+          { key: 'earplug', label: '유아 귀마개 (기압·소음 보호)', note: '이륙·착륙 때 사용', url: '' }
+        ]
+      },
+      'passport-issuance': {
+        title: '여권 발급 전에 챙길 것들',
+        items: [
+          { key: 'passport-case', label: '여권 케이스', note: '여권·카드·탑승권 수납', url: '' },
+          { key: 'photo-pouch', label: '여권 사진 보관 파우치', note: '여권용 사진(3.5×4.5cm) 여분 보관', url: '' },
+          { key: 'passport-holder', label: '여권·탑승권 지갑', note: '출국 당일 한 손에', url: '' }
+        ]
+      }
+    }
   }
 };
 

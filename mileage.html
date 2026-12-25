@@ -31,7 +31,20 @@
 <link rel="manifest" href="manifest.webmanifest" />
 <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin />
 <link rel="preconnect" href="https://ads-partners.coupang.com" />
-<link rel="stylesheet" href="assets/style.css?v=20261225b" />
+<link rel="stylesheet" href="assets/style.css?v=20261225c" />
+<!-- 23차: 다크모드 · 글자 크기 — 첫 페인트 전에 저장값(없으면 시스템 다크)을 즉시 적용합니다(FOUC 0). -->
+<script>
+(function () {
+  try {
+    var d = document.documentElement;
+    var t = localStorage.getItem('theme');
+    if (t !== 'light' && t !== 'dark') t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+    d.setAttribute('data-theme', t);
+    var f = localStorage.getItem('fontScale');
+    if (f === 'large' || f === 'xlarge') d.setAttribute('data-font', f);
+  } catch (e) {}
+})();
+</script>
 
 <!-- Google AdSense -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2802554156227715" crossorigin="anonymous"></script>
@@ -184,6 +197,10 @@
       <a href="about.html">소개</a>
       <a href="privacy.html">개인정보</a>
     </nav>
+    <div class="prefs" role="group" aria-label="화면 설정">
+      <button type="button" class="prefs__btn prefs__theme" data-pref-theme aria-label="다크 모드로 전환" aria-pressed="false" title="다크 모드로 전환">🌙</button>
+      <button type="button" class="prefs__btn prefs__font" data-pref-font data-font="normal" aria-label="글자 크기: 보통 (누르면 크게)" title="글자 크기: 보통">가</button>
+    </div>
   </div>
 </header>
 
@@ -394,7 +411,7 @@
           <div class="mvc__row">
             <div class="field">
               <label class="field__label" for="mvc-region">노선 지역 (한국 출발)</label>
-              <select id="mvc-region" class="input"><option value="dom">국내선 (김포–제주·부산 등)</option><option value="ne">일본·중국·동북아 (도쿄·오사카·타이베이·홍콩)</option><option value="sea" selected="">동남아·괌 (방콕·싱가포르·다낭·발리·괌)</option><option value="sw">서남아·타슈켄트 (델리·카트만두·타슈켄트)</option><option value="long">미주·유럽·중동·대양주 (LA·뉴욕·파리·런던·시드니)</option></select>
+              <select id="mvc-region" class="input"><option value="dom">국내선 (김포–제주 등)</option><option value="ne">일본·중국·동북아</option><option value="sea" selected="">동남아·괌</option><option value="sw">서남아·타슈켄트</option><option value="long">미주·유럽·중동·대양주</option></select>
               <p class="field__hint">같은 지역 안에서는 도시가 달라도 공제 마일이 같습니다(예: 홍콩·타이베이는 동북아).</p>
             </div>
             <div class="field">
@@ -536,11 +553,11 @@
             <tr><th scope="col">노선 지역 (한국 출발)</th><th scope="col">일반석 (평수기 / 성수기)</th><th scope="col">프레스티지석 (평수기 / 성수기)</th><th scope="col">일등석 (평수기 / 성수기)</th></tr>
           </thead>
           <tbody>
-            <tr><th scope="row">국내선 (김포–제주·부산 등)</th><td>5,000 / 7,500마일</td><td>6,000 / 9,000마일</td><td>— (없음)</td></tr>
-            <tr><th scope="row">일본·중국·동북아 (도쿄·오사카·타이베이·홍콩)</th><td>15,000 / 22,500마일</td><td>22,500 / 32,500마일</td><td>32,500 / 47,500마일</td></tr>
-            <tr><th scope="row">동남아·괌 (방콕·싱가포르·다낭·발리·괌)</th><td>20,000 / 30,000마일</td><td>35,000 / 52,500마일</td><td>45,000 / 67,500마일</td></tr>
-            <tr><th scope="row">서남아·타슈켄트 (델리·카트만두·타슈켄트)</th><td>25,000 / 37,500마일</td><td>45,000 / 67,500마일</td><td>57,500 / 87,500마일</td></tr>
-            <tr><th scope="row">미주·유럽·중동·대양주 (LA·뉴욕·파리·런던·시드니)</th><td>35,000 / 52,500마일</td><td>62,500 / 92,500마일</td><td>80,000 / 120,000마일</td></tr>
+            <tr><th scope="row">국내선 (김포–제주 등)</th><td>5,000 / 7,500마일</td><td>6,000 / 9,000마일</td><td>— (없음)</td></tr>
+            <tr><th scope="row">일본·중국·동북아</th><td>15,000 / 22,500마일</td><td>22,500 / 32,500마일</td><td>32,500 / 47,500마일</td></tr>
+            <tr><th scope="row">동남아·괌</th><td>20,000 / 30,000마일</td><td>35,000 / 52,500마일</td><td>45,000 / 67,500마일</td></tr>
+            <tr><th scope="row">서남아·타슈켄트</th><td>25,000 / 37,500마일</td><td>45,000 / 67,500마일</td><td>57,500 / 87,500마일</td></tr>
+            <tr><th scope="row">미주·유럽·중동·대양주</th><td>35,000 / 52,500마일</td><td>62,500 / 92,500마일</td><td>80,000 / 120,000마일</td></tr>
           </tbody>
         </table>
       </div>
@@ -734,7 +751,7 @@
 
 <script src="assets/share-result.js?v=20261221a" defer></script>
 <script src="assets/share-card.js?v=20261225a" defer></script>
-<script src="assets/mileage-value-calc.js?v=20261222e" defer></script>
+<script src="assets/mileage-value-calc.js?v=20261225c" defer></script>
 <script src="assets/promo.js?v=20261218a" defer></script>
 <script src="assets/retention.js?v=20261225b" defer></script>
 <script src="assets/compare-box.js?v=20261225b" defer></script>
@@ -742,5 +759,6 @@
 <script src="assets/qr-share.js?v=20261225b" defer></script>
 <script src="assets/url-state.js?v=20261225a" defer></script>
 <script src="assets/pwa.js?v=20261225a" defer></script>
+<script src="assets/prefs.js?v=20261225c" defer></script>
 </body>
 </html>

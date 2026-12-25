@@ -176,11 +176,93 @@
     return sec;
   }
 
+  /* 23차 — 페이지별 '준비물 추천' 상품 슬롯. enabled·productSlots.enabled 가 모두 true 이고
+     items[].url 이 https 링크일 때만 노출합니다. 기본 설정(꺼짐)에서는 아무것도 만들지 않습니다. */
+  function productSlot(c, page) {
+    if (!c || c.enabled !== true) return null;
+    var ps = c.productSlots;
+    if (!ps || ps.enabled !== true || !ps.pages) return null;
+    var slot = ps.pages[page];
+    if (!slot || !slot.items || !slot.items.length) return null;
+    var out = [];
+    for (var i = 0; i < slot.items.length; i++) {
+      var it = slot.items[i] || {};
+      var url = clean(it.url);
+      if (!url || url.indexOf('https://') !== 0) continue;
+      out.push({ key: clean(it.key) || ('item' + i), label: clean(it.label), note: clean(it.note), href: url });
+    }
+    return out.length ? { title: clean(slot.title) || '여행 준비물 추천', items: out } : null;
+  }
+
+  function productDisclosure(c) {
+    var custom = clean(c && c.disclosure);
+    if (custom) return custom.replace('{partners}', '상품 제휴');
+    return '이 페이지에는 상품 제휴 활동의 일환으로 수수료를 제공받는 링크가 포함되어 있습니다. ' +
+      '링크를 통해 구매해도 추가 비용은 없습니다.';
+  }
+
+  function renderProducts(doc, c, page) {
+    if (!doc || !c || c.enabled !== true) return null;
+    if (typeof doc.getElementById === 'function') {
+      var existing = doc.getElementById('trip-aff-products');
+      if (existing) return existing;
+    }
+    var slot = productSlot(c, page);
+    if (!slot) return null;
+    if (typeof doc.querySelector !== 'function') return null;
+    var anchor = doc.querySelector('section.promo') || doc.querySelector('.see-also');
+    if (!anchor || !anchor.parentNode) return null;
+
+    var sec = doc.createElement('section');
+    sec.className = 'trip-aff trip-aff--products';
+    sec.id = 'trip-aff-products';
+    sec.setAttribute('aria-labelledby', 'trip-aff-products-title');
+
+    var h = doc.createElement('h2');
+    h.id = 'trip-aff-products-title';
+    h.className = 'trip-aff__title';
+    h.textContent = slot.title;
+    sec.appendChild(h);
+
+    var ul = doc.createElement('ul');
+    ul.className = 'trip-aff__list';
+    for (var i = 0; i < slot.items.length; i++) {
+      var it = slot.items[i];
+      var li = doc.createElement('li');
+      var a = doc.createElement('a');
+      a.className = 'trip-aff__link';
+      a.href = it.href;
+      a.target = '_blank';
+      a.rel = 'sponsored noopener';
+      a.setAttribute('data-partner', 'product');
+      a.setAttribute('data-item', it.key);
+      a.textContent = it.label;
+      li.appendChild(a);
+      if (it.note) {
+        var note = doc.createElement('span');
+        note.className = 'trip-aff__prod-note';
+        note.textContent = ' · ' + it.note;
+        li.appendChild(note);
+      }
+      ul.appendChild(li);
+    }
+    sec.appendChild(ul);
+
+    var d = doc.createElement('p');
+    d.className = 'trip-aff__disclosure';
+    d.textContent = productDisclosure(c);
+    sec.appendChild(d);
+
+    anchor.parentNode.insertBefore(sec, anchor);
+    return sec;
+  }
+
   function boot() {
     var c = getConfig();
     if (!c || c.enabled !== true) return null;
     if (!g.document) return null;
-    return render(g.document, c, pageKey(g.location));
+    var page = pageKey(g.location);
+    return render(g.document, c, page) || renderProducts(g.document, c, page);
   }
 
   g.AirPickAffiliate = {
@@ -190,6 +272,9 @@
     buildLink: buildLink,
     activeLinks: activeLinks,
     disclosure: disclosure,
+    productSlot: productSlot,
+    productDisclosure: productDisclosure,
+    renderProducts: renderProducts,
     render: render,
     pageKey: pageKey,
     boot: boot

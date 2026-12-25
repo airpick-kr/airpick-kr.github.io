@@ -31,7 +31,20 @@
 <link rel="manifest" href="manifest.webmanifest" />
 <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin />
 <link rel="preconnect" href="https://ads-partners.coupang.com" />
-<link rel="stylesheet" href="assets/style.css?v=20261225b" />
+<link rel="stylesheet" href="assets/style.css?v=20261225c" />
+<!-- 23차: 다크모드 · 글자 크기 — 첫 페인트 전에 저장값(없으면 시스템 다크)을 즉시 적용합니다(FOUC 0). -->
+<script>
+(function () {
+  try {
+    var d = document.documentElement;
+    var t = localStorage.getItem('theme');
+    if (t !== 'light' && t !== 'dark') t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+    d.setAttribute('data-theme', t);
+    var f = localStorage.getItem('fontScale');
+    if (f === 'large' || f === 'xlarge') d.setAttribute('data-font', f);
+  } catch (e) {}
+})();
+</script>
 
 <!-- Google AdSense -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2802554156227715" crossorigin="anonymous"></script>
@@ -182,6 +195,10 @@
       <a href="about.html">소개</a>
       <a href="privacy.html">개인정보</a>
     </nav>
+    <div class="prefs" role="group" aria-label="화면 설정">
+      <button type="button" class="prefs__btn prefs__theme" data-pref-theme aria-label="다크 모드로 전환" aria-pressed="false" title="다크 모드로 전환">🌙</button>
+      <button type="button" class="prefs__btn prefs__font" data-pref-font data-font="normal" aria-label="글자 크기: 보통 (누르면 크게)" title="글자 크기: 보통">가</button>
+    </div>
   </div>
 </header>
 
@@ -406,7 +423,7 @@
 
           <fieldset class="calc__group">
             <legend>면세점에서 살 품목</legend>
-            <div id="dfc-rows" class="dfc__rows"><div class="dfc-row" data-kind="alcohol"><div class="dfc-row__head"><select class="input dfc-row__kind" data-dfc-field="kind" aria-label="품목 종류"><option value="alcohol" selected="">주류</option><option value="perfume">향수</option><option value="tobacco">담배</option><option value="general">기타 물품</option></select><input class="input dfc-row__name" data-dfc-field="name" type="text" maxlength="60" placeholder="품명 (예: 위스키 700ml)" value="위스키 700ml" aria-label="품명"><button type="button" class="dfc-row__del" aria-label="이 품목 줄 삭제">✕</button></div><div class="dfc-row__grid"><label class="dfc-row__field dfc-row__field--subtype"><span class="dfc-row__k">주종</span><select class="input dfc-row__subtype" data-dfc-field="subtype" aria-label="주종"><option value="whisky" selected="">위스키</option><option value="brandy">브랜디·꼬냑</option><option value="spirits">보드카·럼·진</option><option value="soju">소주·고량주(중국 백주)</option><option value="wine">와인·사케·과실주</option><option value="beer">맥주</option></select></label><label class="dfc-row__field dfc-row__field--ml"><span class="dfc-row__k">용량 (ml)</span><input class="input dfc-row__ml" data-dfc-field="ml" type="number" inputmode="numeric" min="0" step="10" placeholder="750" value="700"></label><label class="dfc-row__field dfc-row__field--count"><span class="dfc-row__k">병 수</span><input class="input dfc-row__count" data-dfc-field="count" type="number" inputmode="numeric" min="1" max="60" step="1" placeholder="1" value="1"></label><label class="dfc-row__field dfc-row__field--price"><span class="dfc-row__k">1병 가격 (USD)</span><input class="input dfc-row__price" data-dfc-field="price" type="number" inputmode="decimal" min="0" step="0.01" placeholder="예: 85" value="85"></label><label class="dfc-row__field dfc-row__field--retail"><span class="dfc-row__k">1병 시중가 (원)</span><input class="input dfc-row__retail" data-dfc-field="retail" type="number" inputmode="numeric" min="0" step="1000" placeholder="예: 190000" value="190000"></label></div></div></div>
+            <div id="dfc-rows" class="dfc__rows"><div class="dfc-row" data-kind="alcohol"><div class="dfc-row__head"><select class="input dfc-row__kind" data-dfc-field="kind" aria-label="품목 종류"><option value="alcohol" selected="">주류</option><option value="perfume">향수</option><option value="tobacco">담배</option><option value="general">기타 물품</option></select><input class="input dfc-row__name" data-dfc-field="name" type="text" maxlength="60" placeholder="품명 (예: 위스키 700ml)" value="위스키 700ml" aria-label="품명"><button type="button" class="dfc-row__del" aria-label="이 품목 줄 삭제">✕</button></div><div class="dfc-row__grid"><label class="dfc-row__field dfc-row__field--subtype"><span class="dfc-row__k">주종</span><select class="input dfc-row__subtype" data-dfc-field="subtype" aria-label="주종"><option value="whisky" selected="">위스키</option><option value="brandy">브랜디·꼬냑</option><option value="spirits">보드카·럼·진</option><option value="soju">소주·고량주</option><option value="wine">와인·사케·과실주</option><option value="beer">맥주</option></select></label><label class="dfc-row__field dfc-row__field--ml"><span class="dfc-row__k">용량 (ml)</span><input class="input dfc-row__ml" data-dfc-field="ml" type="number" inputmode="numeric" min="0" step="10" placeholder="750" value="700"></label><label class="dfc-row__field dfc-row__field--count"><span class="dfc-row__k">병 수</span><input class="input dfc-row__count" data-dfc-field="count" type="number" inputmode="numeric" min="1" max="60" step="1" placeholder="1" value="1"></label><label class="dfc-row__field dfc-row__field--price"><span class="dfc-row__k">1병 가격 (USD)</span><input class="input dfc-row__price" data-dfc-field="price" type="number" inputmode="decimal" min="0" step="0.01" placeholder="예: 85" value="85"></label><label class="dfc-row__field dfc-row__field--retail"><span class="dfc-row__k">1병 시중가 (원)</span><input class="input dfc-row__retail" data-dfc-field="retail" type="number" inputmode="numeric" min="0" step="1000" placeholder="예: 190000" value="190000"></label></div></div></div>
             <div class="calc__actions">
               <button type="button" id="dfc-add-alcohol" class="ghost">+ 주류 추가</button>
               <button type="button" id="dfc-add-perfume" class="ghost">+ 향수 추가</button>
@@ -624,7 +641,7 @@
 
 <script src="assets/share-result.js?v=20261221a" defer></script>
 <script src="assets/share-card.js?v=20261225a" defer></script>
-<script src="assets/dutyfree-compare.js?v=20261225a" defer></script>
+<script src="assets/dutyfree-compare.js?v=20261225c" defer></script>
 <script src="assets/promo.js?v=20261218a" defer></script>
 <script src="assets/retention.js?v=20261225b" defer></script>
 <script src="assets/compare-box.js?v=20261225b" defer></script>
@@ -632,5 +649,6 @@
 <script src="assets/qr-share.js?v=20261225b" defer></script>
 <script src="assets/url-state.js?v=20261225a" defer></script>
 <script src="assets/pwa.js?v=20261225a" defer></script>
+<script src="assets/prefs.js?v=20261225c" defer></script>
 </body>
 </html>

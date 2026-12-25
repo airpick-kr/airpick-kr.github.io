@@ -31,7 +31,20 @@
 <link rel="manifest" href="manifest.webmanifest" />
 <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin />
 <link rel="preconnect" href="https://ads-partners.coupang.com" />
-<link rel="stylesheet" href="assets/style.css?v=20261225b" />
+<link rel="stylesheet" href="assets/style.css?v=20261225c" />
+<!-- 23차: 다크모드 · 글자 크기 — 첫 페인트 전에 저장값(없으면 시스템 다크)을 즉시 적용합니다(FOUC 0). -->
+<script>
+(function () {
+  try {
+    var d = document.documentElement;
+    var t = localStorage.getItem('theme');
+    if (t !== 'light' && t !== 'dark') t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+    d.setAttribute('data-theme', t);
+    var f = localStorage.getItem('fontScale');
+    if (f === 'large' || f === 'xlarge') d.setAttribute('data-font', f);
+  } catch (e) {}
+})();
+</script>
 
 <script>
 /* 재방문 스트립(최근·즐겨찾기) 표시 여부를 첫 페인트 전에 정합니다 — 저장 내역이 없으면 숨김(높이 0px), 있으면 자리를 미리 잡아 CLS 0. */
@@ -698,6 +711,10 @@
       <a href="about.html">소개</a>
       <a href="privacy.html">개인정보</a>
     </nav>
+    <div class="prefs" role="group" aria-label="화면 설정">
+      <button type="button" class="prefs__btn prefs__theme" data-pref-theme aria-label="다크 모드로 전환" aria-pressed="false" title="다크 모드로 전환">🌙</button>
+      <button type="button" class="prefs__btn prefs__font" data-pref-font data-font="normal" aria-label="글자 크기: 보통 (누르면 크게)" title="글자 크기: 보통">가</button>
+    </div>
   </div>
 </header>
 
@@ -5140,11 +5157,11 @@
             <div class="field">
               <label class="field__label" for="fdc-reason">지연·결항 사유</label>
               <select id="fdc-reason" class="input">
-                <option value="airline">항공사 귀책 (승무원·운항계획·과실·초과판매 등)</option>
-                <option value="maintenance">항공기 정비·기술 결함 (기체결함)</option>
+                <option value="airline">항공사 귀책 (승무원·운항 등)</option>
+                <option value="maintenance">항공기 정비·기술 결함</option>
                 <option value="weather">기상악화·천재지변 (불가항력)</option>
-                <option value="airport">공항 사정·항공교통관제(ATC)·보안</option>
-                <option value="connection">앞 편 지연 (항공기 접속관계)</option>
+                <option value="airport">공항 사정·항공교통관제(ATC)</option>
+                <option value="connection">앞 편 지연 (항공기 접속)</option>
                 <option value="unknown">사유 미확인 · 기타</option>
               </select>
             </div>
@@ -6005,8 +6022,8 @@
             <div class="field">
               <label class="field__label" for="bcs-route">노선</label>
               <select id="bcs-route" class="input">
-                <option value="intl">국제선 — 몬트리올 협약 (1,519 SDR)</option>
-                <option value="domestic">국내선 — 상법 (1,131 계산단위)</option>
+                <option value="intl">국제선 — 몬트리올 협약</option>
+                <option value="domestic">국내선 — 상법 (1,131단위)</option>
               </select>
               <p class="field__hint">국제선은 출발지·도착지가 모두 몬트리올 협약 당사국일 때 적용됩니다.</p>
             </div>
@@ -6127,12 +6144,12 @@
             <div class="field">
               <label class="field__label" for="mtd-dest">목적지</label>
               <select id="mtd-dest" class="input">
-                <option value="canada">캐나다 — 부모 1명 동반 시 동의서·여권 사본</option>
-                <option value="usa">미국 (괌·사이판 포함) — CBP 공증 동의서 권고</option>
-                <option value="southafrica">남아프리카공화국 — 단독만 부모동의서</option>
-                <option value="philippines">필리핀 — 만 15세 미만 부모 미동반 WEG</option>
-                <option value="uk">영국 — 부모 동의 서한 권장</option>
-                <option value="other">기타 국가 — 대사관·항공사 확인</option>
+                <option value="canada">캐나다 — 동의서·여권 사본</option>
+                <option value="usa">미국 — CBP 공증 동의서 권고</option>
+                <option value="southafrica">남아프리카 — 단독 시 동의서</option>
+                <option value="philippines">필리핀 — 만 15세 미만 WEG</option>
+                <option value="uk">영국 — 부모 동의서 권장</option>
+                <option value="other">기타 국가 — 대사관 확인</option>
               </select>
             </div>
           </div>
@@ -6143,7 +6160,7 @@
               <select id="mtd-who" class="input">
                 <option value="both">부모 모두 동반</option>
                 <option value="one" selected>부모 중 한 명 동반</option>
-                <option value="third">조부모·친척·인솔자 등 제3자 동반</option>
+                <option value="third">조부모·친척 등 제3자 동반</option>
                 <option value="alone">미성년자 단독 (UM)</option>
               </select>
             </div>
@@ -6484,11 +6501,11 @@
               <select id="pvi-reason" class="input">
                 <option value="new">최초 발급 (여권이 없음)</option>
                 <option value="expire" selected>유효기간 만료 재발급</option>
-                <option value="early">만료 전 자발적 재발급 (새 유효기간)</option>
+                <option value="early">만료 전 자발적 재발급</option>
                 <option value="lost">분실·훼손 재발급</option>
-                <option value="change">수록정보 변경 재발급 (이름·사진 등)</option>
-                <option value="remain">남은 유효기간만 부여해 재발급 (27,000원)</option>
-                <option value="urgent">긴급여권 (출국 임박 · 비전자 1년)</option>
+                <option value="change">수록정보 변경 재발급</option>
+                <option value="remain">남은 기간만 재발급(27,000원)</option>
+                <option value="urgent">긴급여권 (비전자 1년)</option>
                 <option value="travel">여행증명서 (긴급 · 1회)</option>
               </select>
             </div>
@@ -6504,16 +6521,16 @@
             <div class="field">
               <label class="field__label" for="pvi-way">신청 방법</label>
               <select id="pvi-way" class="input">
-                <option value="visit" selected>방문 접수 — 시·도청·시·군·구청 여권사무 대행기관</option>
-                <option value="online">온라인 재발급 — 정부24·KB스타뱅킹 앱</option>
-                <option value="abroad">재외공관 — 재외동포365민원포털·공관 방문</option>
+                <option value="visit" selected>방문 접수 — 시·군·구청</option>
+                <option value="online">온라인 재발급 — 정부24·KB</option>
+                <option value="abroad">재외공관 — 365민원·공관</option>
               </select>
             </div>
             <div class="field">
               <label class="field__label" for="pvi-receive">수령 방법</label>
               <select id="pvi-receive" class="input">
                 <option value="visit" selected>신청 기관 방문 수령</option>
-                <option value="mail">개별 우편배송 (5,500원 · 카드만)</option>
+                <option value="mail">개별 우편배송 (5,500원·카드)</option>
               </select>
             </div>
           </div>
@@ -6997,7 +7014,7 @@
 <script type="text/plain" data-src="assets/packing-lounge.js?v=20261221c" data-section="packing lounges"></script>
 <script type="text/plain" data-src="assets/airline-baggage.js?v=20261218b" data-section="airline-baggage"></script>
 <script type="text/plain" data-src="assets/checklist.js?v=20261221c" data-section="checklist"></script>
-<script type="text/plain" data-src="assets/parking.js?v=20261219c" data-section="parking dday-calendar"></script>
+<script type="text/plain" data-src="assets/parking.js?v=20261225c" data-section="parking dday-calendar"></script>
 <script type="text/plain" data-src="assets/smartpass.js?v=20261219c" data-section="smartpass"></script>
 <script type="text/plain" data-src="assets/compensation.js?v=20261219c" data-section="compensation"></script>
 <script type="text/plain" data-src="assets/dday-ics.js?v=20261219a" data-section="dday-calendar"></script>
@@ -7018,8 +7035,8 @@
 <script type="text/plain" data-src="assets/roaming-wifi-compare.js?v=20261221e" data-section="roaming-wifi-compare"></script>
 <script type="text/plain" data-src="assets/rental-idp-check.js?v=20261220h" data-section="rental-idp-check"></script>
 <script type="text/plain" data-src="assets/night-bus.js?v=20261221c" data-section="night-bus"></script>
-<script type="text/plain" data-src="assets/dutyfree-compare.js?v=20261225a" data-section="dutyfree-compare"></script>
-<script type="text/plain" data-src="assets/overseas-customs.js?v=20261221d" data-section="overseas-customs"></script>
+<script type="text/plain" data-src="assets/dutyfree-compare.js?v=20261225c" data-section="dutyfree-compare"></script>
+<script type="text/plain" data-src="assets/overseas-customs.js?v=20261225c" data-section="overseas-customs"></script>
 <script type="text/plain" data-src="assets/congestion-forecast.js?v=20261221d" data-section="congestion-forecast"></script>
 <script type="text/plain" data-src="assets/carryon-battery-check.js?v=20261221g" data-section="carryon-battery-check"></script>
 <script type="text/plain" data-src="assets/safety-medical-guide.js?v=20261221g" data-section="safety-medical-guide"></script>
@@ -7027,12 +7044,12 @@
 <script type="text/plain" data-src="assets/dutyfree-discount-calc.js?v=20261221i" data-section="dutyfree-discount-calc"></script>
 <script type="text/plain" data-src="assets/flight-delay-comp.js?v=20261222b" data-section="flight-delay-comp"></script>
 <script type="text/plain" data-src="assets/baggage-fee-calc.js?v=20261222b" data-section="baggage-fee-calc"></script>
-<script type="text/plain" data-src="assets/mileage-value-calc.js?v=20261222e" data-section="mileage-value-calc"></script>
+<script type="text/plain" data-src="assets/mileage-value-calc.js?v=20261225c" data-section="mileage-value-calc"></script>
 <script type="text/plain" data-src="assets/tip-receipt-calc.js?v=20261222e" data-section="tip-receipt-calc"></script>
 <script type="text/plain" data-src="assets/trip-split-calc.js?v=20261223b" data-section="trip-split-calc"></script>
 <script type="text/plain" data-src="assets/airport-access-compare.js?v=20261223a" data-section="airport-access-compare"></script>
 <script type="text/plain" data-src="assets/leave-2027.js?v=20261223b" data-section="leave-2027"></script>
-<script type="text/plain" data-src="assets/passport-validity.js?v=20261223b" data-section="passport-validity"></script>
+<script type="text/plain" data-src="assets/passport-validity.js?v=20261225c" data-section="passport-validity"></script>
 <script type="text/plain" data-src="assets/baggage-comp-sdr.js?v=20261223b" data-section="baggage-comp-sdr"></script>
 <script type="text/plain" data-src="assets/minor-travel-docs.js?v=20261224a" data-section="minor-travel-docs"></script>
 <script type="text/plain" data-src="assets/liquid-carryon.js?v=20261224a" data-section="liquid-carryon"></script>
@@ -7044,8 +7061,8 @@
 <!-- 첫 화면 필수: 공유 도우미 · 환율 · 면세 계산기 · 쿠팡 배너 스케일 · 지연 로더 -->
 <script src="assets/share-result.js?v=20261221a" defer></script>
 <script src="assets/share-card.js?v=20261225a" defer></script>
-<script src="assets/fx.js?v=20261219a" defer></script>
-<script src="assets/travel.js?v=20261225a" defer></script>
+<script src="assets/fx.js?v=20261225c" defer></script>
+<script src="assets/travel.js?v=20261225c" defer></script>
 <script src="assets/promo.js?v=20261218a" defer></script>
 <script src="assets/travel-lazy.js?v=20261222a" defer></script>
 <script src="assets/retention.js?v=20261225b" defer></script>
@@ -7107,5 +7124,6 @@
 <script src="assets/qr-share.js?v=20261225b" defer></script>
 <script src="assets/url-state.js?v=20261225a" defer></script>
 <script src="assets/pwa.js?v=20261225a" defer></script>
+<script src="assets/prefs.js?v=20261225c" defer></script>
 </body>
 </html>

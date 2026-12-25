@@ -31,7 +31,20 @@
 <link rel="manifest" href="manifest.webmanifest" />
 <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin />
 <link rel="preconnect" href="https://ads-partners.coupang.com" />
-<link rel="stylesheet" href="assets/style.css?v=20261225b" />
+<link rel="stylesheet" href="assets/style.css?v=20261225c" />
+<!-- 23차: 다크모드 · 글자 크기 — 첫 페인트 전에 저장값(없으면 시스템 다크)을 즉시 적용합니다(FOUC 0). -->
+<script>
+(function () {
+  try {
+    var d = document.documentElement;
+    var t = localStorage.getItem('theme');
+    if (t !== 'light' && t !== 'dark') t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+    d.setAttribute('data-theme', t);
+    var f = localStorage.getItem('fontScale');
+    if (f === 'large' || f === 'xlarge') d.setAttribute('data-font', f);
+  } catch (e) {}
+})();
+</script>
 
 <!-- Google AdSense -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2802554156227715" crossorigin="anonymous"></script>
@@ -181,6 +194,10 @@
       <a href="about.html">소개</a>
       <a href="privacy.html">개인정보</a>
     </nav>
+    <div class="prefs" role="group" aria-label="화면 설정">
+      <button type="button" class="prefs__btn prefs__theme" data-pref-theme aria-label="다크 모드로 전환" aria-pressed="false" title="다크 모드로 전환">🌙</button>
+      <button type="button" class="prefs__btn prefs__font" data-pref-font data-font="normal" aria-label="글자 크기: 보통 (누르면 크게)" title="글자 크기: 보통">가</button>
+    </div>
   </div>
 </header>
 
@@ -390,12 +407,12 @@
         <div class="field">
           <label class="field__label" for="mtd-dest">목적지</label>
           <select id="mtd-dest" class="input">
-            <option value="canada">캐나다 — 부모 1명 동반 시 동의서·여권 사본</option>
-            <option value="usa">미국 (괌·사이판 포함) — CBP 공증 동의서 권고</option>
-            <option value="southafrica">남아프리카공화국 — 단독만 부모동의서</option>
-            <option value="philippines">필리핀 — 만 15세 미만 부모 미동반 WEG</option>
-            <option value="uk">영국 — 부모 동의 서한 권장</option>
-            <option value="other">기타 국가 — 대사관·항공사 확인</option>
+            <option value="canada">캐나다 — 동의서·여권 사본</option>
+            <option value="usa">미국 — CBP 공증 동의서 권고</option>
+            <option value="southafrica">남아프리카 — 단독 시 동의서</option>
+            <option value="philippines">필리핀 — 만 15세 미만 WEG</option>
+            <option value="uk">영국 — 부모 동의서 권장</option>
+            <option value="other">기타 국가 — 대사관 확인</option>
           </select>
         </div>
       </div>
@@ -406,7 +423,7 @@
           <select id="mtd-who" class="input">
             <option value="both">부모 모두 동반</option>
             <option value="one" selected>부모 중 한 명 동반</option>
-            <option value="third">조부모·친척·인솔자 등 제3자 동반</option>
+            <option value="third">조부모·친척 등 제3자 동반</option>
             <option value="alone">미성년자 단독 (UM)</option>
           </select>
         </div>
@@ -721,5 +738,6 @@
 <script src="assets/qr-share.js?v=20261225b" defer></script>
 <script src="assets/url-state.js?v=20261225a" defer></script>
 <script src="assets/pwa.js?v=20261225a" defer></script>
+<script src="assets/prefs.js?v=20261225c" defer></script>
 </body>
 </html>

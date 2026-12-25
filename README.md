@@ -1591,3 +1591,48 @@ AdSense(`pub-2802554156227715`)·`ads.txt`·쿠팡 배너, FAQ·출처·안내 �
 - 라이브 CLS(`live-cls.json`): 신규 2종 1280·390 **0.0000**, `?s=` 복원 상태 **0.0000**, index 0.0029/0.0083 · travel 0.0053/0(라운드21과 같은 수준).
 - 라이브 입력값 복원 표본 10개(`restore-sweep-live.json`): dutyfree-compare·tip-calc·liquid-carryon·infant-child-fare·passport-issuance·travel 섹션(dutyfree-compare·tip-receipt-calc·infant-child-fare·passport-issuance)·dutyfree.html — **10/10 결과·입력값 일치**.
 - 스크린샷: `downloads/round22-2026-12-25/airpick-new1-1280.png`·`airpick-new2-1280.png`·`airpick-footer-fixed-390.png`·`airpick-home-390.png`(라이브).
+
+## 55. 23차 — 다크모드 · 글자 크게 보기(112%·125%) · llms.txt·robots · 제휴 준비 슬롯 · select 잘림 수정 (2026-12-25)
+
+22차 이후, **① 다크모드 + 글자 크게 보기**(FOUC 0·헤더 한 줄 토글·WCAG AA·QR 흰 바탕·인쇄는 항상 라이트), **② 검색·AI 유입**(`llms.txt`·`robots.txt` 주석·고아 페이지 0·22차 신규 2종 제품 준비 슬롯, `enabled: false` 유지), **③ select 텍스트 잘림 스윕 수정**(`passport-issuance.html` `신청 방법` 등)을 반영했습니다. **xmas 시즌 장식(`.xmas-*` 마크업·CSS 블록)은 한 줄도 고치지 않았습니다.**
+
+**① 다크모드 · 글자 크게 보기**
+- **깜빡임 방지(FOUC 0)**: 전 페이지 `<head>`(`37` + `404` + `offline.html`)의 `style.css` 링크 바로 아래에 초경량 인라인 스니펫 — `localStorage.getItem('theme')`(없으면 `prefers-color-scheme: dark` 참고) → `html[data-theme]`, `localStorage.getItem('fontScale')`(`large`/`xlarge`) → `html[data-font]`. 첫 페인트 전에 적용됩니다.
+- **헤더 컴팩트 토글**: `.site-header` 오른쪽에 36px 원형 버튼 2개(`🌙/☀️` `data-pref-theme` + `가` `data-pref-font`). 390px에서도 헤더 높이 56px 그대로(57px). `aria-label`·`aria-pressed`·`title`·`:focus-visible`(3px #0369a1) 지원. `assets/prefs.js`가 클릭·상태 동기화·탭 간(`storage`) 동기화를 담당(네트워크 요청 0). `404.html`은 어느 경로에서 열려도 되도록 스니펫·다크 스타일·토글을 자체 인라인 처리.
+- **야간 공항/보딩패스 다크 팔레트**: `--bg #0a1725` · `--card #102233` · `--ink #edf3fa` · `--ink-2 #cbd9e8` · `--muted #9db3c9`(카드 대비 7.5:1) · `--accent-ink #7dd3fc` · `--green #86efac` · `--amber #fcd34d` · `--red #fca5a5`, `--line #2a4560`·`--line-2 #1c3348`·`--slate-soft #1b3045`. `assets/style.css` **블록 63**(파일 끝, 시즌·22차 블록 밖)에 라이트 규칙은 그대로 두고 `@media screen { html[data-theme="dark"] … }` 규칙 **664개**를 자동 생성해 붙였습니다(규칙을 복사하며 색 리터럴만 다크 값으로 매핑, `color: var(--navy)`→`var(--ink)`, `background: var(--green)`→`#166534` 등 토큰 예외 처리, `xmas` 블록·`@media print` 규칙 제외).
+- **QR 모달은 다크에서도 흰 바탕**: `html[data-theme="dark"] .qr-modal__qr { background: #ffffff; }` + `.qr-svg { background: #ffffff; }`(모듈 `#000000`) — 모달 껍데기만 다크(`#102233`), QR 그림 영역·zbar quiet zone은 항상 흰색.
+- **인쇄/PDF**: 다크 블록 전체가 `@media screen` 안에만 있어 `@media print`에서는 다크 변수·규칙이 통째로 빠집니다. 추가로 `@media print { html[data-theme="dark"] { color-scheme: light; } html[data-font] { zoom: 1; } }`로 글자 배율도 인쇄에서는 100%로 되돌립니다.
+- **글자 크게 보기**: `html[data-font="large"] { zoom: 1.12; }` · `html[data-font="xlarge"] { zoom: 1.25; }`(보통→크게→아주 크게 순환). zoom으로 390px 화면이 312px 폭이 되어 생기는 줄바꿈 문제는 배율 모드에만 적용되는 보정 규칙으로 해결 — `.tg__badge`(줄바꿈 허용·`max-width:100%`), `.tg__row`(52px 라벨), `.chips--quick .chip`, `.lp__rows em`, `.source-list li`, `.section-lead`, `.prose table`(`table-layout: fixed` + `overflow-wrap:anywhere`), `.crow`(1fr·5rem·auto), `.crow__select{min-width:0}`.
+- **`privacy.html`**: 로컬 저장소 표에 `theme`·`fontScale` 행 추가, "보기 설정(화면 테마·글자 크기 포함)" 문구 갱신.
+- **`sw.js`**: `CACHE_VERSION 'airpick-20261225c'`, 프리캐시에 `./assets/prefs.js` 추가(9개). HTML network-first·같은 출처 정적 자산만 캐시·외부 출처 캐시 0 규칙 유지.
+
+**② 검색·AI 유입 + 제휴 준비 슬롯**
+- **`llms.txt` 신설(루트)**: llmstxt.org 규격 — `# 에어픽 (AirPick)` H1, `>` 요약, 핵심 페이지(홈·travel·guide·about·privacy·sitemap), **전용 도구 페이지 32종 전체 URL + 한 줄 설명**, 출처·면책(운항 공공데이터·환율/날씨 API·법령·공식 기관 안내 기준, 참고용 고지, 광고·제휴 현황).
+- **`robots.txt`**: 전체 허용(`Allow: /`)·AI 크롤러 차단 규칙 없음 확인, `llms.txt` 위치 주석과 `Sitemap` 줄 유지.
+- **고아 페이지 0**: 전용 32종 모두 다른 페이지(또는 `llms.txt`)에서 내부 링크 ≥1. 22차 신규 2종(`infant-child-fare.html`·`passport-issuance.html`)은 index 허브·travel 목차·바닥글·전용 상호 링크 유지.
+- **제휴 준비 슬롯(꺼짐 유지)**: `assets/affiliate-config.js`에 `productSlots` 블록 추가 — `enabled: false`, 신규 2종 준비물 데이터(유아·소아: `stroller` 유아 휴대용 유모차(기내 반입 115cm 이하) · `carseat` 카시트 · `earplug` 유아 귀마개 / 여권 발급: `passport-case` 여권 케이스 · `photo-pouch` 여권 사진 보관 파우치 · `passport-holder` 여권·탑승권 지갑), 모든 `url: ''`. `assets/travel-affiliate.js`에 `productSlot()`·`productDisclosure()`·`renderProducts()` 추가 — `enabled === true && productSlots.enabled === true`이고 `https://` url 이 있는 항목만 `section.promo` 앞 `.trip-aff.trip-aff--products`로 렌더(공정위 고지문·`rel="sponsored noopener"`·`target="_blank"`), 기본 상태에서는 DOM 삽입 0. 두 신규 페이지에 `affiliate-config.js?v=20261225c`·`travel-affiliate.js?v=20261225c` 연결(제휴 스크립트 페이지 6→8). **`enabled: false`는 그대로.**
+- 기존 6페이지의 여행 제휴(클룩·아고다·트립닷컴) `PLACEMENTS`는 변경 없음.
+
+**③ select 텍스트 잘림 스윕**
+- `passport-issuance.html`(·`travel.html` 사본) `신청 방법` 옵션을 `방문 접수 — 시·군·구청` 등으로 축약(원문 317px → 147px), `발급·재발급 사유`의 긴 옵션도 축약(`남은 기간만 재발급(27,000원)` 등).
+- Playwright로 전 페이지 `<select>`의 옵션(선택값 + 가장 긴 옵션) 폭을 캔버스 `measureText`로 재어 1280·390에서 잘림 0이 되도록 수정: `fdc-reason`(항공사 귀책 등), `mtd-dest`·`mtd-who`, `bcs-route`, `mvc-region`(JS 옵션은 `short` 라벨), `pv-dest`(규칙 문구를 옵션에서 빼고 라벨만), `fx-currency`(통화 `label (CODE)`), `park-airport`/`park-lot`(공항명만 / 주차장 `short`), `tsc-currency`(CSS `flex:none; width:128px`), 간이세율 `crow__select` 라벨(travel.js `DUTY.categories`), `dfc-row__subtype`(주종 라벨), `oc-row__cat`(품목 라벨 + `.oc-row__head` 첫 칸 124px).
+
+**④ 검증(로컬, `tests/verify_site.py` + JS 단위)**
+- `python3 tests/verify_site.py`: **통과 2716 · 실패 0** (JS 단위 **873건** = 기존 869 + `tests/prefs.test.js` 3 + `affiliate-config.test.js` 제품 슬롯 1). `check_round23_theme_font_llms()` 신설(블록 63 위치·다크 토큰·QR 흰 바탕·인쇄 라이트·스니펫/버튼/prefs.js 전 페이지·privacy 표·sw.js·llms.txt 32 URL·robots·고아 0·제휴 꺼짐/준비 데이터·select 축약 정적 검사).
+- 로컬 Playwright 스위프 **39페이지 × {라이트, 다크} × {1280, 390} = 156회**(`sweep_*.json`): 전부 HTTP 200 · 가로 넘침 0 · 콘솔/페이지 오류 0 · SW active.
+- **다크모드 WCAG AA 대비 자동 검사**(`sweep_dark1280.json`·`sweep_dark390.json`): 보이는 텍스트 요소의 계산 color와 조상 배경(반투명 합성·그라디언트 정지점 포함) 대비를 측정 — **39페이지 전부 실패 0**(1280·390).
+- **큰 글자 125% @390**(`font_overflow.json`): 전 페이지 가로 넘침 **0** (수정 전 privacy 49px·travel/terminal 48px·leave-2027 16px → 0). 112%도 travel 0 확인.
+- **select 스윕**(`select_sweep*.json`): 1280·390에서 선택값·최장 옵션 모두 잘림 0.
+- **CLS**(`extras.json`): 신규 2종·liquid-carryon·privacy **1280·390 모두 0.0000**(라이트·다크 동일), travel 0.0053, index 1280 0.0375(로컬은 API 차단 시 `#demo-banner`가 나타나는 기존 동작 — 다크·라이트 값이 같아 이번 변경과 무관).
+- **토글·지속성**(`persist_check.json`): 클릭 → `data-theme`·`theme` 저장·`aria-pressed`·아이콘(🌙/☀️) 즉시 갱신, 글자 크기 순환 후 `zoom` 1.12→1.25→1, 새로고침 `DOMContentLoaded` 시점에 이미 다크·125% 적용(버튼 상태 동기화 포함), 저장값 없이 시스템 다크면 `dark`로 시작, `404.html`·`offline.html`에서도 동작.
+- **QR 모달 다크**(`extras.json`): `.qr-modal__qr` 계산 배경 `rgb(255,255,255)`, SVG `rect fill #ffffff`·`path fill #000000`, **`zxing-cpp` 디코드 성공**(1280·390 모두 `…/passport-issuance.html`), 모달 가로 넘침 0.
+- **인쇄**(다크+125% 상태에서 `emulate_media('print')`): body 배경 `rgb(255,255,255)`·글자 `rgb(15,23,42)`·`zoom: 1`·`.print-report` 표시·헤더 숨김 — 라이트 A4 출력.
+- **제휴**: 기본 설정에서 두 신규 페이지 라이트/다크 모두 `.trip-aff`·`#trip-aff-products` **0개**(페이지 내 기존 쿠팡 `shop-pick` 링크 3개는 22차부터 있던 별도 요소). 로컬에서 `affiliate-config.js` 응답만 `enabled: true` + 테스트 url로 바꾸면 `.trip-aff--products`가 `section.promo` 바로 앞에 제목·링크 3개(`rel="sponsored noopener"`·`target="_blank"`)·고지문으로 렌더(다크·가로 넘침 0).
+- **SW 캐시**: `airpick-static-airpick-20261225c` 캐시에 9개(prefs.js 포함) — 전부 same-origin.
+- 스크린샷(로컬 `.tmp/round23/shots/`): `local-dark-home-1280.png`·`local-dark-home-390.png`·`local-dark-travel-1280.png`·`local-dark-passport-1280.png`·`local-dark-qr-1280.png`·`local-large-font-390.png`·`local-print-dark-1280.png`·`local-aff-on-dark-1280.png` 등.
+
+**⑤ 한계**
+- 글자 크게 보기는 `zoom` 방식이라 헤더·버튼·아이콘 등 화면 전체가 함께 커집니다(비율은 112%·125%, 인쇄에서는 100%).
+- 다크 대비 자동 검사는 정적·첫 상태 기준이며, 호버·포커스·열린 드롭다운·동적 결과(예: 비교함 표)의 모든 상태 조합을 전수 측정한 것은 아닙니다(호버 규칙은 CSS 매핑표로 함께 변환).
+- `llms.txt`의 요금·규정 기준일은 2026년 12월~2027년 1월 시점이고, AI 검색 서비스가 이 파일을 실제로 읽는지는 각 서비스 정책에 따릅니다.
+- `productSlots`는 승인된 상품 링크가 없어 빈 url·꺼짐 상태로만 준비했고, 실제 켜짐은 로컬 응답 교체·테스트 url로만 확인했습니다.
