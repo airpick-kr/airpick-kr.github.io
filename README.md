@@ -1636,3 +1636,14 @@ AdSense(`pub-2802554156227715`)·`ads.txt`·쿠팡 배너, FAQ·출처·안내 �
 - 다크 대비 자동 검사는 정적·첫 상태 기준이며, 호버·포커스·열린 드롭다운·동적 결과(예: 비교함 표)의 모든 상태 조합을 전수 측정한 것은 아닙니다(호버 규칙은 CSS 매핑표로 함께 변환).
 - `llms.txt`의 요금·규정 기준일은 2026년 12월~2027년 1월 시점이고, AI 검색 서비스가 이 파일을 실제로 읽는지는 각 서비스 정책에 따릅니다.
 - `productSlots`는 승인된 상품 링크가 없어 빈 url·꺼짐 상태로만 준비했고, 실제 켜짐은 로컬 응답 교체·테스트 url로만 확인했습니다.
+
+**⑥ 배포·라이브 검증 (커밋 `8ccc9b9`, 2026-12-25)**
+- `origin/main` 푸시 완료(`181f136..8ccc9b9`). GitHub Pages 라이브: `https://airpick-kr.github.io/llms.txt` **HTTP 200**(6,109 bytes, 로컬과 바이트 일치·전용 32종 URL 포함), `robots.txt`에 `llms.txt` 주석·`Allow: /`·AI 크롤러 차단 규칙 없음, `assets/prefs.js` 200, `assets/style.css`에 블록 63·`sw.js` `airpick-20261225c`·`assets/affiliate-config.js` `enabled: false`·`productSlots` 유아·여권 항목 확인.
+- 라이브 Playwright 스위프 **39페이지 × {라이트, 다크} × {1280, 390}**(`live-sweep-*.json`): 전부 HTTP 200 · 가로 넘침 0 · 콘솔/페이지 오류 0 · `data-theme` 적용 · `style.css?v=20261225c`·`prefs.js?v=20261225c` 링크 38페이지(404는 인라인 스타일·인라인 토글) · `.trip-aff` **0개** · `AFFILIATE_CONFIG.enabled === false`·`productSlots.enabled === false`.
+- **다크 WCAG AA 대비(라이브)**: 39페이지 1280·390 모두 **실패 0**.
+- **큰 글자 125% @390(라이브, `live-large-font-390.json`)**: 39페이지 가로 넘침 0·오른쪽 넘침 0·본문 텍스트 잘림 0(`zoom: 1.25`; `sr-only`·`aria-hidden` 장식 제외).
+- **토글(라이브)**: 클릭 → `data-theme=dark`·`localStorage.theme=dark`·`aria-pressed=true`·배경 `rgb(10,23,37)`, `가` 클릭 → `large`(`zoom 1.12`)·저장, 새로고침 `DOMContentLoaded` 시점에 이미 다크 적용.
+- **QR 모달(라이브·다크)**: `.qr-modal__qr` `rgb(255,255,255)`·SVG `rect #ffffff`·`path #000000`, **`zxing-cpp` 디코드 성공** — 1280·390 모두 `https://airpick-kr.github.io/passport-issuance.html`.
+- **인쇄(라이브·다크+125%)**: `emulate_media('print')` → body `rgb(255,255,255)`·글자 `rgb(15,23,42)`·`zoom 1`·`.print-report` block·헤더 none.
+- **CLS(라이브, `live_extras.json`)**: `infant-child-fare`·`passport-issuance`(2회)·`liquid-carryon`·`privacy` **라이트·다크 × 1280·390 전부 0.0000**, index 0.0029/0.0048 · travel 0.0053/0 (라운드22와 같은 수준).
+- **스크린샷(`downloads/round23-2026-12-25/`, 라이브)**: `airpick-dark-home-1280.png` · `airpick-dark-home-390.png` · `airpick-passport-fixed-1280.png`(신청 방법 `방문 접수 — 시·군·구청` 잘림 없음) · `airpick-dark-qr-1280.png` · `airpick-large-font-390.png` + `airpick-dark-travel-1280.png` · `airpick-dark-infant-1280.png`. 데이터: `live-sweep-{light,dark}{1280,390}.json` · `live-large-font-390.json`.
