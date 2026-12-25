@@ -195,6 +195,7 @@
     var loc = global.location || {};
     var file = String(loc.pathname || '').split('/').pop() || 'index.html';
     if (!/\.html$/i.test(file)) file = 'index.html';
+    var url = file;
     if (file === 'travel.html') {
       var sec = null;
       try {
@@ -204,9 +205,13 @@
           n = n.parentNode;
         }
       } catch (e) { sec = null; }
-      return sec && sec.id ? ('travel.html#' + sec.id) : 'travel.html';
+      url = sec && sec.id ? ('travel.html#' + sec.id) : 'travel.html';
     }
-    return file;
+    /* 22차: 다시 열 때도 같은 입력값으로 — 공유·QR 링크와 같은 ?s= 상태를 붙입니다. */
+    if (global.AirPickUrlState && typeof global.AirPickUrlState.buildFor === 'function') {
+      try { url = global.AirPickUrlState.buildFor(btn, url); } catch (e) { /* 무시 */ }
+    }
+    return url;
   }
 
   /* ---------- 스냅샷 만들기 (결과 공유 카드 데이터 재사용) ---------- */

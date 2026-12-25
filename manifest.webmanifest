@@ -1,0 +1,35 @@
+{
+  "name": "에어픽 — 공항 운항 조회·여행 도구",
+  "short_name": "에어픽",
+  "description": "국내공항 출발·도착 실시간 운항 조회와 54종 여행 도구(면세·환율·수하물·입국서류·여권·액체류 등)를 한곳에서 쓰는 에어픽.",
+  "lang": "ko",
+  "dir": "ltr",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#0b1a2b",
+  "background_color": "#f4f6fb",
+  "categories": ["travel", "utilities", "navigation"],
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

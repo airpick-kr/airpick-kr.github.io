@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>오프라인 — 에어픽(AirPick)</title>
+<meta name="robots" content="noindex, follow" />
+<meta name="theme-color" content="#0b1a2b" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+<link rel="stylesheet" href="assets/style.css?v=20261225b" />
+<style>
+  .offline-main { max-width: 560px; margin: 0 auto; padding: 44px 20px 56px; }
+  .offline-main h1 { font-size: 26px; letter-spacing: -.02em; margin: 0 0 10px; }
+  .offline-main p { color: var(--ink-2, #334155); line-height: 1.65; margin: 0 0 12px; word-break: keep-all; }
+  .offline-main .offline-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 22px; }
+  .offline-main .offline-actions a, .offline-main .offline-actions button {
+    display: inline-flex; align-items: center; justify-content: center; min-height: 42px; padding: 0 16px;
+    border-radius: 10px; border: 1px solid var(--line, #cbd5e1); background: #fff; color: var(--ink, #0f172a);
+    font: inherit; font-weight: 700; text-decoration: none; cursor: pointer;
+  }
+  .offline-main .offline-actions a.primary { background: #0369a1; border-color: #0369a1; color: #fff; }
+  .offline-list { margin: 0; padding-left: 18px; color: var(--ink-2, #334155); line-height: 1.7; }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#content">본문으로 바로 가기</a>
+
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="index.html" aria-label="에어픽 홈">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="26" height="26" fill="none" aria-hidden="true">
+          <path d="M4 19.2 15.1 15 8.4 6.2l3.1-1.1 11 7.1 5.9-1.9a2.4 2.4 0 0 1 1.5 4.6l-5.6 1.8-2.6 12-3 1 .4-9.8-8.2 2.7z" fill="currentColor"/>
+        </svg>
+      </span>
+      <span class="brand__text">
+        <strong class="brand__name">에어픽</strong>
+        <span class="brand__tag">AirPick · 국내공항 운항조회</span>
+      </span>
+    </a>
+  </div>
+</header>
+
+<main id="content" tabindex="-1">
+  <div class="offline-main">
+    <h1>지금은 오프라인 상태입니다</h1>
+    <p>인터넷에 연결되어 있지 않아 새 화면을 불러오지 못했습니다. 연결이 돌아오면 다시 열어 주세요.</p>
+    <p>이미 열어 본 계산기 화면의 입력 폼은 그대로 남아 있을 수 있지만, 실시간 운항 정보·환율·날씨는 연결이 필요합니다.</p>
+    <div class="offline-actions">
+      <button type="button" class="primary" onclick="location.reload()">다시 시도</button>
+      <a href="index.html">운항 조회 홈</a>
+      <a href="travel.html">면세·교통 도구</a>
+    </div>
+    <ul class="offline-list">
+      <li>에어픽은 홈 화면에 추가(PWA)해 두면 앱처럼 열 수 있습니다.</li>
+      <li>계산기에서 만든 공유·QR 링크는 연결이 돌아온 뒤에도 그대로 쓸 수 있습니다.</li>
+    </ul>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap site-footer__bottom">
+    <p>© 2026 에어픽(AirPick). 오프라인 안내 화면입니다.</p>
+  </div>
+</footer>
+</body>
+</html>

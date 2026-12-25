@@ -513,7 +513,7 @@
           '<button type="button" class="qr-modal__btn" data-qr-web-share hidden>공유하기</button>' +
         '</div>' +
         '<p class="qr-modal__status" data-qr-status role="status" aria-live="polite"></p>' +
-        '<p class="qr-modal__note">QR 코드는 이 기기에서 바로 만들어지며 외부로 전송되지 않습니다.</p>' +
+        '<p class="qr-modal__note">QR 코드는 이 기기에서 바로 만들어지며 외부로 전송되지 않습니다. 계산기 입력값이 있으면 링크에 함께 담겨 열면 그대로 복원됩니다.</p>' +
       '</div>';
     document.body.appendChild(modal);
 
@@ -530,6 +530,17 @@
     return modal;
   }
 
+  function withState(btn, url) {
+    /* 22차: 계산기 입력값이 기본값과 다르면 ?s=… 로 링크에 함께 담습니다(열면 그대로 복원). */
+    if (g.AirPickUrlState && typeof g.AirPickUrlState.buildFor === 'function') {
+      try {
+        var next = g.AirPickUrlState.buildFor(btn, url);
+        if (next) return next;
+      } catch (e) { /* 상태 모듈 오류는 무시하고 기본 링크 */ }
+    }
+    return url;
+  }
+
   function currentShareUrl(btn, loc) {
     var l = loc || g.location || {};
     var href = String(l.href || '');
@@ -539,10 +550,10 @@
       var btns = doc.querySelectorAll('[' + BTN_ATTR + ']');
       if (btns.length > 1 && btn && btn.closest) {
         var sec = btn.closest('section[id]');
-        if (sec && sec.id) return base + '#' + sec.id;
+        if (sec && sec.id) return withState(btn, base + '#' + sec.id);
       }
     }
-    return base;
+    return withState(btn, base);
   }
 
   function copyLink() {

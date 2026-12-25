@@ -463,6 +463,38 @@
     };
   };
 
+  providers.icf = function () {
+    var ui = g.InfantChildFareUI;
+    var r = ui && ui.currentResult ? ui.currentResult() : null;
+    if (!r || !r.valid) return null;
+    var lines = [];
+    var rows = r.rows || [];
+    for (var i = 0; i < rows.length && lines.length < 4; i++) lines.push(rows[i].name + ' · ' + rows[i].strong);
+    return {
+      tool: '유아·소아 항공권 요금·수하물 체크', tone: r.tone, badge: r.badge, headline: r.headline,
+      lines: lines.slice(0, 6), date: dateFromResult('icf'),
+      url: 'airpick-kr.github.io/infant-child-fare.html', filename: 'airpick-infant-child-fare.png'
+    };
+  };
+
+  providers.pvi = function () {
+    var ui = g.PassportIssuanceUI;
+    var r = ui && ui.currentResult ? ui.currentResult() : null;
+    if (!r || !r.valid) return null;
+    var lines = [];
+    var nums = r.numbers || [];
+    for (var i = 0; i < nums.length && lines.length < 4; i++) lines.push(nums[i].label + ' · ' + nums[i].strong);
+    var rows = r.rows || [];
+    for (var j = 0; j < rows.length && lines.length < 6; j++) {
+      if (rows[j].name === '수수료' || rows[j].name === '온라인 재발급') lines.push(rows[j].name + ' · ' + rows[j].strong);
+    }
+    return {
+      tool: '여권 발급·재발급 기간·수수료', tone: r.tone, badge: r.badge, headline: r.headline,
+      lines: lines.slice(0, 6), date: dateFromResult('pvi'),
+      url: 'airpick-kr.github.io/passport-issuance.html', filename: 'airpick-passport-issuance.png'
+    };
+  };
+
   providers.pv = function () {
     var ui = g.PassportValidityUI;
     var r = ui && ui.currentResult ? ui.currentResult() : null;

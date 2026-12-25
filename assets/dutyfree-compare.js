@@ -797,16 +797,16 @@
     row.setAttribute('data-kind', data.kind);
     row.innerHTML =
       '<div class="dfc-row__head">' +
-        '<select class="input dfc-row__kind" aria-label="품목 종류">' + kindOptions(data.kind) + '</select>' +
-        '<input class="input dfc-row__name" type="text" maxlength="60" placeholder="품명 (예: 위스키 700ml)" value="' + esc(data.name || '') + '" aria-label="품명" />' +
+        '<select class="input dfc-row__kind" data-dfc-field="kind" aria-label="품목 종류">' + kindOptions(data.kind) + '</select>' +
+        '<input class="input dfc-row__name" data-dfc-field="name" type="text" maxlength="60" placeholder="품명 (예: 위스키 700ml)" value="' + esc(data.name || '') + '" aria-label="품명" />' +
         '<button type="button" class="dfc-row__del" aria-label="이 품목 줄 삭제">✕</button>' +
       '</div>' +
       '<div class="dfc-row__grid">' +
-        '<label class="dfc-row__field dfc-row__field--subtype"><span class="dfc-row__k">주종</span><select class="input dfc-row__subtype" aria-label="주종">' + subtypeOptions(data.kind === 'tobacco' ? 'tobacco' : 'alcohol', data.subtype || 'whisky') + '</select></label>' +
-        '<label class="dfc-row__field dfc-row__field--ml"><span class="dfc-row__k">용량 (ml)</span><input class="input dfc-row__ml" type="number" inputmode="numeric" min="0" step="10" placeholder="750" value="' + amountVal + '" /></label>' +
-        '<label class="dfc-row__field dfc-row__field--count"><span class="dfc-row__k">병 수</span><input class="input dfc-row__count" type="number" inputmode="numeric" min="1" max="60" step="1" placeholder="1" value="' + (data.count || 1) + '" /></label>' +
-        '<label class="dfc-row__field dfc-row__field--price"><span class="dfc-row__k">1병 가격 (USD)</span><input class="input dfc-row__price" type="number" inputmode="decimal" min="0" step="0.01" placeholder="예: 85" value="' + (data.priceUsd !== undefined && data.priceUsd !== null && data.priceUsd !== '' ? data.priceUsd : '') + '" /></label>' +
-        '<label class="dfc-row__field dfc-row__field--retail"><span class="dfc-row__k">1병 시중가 (원)</span><input class="input dfc-row__retail" type="number" inputmode="numeric" min="0" step="1000" placeholder="예: 190000" value="' + (data.retailKrw !== undefined && data.retailKrw !== null && data.retailKrw !== '' ? data.retailKrw : '') + '" /></label>' +
+        '<label class="dfc-row__field dfc-row__field--subtype"><span class="dfc-row__k">주종</span><select class="input dfc-row__subtype" data-dfc-field="subtype" aria-label="주종">' + subtypeOptions(data.kind === 'tobacco' ? 'tobacco' : 'alcohol', data.subtype || 'whisky') + '</select></label>' +
+        '<label class="dfc-row__field dfc-row__field--ml"><span class="dfc-row__k">용량 (ml)</span><input class="input dfc-row__ml" data-dfc-field="ml" type="number" inputmode="numeric" min="0" step="10" placeholder="750" value="' + amountVal + '" /></label>' +
+        '<label class="dfc-row__field dfc-row__field--count"><span class="dfc-row__k">병 수</span><input class="input dfc-row__count" data-dfc-field="count" type="number" inputmode="numeric" min="1" max="60" step="1" placeholder="1" value="' + (data.count || 1) + '" /></label>' +
+        '<label class="dfc-row__field dfc-row__field--price"><span class="dfc-row__k">1병 가격 (USD)</span><input class="input dfc-row__price" data-dfc-field="price" type="number" inputmode="decimal" min="0" step="0.01" placeholder="예: 85" value="' + (data.priceUsd !== undefined && data.priceUsd !== null && data.priceUsd !== '' ? data.priceUsd : '') + '" /></label>' +
+        '<label class="dfc-row__field dfc-row__field--retail"><span class="dfc-row__k">1병 시중가 (원)</span><input class="input dfc-row__retail" data-dfc-field="retail" type="number" inputmode="numeric" min="0" step="1000" placeholder="예: 190000" value="' + (data.retailKrw !== undefined && data.retailKrw !== null && data.retailKrw !== '' ? data.retailKrw : '') + '" /></label>' +
       '</div>';
     syncRow(row, data.kind);
     return row;

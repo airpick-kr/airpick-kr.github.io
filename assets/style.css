@@ -5291,3 +5291,48 @@ html.xmas-season .page-hero :focus-visible,
   .notice, .travel-note, .liq__foot, .liq__desc { word-break: keep-all; }
   .notice { border: 1px solid #cbd5e1 !important; background: #fff !important; }
 }
+
+/* ===== 62. 22차: 유아·소아 항공권(icf) · 여권 발급 기간(pvi) 계산기 · 공유 링크 입력값 안내 (시즌 블록 밖) ===== */
+.icf__form, .pvi__form { display: grid; gap: 14px; }
+.icf__row, .pvi__row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.icf__chips, .pvi__chips { margin: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.icf__result, .pvi__result { font-size: 13px; min-width: 0; margin-top: 16px; }
+.icf__top, .pvi__top { padding: 12px 13px; border-radius: 13px; border: 1px solid var(--line); background: #f8fafc; }
+.icf__top--ok, .pvi__top--ok { border-color: #bbf7d0; background: #f6fdf9; }
+.icf__top--warn, .pvi__top--warn { border-color: #fde68a; background: #fffbeb; }
+.icf__top--need, .pvi__top--need { border-color: #fecaca; background: #fef2f2; }
+.icf__badge, .pvi__badge { display: inline-block; padding: 4px 11px; border-radius: 999px; font-size: 12px; font-weight: 800; border: 1px solid transparent; word-break: keep-all; }
+.icf__badge--ok, .pvi__badge--ok { background: var(--green-soft); color: var(--green); border-color: #bbf7d0; }
+.icf__badge--warn, .pvi__badge--warn { background: var(--amber-soft); color: var(--amber); border-color: #fde68a; }
+.icf__badge--need, .pvi__badge--need { background: #fee2e2; color: #b91c1c; border-color: #fecaca; }
+.icf__headline, .pvi__headline { margin: 8px 0 0; font-size: 15px; font-weight: 800; color: var(--ink); word-break: keep-all; overflow-wrap: anywhere; }
+.icf__desc, .pvi__desc { margin: 4px 0 0; font-size: 11.5px; line-height: 1.55; color: var(--muted); word-break: keep-all; overflow-wrap: anywhere; }
+.icf__numbers, .pvi__numbers { list-style: none; margin: 10px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.icf__numbers li, .pvi__numbers li { border: 1px solid var(--line-2); border-radius: 11px; padding: 8px 10px; background: #fff; min-width: 0; }
+.icf__numbers span, .pvi__numbers span { display: block; font-size: 10.5px; font-weight: 800; color: var(--muted); word-break: keep-all; }
+.icf__numbers strong, .pvi__numbers strong { display: block; margin-top: 2px; font-size: 14px; color: var(--ink); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.icf__numbers em, .pvi__numbers em { display: block; margin-top: 1px; font-style: normal; font-size: 10.5px; color: var(--muted); overflow-wrap: anywhere; }
+.icf__rows, .pvi__rows { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 5px; }
+.icf__rows li, .pvi__rows li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; border: 1px solid var(--line-2); border-radius: 10px; padding: 7px 9px; background: #fff; font-size: 11.5px; line-height: 1.5; color: var(--ink-2); min-width: 0; }
+.icf__row-name, .pvi__row-name { flex: none; font-weight: 800; color: var(--ink); word-break: keep-all; }
+.icf__rows strong, .pvi__rows strong { flex: 1 1 auto; min-width: 0; font-variant-numeric: tabular-nums; color: var(--ink); overflow-wrap: anywhere; }
+.icf__rows em, .pvi__rows em { flex: 1 1 100%; font-style: normal; font-size: 10.5px; color: var(--muted); overflow-wrap: anywhere; }
+.icf__foot, .pvi__foot { margin: 12px 0 0; font-size: 10.5px; line-height: 1.6; color: var(--muted); word-break: keep-all; overflow-wrap: anywhere; }
+@media (min-width: 700px) { .icf__row, .pvi__row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; } }
+@media (max-width: 400px) { .icf__numbers, .pvi__numbers { gap: 6px; } }
+.icf__table, .pvi__table { min-width: 560px; font-size: 12px; }
+.icf__table caption, .pvi__table caption { caption-side: top; text-align: left; padding: 0 0 6px; font-size: 11.5px; font-weight: 700; color: var(--muted); }
+.icf__table th, .icf__table td, .pvi__table th, .pvi__table td { padding: 6px 9px; border-bottom: 1px solid var(--line-2); text-align: left; }
+.icf__table thead th, .pvi__table thead th { background: var(--line-2); font-size: 11px; color: var(--muted); }
+.icf__table tbody tr:last-child td, .pvi__table tbody tr:last-child td { border-bottom: 0; }
+@media print { .icf__table, .pvi__table { min-width: 0; } }
+.urlstate-note {
+  position: fixed; left: 50%; bottom: 18px; transform: translate(-50%, 12px);
+  max-width: min(92vw, 420px); padding: 10px 14px; border-radius: 999px;
+  background: #0b1a2b; color: #fff; font-size: 12.5px; font-weight: 700; line-height: 1.4;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, .28); opacity: 0; pointer-events: none;
+  transition: opacity .18s ease, transform .18s ease; z-index: 60; text-align: center;
+}
+.urlstate-note.is-on { opacity: 1; transform: translate(-50%, 0); }
+@media (prefers-reduced-motion: reduce) { .urlstate-note { transition: none; } }
+@media print { .urlstate-note { display: none !important; } }

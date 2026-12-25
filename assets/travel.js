@@ -390,6 +390,7 @@
     catWrap.className = 'crow__cell crow__cell--cat';
     var select = document.createElement('select');
     select.className = 'crow__select';
+    select.setAttribute('data-crow-field', 'category');
     select.setAttribute('aria-label', '물품 종류');
     categoryOptions(select, selected || 'general');
     catWrap.appendChild(select);
@@ -399,6 +400,7 @@
     var input = document.createElement('input');
     input.type = 'number';
     input.className = 'crow__input';
+    input.setAttribute('data-crow-field', 'amount');
     input.min = '0';
     input.step = '1';
     input.inputMode = 'decimal';

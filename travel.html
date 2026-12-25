@@ -28,9 +28,10 @@
 
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+<link rel="manifest" href="manifest.webmanifest" />
 <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin />
 <link rel="preconnect" href="https://ads-partners.coupang.com" />
-<link rel="stylesheet" href="assets/style.css?v=20261225a" />
+<link rel="stylesheet" href="assets/style.css?v=20261225b" />
 
 <script>
 /* 재방문 스트립(최근·즐겨찾기) 표시 여부를 첫 페인트 전에 정합니다 — 저장 내역이 없으면 숨김(높이 0px), 있으면 자리를 미리 잡아 CLS 0. */
@@ -907,7 +908,7 @@
           <button type="button" class="tool-search__clear" id="tool-search-clear" aria-label="검색어 지우기" hidden>×</button>
         </div>
         <div class="chips hs-filter" role="group" aria-label="분야별 도구 필터">
-          <button type="button" class="chip chip--filter" data-cat="all" aria-pressed="true">전체 <span class="chip__n">86</span></button>
+          <button type="button" class="chip chip--filter" data-cat="all" aria-pressed="true">전체 <span class="chip__n">90</span></button>
           <button type="button" class="chip chip--filter" data-cat="airport" aria-pressed="false">공항·출입국 <span class="chip__n">30</span></button>
           <button type="button" class="chip chip--filter" data-cat="bag" aria-pressed="false">수하물·액체 <span class="chip__n">12</span></button>
           <button type="button" class="chip chip--filter" data-cat="cost" aria-pressed="false">비용·면세 <span class="chip__n">39</span></button>
@@ -921,7 +922,7 @@
         </div>
       </div>
       <details class="tocfold">
-        <summary>전체 목차 56개 항목 펼쳐 보기</summary>
+        <summary>전체 목차 58개 항목 펼쳐 보기</summary>
   <ol>
           <li data-hs-item data-hs-key="duty-free"><a href="#duty-free">면세 한도·예상 관세 계산기</a> <span class="muted">(미화 800달러 + 별도 면세 · 달러·엔·유로·원 자동 환산)</span></li>
           <li data-hs-item data-hs-key="rules"><a href="#rules">간이세율·자진신고 규칙</a></li>
@@ -977,11 +978,13 @@
           <li data-hs-item data-hs-key="baggage-comp-sdr"><a href="#baggage-comp-sdr">수하물 파손·분실·지연 보상 한도 계산기</a> <span class="muted">(몬트리올 협약 1,519 SDR · 상법 1,131 계산단위 · SDR 원화 환산 · 통지 기한 7일·21일)</span></li>
           <li data-hs-item data-hs-key="minor-travel-docs"><a href="#minor-travel-docs">미성년자 동반 해외출국 서류 체크기</a> <span class="muted">(부모동의서 · 영문 가족관계증명서 · 필리핀 WEG · 비동반 소아 UM)</span></li>
           <li data-hs-item data-hs-key="liquid-carryon"><a href="#liquid-carryon">기내 액체류 100ml·oz 환산 계산기</a> <span class="muted">(용기 용량 · 1L 지퍼백 · 면세 STEB · 스프레이 위탁)</span></li>
+          <li data-hs-item data-hs-key="infant-child-fare"><a href="#infant-child-fare">국제선 유아·소아 항공권 요금·수하물 비교기</a> <span class="muted">(항공사 7곳 · 유아 10%·소아 75% · 무료 위탁 10kg · 유모차 115cm · 요람·카시트)</span></li>
+          <li data-hs-item data-hs-key="passport-issuance"><a href="#passport-issuance">여권 발급·재발급 기간·수수료 계산기</a> <span class="muted">(10년 58면 52,000원 · 영업일 8일 · 온라인 재발급 · 2027 설 연휴 역산)</span></li>
           <li data-hs-item data-hs-key="faq"><a href="#faq">자주 묻는 질문</a></li>
           <li data-hs-item data-hs-key="sources"><a href="#sources">자료 출처와 기준일</a></li>
         </ol>
   <p class="muted guide-toc__more">오늘의 실제 출발·도착 시각은 <a href="index.html#board">에어픽 실시간 운항표</a>에서, 출발 시각에서 거꾸로 계산한 <strong>공항 도착·수속 마감·탑승 시각</strong>은 <a href="index.html#timeline">출국 타임라인 역산기</a>에서, 항공사별 카운터·셀프백드랍과 집 출발 시각까지는 이 화면의 <a href="#checkin-guide">항공사 도착 계산기(22)</a>에서 확인하세요.</p>
-  <p class="muted guide-toc__more">이 화면의 도구 중 자주 찾는 서른 가지는 검색용 전용 페이지로도 볼 수 있습니다 — <span class="hs-seo-item" data-hs-item data-hs-key="lounge"><a href="lounge.html">공항 라운지 카드·PP 손익 계산기</a></span><span class="hs-seo-item" data-hs-item data-hs-key="dutyfree"><a href="dutyfree.html">면세 한도 $800 초과 관세·텍스리펀 계산기</a></span><span class="hs-seo-item" data-hs-item data-hs-key="budget"><a href="budget.html">해외여행 일별 예산·환전·트래블카드 배분 계산기</a></span><span class="hs-seo-item" data-hs-item data-hs-key="transit"><a href="transit.html">경유·환승 시간 안전도 &amp; 시내 나들이 판정기</a></span><span class="hs-seo-item" data-hs-item data-hs-key="entry-docs"><a href="entry-docs.html">국가별 입국서류·전자여행허가 D-Day 체크리스트</a></span><span class="hs-seo-item" data-hs-item data-hs-key="night-bus"><a href="night-bus.html">심야·새벽 공항버스·공항철도 첫차·막차 찾기</a></span><span class="hs-seo-item" data-hs-item data-hs-key="overseas-customs"><a href="overseas-customs.html">해외 직구·면세 합산 관세 계산기</a></span><span class="hs-seo-item" data-hs-item data-hs-key="congestion"><a href="congestion.html">공항 출국장 혼잡도 예측·도착 타임라인</a></span><span class="hs-seo-item" data-hs-item data-hs-key="dutyfree-compare"><a href="dutyfree-compare.html">면세점 주류·향수·담배 한도 &amp; 시중가 비교 체크기</a></span><span class="hs-seo-item" data-hs-item data-hs-key="roaming"><a href="roaming.html">로밍 vs eSIM vs 포켓와이파이 3종 손익 비교기</a></span><span class="hs-seo-item" data-hs-item data-hs-key="checkin"><a href="checkin.html">항공사별 터미널·셀프백드랍·공항 도착 시각 계산기</a></span><span class="hs-seo-item" data-hs-item data-hs-key="jetlag"><a href="jetlag.html">시차 적응·수면 스케줄 플래너</a></span><span class="hs-seo-item" data-hs-item data-hs-key="emergency"><a href="emergency.html">여권 분실·질병·수하물 지연 현장 대처 5개국어 문구</a></span><span class="hs-seo-item" data-hs-item data-hs-key="insurance"><a href="insurance.html">여행자보험 보장·항공권 취소수수료 체크기</a></span><span class="hs-seo-item" data-hs-item data-hs-key="terminal"><a href="terminal.html">인천·김포·김해 공항 편의시설 위치 가이드</a></span><span class="hs-seo-item" data-hs-item data-hs-key="carryon"><a href="carryon.html">기내 수하물·보조배터리 항공사별 규격 체크기</a></span><span class="hs-seo-item" data-hs-item data-hs-key="safety"><a href="safety.html">해외 소매치기·분실·응급 병원/약국 대처 가이드</a></span><span class="hs-seo-item" data-hs-item data-hs-key="dcc-compare"><a href="dcc-compare.html">해외 카드 결제 DCC vs 현지통화·트래블카드 비교기</a></span><span class="hs-seo-item" data-hs-item data-hs-key="dutyfree-calc"><a href="dutyfree-calc.html">면세점 적립금·쿠폰·카드할인 실구매가 계산기</a></span><span class="hs-seo-item" data-hs-item data-hs-key="delay-comp"><a href="delay-comp.html">항공 지연·결항 보상금 계산기 (국내선·국제선·EU261)</a></span><span class="hs-seo-item" data-hs-item data-hs-key="baggage-fee"><a href="baggage-fee.html">항공사 초과 수하물 요금·캐리어 분배 계산기</a></span><span class="hs-seo-item" data-hs-item data-hs-key="mileage"><a href="mileage.html">항공 마일리지 가치·소멸 활용 계산기 (스카이패스·아시아나 공제표)</a></span><span class="hs-seo-item" data-hs-item data-hs-key="tip-calc"><a href="tip-calc.html">해외 식당·카페 팁·영수증 계산기 (12개국)</a></span><span class="hs-seo-item" data-hs-item data-hs-key="trip-split"><a href="trip-split.html">여행 경비 N인 정산기 (다통화 13종)</a></span><span class="hs-seo-item" data-hs-item data-hs-key="airport-access"><a href="airport-access.html">공항 가는 방법 총비용 비교 (인천 T1·T2)</a></span><span class="hs-seo-item" data-hs-item data-hs-key="leave-2027"><a href="leave-2027.html">2027 황금연휴·설 연휴 연차 조합 여행일 계산기</a></span><span class="hs-seo-item" data-hs-item data-hs-key="passport-validity"><a href="passport-validity.html">여권 유효기간·만료 D-day 체크 계산기</a></span><span class="hs-seo-item" data-hs-item data-hs-key="baggage-comp"><a href="baggage-comp.html">수하물 파손·분실·지연 보상 한도 계산기</a></span><span class="hs-seo-item" data-hs-item data-hs-key="minor-travel-docs"><a href="minor-travel-docs.html">미성년자 동반 해외출국 서류 체크기</a></span><span class="hs-seo-item" data-hs-item data-hs-key="liquid-carryon"><a href="liquid-carryon.html">기내 액체류 100ml·oz 환산 계산기</a></span>.</p>
+  <p class="muted guide-toc__more">이 화면의 도구 중 자주 찾는 서른두 가지는 검색용 전용 페이지로도 볼 수 있습니다 — <span class="hs-seo-item" data-hs-item data-hs-key="lounge"><a href="lounge.html">공항 라운지 카드·PP 손익 계산기</a></span><span class="hs-seo-item" data-hs-item data-hs-key="dutyfree"><a href="dutyfree.html">면세 한도 $800 초과 관세·텍스리펀 계산기</a></span><span class="hs-seo-item" data-hs-item data-hs-key="budget"><a href="budget.html">해외여행 일별 예산·환전·트래블카드 배분 계산기</a></span><span class="hs-seo-item" data-hs-item data-hs-key="transit"><a href="transit.html">경유·환승 시간 안전도 &amp; 시내 나들이 판정기</a></span><span class="hs-seo-item" data-hs-item data-hs-key="entry-docs"><a href="entry-docs.html">국가별 입국서류·전자여행허가 D-Day 체크리스트</a></span><span class="hs-seo-item" data-hs-item data-hs-key="night-bus"><a href="night-bus.html">심야·새벽 공항버스·공항철도 첫차·막차 찾기</a></span><span class="hs-seo-item" data-hs-item data-hs-key="overseas-customs"><a href="overseas-customs.html">해외 직구·면세 합산 관세 계산기</a></span><span class="hs-seo-item" data-hs-item data-hs-key="congestion"><a href="congestion.html">공항 출국장 혼잡도 예측·도착 타임라인</a></span><span class="hs-seo-item" data-hs-item data-hs-key="dutyfree-compare"><a href="dutyfree-compare.html">면세점 주류·향수·담배 한도 &amp; 시중가 비교 체크기</a></span><span class="hs-seo-item" data-hs-item data-hs-key="roaming"><a href="roaming.html">로밍 vs eSIM vs 포켓와이파이 3종 손익 비교기</a></span><span class="hs-seo-item" data-hs-item data-hs-key="checkin"><a href="checkin.html">항공사별 터미널·셀프백드랍·공항 도착 시각 계산기</a></span><span class="hs-seo-item" data-hs-item data-hs-key="jetlag"><a href="jetlag.html">시차 적응·수면 스케줄 플래너</a></span><span class="hs-seo-item" data-hs-item data-hs-key="emergency"><a href="emergency.html">여권 분실·질병·수하물 지연 현장 대처 5개국어 문구</a></span><span class="hs-seo-item" data-hs-item data-hs-key="insurance"><a href="insurance.html">여행자보험 보장·항공권 취소수수료 체크기</a></span><span class="hs-seo-item" data-hs-item data-hs-key="terminal"><a href="terminal.html">인천·김포·김해 공항 편의시설 위치 가이드</a></span><span class="hs-seo-item" data-hs-item data-hs-key="carryon"><a href="carryon.html">기내 수하물·보조배터리 항공사별 규격 체크기</a></span><span class="hs-seo-item" data-hs-item data-hs-key="safety"><a href="safety.html">해외 소매치기·분실·응급 병원/약국 대처 가이드</a></span><span class="hs-seo-item" data-hs-item data-hs-key="dcc-compare"><a href="dcc-compare.html">해외 카드 결제 DCC vs 현지통화·트래블카드 비교기</a></span><span class="hs-seo-item" data-hs-item data-hs-key="dutyfree-calc"><a href="dutyfree-calc.html">면세점 적립금·쿠폰·카드할인 실구매가 계산기</a></span><span class="hs-seo-item" data-hs-item data-hs-key="delay-comp"><a href="delay-comp.html">항공 지연·결항 보상금 계산기 (국내선·국제선·EU261)</a></span><span class="hs-seo-item" data-hs-item data-hs-key="baggage-fee"><a href="baggage-fee.html">항공사 초과 수하물 요금·캐리어 분배 계산기</a></span><span class="hs-seo-item" data-hs-item data-hs-key="mileage"><a href="mileage.html">항공 마일리지 가치·소멸 활용 계산기 (스카이패스·아시아나 공제표)</a></span><span class="hs-seo-item" data-hs-item data-hs-key="tip-calc"><a href="tip-calc.html">해외 식당·카페 팁·영수증 계산기 (12개국)</a></span><span class="hs-seo-item" data-hs-item data-hs-key="trip-split"><a href="trip-split.html">여행 경비 N인 정산기 (다통화 13종)</a></span><span class="hs-seo-item" data-hs-item data-hs-key="airport-access"><a href="airport-access.html">공항 가는 방법 총비용 비교 (인천 T1·T2)</a></span><span class="hs-seo-item" data-hs-item data-hs-key="leave-2027"><a href="leave-2027.html">2027 황금연휴·설 연휴 연차 조합 여행일 계산기</a></span><span class="hs-seo-item" data-hs-item data-hs-key="passport-validity"><a href="passport-validity.html">여권 유효기간·만료 D-day 체크 계산기</a></span><span class="hs-seo-item" data-hs-item data-hs-key="baggage-comp"><a href="baggage-comp.html">수하물 파손·분실·지연 보상 한도 계산기</a></span><span class="hs-seo-item" data-hs-item data-hs-key="minor-travel-docs"><a href="minor-travel-docs.html">미성년자 동반 해외출국 서류 체크기</a></span><span class="hs-seo-item" data-hs-item data-hs-key="liquid-carryon"><a href="liquid-carryon.html">기내 액체류 100ml·oz 환산 계산기</a></span><span class="hs-seo-item" data-hs-item data-hs-key="infant-child-fare"><a href="infant-child-fare.html">국제선 유아·소아 항공권 요금·수하물 비교기</a></span><span class="hs-seo-item" data-hs-item data-hs-key="passport-issuance"><a href="passport-issuance.html">여권 발급·재발급 기간·수수료 계산기</a></span>.</p>
       </details>
     </nav>
 
@@ -6335,8 +6338,263 @@
       </p>
     </section>
 
+    <section id="infant-child-fare" class="travel-section" aria-labelledby="icf-title">
+      <h2 id="icf-title">55. 국제선 유아·소아 항공권 요금·무료 수하물·유모차 비교기 — 항공사 7곳</h2>
+      <p class="section-lead">
+        아이 만 나이와 항공사를 넣으면 <strong>유아(INF)·소아(CHD) 요금, 무료 위탁 수하물, 유모차 기내 반입(115cm)</strong>을 판정합니다.
+      </p>
+
+      <div class="calc icf">
+        <form id="icf-form" class="calc__form icf__form" novalidate>
+          <div class="icf__row">
+            <div class="field">
+              <label class="field__label" for="icf-age">아이 만 나이</label>
+              <input id="icf-age" class="input" type="number" min="0" max="17" step="1" value="1" inputmode="numeric" />
+              <p class="field__hint">만 2세 미만은 유아(INF), 국제선 만 2~11세는 소아(CHD).</p>
+            </div>
+            <div class="field">
+              <label class="field__label" for="icf-airline">항공사</label>
+              <select id="icf-airline" class="input">
+                <option value="ke" selected>대한항공 (KE)</option>
+                <option value="oz">아시아나항공 (OZ)</option>
+                <option value="7c">제주항공 (7C)</option>
+                <option value="lj">진에어 (LJ)</option>
+                <option value="tw">트리니티항공 · 옛 티웨이 (TW)</option>
+                <option value="bx">에어부산 (BX)</option>
+                <option value="ze">이스타항공 (ZE)</option>
+              </select>
+            </div>
+          </div>
+          <div class="icf__row">
+            <div class="field">
+              <label class="field__label" for="icf-route">노선</label>
+              <select id="icf-route" class="input">
+                <option value="intl" selected>국제선</option>
+                <option value="dom">국내선</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="field__label" for="icf-adult-fare">성인 정상운임 (원)</label>
+              <input id="icf-adult-fare" class="input" type="number" min="0" step="1000" value="500000" inputmode="numeric" />
+              <p class="field__hint">할인 전 정상운임 기준 · 특가 운임은 아이도 성인과 같은 값인 경우가 많습니다.</p>
+            </div>
+          </div>
+          <div class="icf__row">
+            <div class="field">
+              <label class="field__label" for="icf-count">같은 나이 아이 수</label>
+              <input id="icf-count" class="input" type="number" min="1" max="4" step="1" value="1" inputmode="numeric" />
+            </div>
+            <div class="field">
+              <label class="field__label" for="icf-stroller">유모차 접은 세 변 합 (cm)</label>
+              <input id="icf-stroller" class="input" type="number" min="0" max="250" step="1" value="110" inputmode="numeric" />
+              <p class="field__hint">115cm 이하면 기내 반입, 넘으면 탑승구 위탁. 0이면 유모차 없음.</p>
+            </div>
+          </div>
+          <div id="icf-presets" class="chips icf__chips" role="group" aria-label="자주 쓰는 예시">
+            <button type="button" class="chip chip--filter" data-icf-preset="seollal-baby">설 연휴 첫 아기 11개월 · 대한항공</button>
+            <button type="button" class="chip chip--filter" data-icf-preset="toddler-7c">돌 지난 3세 · 제주항공</button>
+            <button type="button" class="chip chip--filter" data-icf-preset="family-tw">4세 소아 · 트리니티</button>
+            <button type="button" class="chip chip--filter" data-icf-preset="domestic-oz">2세 · 아시아나 국내선</button>
+            <button type="button" class="chip chip--filter" data-icf-preset="stroller-125">유모차 125cm · 대한항공</button>
+            <button type="button" class="chip chip--filter" data-icf-preset="school-ze">9세 소아 · 이스타</button>
+          </div>
+          <div class="calc__actions">
+            <button type="button" id="icf-copy" class="ghost">결과 복사</button>
+            <button type="button" id="icf-share" class="ghost">결과 공유</button>
+            <button type="button" id="icf-img" class="ghost" data-share-card="icf">이미지 저장</button>
+            <button type="button" id="icf-cmp-save" class="ghost" data-compare-save="icf">비교함에 저장</button>
+            <button type="button" class="ghost" data-print-report="1">인쇄·PDF</button>
+            <button type="button" class="ghost" data-qr-share="1">QR · 공유</button>
+            <button type="button" id="icf-reset" class="ghost">입력 초기화</button>
+          </div>
+          <p class="field__hint" id="icf-copy-status" role="status" aria-live="polite"></p>
+        </form>
+
+        <aside id="icf-result" class="calc__result icf__result" aria-live="polite" aria-label="유아·소아 항공권 판정 결과"></aside>
+      </div>
+
+      <div class="table-wrap">
+        <table class="icf__table">
+          <caption>항공사 7곳 유아·소아 요금·무료 위탁·유모차 비교 — 공식 홈페이지·운송약관(2026-12-25 확인)</caption>
+          <thead>
+            <tr><th scope="col">항공사</th><th scope="col">유아 국제선</th><th scope="col">소아 국내선</th><th scope="col">유모차 기내 반입</th><th scope="col">유아 무료 위탁(국제선)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>대한항공</td><td>성인 정상운임 10%</td><td>정상운임 75%</td><td>115cm · 20×20×100cm</td><td>10kg 1개 + 유모차 1 + 카시트 1</td></tr>
+            <tr><td>아시아나항공</td><td>성인 통상운임 10%</td><td>정상운임 75%</td><td>115cm(소형 115×25×25)</td><td>미주 23kg / 미주 외 10kg + 보조기구 1</td></tr>
+            <tr><td>제주항공</td><td>성인 운임 10%</td><td>FLEX 운임 10% 할인</td><td>일자형 소형 · 115cm</td><td>10kg 1개(운임별) + 유모차·요람·카시트 1</td></tr>
+            <tr><td>진에어</td><td>성인 정상운임 10%</td><td>지니·플렉스 10% 할인</td><td>접는 소형 유모차</td><td>10kg 1개(115cm) + 유모차 또는 카시트 1</td></tr>
+            <tr><td>트리니티항공</td><td>여정별 산정</td><td>편도 5,000원 할인</td><td>55×40×20 또는 100×20×20</td><td>일반 국제선 유모차·카시트 1(일부 10kg 추가)</td></tr>
+            <tr><td>에어부산</td><td>노선별 고정 금액</td><td>통상운임 90%</td><td>유아용품 1개 추가 휴대</td><td>10kg(특가 제외) + 유아보조기구 1개</td></tr>
+            <tr><td>이스타항공</td><td>공식 비율 안내 없음</td><td>정상운임 5,000원 할인</td><td>115cm 접이식 소형</td><td>보조기구 1 + 10kg(할인·일반 운임)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <aside class="shop-pick" aria-label="상황별 쿠팡 추천 상품">
+        <p class="shop-pick__head"><strong class="shop-pick__title">쿠팡 추천 상품</strong> <span class="shop-pick__sub">아이와 비행기 — 휴대용 유모차·유아용 카시트·기내 준비물</span></p>
+        <ul class="shop-pick__list">
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%ED%9C%B4%EB%8C%80%EC%9A%A9%20%EC%9C%A0%EB%AA%A8%EC%B0%A8&amp;subId=ap-tr-infant-child-fare" target="_blank" rel="sponsored noopener">휴대용 유모차</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%9C%A0%EC%95%84%EC%9A%A9%20%EC%B9%B4%EC%8B%9C%ED%8A%B8&amp;subId=ap-tr-infant-child-fare" target="_blank" rel="sponsored noopener">유아용 카시트</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%95%84%EA%B8%B0%20%EC%97%AC%ED%96%89%20%EC%A4%80%EB%B9%84%EB%AC%BC&amp;subId=ap-tr-infant-child-fare" target="_blank" rel="sponsored noopener">아기 여행 준비물</a></li>
+        </ul>
+        <p class="shop-pick__disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+      </aside>
+
+      <noscript>
+        <p class="notice">유아·소아 항공권 비교기는 자바스크립트로 동작합니다. 자바스크립트를 허용하면 유아·소아 요금과 무료 수하물, 유모차 기내 반입 판정이 표시됩니다.</p>
+      </noscript>
+
+      <div class="notice">
+        <p><strong>나이는 생일 당일부터</strong> — 대한항공·아시아나는 구간별 탑승일, 제주항공·트리니티·이스타는 최초 출발일 기준이라 생일이 여행 기간에 끼면 왕복 판정이 갈립니다.</p>
+        <p><strong>유아 10%는 정상운임 기준</strong> — 특가·이벤트 운임은 아이도 성인과 같은 금액인 경우가 많으니 결제 화면 총액을 확인하세요.</p>
+        <p><strong>유모차는 세 변 합 115cm 이하</strong> — 일자형으로 완전히 접히면 기내 반입, 넘으면 탑승구 위탁입니다.</p>
+      </div>
+
+      <p class="travel-note">
+        기준일 2026-12-25 · 대한항공·아시아나항공·제주항공·진에어·트리니티항공(옛 티웨이항공)·에어부산·이스타항공 공식 홈페이지와 운송약관, 수하물 안내를 정리했습니다. 같은 내용을 <a href="carryon.html">기내 수하물·보조배터리 규격 체크기</a>와 <a href="minor-travel-docs.html">미성년자 동반 해외출국 서류 체크기</a>, <a href="passport-issuance.html">여권 발급·재발급 기간 계산기</a>에서도 확인할 수 있습니다. → <a href="infant-child-fare.html">국제선 유아·소아 항공권 전용 페이지에서 크게 보기</a>
+      </p>
+    </section>
+
+    <section id="passport-issuance" class="travel-section" aria-labelledby="pvi-title">
+      <h2 id="pvi-title">56. 여권 발급·재발급 기간·수수료 계산기 — 2027 설 연휴 전에 받을 수 있나</h2>
+      <p class="section-lead">
+        접수일과 출발일을 넣으면 <strong>발급 수수료, 영업일 기준 8일 처리기간, 예상 수령일, 출발일까지 여유</strong>를 계산합니다.
+      </p>
+
+      <div class="calc pvi">
+        <form id="pvi-form" class="calc__form pvi__form" novalidate>
+          <div class="pvi__row">
+            <div class="field">
+              <label class="field__label" for="pvi-age">신청인 만 나이</label>
+              <input id="pvi-age" class="input" type="number" min="0" max="120" step="1" value="30" inputmode="numeric" />
+              <p class="field__hint">만 18세 이상은 10년 복수여권, 만 18세 미만은 5년 복수여권입니다.</p>
+            </div>
+            <div class="field">
+              <label class="field__label" for="pvi-pages">여권 면수</label>
+              <select id="pvi-pages" class="input">
+                <option value="58" selected>58면</option>
+                <option value="26">26면</option>
+              </select>
+            </div>
+          </div>
+          <div class="pvi__row">
+            <div class="field">
+              <label class="field__label" for="pvi-reason">발급·재발급 사유</label>
+              <select id="pvi-reason" class="input">
+                <option value="new">최초 발급 (여권이 없음)</option>
+                <option value="expire" selected>유효기간 만료 재발급</option>
+                <option value="early">만료 전 자발적 재발급 (새 유효기간)</option>
+                <option value="lost">분실·훼손 재발급</option>
+                <option value="change">수록정보 변경 재발급 (이름·사진 등)</option>
+                <option value="remain">남은 유효기간만 부여해 재발급 (27,000원)</option>
+                <option value="urgent">긴급여권 (출국 임박 · 비전자 1년)</option>
+                <option value="travel">여행증명서 (긴급 · 1회)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="field__label" for="pvi-history">기존 전자여권 발급 이력</label>
+              <select id="pvi-history" class="input">
+                <option value="yes" selected>있음 (2008-08-25 이후 발급)</option>
+                <option value="no">없음 (최초 발급)</option>
+              </select>
+            </div>
+          </div>
+          <div class="pvi__row">
+            <div class="field">
+              <label class="field__label" for="pvi-way">신청 방법</label>
+              <select id="pvi-way" class="input">
+                <option value="visit" selected>방문 접수 — 시·도청·시·군·구청 여권사무 대행기관</option>
+                <option value="online">온라인 재발급 — 정부24·KB스타뱅킹 앱</option>
+                <option value="abroad">재외공관 — 재외동포365민원포털·공관 방문</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="field__label" for="pvi-receive">수령 방법</label>
+              <select id="pvi-receive" class="input">
+                <option value="visit" selected>신청 기관 방문 수령</option>
+                <option value="mail">개별 우편배송 (5,500원 · 카드만)</option>
+              </select>
+            </div>
+          </div>
+          <div class="pvi__row">
+            <div class="field">
+              <label class="field__label" for="pvi-date">접수 예정일</label>
+              <input id="pvi-date" class="input" type="date" value="2026-12-28" />
+            </div>
+            <div class="field">
+              <label class="field__label" for="pvi-depart">출발일</label>
+              <input id="pvi-depart" class="input" type="date" value="2027-02-05" />
+              <p class="field__hint">2027년 설 연휴(2월 6일~9일)도 공휴일로 뺍니다.</p>
+            </div>
+          </div>
+          <div id="pvi-presets" class="chips pvi__chips" role="group" aria-label="자주 쓰는 예시">
+            <button type="button" class="chip chip--filter" data-pvi-preset="seollal-visit">설 연휴 출국(2/5) · 12/28 방문 접수</button>
+            <button type="button" class="chip chip--filter" data-pvi-preset="online-gov24">정부24 온라인 재발급</button>
+            <button type="button" class="chip chip--filter" data-pvi-preset="child-5y">만 7세 아이 · 5년 26면 · 우편</button>
+            <button type="button" class="chip chip--filter" data-pvi-preset="lost">분실 재발급 (방문만)</button>
+            <button type="button" class="chip chip--filter" data-pvi-preset="urgent">출국 3일 전 긴급여권</button>
+            <button type="button" class="chip chip--filter" data-pvi-preset="late">출국 5일 전 신청 — 늦음</button>
+          </div>
+          <div class="calc__actions">
+            <button type="button" id="pvi-copy" class="ghost">결과 복사</button>
+            <button type="button" id="pvi-share" class="ghost">결과 공유</button>
+            <button type="button" id="pvi-img" class="ghost" data-share-card="pvi">이미지 저장</button>
+            <button type="button" id="pvi-cmp-save" class="ghost" data-compare-save="pvi">비교함에 저장</button>
+            <button type="button" class="ghost" data-print-report="1">인쇄·PDF</button>
+            <button type="button" class="ghost" data-qr-share="1">QR · 공유</button>
+            <button type="button" id="pvi-reset" class="ghost">입력 초기화</button>
+          </div>
+          <p class="field__hint" id="pvi-copy-status" role="status" aria-live="polite"></p>
+        </form>
+
+        <aside id="pvi-result" class="calc__result pvi__result" aria-live="polite" aria-label="여권 발급 기간·수수료 결과"></aside>
+      </div>
+
+      <div class="table-wrap">
+        <table class="pvi__table">
+          <caption>여권 발급 수수료(2026-03-01 시행)와 처리기간 — 외교부 여권안내·정부24</caption>
+          <thead>
+            <tr><th scope="col">구분</th><th scope="col">수수료</th><th scope="col">처리기간</th><th scope="col">온라인 신청</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>10년 복수 · 58면(만 18세 이상)</td><td>52,000원</td><td>총 8일</td><td>재발급만 가능</td></tr>
+            <tr><td>10년 복수 · 26면</td><td>49,000원</td><td>총 8일</td><td>재발급만 가능</td></tr>
+            <tr><td>5년 복수 · 만 8세 이상 58면</td><td>44,000원</td><td>총 8일</td><td>재발급만 가능(정부24)</td></tr>
+            <tr><td>5년 복수 · 만 8세 미만 58면</td><td>35,000원</td><td>총 8일</td><td>재발급만 가능(정부24)</td></tr>
+            <tr><td>긴급여권(비전자 · 1년)</td><td>50,000원</td><td>총 1일</td><td>불가 — 방문</td></tr>
+            <tr><td>잔여 유효기간 부여 재발급</td><td>27,000원</td><td>총 8일</td><td>가능</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <aside class="shop-pick" aria-label="상황별 쿠팡 추천 상품">
+        <p class="shop-pick__head"><strong class="shop-pick__title">쿠팡 추천 상품</strong> <span class="shop-pick__sub">출국 전 여권 준비 — 여권 케이스·여권 사진·캐리어</span></p>
+        <ul class="shop-pick__list">
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%97%AC%EA%B6%8C%20%EC%BC%80%EC%9D%B4%EC%8A%A4&amp;subId=ap-tr-passport-issuance" target="_blank" rel="sponsored noopener">여권 케이스</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%97%AC%EA%B6%8C%20%EC%82%AC%EC%A7%84&amp;subId=ap-tr-passport-issuance" target="_blank" rel="sponsored noopener">여권 사진</a></li>
+          <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%97%AC%ED%96%89%EC%9A%A9%20%EC%BA%90%EB%A6%AC%EC%96%B4&amp;subId=ap-tr-passport-issuance" target="_blank" rel="sponsored noopener">여행용 캐리어</a></li>
+        </ul>
+        <p class="shop-pick__disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+      </aside>
+
+      <noscript>
+        <p class="notice">여권 발급 기간·수수료 계산기는 자바스크립트로 동작합니다. 자바스크립트를 허용하면 수수료와 예상 수령일, 출발일까지 여유가 표시됩니다.</p>
+      </noscript>
+
+      <div class="notice">
+        <p><strong>수수료는 2026년 3월 1일 인상분</strong> — 만 18세 이상 10년 복수여권 58면 52,000원·26면 49,000원, 긴급여권 50,000원(국제교류기여금 포함).</p>
+        <p><strong>처리기간은 영업일 기준 8일</strong> — 주말·공휴일 제외. 2027년 설 연휴(2월 6일~9일) 전에 출국하려면 늦어도 1월 27일(수)까지 접수하세요.</p>
+        <p><strong>온라인 재발급은 방문 수령만</strong> — 최초 발급·분실·훼손·정보 변경은 방문 신청만 가능합니다.</p>
+      </div>
+
+      <p class="travel-note">
+        기준일 2026-12-25 · 외교부 여권안내 수수료 안내(2026-03-01 시행), 정부24 여권 발급 처리기간(총 8일), 지자체 여권발급 안내, 우주공항청 2027년 월력요항을 정리했습니다. 같은 내용을 <a href="passport-validity.html">여권 유효기간·만료 D-day 체크 계산기</a>와 <a href="leave-2027.html">2027 황금연휴·설 연휴 연차 조합 계산기</a>에서도 확인할 수 있습니다. → <a href="passport-issuance.html">여권 발급 기간·수수료 전용 페이지에서 크게 보기</a>
+      </p>
+    </section>
+
     <section id="faq" class="travel-section" aria-labelledby="faq-title">
-      <h2 id="faq-title">55. 자주 묻는 질문</h2>
+      <h2 id="faq-title">57. 자주 묻는 질문</h2>
       <details class="faq">
         <summary>면세 한도 800달러는 어떻게 계산하나요?</summary>
         <p>해외와 국내 면세점에서 취득한 물품의 과세가격 합계가 1인 <strong>미화 800달러 이하</strong>이면 관세가 면제됩니다. 800달러를 넘으면 신고한 금액에서 800달러를 뺀 금액을 원화로 환산해 해당 물품의 간이세율을 곱합니다. 예를 들어 1,000달러짜리 일반 물품 하나라면 200달러에 15%를 적용합니다.</p>
@@ -6583,7 +6841,7 @@
     </aside>
 
     <section id="sources" class="travel-section prose prose--source" aria-labelledby="sources-title">
-      <h2 id="sources-title">56. 자료 출처와 기준일</h2>
+      <h2 id="sources-title">58. 자료 출처와 기준일</h2>
       <ul class="source-list">
         <li>관세청 — <a href="https://customs.go.kr/kcs/cm/cntnts/cntntsView.do?cntntsId=829&amp;mi=2837" target="_blank" rel="noopener">여행자 휴대품 통관</a>, <a href="https://www.customs.go.kr/kcs/ad/tax/ItemTaxCalculation.do" target="_blank" rel="noopener">여행자 휴대품 예상세액 조회</a></li>
         <li>법제처 국가법령정보센터 — 「관세법」 제96조·제241조, 「관세법 시행규칙」 제48조(2026-07-31 시행, 2025-03-21 주류 병 수 제한 폐지 반영), 「관세법 시행령」 제96조 별표 2(간이세율), 「여행자 및 승무원 휴대품 통관에 관한 고시」(관세청고시 제2026-16호, 2026-04-01 시행) · 관세청 여행자 휴대품 통관 면세범위(2026-12-19 확인)</li>
@@ -6720,13 +6978,15 @@
       <a href="baggage-comp.html">수하물 보상 한도</a>
       <a href="minor-travel-docs.html">미성년자 출국</a>
       <a href="liquid-carryon.html">액체류 100ml</a>
+      <a href="infant-child-fare.html">유아·소아 항공권</a>
+      <a href="passport-issuance.html">여권 발급 기간</a>
       <a href="about.html">사이트 소개</a>
       <a href="privacy.html">개인정보처리방침</a>
     </nav>
   </div>
   <div class="wrap site-footer__bottom">
     <p>© 2026 에어픽(AirPick). 운항정보 출처: 인천국제공항공사 · 한국공항공사 · 공공데이터포털.</p>
-    <p class="site-footer__siblings">함께 쓰는 도구 · <a href="https://moneylab-kr.github.io/" target="_blank" rel="noopener">머니랩</a> (연봉·연말정산·세금 계산기 52종) · <a href="https://today-food-pick.github.io/" target="_blank" rel="noopener">푸드픽</a> (메뉴 추천·모임 정산·식비 계산)</p>
+    <p class="site-footer__siblings">함께 쓰는 도구 · <a href="https://moneylab-kr.github.io/" target="_blank" rel="noopener">머니랩</a> (연봉·연말정산·세금 계산기) · <a href="https://today-food-pick.github.io/" target="_blank" rel="noopener">푸드픽</a> (메뉴 추천·모임 정산·식비 계산)</p>
   </div>
 </footer>
 
@@ -6758,7 +7018,7 @@
 <script type="text/plain" data-src="assets/roaming-wifi-compare.js?v=20261221e" data-section="roaming-wifi-compare"></script>
 <script type="text/plain" data-src="assets/rental-idp-check.js?v=20261220h" data-section="rental-idp-check"></script>
 <script type="text/plain" data-src="assets/night-bus.js?v=20261221c" data-section="night-bus"></script>
-<script type="text/plain" data-src="assets/dutyfree-compare.js?v=20261221c" data-section="dutyfree-compare"></script>
+<script type="text/plain" data-src="assets/dutyfree-compare.js?v=20261225a" data-section="dutyfree-compare"></script>
 <script type="text/plain" data-src="assets/overseas-customs.js?v=20261221d" data-section="overseas-customs"></script>
 <script type="text/plain" data-src="assets/congestion-forecast.js?v=20261221d" data-section="congestion-forecast"></script>
 <script type="text/plain" data-src="assets/carryon-battery-check.js?v=20261221g" data-section="carryon-battery-check"></script>
@@ -6776,19 +7036,21 @@
 <script type="text/plain" data-src="assets/baggage-comp-sdr.js?v=20261223b" data-section="baggage-comp-sdr"></script>
 <script type="text/plain" data-src="assets/minor-travel-docs.js?v=20261224a" data-section="minor-travel-docs"></script>
 <script type="text/plain" data-src="assets/liquid-carryon.js?v=20261224a" data-section="liquid-carryon"></script>
+<script type="text/plain" data-src="assets/infant-child-fare.js?v=20261225a" data-section="infant-child-fare"></script>
+<script type="text/plain" data-src="assets/passport-issuance.js?v=20261225a" data-section="passport-issuance"></script>
 <script type="text/plain" data-src="assets/travel-cards.js?v=20261218l" data-section="travel-cards"></script>
 <script type="text/plain" data-src="assets/roaming-esim.js?v=20261218s" data-section="roaming-esim"></script>
 <script type="text/plain" data-src="assets/bus-routes.js?v=20261218l" data-section="bus-routes"></script>
 <!-- 첫 화면 필수: 공유 도우미 · 환율 · 면세 계산기 · 쿠팡 배너 스케일 · 지연 로더 -->
 <script src="assets/share-result.js?v=20261221a" defer></script>
-<script src="assets/share-card.js?v=20261224a" defer></script>
+<script src="assets/share-card.js?v=20261225a" defer></script>
 <script src="assets/fx.js?v=20261219a" defer></script>
-<script src="assets/travel.js?v=20261219a" defer></script>
+<script src="assets/travel.js?v=20261225a" defer></script>
 <script src="assets/promo.js?v=20261218a" defer></script>
 <script src="assets/travel-lazy.js?v=20261222a" defer></script>
-<script src="assets/retention.js?v=20261225a" defer></script>
-<script src="assets/compare-box.js?v=20261225a" defer></script>
-<script src="assets/home-search.js?v=20261224a" defer></script>
+<script src="assets/retention.js?v=20261225b" defer></script>
+<script src="assets/compare-box.js?v=20261225b" defer></script>
+<script src="assets/home-search.js?v=20261225a" defer></script>
 <script>
 /* 해시 직접 이동 보강 — 스크립트가 섹션 내용을 그리며 페이지 높이가 바뀌어도
    주소창의 #앵커 위치로 다시 맞춰 줍니다. 지연 로드된 도구 스크립트가 초기화를 마치면
@@ -6842,6 +7104,8 @@
 })();
 </script>
 <script src="assets/print-report.js?v=20261224b" defer></script>
-<script src="assets/qr-share.js?v=20261225a" defer></script>
+<script src="assets/qr-share.js?v=20261225b" defer></script>
+<script src="assets/url-state.js?v=20261225a" defer></script>
+<script src="assets/pwa.js?v=20261225a" defer></script>
 </body>
 </html>

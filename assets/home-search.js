@@ -76,6 +76,8 @@
     "baggage-comp-sdr": { c: "bag cost", k: "수하물 파손 분실 지연 보상 한도 몬트리올 협약 sdr 상법 배상" },
     "minor-travel-docs": { c: "airport prep", k: "미성년자 동반 해외출국 서류 부모동의서 가족관계증명서 weg 비동반 소아 um 공증 아포스티유 아이 어린이" },
     "liquid-carryon": { c: "bag", k: "기내 액체류 100ml oz 지퍼백 화장품 스프레이 면세 steb 액체" },
+    "infant-child-fare": { c: "prep flight", k: "유아 소아 항공권 유아 요금 소아 요금 무료 수하물 유모차 기내 반입 탑승구 위탁 요람 배시넷 카시트 유아 10% 소아 75% 대한항공 아시아나 제주항공 진에어 트리니티 에어부산 이스타" },
+    "passport-issuance": { c: "prep airport", k: "여권 발급 기간 여권 수수료 여권 재발급 여권 발급 비용 여권 온라인 재발급 정부24 긴급여권 우편배송 국제교류기여금 2027 설 연휴 여권 언제" },
     "faq": { c: "", k: "자주 묻는 질문 faq" },
     "sources": { c: "", k: "자료 출처 기준일 sources" },
     "lounge": { c: "airport cost", k: "공항 라운지 카드 pp 손익 계산 연회비 라운지 프라이오리티패스" },

@@ -25,9 +25,10 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
 <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin />
 <link rel="preconnect" href="https://ads-partners.coupang.com" />
-<link rel="stylesheet" href="assets/style.css?v=20261225a" />
+<link rel="stylesheet" href="assets/style.css?v=20261225b" />
 <!-- Google AdSense -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2802554156227715" crossorigin="anonymous"></script>
+<link rel="manifest" href="manifest.webmanifest" />
 </head>
 <body>
 <a class="skip-link" href="#content">본문으로 바로 가기</a>
@@ -168,6 +169,16 @@
     <p>
       <strong>QR·링크 공유와 인쇄·PDF 리포트</strong> — QR 코드와 결과 이미지는 이용자의 브라우저 안에서만 만들어지며,
       외부 QR 서비스나 에어픽 서버로 전송되지 않습니다. 인쇄·PDF 리포트도 브라우저의 인쇄 기능으로 기기에서만 처리됩니다.
+      계산기의 공유·QR 링크에는 입력값이 주소의 <span class="muted">?s=</span> 부분에 담겨 만들어지며(예: 나이·노선·금액),
+      이 값은 링크를 연 사람의 화면에서 계산기에 다시 채워지는 용도로만 쓰입니다. 서버로 전송되거나 저장되지 않고, 링크를 공유한 사람과
+      그 링크를 받은 사람만 볼 수 있으므로 타인에게 보여도 괜찮은 입력값만 담아 공유해 주세요.
+    </p>
+    <p>
+      <strong>홈 화면에 추가(PWA)·오프라인 안내</strong> — 서비스는 앱처럼 홈 화면에 추가할 수 있도록
+      매니페스트와 서비스 워커를 사용합니다. 서비스 워커는 같은 사이트의 정적 파일(스타일·스크립트·아이콘·오프라인 안내 페이지)을
+      기기 브라우저 캐시에 저장해 오프라인일 때 안내 페이지를 보여 주며, 이 캐시는 서버로 전송되지 않습니다.
+      외부 출처(Google AdSense, 쿠팡, 환율·운항 API 등)의 요청은 서비스 워커가 가로채거나 캐시하지 않습니다.
+      캐시는 브라우저 사이트 데이터 삭제 또는 서비스 업데이트 시 버전별로 지워집니다.
     </p>
 
     <h2>6. 광고(Google AdSense)와 맞춤형 광고</h2>
@@ -274,8 +285,9 @@
   </div>
   <div class="wrap site-footer__bottom">
     <p>© 2026 에어픽(AirPick). 운항정보 출처: 인천국제공항공사 · 한국공항공사 · 공공데이터포털.</p>
-    <p class="site-footer__siblings">함께 쓰는 도구 · <a href="https://moneylab-kr.github.io/" target="_blank" rel="noopener">머니랩</a> (연봉·연말정산·세금 계산기 52종) · <a href="https://today-food-pick.github.io/" target="_blank" rel="noopener">푸드픽</a> (메뉴 추천·모임 정산·식비 계산)</p>
+    <p class="site-footer__siblings">함께 쓰는 도구 · <a href="https://moneylab-kr.github.io/" target="_blank" rel="noopener">머니랩</a> (연봉·연말정산·세금 계산기) · <a href="https://today-food-pick.github.io/" target="_blank" rel="noopener">푸드픽</a> (메뉴 추천·모임 정산·식비 계산)</p>
   </div>
 </footer>
+<script src="assets/pwa.js?v=20261225a" defer></script>
 </body>
 </html>

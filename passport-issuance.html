@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>여권 발급·재발급 기간·수수료 계산기 — 2027 설 연휴 전에 받기 | 에어픽</title>
+<meta name="description" content="만 나이와 접수일을 넣으면 여권 발급 수수료(10년 58면 52,000원·26면 49,000원, 5년 44,000원~), 영업일 기준 8일 처리기간과 공휴일을 뺀 예상 수령일, 출발일까지 여유, 온라인 재발급 가능 여부를 계산합니다. 2026-03-01 개정·2027 설 연휴 반영." />
+<meta name="keywords" content="여권 발급 기간, 여권 수수료, 여권 재발급, 여권 발급 비용, 여권 언제 받나, 여권 온라인 재발급, 정부24 여권, KB스타뱅킹 여권, 긴급여권, 여권 우편배송, 10년 복수여권 58면 52,000원, 26면 49,000원, 5년 복수여권, 국제교류기여금, 2027 설 연휴 여권, 여권 발급일 계산" />
+<meta name="author" content="에어픽(AirPick)" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="theme-color" content="#0b1a2b" />
+<link rel="canonical" href="https://airpick-kr.github.io/passport-issuance.html" />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="에어픽(AirPick)" />
+<meta property="og:locale" content="ko_KR" />
+<meta property="og:title" content="여권 발급·재발급 기간·수수료 계산기 — 2027 설 연휴 전에 받기 | 에어픽" />
+<meta property="og:description" content="만 나이와 접수일을 넣으면 여권 발급 수수료(10년 58면 52,000원·26면 49,000원, 5년 44,000원~), 영업일 기준 8일 처리기간과 공휴일을 뺀 예상 수령일, 출발일까지 여유, 온라인 재발급 가능 여부를 계산합니다. 2026-03-01 개정·2027 설 연휴 반영." />
+<meta property="og:url" content="https://airpick-kr.github.io/passport-issuance.html" />
+<meta property="og:image" content="https://airpick-kr.github.io/assets/og-passport-issuance.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="여권 발급·재발급 기간·수수료 계산기 — 에어픽" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="여권 발급·재발급 기간·수수료 계산기 — 2027 설 연휴 전에 받기 | 에어픽" />
+<meta name="twitter:description" content="만 나이와 접수일을 넣으면 여권 발급 수수료(10년 58면 52,000원·26면 49,000원, 5년 44,000원~), 영업일 기준 8일 처리기간과 공휴일을 뺀 예상 수령일, 출발일까지 여유, 온라인 재발급 가능 여부를 계산합니다. 2026-03-01 개정·2027 설 연휴 반영." />
+<meta name="twitter:image" content="https://airpick-kr.github.io/assets/og-passport-issuance.png" />
+
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin />
+<link rel="preconnect" href="https://ads-partners.coupang.com" />
+<link rel="stylesheet" href="assets/style.css?v=20261225b" />
+
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2802554156227715" crossorigin="anonymous"></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "에어픽 여권 발급·재발급 기간·수수료 계산기",
+      "url": "https://airpick-kr.github.io/passport-issuance.html",
+      "applicationCategory": "TravelApplication",
+      "operatingSystem": "All",
+      "inLanguage": "ko",
+      "isAccessibleForFree": true,
+      "description": "만 나이, 여권 면수, 재발급 사유, 신청 방법(방문·정부24 온라인·재외공관), 수령 방법, 전자여권 발급 이력, 접수 예정일과 출발일을 넣으면 여권 발급 수수료와 국제교류기여금, 영업일 기준 8일 처리기간에서 주말·공휴일을 뺀 예상 수령일, 출발일까지 여유, 온라인 재발급 가능 여부, 준비 서류를 계산합니다. 2026-03-01 수수료 개정과 2027년 공휴일(설 연휴 포함)을 반영합니다.",
+      "featureList": [
+        "여권 종류별 수수료(2026-03-01 시행): 10년 복수 58면 52,000원·26면 49,000원, 5년 복수 44,000~32,000원, 긴급여권 50,000원, 잔여 유효기간 27,000원, 여행증명서 25,000원",
+        "접수일부터 영업일 기준 8일(긴급여권·여행증명서 1일)에서 주말·법정공휴일을 제외한 예상 발급·수령일 계산 · 개별 우편배송 +4영업일·5,500원",
+        "출발일까지 여유(D-day) 판정과 2027 설 연휴(2월 6일~9일) 역산 · 늦으면 긴급여권·조기 접수 안내",
+        "온라인 재발급 가능 여부 판정(정부24·KB스타뱅킹·재외동포365) — 최초 발급·분실·훼손·정보 변경은 방문만",
+        "나이·사유별 준비 서류와 공휴일 목록 · 결과 복사·공유·이미지 저장·입력 초기화 · 즐겨찾기 저장"
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "에어픽(AirPick)",
+        "email": "ksakist4@gmail.com"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "에어픽 운항 조회",
+          "item": "https://airpick-kr.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "면세·교통",
+          "item": "https://airpick-kr.github.io/travel.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "여권 발급 기간·수수료 계산기",
+          "item": "https://airpick-kr.github.io/passport-issuance.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "여권 발급은 며칠 걸리나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "정부24 여권 발급 처리기간은 일반여권(만 18세 이상·미만) 모두 총 8일로 안내됩니다. 지자체 여권사무 대행기관 안내는 4~10일(토·일·법정공휴일 제외)이고, 접수 상황과 성수기에 따라 달라집니다. 발급일로부터 6개월 이내에 찾지 않으면 직권 폐기되고 수수료는 돌려받지 못합니다. 계산기는 접수일을 포함해 8번째 영업일을 예상 발급일로 계산합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "여권 발급 수수료는 얼마인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2026년 3월 1일부터 2,000원 인상되어 만 18세 이상 10년 복수여권은 58면 52,000원(발급수수료 40,000원 + 국제교류기여금 12,000원), 26면 49,000원입니다. 만 18세 미만 5년 복수여권은 만 8세 이상 58면 44,000원·26면 41,000원, 만 8세 미만 58면 35,000원·26면 32,000원입니다. 긴급여권은 50,000원, 남은 유효기간만 부여하는 재발급은 27,000원이며, 정부24 등 온라인 결제 이용료는 발급 수수료의 1.32~3.63%가 별도입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "정부24 온라인으로 여권을 재발급받을 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2008년 8월 25일 전자여권 시행 이후 발급 이력이 있는 사람은 정부24나 KB스타뱅킹 앱으로 재발급을 신청할 수 있습니다. 유효기간 만료 재발급과 만료 전 자발적 재발급, 남은 유효기간 부여 재발급이 대상이고, 최초 발급과 분실·훼손·수록정보 변경 재발급은 기관 방문만 가능합니다. 온라인 신청은 방문 수령이 필수이고 수령 기관을 바꿀 수 없으며, 만 18세 미만은 KB스타뱅킹 신청이 준비 중이라 정부24를 이용합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "2027 설 연휴 전에 여권을 받으려면 언제 신청해야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2027년 설 연휴는 2월 6일(토)부터 2월 9일(화) 대체공휴일까지입니다. 영업일 기준 8일 처리라면 2월 5일(금) 출국은 늦어도 1월 27일(수)에 접수해야 하고, 연휴 뒤인 2월 10일(수) 출국이면 1월 28일(목)이 마지막입니다. 지연을 대비해 7~10일 여유를 두려면 1월 20일 이전에 신청하는 편이 안전합니다. 급하면 긴급여권(총 1일, 50,000원)을 검토하세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "우편배송으로 여권을 받을 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "방문 접수할 때 개별 우편배송을 신청하면 우체국 택배로 받을 수 있습니다. 요금은 5,500원(카드만)이고 발급 뒤 근무일 3~4일이 더 걸리며 지역에 따라 10일 이상 걸리기도 합니다. 온라인 재발급과 긴급여권은 우편배송을 이용할 수 없고, 긴급여권은 당일~다음 영업일에 직접 수령해야 합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "긴급여권은 언제 어떻게 받나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "출국이 임박해 일반 여권을 기다릴 수 없을 때 비전자 긴급여권(1년 이내)을 50,000원에 발급받습니다. 친족 사망·위독 증빙이 있으면 17,000원이고, 처리기간은 총 1일입니다. 외교부 여권과 민원실·시·도청 여권사무 대행기관에서 접수하며, 인천공항 제2여객터미널 여권민원실은 365일 09:00~18:00, 제1여객터미널은 토·일 정상 근무·법정공휴일 휴무입니다. 긴급여권도 사진(6개월 이내)과 신분증, 사유서가 필요합니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<!-- 🎄 xmas-season: 2026 연말·크리스마스 여행 시즌 (2026-12-26까지 노출 / 2026-12-27 00:00 KST 자동 해제) -->
+<script>
+/* 🎄 xmas-season — 시즌 배지 자동 원복: 2026-12-27 00:00 KST 이후에는 클래스를 붙이지 않습니다. */
+(function () {
+  if (Date.now() < Date.UTC(2026, 11, 26, 15, 0, 0)) {
+    document.documentElement.classList.add("xmas-season");
+  }
+})();
+</script>
+</head>
+<body>
+<a class="skip-link" href="#content">본문으로 바로 가기</a>
+
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="index.html" aria-label="에어픽 홈">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="26" height="26" fill="none" aria-hidden="true">
+          <path d="M4 19.2 15.1 15 8.4 6.2l3.1-1.1 11 7.1 5.9-1.9a2.4 2.4 0 0 1 1.5 4.6l-5.6 1.8-2.6 12-3 1 .4-9.8-8.2 2.7z" fill="currentColor"/>
+        </svg>
+        <svg class="xmas-hat" viewBox="0 0 32 26" focusable="false" aria-hidden="true"><path d="M4 20C6 11.2 12 4.8 20 3.8c2.5-.3 4.3 1 5.1 3.4.6 1.8 1.1 4.9 1.5 9.2.2 1.6.3 2.7.5 3.6z" fill="#d92b2b"/><path d="M4.2 18.2c4.6-1.1 9.3-1.1 14 .1 2.7.7 5.5 1.3 8.4 1.7.9.1 1.3.7 1.2 1.5l-.4 2.5c-.1.8-.6 1.2-1.4 1.2H4.6c-.8 0-1.3-.5-1.3-1.3l.1-2.6c0-.9.4-2.8.8-3.1z" fill="#ffffff"/><circle cx="20.4" cy="3.6" r="3.8" fill="#ffffff"/></svg>
+      </span>
+      <span class="brand__text">
+        <strong class="brand__name">에어픽</strong>
+        <span class="brand__tag">AirPick · 국내공항 운항조회</span>
+      </span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="index.html">운항 조회</a>
+      <a href="guide.html">이용 가이드</a>
+      <a href="travel.html">면세·교통</a>
+      <a href="about.html">소개</a>
+      <a href="privacy.html">개인정보</a>
+    </nav>
+  </div>
+</header>
+
+<nav class="jumpbar" aria-label="화면 빠른 이동">
+  <div class="wrap jumpbar__inner">
+    <span class="jumpbar__label">바로가기</span>
+    <a href="#passport-issuance">이 계산기</a>
+    <a href="passport-validity.html">여권 유효기간</a>
+    <a href="leave-2027.html">2027 연차 조합</a>
+    <a href="infant-child-fare.html">유아·소아 항공권</a>
+    <a href="travel.html">여행 도구 전체</a>
+    <a href="index.html">운항 조회</a>
+  </div>
+</nav>
+
+
+<main id="content" tabindex="-1">
+  <section class="page-hero">
+    <div class="xmas-lights" aria-hidden="true">
+      <svg class="xmas-lights__wire" viewBox="0 0 1200 42" preserveAspectRatio="none" focusable="false">
+        <path d="M0 6Q600 30 1200 6" fill="none" stroke="#2f6b57" stroke-width="2.4" vector-effect="non-scaling-stroke" stroke-linecap="round"/>
+      </svg>
+      <span class="xmas-lights__bulb" style="left:3.57%;top:8.7px;--bulb:#ef5350;--glow:rgba(239,83,80,.55)"></span>
+      <span class="xmas-lights__bulb" style="left:10.71%;top:11.6px;--bulb:#f6c453;--glow:rgba(246,196,83,.55)"></span>
+      <span class="xmas-lights__bulb" style="left:17.86%;top:14.0px;--bulb:#4ade80;--glow:rgba(74,222,128,.5)"></span>
+      <span class="xmas-lights__bulb" style="left:25.00%;top:16.0px;--bulb:#60a5fa;--glow:rgba(96,165,250,.5)"></span>
+      <span class="xmas-lights__bulb" style="left:32.14%;top:17.5px;--bulb:#ef5350;--glow:rgba(239,83,80,.55)"></span>
+      <span class="xmas-lights__bulb" style="left:39.29%;top:18.4px;--bulb:#f6c453;--glow:rgba(246,196,83,.55)"></span>
+      <span class="xmas-lights__bulb" style="left:46.43%;top:18.9px;--bulb:#4ade80;--glow:rgba(74,222,128,.5)"></span>
+      <span class="xmas-lights__bulb" style="left:53.57%;top:18.9px;--bulb:#60a5fa;--glow:rgba(96,165,250,.5)"></span>
+      <span class="xmas-lights__bulb" style="left:60.71%;top:18.4px;--bulb:#ef5350;--glow:rgba(239,83,80,.55)"></span>
+      <span class="xmas-lights__bulb" style="left:67.86%;top:17.5px;--bulb:#f6c453;--glow:rgba(246,196,83,.55)"></span>
+      <span class="xmas-lights__bulb" style="left:75.00%;top:16.0px;--bulb:#4ade80;--glow:rgba(74,222,128,.5)"></span>
+      <span class="xmas-lights__bulb" style="left:82.14%;top:14.0px;--bulb:#60a5fa;--glow:rgba(96,165,250,.5)"></span>
+      <span class="xmas-lights__bulb" style="left:89.29%;top:11.6px;--bulb:#ef5350;--glow:rgba(239,83,80,.55)"></span>
+      <span class="xmas-lights__bulb" style="left:96.43%;top:8.7px;--bulb:#f6c453;--glow:rgba(246,196,83,.55)"></span>
+    </div>
+    <div class="wrap">
+      <div class="hero__text">
+      <p class="xmas-badge" role="note">
+        <span class="xmas-badge__tag">🎄 연말·크리스마스 여행 시즌</span>
+        <span class="xmas-badge__sep" aria-hidden="true">·</span>
+        <span class="xmas-badge__sub">겨울·설 연휴 출국 전 여권 챙기기</span>
+      </p>
+      <h1>여권 발급·재발급 기간·수수료 계산기</h1>
+      <p>접수일과 출발일을 넣으면 수수료와 예상 수령일을 계산합니다.</p>
+      <button type="button" class="fav-toggle" data-fav-tool="passport-issuance" aria-pressed="false"><span class="fav-toggle__icon" aria-hidden="true">☆</span><span class="fav-toggle__label">즐겨찾기 저장</span></button>
+      </div>
+      <div class="xmas-scene" aria-hidden="true">
+        <div class="xmas-scene__frame">
+          <svg class="xmas-scene__svg" viewBox="0 0 560 320" preserveAspectRatio="xMidYMid slice" focusable="false" role="presentation">
+          <defs>
+          <radialGradient id="xmmoon" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#fffbe8" stop-opacity=".9"/><stop offset="52%" stop-color="#fdf3cf" stop-opacity=".28"/><stop offset="100%" stop-color="#fdf3cf" stop-opacity="0"/></radialGradient>
+          <linearGradient id="xmsleigh" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ef5350"/><stop offset="60%" stop-color="#d92b2b"/><stop offset="100%" stop-color="#a51d24"/></linearGradient>
+          <radialGradient id="xmnose" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#ffb3b3" stop-opacity=".95"/><stop offset="60%" stop-color="#ff6b6b" stop-opacity=".45"/><stop offset="100%" stop-color="#ff6b6b" stop-opacity="0"/></radialGradient>
+          </defs>
+          <circle cx="62" cy="56" r="46" fill="url(#xmmoon)"/>
+          <circle cx="62" cy="56" r="21" fill="#fdf5da"/>
+          <circle cx="55" cy="50" r="4" fill="#f2e6bd" opacity=".8"/>
+          <circle cx="69" cy="63" r="5.4" fill="#f2e6bd" opacity=".7"/>
+          <circle cx="66" cy="46" r="2.6" fill="#f2e6bd" opacity=".8"/>
+          <path d="M126 28L127.56 32.44L132 34L127.56 35.56L126 40L124.44 35.56L120 34L124.44 32.44Z" fill="#ffffff" opacity=".75"/>
+          <path d="M196 61.4L197.196 64.804L200.6 66L197.196 67.196L196 70.6L194.804 67.196L191.4 66L194.804 64.804Z" fill="#ffffff" opacity=".55"/>
+          <path d="M262 24.6L263.404 28.596L267.4 30L263.404 31.404L262 35.4L260.596 31.404L256.6 30L260.596 28.596Z" fill="#ffffff" opacity=".7"/>
+          <path d="M338 53.8L339.092 56.908L342.2 58L339.092 59.092L338 62.2L336.908 59.092L333.8 58L336.908 56.908Z" fill="#ffffff" opacity=".5"/>
+          <path d="M404 20.2L405.508 24.492L409.8 26L405.508 27.508L404 31.8L402.492 27.508L398.2 26L402.492 24.492Z" fill="#ffffff" opacity=".7"/>
+          <path d="M486 91.4L487.196 94.804L490.6 96L487.196 97.196L486 100.6L484.804 97.196L481.4 96L484.804 94.804Z" fill="#ffffff" opacity=".5"/>
+          <path d="M528 35L529.3 38.7L533 40L529.3 41.3L528 45L526.7 41.3L523 40L526.7 38.7Z" fill="#ffffff" opacity=".6"/>
+          <path d="M300 92.6L300.884 95.116L303.4 96L300.884 96.884L300 99.4L299.116 96.884L296.6 96L299.116 95.116Z" fill="#ffffff" opacity=".4"/>
+          <path d="M24 124L25.04 126.96L28 128L25.04 129.04L24 132L22.96 129.04L20 128L22.96 126.96Z" fill="#ffffff" opacity=".45"/>
+          <g fill="#ffffff"><circle cx="160" cy="18" r="1.6" opacity=".55"/><circle cx="224" cy="110" r="1.4" opacity=".45"/><circle cx="372" cy="112" r="1.6" opacity=".5"/><circle cx="452" cy="150" r="1.4" opacity=".4"/><circle cx="100" cy="90" r="1.4" opacity=".45"/><circle cx="540" cy="150" r="1.6" opacity=".45"/></g>
+          <g fill="#ffffff"><circle cx="18" cy="200" r="2" opacity=".55"/><circle cx="548" cy="232" r="2" opacity=".45"/></g>
+          <g stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" opacity=".5" transform="translate(148 132)"><path d="M0 -5.5 V5.5"/><path d="M-5.5 0 H5.5"/><path d="M-3.41 -3.41 L3.41 3.41"/><path d="M3.41 -3.41 L-3.41 3.41"/><path d="M0 -3.96 l1.21 1.65 M0 -3.96 l-1.21 1.65"/></g>
+          <g stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" opacity=".42" transform="translate(300 72)"><path d="M0 -4.5 V4.5"/><path d="M-4.5 0 H4.5"/><path d="M-2.79 -2.79 L2.79 2.79"/><path d="M2.79 -2.79 L-2.79 2.79"/><path d="M0 -3.24 l0.99 1.35 M0 -3.24 l-0.99 1.35"/></g>
+          <g stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" opacity=".45" transform="translate(516 196)"><path d="M0 -5 V5"/><path d="M-5 0 H5"/><path d="M-3.1 -3.1 L3.1 3.1"/><path d="M3.1 -3.1 L-3.1 3.1"/><path d="M0 -3.6 l1.1 1.5 M0 -3.6 l-1.1 1.5"/></g>
+          <g stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" opacity=".4" transform="translate(238 232)"><path d="M0 -4.4 V4.4"/><path d="M-4.4 0 H4.4"/><path d="M-2.728 -2.728 L2.728 2.728"/><path d="M2.728 -2.728 L-2.728 2.728"/><path d="M0 -3.168 l0.968 1.32 M0 -3.168 l-0.968 1.32"/></g>
+          <g fill="#ffffff"><circle cx="88" cy="158" r="1.8" opacity=".6"/><circle cx="206" cy="176" r="1.6" opacity=".45"/><circle cx="268" cy="146" r="1.4" opacity=".4"/><circle cx="352" cy="196" r="1.8" opacity=".45"/><circle cx="462" cy="240" r="1.6" opacity=".4"/><circle cx="40" cy="246" r="1.6" opacity=".45"/><circle cx="396" cy="130" r="1.4" opacity=".4"/><circle cx="126" cy="226" r="1.4" opacity=".4"/></g>
+          <g fill="#ffffff" opacity=".16"><ellipse cx="56" cy="304" rx="46" ry="9"/><ellipse cx="92" cy="316" rx="30" ry="7"/><ellipse cx="146" cy="314" rx="44" ry="8"/><ellipse cx="500" cy="308" rx="42" ry="9"/></g>
+          <g fill="#ffffff" opacity=".08"><path d="M0 318c120-10 240 4 360-4 80-5 140 2 200-2v12H0z"/></g>
+          <g transform="translate(46 246) scale(1.05)">
+            <rect x="-3" y="26" width="6" height="16" rx="2.4" fill="#7c5233"/>
+            <path d="M0 0 L17 26 H-17 Z" fill="#146b43"/>
+            <path d="M0 -14 L13 8 H-13 Z" fill="#1a8a56"/>
+            <path d="M0 -26 L9 -6 H-9 Z" fill="#22a468"/>
+            <path d="M-17 26 Q-9 21 0 26 Q9 21 17 26 Q9 30 0 27 Q-9 30 -17 26Z" fill="#ffffff" opacity=".9"/>
+            <path d="M-13 8 Q-7 4 0 8 Q7 4 13 8 Q7 12 0 9 Q-7 12 -13 8Z" fill="#ffffff" opacity=".75"/>
+            <circle cx="0" cy="-26" r="2.6" fill="#f6c453"/>
+          </g>
+          <g transform="translate(86 262) scale(0.78)">
+            <rect x="-3" y="26" width="6" height="16" rx="2.4" fill="#7c5233"/>
+            <path d="M0 0 L17 26 H-17 Z" fill="#146b43"/>
+            <path d="M0 -14 L13 8 H-13 Z" fill="#1a8a56"/>
+            <path d="M0 -26 L9 -6 H-9 Z" fill="#22a468"/>
+            <path d="M-17 26 Q-9 21 0 26 Q9 21 17 26 Q9 30 0 27 Q-9 30 -17 26Z" fill="#ffffff" opacity=".9"/>
+            <path d="M-13 8 Q-7 4 0 8 Q7 4 13 8 Q7 12 0 9 Q-7 12 -13 8Z" fill="#ffffff" opacity=".75"/>
+            <circle cx="0" cy="-26" r="2.6" fill="#f6c453"/>
+          </g>
+          <g transform="translate(498 250) scale(0.95)">
+            <rect x="-3" y="26" width="6" height="16" rx="2.4" fill="#7c5233"/>
+            <path d="M0 0 L17 26 H-17 Z" fill="#146b43"/>
+            <path d="M0 -14 L13 8 H-13 Z" fill="#1a8a56"/>
+            <path d="M0 -26 L9 -6 H-9 Z" fill="#22a468"/>
+            <path d="M-17 26 Q-9 21 0 26 Q9 21 17 26 Q9 30 0 27 Q-9 30 -17 26Z" fill="#ffffff" opacity=".9"/>
+            <path d="M-13 8 Q-7 4 0 8 Q7 4 13 8 Q7 12 0 9 Q-7 12 -13 8Z" fill="#ffffff" opacity=".75"/>
+            <circle cx="0" cy="-26" r="2.6" fill="#f6c453"/>
+          </g>
+          <g transform="translate(128 300)">
+            <rect x="-12" y="-16" width="24" height="16" rx="2" fill="#d92b2b"/>
+            <rect x="-13" y="-21" width="26" height="6" rx="2" fill="#ef5350"/>
+            <rect x="-2.6" y="-21" width="5.2" height="21" fill="#fff6e6"/>
+            <ellipse cx="-5" cy="-22" rx="4" ry="2.6" fill="#fff6e6" transform="rotate(-22 -5 -22)"/>
+            <ellipse cx="5" cy="-22" rx="4" ry="2.6" fill="#fff6e6" transform="rotate(22 5 -22)"/>
+          </g>
+          <g transform="translate(156 306)">
+            <rect x="-12" y="-16" width="24" height="16" rx="2" fill="#2f7d5d"/>
+            <rect x="-13" y="-21" width="26" height="6" rx="2" fill="#3f9d6f"/>
+            <rect x="-2.6" y="-21" width="5.2" height="21" fill="#fff6e6"/>
+            <ellipse cx="-5" cy="-22" rx="4" ry="2.6" fill="#fff6e6" transform="rotate(-22 -5 -22)"/>
+            <ellipse cx="5" cy="-22" rx="4" ry="2.6" fill="#fff6e6" transform="rotate(22 5 -22)"/>
+          </g>
+          <g transform="translate(446 300)">
+            <rect x="-12" y="-16" width="24" height="16" rx="2" fill="#e4b23f"/>
+            <rect x="-13" y="-21" width="26" height="6" rx="2" fill="#f0c65c"/>
+            <rect x="-2.6" y="-21" width="5.2" height="21" fill="#fff6e6"/>
+            <ellipse cx="-5" cy="-22" rx="4" ry="2.6" fill="#fff6e6" transform="rotate(-22 -5 -22)"/>
+            <ellipse cx="5" cy="-22" rx="4" ry="2.6" fill="#fff6e6" transform="rotate(22 5 -22)"/>
+          </g>
+          <path d="M14 236c34-18 62-6 96-18 22-8 44-6 62 0" fill="none" stroke="#cfe6f7" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="1 11" opacity=".55"/>
+          <g stroke="#dbeafe" stroke-width="2.4" stroke-linecap="round" opacity=".3"><path d="M58 214h34"/><path d="M76 232h44"/><path d="M42 246h26"/></g>
+          <g fill="#fde68a"><circle cx="114" cy="200" r="2.2" opacity=".8"/><circle cx="142" cy="212" r="1.6" opacity=".6"/><circle cx="94" cy="222" r="1.4" opacity=".5"/></g>
+          <g stroke="#e9d3a8" stroke-width="2.6" fill="none" stroke-linecap="round"><path d="M312 186c22-10 44-16 66-14"/><path d="M308 208c26-4 52-2 74 4"/></g>
+          <g transform="rotate(-5 448 182)">
+          <path d="M392 198c-16 14-28 28-34 44" stroke="#8f5f3b" stroke-width="9" fill="none" stroke-linecap="round"/>
+          <path d="M358 242l-3 8" stroke="#5d4028" stroke-width="9" fill="none" stroke-linecap="round"/>
+          <path d="M412 202c-10 14-16 28-18 42" stroke="#a9744a" stroke-width="9" fill="none" stroke-linecap="round"/>
+          <path d="M394 244l-1 8" stroke="#5d4028" stroke-width="9" fill="none" stroke-linecap="round"/>
+          <path d="M466 190c10 14 18 28 22 46" stroke="#8f5f3b" stroke-width="9" fill="none" stroke-linecap="round"/>
+          <path d="M488 236l1 8" stroke="#5d4028" stroke-width="9" fill="none" stroke-linecap="round"/>
+          <path d="M480 186c14 10 26 24 34 42" stroke="#a9744a" stroke-width="9" fill="none" stroke-linecap="round"/>
+          <path d="M514 228l2 8" stroke="#5d4028" stroke-width="9" fill="none" stroke-linecap="round"/>
+          <ellipse cx="424" cy="182" rx="56" ry="27" fill="#b57f52" transform="rotate(-7 424 182)"/>
+          <ellipse cx="430" cy="194" rx="44" ry="13" fill="#c79a72" opacity=".5"/>
+          <path d="M368 172c-9-4-16-1-18 7 7 4 13 5 19 3z" fill="#a9744a"/>
+          <circle cx="464" cy="174" r="22" fill="#b57f52"/>
+          <path d="M466 168c4-22 16-38 32-48l12 18c-14 10-24 24-28 40z" fill="#b57f52"/>
+          <ellipse cx="506" cy="122" rx="23" ry="14" fill="#b57f52" transform="rotate(-22 506 122)"/>
+          <ellipse cx="520" cy="132" rx="12" ry="9" fill="#e9c9a9" transform="rotate(-22 520 132)"/>
+          <ellipse cx="492" cy="108" rx="9" ry="5" fill="#a9744a" transform="rotate(-58 492 108)"/>
+          <circle cx="507" cy="116" r="3.4" fill="#3a2a28"/><circle cx="508" cy="115" r="1.1" fill="#ffffff"/>
+          <circle cx="532" cy="134" r="13" fill="url(#xmnose)"/>
+          <circle cx="530" cy="133" r="5.2" fill="#ff5252"/><circle cx="528.4" cy="131.4" r="1.7" fill="#ffd1d1"/>
+          <g stroke="#8a5a34" stroke-width="4" fill="none" stroke-linecap="round"><path d="M496 106c-3-13-1-24 5-33"/><path d="M500 78c-7-4-10-10-11-16"/><path d="M499 90c8-4 15-2 19 4"/><path d="M497 74c6-6 13-8 19-6"/><path d="M512 108c3-12 8-20 16-25"/><path d="M526 84c3-6 9-9 15-9"/><path d="M518 96c8-2 15 1 19 7"/></g>
+          <path d="M452 186c14 4 26 2 36-6" stroke="#7a4a2a" stroke-width="6" fill="none" stroke-linecap="round"/>
+          <circle cx="470" cy="190" r="4" fill="#f6c453"/>
+          </g>
+          <g>
+          <path d="M132 254h150c14 0 24-8 26-20 1-6-4-9-8-6-3 2-3 6 0 8" fill="none" stroke="#8a5a34" stroke-width="6" stroke-linecap="round"/>
+          <path d="M132 254c-8 0-12-6-9-12 3-5 10-4 10 1" fill="none" stroke="#8a5a34" stroke-width="6" stroke-linecap="round"/>
+          <g stroke="#a9744a" stroke-width="5" stroke-linecap="round"><path d="M164 230v22"/><path d="M248 230v22"/><path d="M286 228v22"/></g>
+          <path d="M152 196h130c13 0 22 8 21 20l-3 15c-2 10-9 16-19 16H158c-10 0-17-6-19-16l-3-15c-1-12 6-20 16-20z" fill="url(#xmsleigh)"/>
+          <path d="M152 196h130c13 0 22 8 21 20l-.5 3c-30 7-150 7-171 0l-.5-3c-1-12 6-20 16-20z" fill="#ef5350" opacity=".5"/>
+          <path d="M139 226h178" stroke="#f6c453" stroke-width="4" stroke-linecap="round"/>
+          <path d="M300 199c11 3 17 10 16 20l-2 12" fill="none" stroke="#f6c453" stroke-width="4" stroke-linecap="round"/>
+          <path d="M158 206c-14 4-22 16-20 28 1 8 8 12 18 12 12 0 20-6 20-15 0-12-8-23-18-25z" fill="#c79a72"/>
+          <path d="M156 206c-3-4-2-8 2-9 4-1 7 2 7 6" fill="none" stroke="#8d6743" stroke-width="3.4" stroke-linecap="round"/>
+          <path d="M142 224c10 4 24 4 34 0" stroke="#8d6743" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <circle cx="160" cy="234" r="3.2" fill="#f6c453" opacity=".9"/>
+          <path d="M214 158c-16 0-26 10-27 24l-2 18c-1 7 4 11 11 11h36c7 0 12-4 11-11l-2-18c-1-14-11-24-27-24z" fill="#d92b2b"/>
+          <path d="M188 182h52l1 8h-54z" fill="#33251f" opacity=".85"/>
+          <rect x="210" y="180" width="9" height="12" rx="2" fill="#f6c453"/>
+          <path d="M243 168c12 2 20 10 24 20" stroke="#d92b2b" stroke-width="11" fill="none" stroke-linecap="round"/>
+          <circle cx="269" cy="190" r="7.5" fill="#ffffff"/><circle cx="272" cy="192" r="6.4" fill="#c02424"/>
+          <circle cx="228" cy="140" r="17" fill="#f7c9a3"/>
+          <path d="M228 148c-11 0-18 7-18 15 0 9 8 15 18 15s18-6 18-15c0-8-7-15-18-15z" fill="#ffffff"/>
+          <circle cx="214" cy="171" r="6.6" fill="#ffffff"/><circle cx="228" cy="176" r="7" fill="#ffffff"/><circle cx="242" cy="171" r="6.6" fill="#ffffff"/>
+          <circle cx="220" cy="146" r="4.4" fill="#f2a0a0" opacity=".55"/>
+          <circle cx="236" cy="146" r="4.4" fill="#f2a0a0" opacity=".55"/>
+          <circle cx="222" cy="136" r="2.2" fill="#33251f"/><circle cx="234" cy="136" r="2.2" fill="#33251f"/>
+          <circle cx="228" cy="143" r="4.4" fill="#ef8f7a"/>
+          <ellipse cx="222" cy="153" rx="7" ry="4.2" fill="#ffffff" transform="rotate(-12 222 153)"/>
+          <ellipse cx="234" cy="153" rx="7" ry="4.2" fill="#ffffff" transform="rotate(12 234 153)"/>
+          <path d="M228 108c9-2 16 1 19 7" stroke="#d92b2b" stroke-width="8" fill="none" stroke-linecap="round"/>
+          <circle cx="250" cy="116" r="6.4" fill="#ffffff"/>
+          <path d="M210 126c0-14 8-24 18-24s18 10 18 24z" fill="#d92b2b"/>
+          <rect x="207" y="120" width="42" height="10" rx="5" fill="#ffffff"/>
+          </g>
+          </svg>
+        </div>
+        <p class="xmas-scene__cap">🎅 산타 1편 · 북극 → 서울 · 정시 출발</p>
+      </div>
+    </div>
+  </section>
+
+    <div class="wrap page-body page-body--tool">
+<section id="passport-issuance" class="travel-section" aria-labelledby="pvi-title">
+  <h2 id="pvi-title">여권 발급·재발급 기간·수수료 계산기 — 2027 설 연휴 전에 받을 수 있나</h2>
+  <p class="section-lead">접수일과 출발일을 넣으면 수수료와 예상 수령일, 출발 전에 받을 수 있는지 계산합니다.</p>
+
+  <div class="calc pvi">
+    <form id="pvi-form" class="calc__form pvi__form" novalidate>
+      <div class="pvi__row">
+        <div class="field">
+          <label class="field__label" for="pvi-age">신청인 만 나이</label>
+          <input id="pvi-age" class="input" type="number" min="0" max="120" step="1" value="30" inputmode="numeric" />
+          <p class="field__hint">만 18세 이상은 10년 복수여권, 만 18세 미만은 5년 복수여권입니다(만 8세 미만은 국제교류기여금 없음).</p>
+        </div>
+        <div class="field">
+          <label class="field__label" for="pvi-pages">여권 면수</label>
+          <select id="pvi-pages" class="input">
+            <option value="58" selected>58면</option>
+            <option value="26">26면</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="pvi__row">
+        <div class="field">
+          <label class="field__label" for="pvi-reason">발급·재발급 사유</label>
+          <select id="pvi-reason" class="input">
+            <option value="new">최초 발급 (여권이 없음)</option>
+            <option value="expire" selected>유효기간 만료 재발급</option>
+            <option value="early">만료 전 자발적 재발급 (새 유효기간)</option>
+            <option value="lost">분실·훼손 재발급</option>
+            <option value="change">수록정보 변경 재발급 (이름·사진 등)</option>
+            <option value="remain">남은 유효기간만 부여해 재발급 (27,000원)</option>
+            <option value="urgent">긴급여권 (출국 임박 · 비전자 1년)</option>
+            <option value="travel">여행증명서 (긴급 · 1회)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="field__label" for="pvi-history">기존 전자여권 발급 이력</label>
+          <select id="pvi-history" class="input">
+            <option value="yes" selected>있음 (2008-08-25 이후 발급)</option>
+            <option value="no">없음 (최초 발급)</option>
+          </select>
+          <p class="field__hint">전자여권 발급 이력이 있어야 정부24·KB스타뱅킹 온라인 재발급이 가능합니다.</p>
+        </div>
+      </div>
+
+      <div class="pvi__row">
+        <div class="field">
+          <label class="field__label" for="pvi-way">신청 방법</label>
+          <select id="pvi-way" class="input">
+            <option value="visit" selected>방문 접수 — 시·도청·시·군·구청 여권사무 대행기관</option>
+            <option value="online">온라인 재발급 — 정부24·KB스타뱅킹 앱</option>
+            <option value="abroad">재외공관 — 재외동포365민원포털·공관 방문</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="field__label" for="pvi-receive">수령 방법</label>
+          <select id="pvi-receive" class="input">
+            <option value="visit" selected>신청 기관 방문 수령</option>
+            <option value="mail">개별 우편배송 (5,500원 · 카드만)</option>
+          </select>
+          <p class="field__hint">온라인 재발급과 긴급여권은 방문 수령만 됩니다. 우편배송은 영업일 3~4일이 더 걸립니다.</p>
+        </div>
+      </div>
+
+      <div class="pvi__row">
+        <div class="field">
+          <label class="field__label" for="pvi-date">접수 예정일</label>
+          <input id="pvi-date" class="input" type="date" value="2026-12-28" />
+          <p class="field__hint">여권사무 대행기관·정부24는 주말·법정공휴일에 접수하지 않습니다.</p>
+        </div>
+        <div class="field">
+          <label class="field__label" for="pvi-depart">출발일</label>
+          <input id="pvi-depart" class="input" type="date" value="2027-02-05" />
+          <p class="field__hint">출발일까지 여유를 계산합니다. 2027년 설 연휴(2월 6일~9일)도 공휴일로 뺍니다.</p>
+        </div>
+      </div>
+
+      <div id="pvi-presets" class="chips pvi__chips" role="group" aria-label="자주 쓰는 예시">
+        <button type="button" class="chip chip--filter" data-pvi-preset="seollal-visit">설 연휴 출국(2/5) · 12/28 방문 접수</button>
+        <button type="button" class="chip chip--filter" data-pvi-preset="online-gov24">정부24 온라인 재발급</button>
+        <button type="button" class="chip chip--filter" data-pvi-preset="child-5y">만 7세 아이 · 5년 26면 · 우편</button>
+        <button type="button" class="chip chip--filter" data-pvi-preset="lost">분실 재발급 (방문만)</button>
+        <button type="button" class="chip chip--filter" data-pvi-preset="urgent">출국 3일 전 긴급여권</button>
+        <button type="button" class="chip chip--filter" data-pvi-preset="late">출국 5일 전 신청 — 늦음</button>
+      </div>
+
+      <div class="calc__actions">
+        <button type="button" id="pvi-copy" class="ghost">결과 복사</button>
+        <button type="button" id="pvi-share" class="ghost">결과 공유</button>
+        <button type="button" id="pvi-img" class="ghost" data-share-card="pvi">이미지 저장</button>
+        <button type="button" id="pvi-cmp-save" class="ghost" data-compare-save="pvi">비교함에 저장</button>
+        <button type="button" class="ghost" data-print-report="1">인쇄·PDF</button>
+        <button type="button" class="ghost" data-qr-share="1">QR · 공유</button>
+        <button type="button" id="pvi-reset" class="ghost">입력 초기화</button>
+      </div>
+      <p class="field__hint" id="pvi-copy-status" role="status" aria-live="polite"></p>
+    </form>
+
+    <aside id="pvi-result" class="calc__result pvi__result" aria-live="polite" aria-label="여권 발급 기간·수수료 결과"><div class="pvi__top pvi__top--ok"><span class="pvi__badge pvi__badge--ok">출발 29일 전 수령 가능</span><p class="pvi__headline">예상 수령일 1월 7일(목) · 출발까지 29일 여유</p><p class="pvi__desc">접수 예정일 12월 28일(월)부터 영업일 기준 8일 뒤에 발급됩니다. 온라인 신청은 방문 수령만 가능하고 수령 기관을 바꿀 수 없습니다.</p><ul class="pvi__numbers"><li><span>대상 여권</span><strong>10년 복수여권 · 58면</strong><em>만 18세 이상 · 유효기간 10년</em></li><li><span>발급 수수료</span><strong>52,000원</strong><em>발급수수료 40,000원 + 국제교류기여금 12,000원</em></li><li><span>예상 수령일</span><strong>1월 7일(목)</strong><em>접수 12월 28일(월) · 영업일 기준 8일</em></li><li><span>출발일 여유</span><strong>출발 29일 전</strong><em>출발 2월 5일(금)</em></li></ul><ul class="pvi__rows"><li><span class="pvi__row-name">수수료</span><strong>52,000원</strong><em>만 18세 이상은 유효기간 10년으로 발급(기간 선택 불가)</em></li><li><span class="pvi__row-name">온라인 재발급</span><strong>온라인 재발급 가능</strong><em>정부24·KB스타뱅킹 앱(18세 미만 KB스타뱅킹은 준비 중 → 정부24) · 해외 거주는 재외동포365민원포털</em></li><li><span class="pvi__row-name">국제교류기여금</span><strong>12,000원</strong><em>10년 복수 12,000원 · 5년(만 8세 이상) 9,000원 — 수수료에 포함</em></li><li><span class="pvi__row-name">온라인 결제 이용료</span><strong>발급 수수료의 1.32~3.63%</strong><em>정부24 등에서 카드·간편결제로 낼 때 별도</em></li><li><span class="pvi__row-name">우편배송</span><strong>방문 수령 선택</strong><em>개별우편배송서비스 · 카드만 · 근무일 3~4일(지역에 따라 10일 이상)</em></li><li><span class="pvi__row-name">접수 방법</span><strong>방문 접수 — 시·도청·시·군·구청 여권사무 대행기관</strong><em>최초 발급·분실·훼손·정보 변경은 방문만 가능</em></li><li><span class="pvi__row-name">수령 지연 공휴일</span><strong>01/01 신정</strong><em>주말·법정공휴일은 처리하지 않습니다</em></li><li><span class="pvi__row-name">준비 서류</span><strong>신분증 · 여권용 사진 1매(6개월 이내 촬영 · AI 편집·필터 보정 불가) · 유효기간이 남은 기존 여권(재발급 시 반납)</strong><em>가족관계·주민등록표 등은 행정정보 공동이용으로 확인 → 제출 생략 가능(미동의 시 제출)</em></li><li><span class="pvi__row-name">유의사항</span><strong>발급일부터 6개월 이내 수령</strong><em>미수령 시 직권 폐기 · 수수료 환급 없음 · 기존 여권은 반납</em></li></ul><p class="pvi__foot">기준일 2026-12-25 · 외교부 여권안내(2026-03-01 수수료 개정)·정부24 여권 발급 처리기간(총 8일)을 정리한 참고값입니다. 지자체 안내는 4~10일(도서 지역은 더 걸릴 수 있음)로 달라 실제 발급일은 접수처·성수기 상황에 따라 다를 수 있습니다. 공휴일은 2027년 월력요항 기준이며 임시공휴일은 반영하지 않았습니다.</p></div></aside>
+  </div>
+  <aside class="shop-pick" aria-label="상황별 쿠팡 추천 상품">
+  <p class="shop-pick__head"><strong class="shop-pick__title">쿠팡 추천 상품</strong> <span class="shop-pick__sub">출국 전 여권 준비 — 여권 케이스·여권 사진·캐리어</span></p>
+  <ul class="shop-pick__list">
+    <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%97%AC%EA%B6%8C%20%EC%BC%80%EC%9D%B4%EC%8A%A4&amp;subId=ap-passport-issuance" target="_blank" rel="sponsored noopener">여권 케이스</a></li>
+    <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%97%AC%EA%B6%8C%20%EC%82%AC%EC%A7%84&amp;subId=ap-passport-issuance" target="_blank" rel="sponsored noopener">여권 사진</a></li>
+    <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%97%AC%ED%96%89%EC%9A%A9%20%EC%BA%90%EB%A6%AC%EC%96%B4&amp;subId=ap-passport-issuance" target="_blank" rel="sponsored noopener">여행용 캐리어</a></li>
+  </ul>
+  <p class="shop-pick__disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+</aside>
+
+  <noscript>
+    <p class="notice">여권 발급 기간·수수료 계산기는 자바스크립트로 동작합니다. 자바스크립트를 허용하면 수수료와 예상 수령일, 출발일까지 여유가 표시됩니다.</p>
+  </noscript></noscript>
+
+  <div class="notice">
+    <p><strong>수수료는 2026년 3월 1일 인상분</strong> — 만 18세 이상 10년 복수여권 58면 52,000원·26면 49,000원, 5년 복수여권 44,000~32,000원, 긴급여권 50,000원입니다. 국제교류기여금이 포함된 금액입니다.</p>
+    <p><strong>처리기간은 영업일 기준 8일</strong> — 주말·법정공휴일을 뺍니다. 2027년 설 연휴(2월 6일~9일) 전에 출국하려면 늦어도 1월 27일(수)까지는 접수해야 합니다.</p>
+    <p><strong>온라인 재발급은 방문 수령만</strong> — 정부24·KB스타뱅킹 앱으로 신청한 경우 수령 기관을 바꿀 수 없고 직접 찾아가야 합니다. 최초 발급·분실·훼손·정보 변경은 방문 신청만 가능합니다.</p>
+  </div>
+  <p class="travel-note">
+        기준일 2026-12-25 · 외교부 여권안내(passport.go.kr) 수수료 안내(2026-03-01 시행), 정부24 여권 발급 처리기간(총 8일), 각 지자체 여권발급 안내를 정리했습니다. 2027년 공휴일은 우주항공청 「2027년 월력요항」 기준입니다. 같은 내용을 <a href="passport-validity.html">여권 유효기간·만료 D-day 체크 계산기</a>와 <a href="leave-2027.html">2027 황금연휴·설 연휴 연차 조합 계산기</a>에서도 확인할 수 있고, 같은 계산기를 <a href="travel.html#passport-issuance">면세·교통 페이지의 여권 발급 기간 계산기(56번)</a>에서도 실행할 수 있습니다.
+      </p>
+</section>
+
+<section class="travel-section prose prose--tables" id="guide" aria-labelledby="guide-title">
+      <h2 id="guide-title">여권 발급·재발급 기간과 수수료 — 2026년 3월 인상 수수료표·온라인 재발급·2027 설 연휴 역산</h2>
+      <p>여권은 <strong>신청일부터 영업일 기준 총 8일</strong>(정부24 안내) 뒤에 발급되고, 주말·법정공휴일은 처리일에 들어가지 않습니다. 수수료는 2026년 3월 1일부터 2,000원 올라 만 18세 이상 10년 복수여권 58면이 <strong>52,000원</strong>, 26면이 49,000원입니다. 아래 표와 계산기로 접수일·출발일을 넣어 미리 확인하세요.</p>
+
+      <h3>여권 종류별 발급 수수료표 (2026-03-01 시행)</h3>
+      <div class="table-wrap">
+        <table class="travel-table travel-table--wide">
+          <caption class="sr-only">여권 종류·나이·면수별 발급수수료·국제교류기여금·합계</caption>
+          <thead>
+            <tr><th scope="col">종류</th><th scope="col">대상·면수</th><th scope="col">발급수수료</th><th scope="col">국제교류기여금</th><th scope="col">합계</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>10년 복수여권</td><td>만 18세 이상 · 58면</td><td>40,000원</td><td>12,000원</td><td>52,000원</td></tr>
+            <tr><td>10년 복수여권</td><td>만 18세 이상 · 26면</td><td>37,000원</td><td>12,000원</td><td>49,000원</td></tr>
+            <tr><td>5년 복수여권</td><td>만 8세 이상 18세 미만 · 58면</td><td>35,000원</td><td>9,000원</td><td>44,000원</td></tr>
+            <tr><td>5년 복수여권</td><td>만 8세 이상 18세 미만 · 26면</td><td>32,000원</td><td>9,000원</td><td>41,000원</td></tr>
+            <tr><td>5년 복수여권</td><td>만 8세 미만 · 58면</td><td>35,000원</td><td>없음</td><td>35,000원</td></tr>
+            <tr><td>5년 복수여권</td><td>만 8세 미만 · 26면</td><td>32,000원</td><td>없음</td><td>32,000원</td></tr>
+            <tr><td>5년 미만 복수여권</td><td>26면</td><td>17,000원</td><td>없음</td><td>17,000원</td></tr>
+            <tr><td>단수여권</td><td>1년 이내</td><td>17,000원</td><td>없음</td><td>17,000원</td></tr>
+            <tr><td>긴급여권(비전자)</td><td>1년 이내</td><td>50,000원</td><td>없음</td><td>50,000원</td></tr>
+            <tr><td>잔여 유효기간 부여 재발급</td><td>26면</td><td>27,000원</td><td>없음</td><td>27,000원</td></tr>
+            <tr><td>여행증명서</td><td>1회 · 긴급</td><td>25,000원</td><td>없음</td><td>25,000원</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="scroll-hint">표를 좌우로 넘기면 전체 내용이 보입니다.</p>
+      <p>정부24 등에서 카드·간편결제로 내면 <strong>온라인 결제 이용료(발급 수수료의 1.32~3.63%)</strong>가 별도로 붙습니다. 친족 사망·위독 증빙이 있으면 긴급여권은 17,000원입니다.</p>
+
+      <h3>처리기간·수령 방법 비교</h3>
+      <div class="table-wrap">
+        <table class="travel-table travel-table--wide">
+          <caption class="sr-only">신청 방법과 수령 방법별 처리기간·요금</caption>
+          <thead>
+            <tr><th scope="col">방법</th><th scope="col">처리기간</th><th scope="col">비용·비고</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>여권사무 대행기관 방문 (일반)</td><td>정부24 총 8일 · 지자체 4~10일</td><td>수수료만 · 주말·공휴일 제외</td></tr>
+            <tr><td>정부24·KB스타뱅킹 온라인 재발급</td><td>총 8일</td><td>방문 수령 필수 · 수령 기관 변경 불가</td></tr>
+            <tr><td>개별 우편배송 (방문 접수 시 신청)</td><td>발급 뒤 근무일 3~4일 추가</td><td>5,500원 · 카드만 · 온라인 재발급·긴급여권 불가</td></tr>
+            <tr><td>긴급여권 (비전자 · 1년)</td><td>총 1일</td><td>50,000원 · 친족 사망·위독 17,000원</td></tr>
+            <tr><td>여행증명서</td><td>총 1일</td><td>25,000원 · 1회 여행</td></tr>
+            <tr><td>재외공관 (재외동포365민원포털)</td><td>공관별 안내 확인</td><td>미화 · 재외공관에서 수령</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="scroll-hint">표를 좌우로 넘기면 전체 내용이 보입니다.</p>
+
+      <h3>온라인 재발급 가능 여부 — 사유별</h3>
+      <div class="table-wrap">
+        <table class="travel-table travel-table--wide">
+          <caption class="sr-only">재발급 사유별 온라인 신청 가능 여부와 이용 가능 채널</caption>
+          <thead>
+            <tr><th scope="col">사유</th><th scope="col">온라인 신청</th><th scope="col">비고</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>유효기간 만료 재발급</td><td>가능 — 정부24·KB스타뱅킹·재외동포365</td><td>전자여권 발급 이력 필요</td></tr>
+            <tr><td>만료 전 자발적 재발급</td><td>가능</td><td>새 유효기간 부여 · 기존 여권 반납</td></tr>
+            <tr><td>남은 유효기간 부여 재발급</td><td>가능</td><td>27,000원 · 기존 여권 반납</td></tr>
+            <tr><td>최초 발급</td><td>불가 — 방문만</td><td>시·군·구청 등 접수기관 방문</td></tr>
+            <tr><td>분실·훼손 재발급</td><td>불가 — 방문만</td><td>분실 사유서·훼손 여권 지참</td></tr>
+            <tr><td>수록정보 변경 재발급</td><td>불가 — 방문만</td><td>개명·사진 변경 등</td></tr>
+            <tr><td>긴급여권·여행증명서</td><td>불가 — 기관 방문</td><td>외교부 여권과·시·도청·공항 여권민원실</td></tr>
+            <tr><td>만 18세 미만 온라인 신청</td><td>정부24만 가능</td><td>KB스타뱅킹은 준비 중</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="scroll-hint">표를 좌우로 넘기면 전체 내용이 보입니다.</p>
+
+      <h3>2027 설 연휴 전 여권 역산 타임라인 (영업일 8일 기준)</h3>
+      <div class="table-wrap">
+        <table class="travel-table travel-table--wide">
+          <caption class="sr-only">2027년 1~2월 출국일별 늦어도 접수해야 하는 날</caption>
+          <thead>
+            <tr><th scope="col">출국일</th><th scope="col">늦어도 접수할 날</th><th scope="col">비고</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>2027-01-29 (금)</td><td>2027-01-20 (수)</td><td>여유를 두려면 1월 13일 이전</td></tr>
+            <tr><td>2027-02-03 (수)</td><td>2027-01-25 (월)</td><td>1월 1일 신정 제외</td></tr>
+            <tr><td>2027-02-05 (금)</td><td>2027-01-27 (수)</td><td>설 연휴 전 마지막 출국 · 여유를 두려면 1월 20일 이전</td></tr>
+            <tr><td>2027-02-06 (토)</td><td>2027-01-27 (수)</td><td>설 연휴 첫날 — 2월 5일(금)에 수령</td></tr>
+            <tr><td>2027-02-10 (수)</td><td>2027-01-28 (목)</td><td>2월 6~9일 공휴일 — 출발 당일 수령은 위험</td></tr>
+            <tr><td>2027-02-13 (토)</td><td>2027-02-01 (월)</td><td>여유를 두려면 1월 27일 이전</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="scroll-hint">표를 좌우로 넘기면 전체 내용이 보입니다.</p>
+
+      <h3>계산 예시 — 접수일과 출발일에 따른 판정</h3>
+      <ul>
+        <li><strong>만 30세 · 유효기간 만료 재발급 · 12월 28일 방문 접수 · 2월 5일 출국:</strong> 10년 복수 58면 52,000원 · 1월 7일(목) 발급 · 출발 29일 전 수령.</li>
+        <li><strong>만 30세 · 정부24 온라인 재발급 · 12월 28일 접수:</strong> 같은 52,000원 · 온라인 결제 이용료 별도 · 방문 수령·수령 기관 변경 불가.</li>
+        <li><strong>만 7세 · 최초 발급 · 26면 · 우편배송:</strong> 5년 복수 32,000원 · 1월 7일 발급 뒤 우편 +4영업일 → 1월 13일 · 5,500원 별도.</li>
+        <li><strong>만 30세 · 분실 재발급 · 온라인 선택:</strong> 온라인 불가 — 방문 접수로 바꿔야 합니다.</li>
+        <li><strong>만 30세 · 12월 28일 접수 · 1월 5일 출국:</strong> 1월 7일 발급으로 출발보다 2일 늦음 — 긴급여권 검토.</li>
+        <li><strong>긴급여권 · 12월 28일 접수:</strong> 총 1일 · 50,000원 · 당일~다음 영업일 수령.</li>
+      </ul>
+
+      <h3>실사용 팁 — 여권 일정 관리</h3>
+      <ul>
+        <li><strong>설 연휴는 2월 6일(토)~9일(화)</strong> — 2월 5일(금) 출국이면 늦어도 1월 27일(수)에 접수하세요. 지연을 대비해 7~10일 여유를 두면 안전합니다.</li>
+        <li><strong>사진은 6개월 이내</strong> — AI 보정·필터 편집 사진은 반려됩니다. 규격에 맞지 않으면 접수가 반려되거나 여권이 폐기될 수 있고 수수료는 환급되지 않습니다.</li>
+        <li><strong>발급 뒤 6개월 안에 찾기</strong> — 기간 안에 수령하지 않으면 직권 폐기됩니다.</li>
+        <li><strong>기존 여권 반납</strong> — 유효기간이 남아 있는 상태에서 새 여권을 받으면 기존 여권을 반납합니다. 남은 기간이 아까우면 '잔여 유효기간 부여 재발급(27,000원)'을 선택할 수 있습니다(온라인 가능).</li>
+        <li><strong>온라인 신청은 수령 기관 고정</strong> — 정부24·KB스타뱅킹으로 신청하면 신청 때 고른 기관에서만 받을 수 있습니다.</li>
+        <li><strong>도서 지역·성수기</strong> — 제주 등 도서 지역과 여행 성수기에는 8일보다 더 걸릴 수 있습니다.</li>
+      </ul>
+      <p class="travel-note">기준일 2026-12-25 · 외교부 여권안내 수수료 안내(2026-03-01 시행), 정부24 여권 발급 처리기간, 지자체 여권발급 안내, 우주항공청 2027년 월력요항을 정리했습니다. 같은 계산기를 <a href="travel.html#passport-issuance">면세·교통 페이지의 여권 발급 기간 계산기(56번)</a>에서도 실행할 수 있습니다.</p>
+    </section>
+    <section class="travel-section" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">자주 묻는 질문</h2>
+      <details class="faq">
+        <summary>여권 발급은 며칠 걸리나요?</summary>
+        <p>정부24 여권 발급 처리기간은 일반여권(만 18세 이상·미만) 모두 총 8일로 안내됩니다. 지자체 여권사무 대행기관 안내는 4~10일(토·일·법정공휴일 제외)이고, 접수 상황과 성수기에 따라 달라집니다. 발급일로부터 6개월 이내에 찾지 않으면 직권 폐기되고 수수료는 돌려받지 못합니다. 계산기는 접수일을 포함해 8번째 영업일을 예상 발급일로 계산합니다.</p>
+      </details>
+      <details class="faq">
+        <summary>여권 발급 수수료는 얼마인가요?</summary>
+        <p>2026년 3월 1일부터 2,000원 인상되어 만 18세 이상 10년 복수여권은 58면 52,000원(발급수수료 40,000원 + 국제교류기여금 12,000원), 26면 49,000원입니다. 만 18세 미만 5년 복수여권은 만 8세 이상 58면 44,000원·26면 41,000원, 만 8세 미만 58면 35,000원·26면 32,000원입니다. 긴급여권은 50,000원, 남은 유효기간만 부여하는 재발급은 27,000원이며, 정부24 등 온라인 결제 이용료는 발급 수수료의 1.32~3.63%가 별도입니다.</p>
+      </details>
+      <details class="faq">
+        <summary>정부24 온라인으로 여권을 재발급받을 수 있나요?</summary>
+        <p>2008년 8월 25일 전자여권 시행 이후 발급 이력이 있는 사람은 정부24나 KB스타뱅킹 앱으로 재발급을 신청할 수 있습니다. 유효기간 만료 재발급과 만료 전 자발적 재발급, 남은 유효기간 부여 재발급이 대상이고, 최초 발급과 분실·훼손·수록정보 변경 재발급은 기관 방문만 가능합니다. 온라인 신청은 방문 수령이 필수이고 수령 기관을 바꿀 수 없으며, 만 18세 미만은 KB스타뱅킹 신청이 준비 중이라 정부24를 이용합니다.</p>
+      </details>
+      <details class="faq">
+        <summary>2027 설 연휴 전에 여권을 받으려면 언제 신청해야 하나요?</summary>
+        <p>2027년 설 연휴는 2월 6일(토)부터 2월 9일(화) 대체공휴일까지입니다. 영업일 기준 8일 처리라면 2월 5일(금) 출국은 늦어도 1월 27일(수)에 접수해야 하고, 연휴 뒤인 2월 10일(수) 출국이면 1월 28일(목)이 마지막입니다. 지연을 대비해 7~10일 여유를 두려면 1월 20일 이전에 신청하는 편이 안전합니다. 급하면 긴급여권(총 1일, 50,000원)을 검토하세요.</p>
+      </details>
+      <details class="faq">
+        <summary>우편배송으로 여권을 받을 수 있나요?</summary>
+        <p>방문 접수할 때 개별 우편배송을 신청하면 우체국 택배로 받을 수 있습니다. 요금은 5,500원(카드만)이고 발급 뒤 근무일 3~4일이 더 걸리며 지역에 따라 10일 이상 걸리기도 합니다. 온라인 재발급과 긴급여권은 우편배송을 이용할 수 없고, 긴급여권은 당일~다음 영업일에 직접 수령해야 합니다.</p>
+      </details>
+      <details class="faq">
+        <summary>긴급여권은 언제 어떻게 받나요?</summary>
+        <p>출국이 임박해 일반 여권을 기다릴 수 없을 때 비전자 긴급여권(1년 이내)을 50,000원에 발급받습니다. 친족 사망·위독 증빙이 있으면 17,000원이고, 처리기간은 총 1일입니다. 외교부 여권과 민원실·시·도청 여권사무 대행기관에서 접수하며, 인천공항 제2여객터미널 여권민원실은 365일 09:00~18:00, 제1여객터미널은 토·일 정상 근무·법정공휴일 휴무입니다. 긴급여권도 사진(6개월 이내)과 신분증, 사유서가 필요합니다.</p>
+      </details>
+    </section>
+
+<section class="promo" aria-labelledby="promo-title">
+      <div class="promo__head">
+        <h2 id="promo-title">쿠팡 추천 상품</h2>
+        <p class="promo__sub">쿠팡에서 지금 많이 찾는 상품을 모아 두었습니다.</p>
+      </div>
+      <div class="coupang-banner">
+        <iframe class="coupang-banner__frame"
+                src="https://ads-partners.coupang.com/widgets.html?id=1068092&amp;template=carousel&amp;trackingCode=AF5533407&amp;subId=ap-liquid-carryon&amp;width=680&amp;height=140&amp;tsource="
+                width="680" height="140" frameborder="0" scrolling="no"
+                referrerpolicy="unsafe-url" loading="lazy"
+                title="쿠팡 추천 상품 배너"></iframe>
+      </div>
+      <p class="promo__disclosure">
+        이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
+        배너로 상품을 구매하셔도 이용자에게 추가 비용은 없습니다.
+      </p>
+    </section>
+
+    <aside class="ad-slot ad-slot--footer" aria-label="광고 영역" hidden>
+      <!-- 광고 슬롯 (계산기·교통 안내 아래, 반응형) — AdSense 승인 후 이 자리에 정식 광고 단위 코드(data-ad-client="ca-pub-2802554156227715")를 넣고 hidden 속성을 제거합니다. -->
+    </aside>
+
+    <nav class="guide-toc guide-toc--compact seo-pages" id="seo-pages" aria-labelledby="seo-pages-title">
+      <h2 id="seo-pages-title">에어픽의 다른 여행 도구</h2>
+      <ol>
+        <li><a href="lounge.html">공항 라운지 카드·PP 손익 계산기</a> <span class="muted">연회비 본전 · 인천·김포·김해 제휴 라운지 14곳</span></li>
+        <li><a href="dutyfree.html">면세 한도 $800 초과 관세·텍스리펀 계산기</a> <span class="muted">자진신고 30% · 일본·유럽·태국·싱가포르 VAT 환급</span></li>
+        <li><a href="budget.html">해외여행 일별 예산·환전·트래블카드 배분 계산기</a> <span class="muted">여행지 10곳 · 1인 1일 경비 · 현금 vs 카드</span></li>
+        <li><a href="transit.html">경유·환승 시간 안전도 &amp; 시내 나들이 판정기</a> <span class="muted">경유 공항 12곳 · 무료 환승투어 · 시내 왕복</span></li>
+        <li><a href="entry-docs.html">국가별 입국서류·전자여행허가 D-Day 체크리스트</a> <span class="muted">ESTA·Visit Japan Web·ETIAS·TDAC 15개국</span></li>
+        <li><a href="night-bus.html">심야·새벽 공항버스·공항철도 첫차·막차 찾기</a> <span class="muted">인천 T1·T2·김포 · 심야버스 14개 노선 · 택시 심야 할증</span></li>
+        <li><a href="overseas-customs.html">해외 직구·면세 합산 관세 계산기</a> <span class="muted">목록통관 $150 · 미국 $200 · 합산과세 · 영양제 6병</span></li>
+        <li><a href="congestion.html">공항 출국장·보안검색 혼잡도 예측·도착 타임라인</a> <span class="muted">인천 T1·T2·김포 · 시간대별 대기 · SES·스마트패스</span></li>
+        <li><a href="dutyfree-compare.html">면세점 주류·향수·담배 한도 &amp; 시중가 비교 체크기</a> <span class="muted">술 2L·$400 · 향수 100ml · 담배 200개비 · 세후 절약액</span></li>
+        <li><a href="roaming.html">로밍 vs eSIM vs 포켓와이파이 3종 손익 비교기</a> <span class="muted">여행지 9개국 · 1~30일 · 1~5명 · 1인/전체 비용</span></li>
+        <li><a href="checkin.html">항공사별 터미널·셀프백드랍·공항 도착 시각 계산기</a> <span class="muted">인천 T1·T2·김포 52개 항공사 · 카운터 · 집 출발 역산</span></li>
+        <li><a href="jetlag.html">시차 적응·수면 스케줄 플래너</a> <span class="muted">도착 도시 21곳 · 동향·서향 · 출발 2일 전~도착 후 3일</span></li>
+        <li><a href="emergency.html">여권 분실·질병·수하물 지연 현장 대처 5개국어 문구</a> <span class="muted">5가지 상황 · 5개국어 25문장 · 증빙 체크리스트 · 영사콜센터</span></li>
+        <li><a href="insurance.html">여행자보험 보장·항공권 취소수수료 체크기</a> <span class="muted">권역 3곳 · 동반자 4종 · 필수 특약 · 24시간 무료취소</span></li>
+        <li><a href="terminal.html">인천·김포·김해 공항 편의시설 위치 가이드</a> <span class="muted">5개 터미널 · 73개 시설 · 샤워·수유실·약국·유심·물품보관</span></li>
+        <li><a href="carryon.html">기내 수하물·보조배터리 항공사별 규격 체크기</a> <span class="muted">국내 12곳·외항사 9곳 · 세 변 합·무게 · Wh 계산 100Wh/160Wh · 1인 2개</span></li>
+        <li><a href="safety.html">해외 소매치기·분실·응급 병원/약국 대처 가이드</a> <span class="muted">여행지 16곳 · 긴급 전화·대사관 · 소매치기 수법 · 증상별 5개국어</span></li>
+        <li><a href="dcc-compare.html">해외 카드 결제 DCC vs 현지통화·트래블카드 비교기</a> <span class="muted">결제 금액·통화 12종 · DCC 3~8% · 국제브랜드 1~1.4% · 손실액 비교</span></li>
+        <li><a href="dutyfree-calc.html">면세점 적립금·쿠폰·카드할인 실구매가 계산기</a> <span class="muted">등급할인 · 제휴 적립금 30% 한도 · 카드 청구할인 · 국내 최저가·손익분기 환율</span></li>
+        <li><a href="delay-comp.html">항공 지연·결항 보상금 계산기 (국내선·국제선·EU261)</a> <span class="muted">소비자분쟁해결기준 10~30% · EU261 €250/€400/€600 · USD 200~600 · 식음료·숙박 지원</span></li>
+        <li><a href="baggage-fee.html">항공사 초과 수하물 요금·캐리어 분배 계산기</a> <span class="muted">항공사 8곳 · 무료 위탁 15~23kg · 1kg 초과 12,000~30,000원 · 무게 나누기</span></li>
+        <li><a href="mileage.html">항공 마일리지 가치·소멸 활용 계산기 (스카이패스·아시아나 공제표)</a> <span class="muted">공제표 5개 지역 · 1마일 원화 가치 · 소멸 예정 마일리지 · 아시아나 전환 1:1·0.82</span></li>
+        <li><a href="tip-calc.html">해외 식당·카페 팁·영수증 계산기 (12개국 팁·세금·서비스차지)</a> <span class="muted">미국 18%·영국 12.5% 서비스차지·싱가포르 ++ · 세전 역산 · N인 분담 · 원화 환산</span></li>
+        <li><a href="trip-split.html">여행 경비 N인 정산기 (다통화 13종·최소 송금)</a> <span class="muted">2~10명 · 엔·달러·유로 등 13통화 환율 환산 · 최소 송금 비트마스크 DP · 결과 복사·공유</span></li>
+        <li><a href="airport-access.html">공항 가는 방법 총비용 비교 (인천 T1·T2)</a> <span class="muted">자가용 주차·발렛 vs 택시 vs 공항버스 vs 공항철도 · 출발 지역 6곳 · 1~30일 · 9가지 왕복 비용</span></li>
+        <li><a href="leave-2027.html">2027 황금연휴·설 연휴 연차 조합 여행일 계산기</a> <span class="muted">공휴일 24일·대체공휴일 7일 · 연차 N일 최대 연휴 · 출국 추천일 · 예약 골든타임</span></li>
+        <li><a href="passport-validity.html">여권 유효기간·만료 D-day 체크 계산기</a> <span class="muted">여행지 14곳 규정 · 6개월 기준 · 만료 D-day · 필요 최소 만료일 · 솅겐 10년</span></li>
+        <li><a href="baggage-comp.html">수하물 파손·분실·지연 보상 한도 계산기 (SDR)</a> <span class="muted">몬트리올 협약 1,519 SDR · 상법 1,131 계산단위 · SDR 원화 환산 · 통지 기한 7일·21일</span></li>
+        <li><a href="minor-travel-docs.html">미성년자 동반 해외출국 서류 체크기</a> <span class="muted">캐나다·미국·남아공·필리핀·영국 · 부모동의서 · 영문 가족관계증명서 · WEG · UM</span></li>
+        <li><a href="liquid-carryon.html">기내 액체류 100ml·oz 환산 계산기</a> <span class="muted">용기 용량 · 1L 지퍼백 · 면세 STEB · 스프레이 위탁 · 국내선</span></li>
+        <li><a href="infant-child-fare.html">국제선 유아·소아 항공권 요금·수하물 비교기</a> <span class="muted">항공사 7곳 · 유아 10%·소아 75% · 무료 위탁 10kg · 유모차 115cm · 요람</span></li>
+        <li><a href="passport-issuance.html" aria-current="page">여권 발급·재발급 기간·수수료 계산기</a> <span class="muted">10년 58면 52,000원 · 영업일 8일 · 온라인 재발급 · 2027 설 연휴 역산</span></li>
+        <li><a href="travel.html">면세·교통 도구 전체</a> <span class="muted">수하물·주차·환율·로밍·보험·세관·버스</span></li>
+        <li><a href="index.html">국내공항 실시간 운항 조회</a> <span class="muted">인천·김포·김해 등 8개 공항 출발·도착</span></li>
+      </ol>
+    </nav>
+
+    <p><a class="back-link" href="travel.html">← 면세·교통 전체 도구로 돌아가기</a></p>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <div class="site-footer__brand">
+      <strong>에어픽 · AirPick</strong>
+      <p>국내공항 출발·도착 운항 조회</p>
+      <p class="muted">문의 <a href="mailto:ksakist4@gmail.com">ksakist4@gmail.com</a></p>
+    </div>
+    <nav class="site-footer__nav" aria-label="바닥글 메뉴">
+      <a href="index.html">운항 조회</a>
+      <a href="guide.html">이용 가이드</a>
+      <a href="travel.html">면세·교통</a>
+      <a href="lounge.html">라운지 손익</a>
+      <a href="dutyfree.html">면세·텍스리펀</a>
+      <a href="budget.html">여행 예산</a>
+      <a href="transit.html">환승 판정</a>
+      <a href="entry-docs.html">입국서류</a>
+      <a href="night-bus.html">심야버스</a>
+      <a href="overseas-customs.html">직구 관세</a>
+      <a href="congestion.html">공항 혼잡</a>
+      <a href="dutyfree-compare.html">면세 비교</a>
+      <a href="roaming.html">로밍 비교</a>
+      <a href="checkin.html">도착 계산</a>
+      <a href="jetlag.html">시차 적응</a>
+      <a href="emergency.html">현장 대처</a>
+      <a href="insurance.html">보험·취소</a>
+      <a href="terminal.html">공항 시설</a>
+      <a href="carryon.html">기내 규격</a>
+      <a href="safety.html">안전·의료</a>
+      <a href="dcc-compare.html">DCC 비교</a>
+      <a href="dutyfree-calc.html">면세 실구매가</a>
+      <a href="delay-comp.html">지연보상</a>
+      <a href="baggage-fee.html">수하물 요금</a>
+      <a href="mileage.html">마일리지 가치</a>
+      <a href="tip-calc.html">팁·영수증</a>
+      <a href="trip-split.html">여행 경비 정산</a>
+      <a href="airport-access.html">공항 교통비</a>
+      <a href="leave-2027.html">2027 연차 조합</a>
+      <a href="passport-validity.html">여권 유효기간</a>
+      <a href="baggage-comp.html">수하물 보상 한도</a>
+      <a href="minor-travel-docs.html">미성년자 출국</a>
+      <a href="liquid-carryon.html">액체류 100ml</a>
+      <a href="infant-child-fare.html">유아·소아 항공권</a>
+      <a href="passport-issuance.html">여권 발급 기간</a>
+      <a href="about.html">사이트 소개</a>
+      <a href="privacy.html">개인정보처리방침</a>
+    </nav>
+  </div>
+  <div class="wrap site-footer__bottom">
+    <p>© 2026 에어픽(AirPick). 운항정보 출처: 인천국제공항공사 · 한국공항공사 · 공공데이터포털.</p>
+    <p class="site-footer__siblings">함께 쓰는 도구 · <a href="https://moneylab-kr.github.io/" target="_blank" rel="noopener">머니랩</a> (연봉·연말정산·세금 계산기) · <a href="https://today-food-pick.github.io/" target="_blank" rel="noopener">푸드픽</a> (메뉴 추천·모임 정산·식비 계산)</p>
+  </div>
+</footer>
+
+
+<script src="assets/share-result.js?v=20261221a" defer></script>
+<script src="assets/share-card.js?v=20261225a" defer></script>
+<script src="assets/passport-issuance.js?v=20261225a" defer></script>
+<script src="assets/promo.js?v=20261218a" defer></script>
+<script src="assets/retention.js?v=20261225b" defer></script>
+<script src="assets/compare-box.js?v=20261225b" defer></script>
+<script src="assets/print-report.js?v=20261224b" defer></script>
+<script src="assets/qr-share.js?v=20261225b" defer></script>
+<script src="assets/url-state.js?v=20261225a" defer></script>
+<script src="assets/pwa.js?v=20261225a" defer></script>
+</body>
+</html>

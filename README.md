@@ -1544,3 +1544,43 @@ AdSense(`pub-2802554156227715`)·`ads.txt`·쿠팡 배너, FAQ·출처·안내 �
 - 변경 파일: `assets/style.css`(블록 61 + 토큰·대비 수정), `assets/qr-share.js`·`assets/compare-box.js`(포커스 트랩), `assets/retention.js`(aria-live·포커스 유지), `assets/sky-map.js`(터치 판), `assets/checkin-guide.js`·`assets/insurance-check.js`(h3), `404.html`(스킵 링크·포커스·36px), HTML 35개(`<main tabindex="-1">`), `tests/verify_site.py`(`check_round21_a11y()`).
 - 캐시 버스팅: `style.css`·`qr-share.js`·`compare-box.js`·`retention.js`·`sky-map.js`·`checkin-guide.js`·`insurance-check.js` → `?v=20261225a`.
 - `python3 tests/verify_site.py`: **통과 2637 · 실패 0** (JS 단위 테스트 834건 포함).
+
+## 54. 22차 — 2027 1월·설 신규 2종(유아·소아 항공권 비교기 · 여권 발급 기간·수수료) · 바닥글 '52종' 수정 · 공유/QR 입력값 복원(?s=) · PWA (2026-12-25)
+
+22차는 2027년 1월·설 연휴 여행 수요를 겨냥한 **전용 도구 2종**을 더하고(54→56 도구, 전용 30→32), 21차에 남은 **바닥글 `머니랩 … 52종` 하드코딩**을 없애고, **공유·QR 링크에 계산기 입력값을 담아 열면 그대로 복원**되게 만들고, **홈 화면에 추가(PWA)·오프라인 안내**를 붙인 회차입니다. 크리스마스 장식(xmas 블록·헤드 스크립트)은 건드리지 않았습니다.
+
+**① 바닥글 수정 — `52종` → 숫자 없는 문구**
+- 전 HTML(37페이지)의 `.site-footer__siblings`에서 `머니랩 (연봉·연말정산·세금 계산기 52종)` → **`머니랩 (연봉·연말정산·세금 계산기)`**. 머니랩 계산기 수가 늘어도 낡지 않게 숫자를 뺐습니다. `verify_site.py` `check_round22_new_tools`가 전 페이지 `52종` 0을 확인합니다.
+
+**② 2027 1월·설 신규 전용 2종 (중복 0 — 기존 54도구·전용 30종에 없는 주제)**
+- **`infant-child-fare.html` — 국제선 유아·소아(INF/CHD) 항공권 요금·무료 수하물·유모차 비교기** (travel 55번, 섹션 `#infant-child-fare`, 모듈 `assets/infant-child-fare.js`, prefix `icf`, OG `assets/og-infant-child-fare.png`)
+  - 국내 항공사 7곳(대한항공·아시아나·제주항공·진에어·트리니티항공(옛 티웨이)·에어부산·이스타)의 공식 홈페이지·운송약관을 2026-12-25 기준으로 정리: 유아 국내선 무료·국제선 성인 정상운임 10%(KE·OZ·7C·LJ), 소아 국내 75%(KE·OZ)·90%(BX)·10% 할인(7C FLEX·LJ 지니/플렉스)·편도 5,000원 할인(TW·ZE), 국제선 일부 75%(7C)·25% 할인(TW). 공식 비율이 없는 항공사(TW·BX·ZE 유아 국제선, 국제선 소아 다수)는 숫자를 지어내지 않고 '확인 필요'로 표시합니다.
+  - 입력: 만 나이(0~17) · 항공사 · 노선(국제/국내) · 성인 정상운임 · 아이 수(1~4) · 유모차 접은 세 변 합(cm, 115cm 이하 기내 반입 / 초과 탑승구 위탁). 출력: 유아·소아·성인 구분, 요금 추정, 무료 위탁 10kg·요람(배시넷)·카시트·동반 기준 7행, 생후 탑승 가능 일수, 나이 계산 기준(구간별 탑승일 vs 최초 출발일).
+  - 가이드 표 4개(요금·무료 위탁/요람·유모차·동반/카시트, 28행), FAQ 6문항(화면↔FAQPage JSON-LD 일치), BreadcrumbList, 예시 6종.
+- **`passport-issuance.html` — 여권 발급·재발급 기간·수수료 계산기** (travel 56번, 섹션 `#passport-issuance`, 모듈 `assets/passport-issuance.js`, prefix `pvi`, OG `assets/og-passport-issuance.png`)
+  - 2026-03-01 시행 수수료(외교부 여권안내): 10년 복수 58면 52,000원(40,000+국제교류기여금 12,000)·26면 49,000원, 5년 복수(만 8세 이상) 44,000/41,000원, 만 8세 미만 35,000/32,000원, 긴급여권 50,000원, 잔여 유효기간 부여 27,000원, 여행증명서 25,000원. 처리기간 정부24 총 8일(긴급·여행증명서 1일)에서 주말·법정공휴일을 뺀 **영업일 기준 8번째 영업일**을 발급일로 계산, 개별 우편배송 5,500원·+4영업일(카드만), 온라인 재발급 가능 여부(정부24·KB스타뱅킹·재외동포365 / 최초 발급·분실·훼손·정보 변경은 방문만), 2027년 공휴일 24일(우주항공청 월력요항; 설 연휴 2/6~9·대체 2/9) 반영 → **출발일까지 여유(D-day)** 판정(ok / 아슬아슬 1~3일 / 늦음 → 긴급여권 안내).
+  - 가이드 표 4개(수수료표 11행·처리기간 6행·온라인 재발급 8행·2027 설 역산 타임라인 6행), FAQ 6문항(일치), 준비 서류(나이·사유별), 예시 6종.
+- 두 페이지 모두 기존 전용 페이지 규칙 준수: 첫 화면 도구 즉시 동작(기본값 결과 미리 렌더 → CLS 0.0000), 쿠팡 추천 3종 + `subId=ap-infant-child-fare` / `ap-passport-issuance`(travel 판은 `ap-tr-*`) + 공정위 고지, `share-result.js`·`share-card.js`(providers.icf·pvi)·`promo.js`·`retention.js`·`compare-box.js`·`print-report.js`·`qr-share.js`·`url-state.js`·`pwa.js`, 점프 바 6개, xmas 장면 포함(원복 스크립트 `*.html` glob 대상).
+- 연동: `travel.html`(55·56번 섹션 + 접힌 목차 58항목 + '서른두 가지' 문단 + 검색 항목 90개 + FAQ 57번·출처 58번), `index.html`(도구 85개·`도구 85개를 모두 보여줍니다`·설/겨울 허브에 여권 발급 기간·유아·소아 항공권 추가), `guide.html`(심화 P·Q + 목차 + 자료 출처), `sitemap.xml`(37 URL, 신규 2종 lastmod 2026-12-25), `assets/home-search.js`(TOOLS 2키), `assets/retention.js`(카탈로그 49종), `assets/share-card.js`(providers.icf·pvi).
+
+**③ 공유·QR 링크 입력값 복원(`assets/url-state.js`, 신규) — 전 도구 전수 검증**
+- `?s=v1~키:값~키:값…` 형식(기본값과 다른 값 + 사용자가 만졌다가 첫 상태로 돌아온 값만). 값은 `% ~ : & # = + 공백`만 퍼센트 인코딩하고 한글은 그대로 둬 링크를 짧게(QR 180바이트 안에 들도록). 전용 페이지는 입력 id 공통 접두어(예 `liq-`, `icf-`)를 떼어 키를 만들고, id가 없는 동적 행은 `data-*` 속성+인덱스(`dfc-field.kind#1`, `crow-field.amount#1`, `cl-id.passport`, `oc-field.price#0`)로 키를 만듭니다.
+- `qr-share.js`의 `currentShareUrl`이 `AirPickUrlState.buildFor`를 거치게 하고(기본값이면 `?s=` 없음, 기존 동작 유지), `compare-box.js` '다시 열기' 링크에도 같은 상태를 붙입니다. 열면 `DOMContentLoaded`(travel은 `TravelLazy.whenReady`) 뒤 `input`+`change` 이벤트를 쏘며 값을 채우고 `공유 링크의 입력값 N개를 불러왔습니다` 토스트(고정 위치, CLS 0)를 4초 띄웁니다.
+- 도구의 연동 동작(국가를 바꾸면 세금 포함 스위치가 자동 켜지는 등)까지 같게 복원되도록 **첫 상태 스냅샷**(섹션별·지연 로딩 섹션은 스크립트 실행 직후 기록) + **만진 컨트롤 기록**(input/change/click 캡처)으로 판정합니다. 잘못된 값(숫자 입력에 `abc`, 없는 옵션, 모르는 `v9` 버전)은 조용히 건너뜁니다. 네트워크·저장소를 쓰지 않고 URL에만 담습니다.
+- 함께 고친 것: `assets/dutyfree-compare.js` 동적 행에 `data-dfc-field` 부여(+`dutyfree-compare.html` 정적 첫 행), `assets/travel.js` `crow__select/input`에 `data-crow-field`(dutyfree 계산 행), 버전 `travel.js?v=20261225a`·`dutyfree-compare.js?v=20261225a`.
+- **전수 검증(Playwright 로컬, `downloads/round22-2026-12-25/restore-sweep.json`)**: 전용 32 + dutyfree(2패널) + travel QR 섹션 32 + travel QR 없는 입력 섹션 18 = **82개 도구**: 71개 'ok'(수정 입력값·결과 텍스트 100% 일치·콘솔 오류 0), 11개는 검색·필터/참조형이라 복원 대상 입력 없음(emergency·terminal·terminal-guide·emergency-phrase·baggage·airline-baggage·lounges·destinations·phrasebook·local-guide·bus-routes). QR 이미지는 61개(QR 버튼 있는 도구) 모두 생성됐고 링크 길이 최대 175자.
+- **한계**: `overseas-customs` 2번째 주문 줄·`trip-split` 추가 인원처럼 사용자가 버튼으로 새로 추가한 행은 링크에 담겨도 복원 시 새로 만들지 못함(기본 1행만 복원). 체크리스트(localStorage 저장)는 링크 값으로 체크는 복원되지만 그 페이지의 로컬 저장 목록을 덮어쓰지는 않습니다(열면 그 브라우저 기록에 저장됨).
+
+**④ PWA(홈 화면에 추가·오프라인 안내)**
+- `manifest.webmanifest`: name `에어픽 — 공항 운항 조회·여행 도구`, short_name `에어픽`, `start_url: "./"`, `scope: "./"`, `display: standalone`, `theme_color #0b1a2b`, `background_color #f4f6fb`, 아이콘 `assets/icon-192.png`·`icon-512.png`(any, 둥근 모서리) · `icon-maskable-512.png`(maskable, 안전 영역), `assets/favicon.svg` 색·비행기 모양 그대로 새로 생성(PIL).
+- `sw.js`: `CACHE_VERSION = 'airpick-20261225a'`. install에서 offline.html·manifest·style.css·아이콘 8개 프리캐시, activate에서 `airpick-` 구버전 캐시 삭제+`clients.claim`. **HTML 문서는 network-first**(실패 시 `offline.html`), 같은 출처 정적 자산만 cache-first+뒤에서 갱신(stale-while-revalidate). **다른 출처(광고·애드센스·쿠팡·환율/운항 API)는 `if (url.origin !== self.location.origin) return;`로 절대 캐시하지 않고**, `/api/`·`sw.js`·`manifest.webmanifest`도 캐시 제외. `cache.put` 호출은 same-origin `basic` 응답 한 곳뿐.
+- `offline.html`(noindex, 스킵링크·본문 타깃·홈/여행 도구 링크·다시 시도 버튼, 광고·xmas 없음, `style.css?v=20261225b`), `assets/pwa.js`(load 뒤 https/localhost에서만 `./sw.js` 등록, CLS 영향 0).
+- 전 HTML 37페이지 `<head>`에 `<link rel="manifest" href="manifest.webmanifest" />` + `pwa.js` 추가. `privacy.html`에 서비스 워커 캐시·외부 캐시 금지·공유 링크 `?s=` 입력값 안내 추가.
+
+**⑤ 검증**
+- `python3 tests/verify_site.py`: **통과 2701 · 실패 0** (JS 단위 테스트 869건 = 기존 834 + 신규 `tests/infant-child-fare.test.js` 11 · `tests/passport-issuance.test.js` 11 · `tests/url-state.test.js` 13).
+- `check_round22_new_tools()`(신규 2종·바닥글 52종 0·연동·모듈 강제 검사 포함) + `check_round22_pwa()`(manifest 파싱·아이콘 실제 PNG 크기·sw.js 필수/금지 문자열·cache.put 1곳·전 페이지 링크·offline.html·privacy·CSS 블록 62) 추가.
+- 로컬 Playwright: 37페이지×1280/390 가로 넘침 0·콘솔 오류 0·manifest 200·아이콘 200·**전 페이지 SW active**(`sweep-local-1280.json`·`sweep-local-390.json`). CLS(`cls-local.json`): 전용 32페이지 1280 **0.0000**, 신규 2종 390 **0.0000**, `?s=` 복원 상태 **0.0000**, travel 0.0000. (로컬 index@390은 API 차단 시 `#demo-banner`(샘플 시간표 안내)가 400ms경 나타나며 밀리는 기존 동작 0.10 — live는 데모 배너 없음.)
+- 엣지(`edge-tests.json`): 기본값 QR 링크 `?s=` 없음·QR SVG 있음 / 잘못된 `?s=` 값은 무시(숫자 아닌 값·없는 옵션·모르는 버전) / 오프라인 새로고침 → `offline.html`(제목·h1·style.css 2시트 적용·noindex) · 오프라인에서 캐시 자산 fetch 200 · 온라인 복귀 시 network-first 정상 · 캐시 8개 전부 same-origin(외부 0).
+- 스크린샷(`downloads/round22-2026-12-25/`): `airpick-new1-1280.png`·`airpick-new2-1280.png`·`airpick-footer-fixed-390.png`·`airpick-home-390.png`(라이브) + 로컬 `local-*.png`.
+- **미확인·한계**: 180바이트를 넘는 `?s=` 링크는 QR 그림 대신 "링크 복사"로만 공유(라운드20 설계 그대로, 이번 검증 최대 175자). 카카오톡 등 앱 인앱 브라우저의 실제 홈 화면 추가(PWA install) 흐름은 헤드리스에서 재현 불가 — manifest 파싱·SW 등록·오프라인 폴백·아이콘 응답까지 확인. iOS Safari의 standalone 설치 아이콘 적용·아이폰 스플래시는 실기기 확인 필요.
