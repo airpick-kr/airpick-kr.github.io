@@ -1521,193 +1521,6 @@ strong { font-weight: 700; }
 /* select.input 은 기본 화살표를 그대로 쓰되 높이만 맞춥니다. */
 select.input { padding-right: 10px; cursor: pointer; }
 
-/* =========================================================
-   🎄 xmas-season — 산타 썰매 & 크리스마스 장식 (2026-12-18 ~ 12-26)
-   · 노출 조건: <html class="xmas-season"> 일 때만 (각 페이지 head의 시즌 스크립트가 부여)
-   · 자동 원복: 2026-12-27 00:00 KST 이후에는 스크립트가 클래스를 붙이지 않아 아래 규칙 전체가 무효
-     → 유류할증료 띠·공항 날씨 카드·항로 지도·광고 등 상시 기능은 시즌과 무관하게 그대로 남습니다.
-   · 구성: 인라인 SVG + 순수 CSS (외부 이미지·핫링크 없음, JS 눈 애니메이션·리스너 없음)
-   ========================================================= */
-.xmas-lights, .xmas-scene, .xmas-badge { display: none; }
-
-/* ---------------------------------------------- 상단 전구 가랜드 */
-html.xmas-season .xmas-lights {
-  display: block;
-  position: relative;
-  height: 22px;
-  margin: 0;
-  pointer-events: none;
-  user-select: none;
-}
-.xmas-lights__wire { position: absolute; top: 0; left: 0; width: 100%; height: 22px; }
-.xmas-lights__bulb {
-  position: absolute;
-  margin-top: -6px;
-  width: 10px;
-  height: 13px;
-  transform: translateX(-50%);
-  border-radius: 50% 50% 46% 46% / 42% 42% 58% 58%;
-  background: var(--bulb, #ef5350);
-  box-shadow: 0 0 9px 1px var(--glow, rgba(239, 83, 80, .55));
-}
-.xmas-lights__bulb::before {
-  content: "";
-  position: absolute;
-  top: -4px;
-  left: 50%;
-  width: 6px;
-  height: 5px;
-  margin-left: -3px;
-  border-radius: 2px;
-  background: #2f6b57;
-}
-html.xmas-season .xmas-lights__bulb { animation: xmas-twinkle 3.6s ease-in-out infinite; }
-html.xmas-season .xmas-lights__bulb:nth-child(3n) { animation-duration: 4.9s; animation-delay: -1.3s; }
-html.xmas-season .xmas-lights__bulb:nth-child(4n) { animation-duration: 5.8s; animation-delay: -2.6s; }
-@keyframes xmas-twinkle { 0%, 100% { opacity: 1; } 50% { opacity: .58; } }
-
-/* ---------------------------------------------- 로고 산타 모자 */
-.xmas-hat { display: none; position: absolute; top: -10px; right: -8px; width: 24px; height: 19px; transform: rotate(14deg); pointer-events: none; }
-html.xmas-season .xmas-hat { display: block; }
-
-/* ---------------------------------------------- 밤하늘 히어로 */
-html.xmas-season .hero {
-  position: relative;
-  overflow: hidden;
-  color: #eaf2fb;
-  background:
-    radial-gradient(760px 320px at 82% -10%, rgba(56, 189, 248, .26), transparent 70%),
-    radial-gradient(620px 280px at 6% 4%, rgba(99, 102, 241, .16), transparent 68%),
-    radial-gradient(520px 240px at 42% 116%, rgba(16, 185, 129, .12), transparent 72%),
-    linear-gradient(176deg, #08192b 0%, #0a2137 46%, #0c2b42 76%, #113650 100%);
-  border-bottom: 1px solid #16324a;
-}
-/* 눈발 — 반복되는 작은 점(이미지·스크립트 없음) */
-html.xmas-season .hero::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: .55;
-  background-image:
-    radial-gradient(1.6px 1.6px at 18% 22%, #ffffff 50%, transparent 51%),
-    radial-gradient(1.3px 1.3px at 64% 12%, #ffffff 50%, transparent 51%),
-    radial-gradient(1.5px 1.5px at 88% 38%, #ffffff 50%, transparent 51%),
-    radial-gradient(1.2px 1.2px at 34% 62%, #ffffff 50%, transparent 51%),
-    radial-gradient(1.4px 1.4px at 76% 74%, #ffffff 50%, transparent 51%),
-    radial-gradient(1.1px 1.1px at 8% 84%, #ffffff 50%, transparent 51%);
-  background-size: 340px 260px;
-  background-repeat: repeat;
-}
-html.xmas-season .hero__inner { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(120px, 176px); column-gap: clamp(10px, 2.4vw, 30px); align-items: center; padding-block: 4px 6px; }
-html.xmas-season .hero__text { grid-column: 1; grid-row: 1; }
-html.xmas-season .hero h1 { color: #ffffff; }
-html.xmas-season .hero__lead { color: #c6dcef; }
-html.xmas-season .hero__lead strong { color: #ffffff; }
-html.xmas-season .hero .hero__points li {
-  background: rgba(255, 255, 255, .08);
-  border-color: rgba(255, 255, 255, .18);
-  color: #eaf2fb;
-  box-shadow: none;
-}
-html.xmas-season .hero .hero__points li span { color: #a6c0d6; }
-html.xmas-season .hero .hero__points li a { color: #7dd3fc; }
-html.xmas-season .skip-link { color: var(--ink); }
-
-/* ---------------------------------------------- 산타 썰매 장면 */
-html.xmas-season .xmas-scene {
-  display: block;
-  grid-column: 2;
-  grid-row: 1;
-  align-self: center;
-  justify-self: end;
-  width: 100%;
-  max-width: 176px;
-  min-width: 0;
-}
-.xmas-scene__frame { aspect-ratio: 16 / 7; min-height: 0; overflow: hidden; border-radius: 10px; }
-.xmas-scene__svg { display: block; width: 100%; height: 100%; }
-.xmas-scene__cap {
-  margin: 2px 6px 0 0;
-  text-align: right;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: .01em;
-  color: #f7d488;
-  opacity: .82;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-/* ---------------------------------------------- 시즌 배지 (어두운 히어로용) */
-html.xmas-season .xmas-badge {
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: .12rem .4rem;
-  max-width: 100%;
-  margin: 0 0 4px;
-  padding: 2px 9px;
-  border: 1px solid rgba(253, 230, 138, .42);
-  border-radius: 999px;
-  background: rgba(255, 255, 255, .08);
-  box-shadow: 0 8px 18px -14px rgba(0, 0, 0, .7);
-  color: #f1f5f9;
-  font-size: 10.5px;
-  font-weight: 700;
-  line-height: 1.3;
-  letter-spacing: -.01em;
-  word-break: keep-all;
-}
-html.xmas-season .xmas-badge__tag { color: #ffffff; font-weight: 800; white-space: nowrap; }
-html.xmas-season .xmas-badge__sep { color: rgba(253, 230, 138, .72); }
-html.xmas-season .xmas-badge__sub { color: #fde68a; font-weight: 700; }
-
-/* ---------------------------------------------- travel.html 페이지 히어로 */
-html.xmas-season .page-hero {
-  position: relative;
-  overflow: hidden;
-  color: #eaf2fb;
-  background:
-    radial-gradient(700px 300px at 86% -14%, rgba(56, 189, 248, .24), transparent 70%),
-    radial-gradient(560px 260px at 4% 8%, rgba(99, 102, 241, .15), transparent 68%),
-    linear-gradient(176deg, #08192b 0%, #0a2137 52%, #10334b 100%);
-  border-bottom: 1px solid #16324a;
-}
-html.xmas-season .page-hero h1 { color: #ffffff; }
-html.xmas-season .page-hero p { color: #c6dcef; }
-html.xmas-season .page-hero .wrap {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(120px, 190px);
-  column-gap: clamp(10px, 2.4vw, 30px);
-  align-items: center;
-}
-html.xmas-season .page-hero .xmas-scene { max-width: 190px; margin: 0; justify-self: end; }
-html.xmas-season .page-hero .xmas-lights { margin-bottom: 2px; }
-
-/* ---------------------------------------------- 반응형 */
-@media (max-width: 760px) {
-  html.xmas-season .hero__inner { grid-template-columns: minmax(0, 1fr) 84px; column-gap: 10px; }
-  html.xmas-season .xmas-scene { max-width: 84px; justify-self: end; margin-bottom: 0; }
-  html.xmas-season .xmas-scene__frame { aspect-ratio: 5 / 4; border-radius: 8px; }
-  html.xmas-season .xmas-scene__cap { text-align: center; margin: 3px 0 0; font-size: 9.5px; letter-spacing: 0; }
-  html.xmas-season .page-hero .wrap { grid-template-columns: minmax(0, 1fr) 84px; column-gap: 10px; }
-  html.xmas-season .page-hero .xmas-scene { max-width: 84px; margin: 0; justify-self: end; }
-}
-@media (max-width: 560px) {
-  html.xmas-season .xmas-lights { height: 22px; }
-  html.xmas-season .xmas-lights__wire { height: 22px; }
-  .xmas-lights__bulb { width: 8px; height: 11px; }
-  html.xmas-season .xmas-badge { font-size: 10.5px; padding: 2px 9px; row-gap: .15rem; margin-bottom: 4px; }
-  html.xmas-season .xmas-badge__sep,
-  html.xmas-season .xmas-badge__sub { display: none; }
-  html.xmas-season .xmas-scene__cap { font-size: 9px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  html.xmas-season .xmas-lights__bulb { animation: none; }
-}
-
 /* ---------------------------------------------------------
    ⛽ 유류할증료 변동 요약 (시즌과 무관한 상시 콘텐츠)
    --------------------------------------------------------- */
@@ -4612,7 +4425,7 @@ html.has-airpick-history .retention-strip {
 
 /* =========================================================================
    2027 설·겨울 여행 준비 허브(index.html 상단 상시 1줄 스트립)
-   · 크리스마스 시즌 장식(xmas)과 분리 — 2026-12-27 원복 후에도 그대로 남습니다.
+   · 2026-12-27 크리스마스 시즌 원복 후에도 그대로 남는 상시 스트립입니다.
    · 한 줄 가로 스크롤·높이 고정이라 첫 항공편 행을 밀지 않고 CLS 도 없습니다.
    ========================================================================= */
 .winter-hub { background: #f0f7ff; border-bottom: 1px solid #cfe3f7; }
@@ -4894,7 +4707,7 @@ html.has-airpick-history .retention-strip {
 .retention-chip__remove:focus-visible { outline: 2px solid var(--sky); outline-offset: 2px; }
 @media (max-width: 640px) { .retention-chip__remove { min-height: 32px; width: 30px; } }
 
-/* ===== 58. 19차: 도구 빠른 검색·분야 필터 (xmas 블록 밖) ===== */
+/* ===== 58. 19차: 도구 빠른 검색·분야 필터 ===== */
 .tool-finder { margin: 0 0 10px; }
 .features .tool-finder { margin: 0 0 12px; }
 .tool-search { position: relative; display: flex; align-items: center; height: 46px; max-width: 520px; margin: 0 0 9px; }
@@ -4935,7 +4748,7 @@ html.has-airpick-history .retention-strip {
 .guide-toc .tool-search { margin-bottom: 8px; }
 .guide-toc .hs-note { margin-bottom: 6px; }
 
-/* ===== 59. 19차: 비교함 (결과 저장·나란히 비교) (xmas 블록 밖) ===== */
+/* ===== 59. 19차: 비교함 (결과 저장·나란히 비교) ===== */
 .cmp-chip {
   position: fixed; right: 16px; bottom: max(16px, env(safe-area-inset-bottom)); z-index: 70;
   display: inline-flex; align-items: center; min-height: 42px; padding: 0 16px;
@@ -5065,15 +4878,11 @@ td.cmp-cell.is-badge.cmp-tone--info { background: var(--accent-soft); }
 /* ===== 61. 21차: 접근성(대비·포커스 링) · 터치 타깃 36px · 11px 미만 라벨 (시즌 블록 밖) ===== */
 
 /* --- 1) 색 대비 WCAG AA --- */
-/* 시즌 배지 색 보정으로 스킵 링크 글자가 남색 위 남색(1.02:1)이 되던 문제 → 흰색(17:1) */
-html.xmas-season .skip-link { color: #fff; }
 /* 바닥글 '문의' 보조 문구: 남색 위 #64748b 3.69:1 → 9.1:1 */
 .site-footer .muted,
 .site-footer__brand p.muted { color: #a9bdd1; }
 
 /* --- 2) 포커스 링: 밝은 배경은 진한 파랑(#0369a1, 흰 배경 5.93:1), 어두운 배경은 밝은 하늘색 --- */
-html.xmas-season .hero .hero__points li a:focus-visible,
-html.xmas-season .page-hero :focus-visible,
 .skip-link:focus-visible,
 .site-footer :focus-visible,
 .cmp-chip:focus-visible { outline-color: #7dd3fc; outline-offset: 2px; }
@@ -5180,7 +4989,7 @@ html.xmas-season .page-hero :focus-visible,
   .bsum__grid { flex-wrap: wrap; row-gap: 2px; }
 }
 
-/* ===== 60. 20차: 인쇄/PDF 리포트 · QR 링크 공유 (xmas 블록 밖) ===== */
+/* ===== 60. 20차: 인쇄/PDF 리포트 · QR 링크 공유 ===== */
 
 /* --- 인쇄 전용 리포트 헤더·하단 안내 (화면에서는 숨김 → CLS 0) --- */
 .print-report,
@@ -5246,7 +5055,6 @@ html.xmas-season .page-hero :focus-visible,
   html, body { background: #ffffff !important; }
   body { font-size: 10.5pt; line-height: 1.5; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .skip-link, .site-header, .nav, .jumpbar,
-  .xmas-lights, .xmas-scene, .xmas-badge, .xmas-hat,
   .banner, .ad-slot, .promo, .coupang-banner, .shop-pick, .trip-aff, .see-also, .fxstrip,
   .site-footer, .site-footer__nav, .site-footer__siblings,
   .tool-finder, .tool-search, .hs-filter, .tool-empty,
@@ -6116,10 +5924,7 @@ html[data-theme="dark"] .recent-tool:hover { border-color: #1d5673; background: 
 html[data-theme="dark"] .recent-tools__clear:hover { background: #10283a; }
 @media print { .recent-tools { display: none !important; } }
 
-/* 24차: xmas 시즌 히어로도 마지막 문구 줄이 운항표 카드에 닿지 않게 아래 여백만 넓힘
-   (🎄 xmas 블록 안은 건드리지 않고, 블록 밖 이 규칙으로만 덮어씁니다 — 12/27 원복 뒤에도 남아도 무해) */
-html.xmas-season .hero__inner { padding-block: 4px clamp(18px, 1.8vw, 24px); }
+/* 24차: 모바일(559px 이하)에서 히어로 마지막 문구 줄이 운항표 카드에 닿지 않도록 아래 여백 24px 유지 */
 @media (max-width: 559px) {
-  html.xmas-season .hero__inner { padding-block: 4px 24px; }
   .hero__inner { padding-block: 4px 24px; }
 }
