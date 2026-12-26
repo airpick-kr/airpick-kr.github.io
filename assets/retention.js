@@ -223,17 +223,21 @@
       '<span class="retention-strip__label retention-strip__label--fav">★ 즐겨찾기</span>' + links + '</div>';
   }
 
-  function stripHTML(state) {
+  /* opts.onlyFavs — 홈(index.html)에 24차 '최근 쓴 도구 · 이어하기' 카드(#recent-tools)가 있으면
+     최근 목록은 그 카드가 맡으므로 스트립은 즐겨찾기만 보여 줍니다(같은 목록 중복 방지). */
+  function stripHTML(state, opts) {
     var cur = normalizeState(state);
     var items = visibleItems(cur);
+    var onlyFavs = !!(opts && opts.onlyFavs);
     if (!items.recent.length && !items.favs.length) return '';
     var parts = [];
-    if (items.recent.length) {
+    if (items.recent.length && !onlyFavs) {
       parts.push(groupHTML('최근', '', '최근 본 여행 도구', items.recent, 'retention-chip'));
     }
     if (items.favs.length) {
       parts.push(favGroupHTML(items.favs));
     }
+    if (!parts.length) return '';
     var html = '<div class="wrap retention-strip__inner">';
     for (var i = 0; i < parts.length; i++) {
       if (i > 0) html += '<span class="retention-strip__sep" aria-hidden="true"></span>';
@@ -267,9 +271,12 @@
     var strip = d.getElementById('retention-strip');
     if (!strip) return;
     var cur = state ? normalizeState(state) : readState();
-    strip.innerHTML = stripHTML(cur);
-    if (hasItems(cur) && d.documentElement && d.documentElement.classList) {
-      d.documentElement.classList.add(HTML_CLASS);
+    var onlyFavs = !!(d.getElementById('recent-tools'));
+    strip.innerHTML = stripHTML(cur, onlyFavs ? { onlyFavs: true } : null);
+    var visible = onlyFavs ? (cur.favs.length > 0) : hasItems(cur);
+    if (d.documentElement && d.documentElement.classList) {
+      if (visible) d.documentElement.classList.add(HTML_CLASS);
+      else d.documentElement.classList.remove(HTML_CLASS);
     }
   }
 

@@ -1,5 +1,5 @@
 /* =========================================================================
-   에어픽(AirPick) — Service Worker (22차 PWA · 23차 CACHE_VERSION 갱신)
+   에어픽(AirPick) — Service Worker (22차 PWA · 24차 CACHE_VERSION 갱신)
    -------------------------------------------------------------------------
    · HTML 문서: network-first — 배포 즉시 새 내용을 받고, 오프라인일 때만
      offline.html 을 대신 보여 줍니다(HTML 자체는 캐시하지 않아 낡은 문서가 남지 않음).
@@ -8,7 +8,7 @@
      않습니다. 같은 출처라도 /api/ 경로와 sw.js·manifest 는 캐시하지 않습니다.
    · CACHE_VERSION 을 올리면 activate 단계에서 예전 캐시를 모두 지웁니다.
    ========================================================================= */
-var CACHE_VERSION = 'airpick-20261225c';
+var CACHE_VERSION = 'airpick-20261226a';
 var CACHE_NAME = 'airpick-static-' + CACHE_VERSION;
 var OFFLINE_URL = './offline.html';
 
@@ -17,6 +17,7 @@ var PRECACHE = [
   './manifest.webmanifest',
   './assets/style.css',
   './assets/prefs.js',
+  './assets/recent-tools.js',
   './assets/favicon.svg',
   './assets/apple-touch-icon.png',
   './assets/icon-192.png',

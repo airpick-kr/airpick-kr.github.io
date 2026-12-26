@@ -149,7 +149,7 @@ strong { font-weight: 700; }
     linear-gradient(180deg, #ffffff, #f4f6fb);
   border-bottom: 1px solid var(--line);
 }
-.hero__inner { padding-block: clamp(4px, .8vw, 6px) clamp(6px, 1vw, 8px); }
+.hero__inner { padding-block: clamp(4px, .8vw, 6px) clamp(18px, 1.8vw, 24px); }
 .hero__text { min-width: 0; }
 .hero h1 { max-width: none; font-size: clamp(1.3rem, 2.6vw, 1.68rem); margin: 0 0 .16em; }
 .hero__lead { max-width: 96ch; color: var(--ink-2); font-size: clamp(.9rem, 2.3vw, .98rem); line-height: 1.45; margin: 0; text-wrap: pretty; }
@@ -2379,7 +2379,8 @@ html.xmas-season .page-hero .xmas-lights { margin-bottom: 2px; }
 /* ================================================== 첫 화면 컴팩트 (390px)
    들어가자마자 공항 선택·검색·운항표가 올라오도록 상단 여백과 컨트롤 높이를 줄입니다. */
 @media (max-width: 559px) {
-  .hero__inner { padding-block: 4px 6px; }
+  /* 24차: 히어로 마지막 문구 줄이 아래 운항표 카드(겹침 -14px)에 닿지 않도록 아래 여백만 넓힙니다. */
+  .hero__inner { padding-block: 4px 24px; }
   .hero h1, .page-hero h1, .hero__lead { word-break: keep-all; }
   .hero h1 { font-size: 1.16rem; margin-bottom: .14em; }
   .br-sm { display: inline; }
@@ -6053,4 +6054,72 @@ html[data-theme="dark"] input[type="date"] { color-scheme: dark; }
 @media print {
   html[data-theme="dark"] { color-scheme: light; }
   html[data-font] { zoom: 1; }
+}
+
+/* ===== 64. 24차: 홈 '최근 쓴 도구 · 이어하기' · 히어로 여백 · 결과 기반 쿠팡 추천 (시즌 블록 밖) =====
+/* =========================================================================
+   24차: 홈 '최근 쓴 도구 · 이어하기' (#recent-tools) — 재방문 장치 (시즌 블록 밖)
+   · <head> 인라인 스크립트가 첫 페인트 전에 html.has-airpick-recent 를 붙일 때만 보입니다.
+     첫 방문자(기록 없음)는 display:none → 높이 0px, 첫 화면 높이·CLS 변화 0.
+   · 카드 높이를 고정(104px)하고 목록은 한 줄 가로 스크롤이라 항목이 늘어도 높이가 바뀌지 않습니다.
+   · 보이는 동안에는 운항표 카드의 히어로 겹침(-14px)을 풀어 카드와 겹치지 않게 합니다.
+   ========================================================================= */
+.recent-tools { display: none; }
+html.has-airpick-recent .recent-tools { display: block; margin: 14px 0 0; }
+.recent-tools__inner {
+  height: 104px; overflow: hidden;
+  padding: 10px 12px 10px;
+  background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+  box-shadow: var(--shadow);
+}
+.recent-tools__head { display: flex; align-items: center; justify-content: space-between; gap: 10px; height: 28px; margin-bottom: 6px; }
+.recent-tools__title { margin: 0; font-size: .92rem; line-height: 1.2; letter-spacing: -.01em; color: var(--ink); }
+.recent-tools__sub { margin-left: 4px; font-size: 12px; font-weight: 800; color: var(--accent-ink); }
+.recent-tools__clear {
+  flex: none; min-height: 28px; padding: 4px 10px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--card); color: var(--muted);
+  font-size: 11.5px; font-weight: 700; cursor: pointer;
+}
+.recent-tools__clear:hover { border-color: var(--sky); color: var(--ink); }
+.recent-tools__clear:focus-visible, .recent-tool__remove:focus-visible, .recent-tool__link:focus-visible { outline: 2px solid var(--sky); outline-offset: 2px; }
+.recent-tools__list {
+  display: flex; gap: 8px; height: 50px; margin: 0; padding: 0 0 2px;
+  list-style: none; overflow-x: auto; overflow-y: hidden; white-space: nowrap;
+  scrollbar-width: none; -webkit-overflow-scrolling: touch;
+}
+.recent-tools__list::-webkit-scrollbar { display: none; }
+.recent-tool {
+  flex: none; display: inline-flex; align-items: stretch; height: 44px;
+  border: 1px solid var(--line); border-radius: 12px; background: var(--card);
+  transition: border-color .15s ease, background .15s ease;
+}
+.recent-tool:hover { border-color: #bae6fd; background: #f8fcff; }
+.recent-tool__link {
+  display: inline-flex; flex-direction: column; justify-content: center; gap: 1px;
+  min-height: 44px; padding: 3px 10px 3px 12px; text-decoration: none; color: var(--ink);
+}
+.recent-tool__name { font-size: 12.5px; font-weight: 800; line-height: 1.2; }
+.recent-tool__go { font-size: 11.5px; font-weight: 700; line-height: 1.2; color: var(--accent-ink); }
+.recent-tool__go--plain { color: var(--muted); }
+.recent-tool__remove {
+  flex: none; width: 34px; min-height: 44px; padding: 0; border: 0; border-left: 1px solid var(--line-2);
+  background: transparent; color: var(--muted); font-size: 15px; line-height: 1; cursor: pointer;
+}
+.recent-tool__remove:hover { color: var(--red); }
+html.has-airpick-recent .board { margin-top: 12px; }
+@media (max-width: 559px) {
+  html.has-airpick-recent .recent-tools { margin-top: 10px; }
+  .recent-tools__inner { padding: 9px 10px 9px; }
+  html.has-airpick-recent .board { margin-top: 10px; }
+}
+html[data-theme="dark"] .recent-tool:hover { border-color: #1d5673; background: #10283a; }
+html[data-theme="dark"] .recent-tools__clear:hover { background: #10283a; }
+@media print { .recent-tools { display: none !important; } }
+
+/* 24차: xmas 시즌 히어로도 마지막 문구 줄이 운항표 카드에 닿지 않게 아래 여백만 넓힘
+   (🎄 xmas 블록 안은 건드리지 않고, 블록 밖 이 규칙으로만 덮어씁니다 — 12/27 원복 뒤에도 남아도 무해) */
+html.xmas-season .hero__inner { padding-block: 4px clamp(18px, 1.8vw, 24px); }
+@media (max-width: 559px) {
+  html.xmas-season .hero__inner { padding-block: 4px 24px; }
+  .hero__inner { padding-block: 4px 24px; }
 }

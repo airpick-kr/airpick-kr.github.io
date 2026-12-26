@@ -32,7 +32,7 @@
 <link rel="manifest" href="manifest.webmanifest" />
 <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin />
 <link rel="preconnect" href="https://ads-partners.coupang.com" />
-<link rel="stylesheet" href="assets/style.css?v=20261225c" />
+<link rel="stylesheet" href="assets/style.css?v=20261226a" />
 <!-- 23차: 다크모드 · 글자 크기 — 첫 페인트 전에 저장값(없으면 시스템 다크)을 즉시 적용합니다(FOUC 0). -->
 <script>
 (function () {
@@ -52,7 +52,21 @@
 (function () {
   try {
     var s = JSON.parse(localStorage.getItem('airpick.retention.v1') || 'null');
-    if (s && ((s.recent && s.recent.length) || (s.favs && s.favs.length))) document.documentElement.classList.add('has-airpick-history');
+    if (s && s.favs && s.favs.length) document.documentElement.classList.add('has-airpick-history');
+  } catch (e) {}
+})();
+</script>
+
+<script>
+/* 24차: 홈 '최근 쓴 도구 · 이어하기'(#recent-tools) 표시 여부를 첫 페인트 전에 정합니다.
+   새 저장 키(airpick.recent.v1)와 예전 최근 목록(airpick.retention.v1.recent) 중 하나라도 있으면 보이고,
+   기록이 없는 첫 방문자는 영역 전체가 display:none(높이 0px)이라 첫 화면 높이·CLS에 영향이 없습니다. */
+(function () {
+  try {
+    var c = JSON.parse(localStorage.getItem('airpick.recent.v1') || 'null');
+    var r = JSON.parse(localStorage.getItem('airpick.retention.v1') || 'null');
+    var has = (c && c.items && c.items.length) || (r && r.recent && r.recent.length);
+    if (has) document.documentElement.classList.add('has-airpick-recent');
   } catch (e) {}
 })();
 </script>
@@ -497,6 +511,18 @@
   </section>
 
   <div class="wrap">
+    <!-- 24차: 최근 쓴 도구 · 이어하기 (홈 재방문 장치) — 기록이 없으면 <head> 스크립트가 클래스를 붙이지 않아 통째로 숨김(높이 0) -->
+    <section id="recent-tools" class="recent-tools" aria-labelledby="recent-tools-title">
+      <div class="recent-tools__inner">
+        <div class="recent-tools__head">
+          <h2 id="recent-tools-title" class="recent-tools__title">최근 쓴 도구 <span class="recent-tools__sub">이어하기</span></h2>
+          <button type="button" id="recent-tools-clear" class="recent-tools__clear" hidden>전체 지우기</button>
+        </div>
+        <ul id="recent-tools-list" class="recent-tools__list"></ul>
+        <p id="recent-tools-status" class="sr-only" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
     <section id="board" class="board" aria-labelledby="board-title">
       <div class="board__head">
         <div>
@@ -1450,7 +1476,8 @@
 <script src="assets/weather.js?v=20261218g"></script>
 <script src="assets/app.js?v=20261222g"></script>
 <script src="assets/promo.js?v=20261218a"></script>
-<script src="assets/retention.js?v=20261225b" defer></script>
+<script src="assets/retention.js?v=20261226a" defer></script>
+<script src="assets/recent-tools.js?v=20261226a" defer></script>
 <script src="assets/compare-box.js?v=20261225b" defer></script>
 <script src="assets/home-search.js?v=20261225a" defer></script>
 <script src="assets/print-report.js?v=20261224b" defer></script>

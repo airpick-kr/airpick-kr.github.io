@@ -5,7 +5,7 @@
      DOM 을 전혀 만들지 않습니다(숨김 요소도 없음 → 높이·CLS 영향 0).
    · 승인 후 설정을 켜면 이 스크립트가 붙은 페이지의 <section class="promo"> 앞에
      공정위 고지문과 함께 담백한 예약 링크 목록(.trip-aff)을 한 번만 붙입니다.
-   · 링크는 rel="sponsored noopener" · target="_blank" 로 엽니다.
+   · 링크는 rel="noopener sponsored nofollow" · target="_blank" 로 엽니다.
    ========================================================================= */
 (function (g) {
   'use strict';
@@ -159,7 +159,7 @@
       a.className = 'trip-aff__link';
       a.href = l.href;
       a.target = '_blank';
-      a.rel = 'sponsored noopener';
+      a.rel = 'noopener sponsored nofollow';
       a.setAttribute('data-partner', l.key);
       a.textContent = l.name + ' · ' + l.label;
       li.appendChild(a);
@@ -233,7 +233,7 @@
       a.className = 'trip-aff__link';
       a.href = it.href;
       a.target = '_blank';
-      a.rel = 'sponsored noopener';
+      a.rel = 'noopener sponsored nofollow';
       a.setAttribute('data-partner', 'product');
       a.setAttribute('data-item', it.key);
       a.textContent = it.label;
