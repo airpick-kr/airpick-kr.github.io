@@ -1647,3 +1647,58 @@ AdSense(`pub-2802554156227715`)·`ads.txt`·쿠팡 배너, FAQ·출처·안내 �
 - **인쇄(라이브·다크+125%)**: `emulate_media('print')` → body `rgb(255,255,255)`·글자 `rgb(15,23,42)`·`zoom 1`·`.print-report` block·헤더 none.
 - **CLS(라이브, `live_extras.json`)**: `infant-child-fare`·`passport-issuance`(2회)·`liquid-carryon`·`privacy` **라이트·다크 × 1280·390 전부 0.0000**, index 0.0029/0.0048 · travel 0.0053/0 (라운드22와 같은 수준).
 - **스크린샷(`downloads/round23-2026-12-25/`, 라이브)**: `airpick-dark-home-1280.png` · `airpick-dark-home-390.png` · `airpick-passport-fixed-1280.png`(신청 방법 `방문 접수 — 시·군·구청` 잘림 없음) · `airpick-dark-qr-1280.png` · `airpick-large-font-390.png` + `airpick-dark-travel-1280.png` · `airpick-dark-infant-1280.png`. 데이터: `live-sweep-{light,dark}{1280,390}.json` · `live-large-font-390.json`.
+
+## 56. 24차 — 히어로 문구 여백 수정 · 홈 '최근 쓴 도구·이어하기' · 결과 기반 쿠팡 추천 정밀화 · 제휴 링크 rel=nofollow (2026-12-26)
+
+23차 옥에 티 하나와 재방문·전환 두 축을 다듬었습니다. **새 도구는 없고(56개 그대로)**, ① 390px 히어로 마지막 문구 줄이 운항표 카드에 닿던 문제, ② 홈 '최근 쓴 도구 · 이어하기'(로그인 없는 localStorage + `?s=` 마지막 입력값 복원), ③ 실제 계산·조회 결과에 따라 문구·키워드·`subId` 가 바뀌는 쿠팡 추천 8곳, ④ 쿠팡 파트너스 링크 `rel="noopener sponsored nofollow"` 통일을 반영했습니다. **🎄 xmas 시즌 블록(HTML 마크업·`assets/style.css` 1525–1711행)은 한 줄도 고치지 않았습니다.** `assets/affiliate-config.js` 의 `enabled: false` · `productSlots.enabled: false` 도 그대로입니다.
+
+**① 23차 옥에 티 — 히어로 문구와 운항표 카드 간격**
+- 문제: 390px에서 `.hero__lead`("국내 8개 공항 실시간 운항 조회")의 아랫변이 운항표 카드 상단(겹침 `margin-top: -14px`)보다 7px 안쪽에 들어가(글자 크기 112/125%에서는 8~9px) 카드 테두리에 닿았습니다. 1280px도 문구↔카드 간격이 0~-1.2px이었습니다.
+- 수정: `.hero__inner` 아래 여백만 넓힘 — 기본 `padding-block: clamp(4px, .8vw, 6px) clamp(18px, 1.8vw, 24px)`, ≤559px `.hero__inner { padding-block: 4px 24px; }`. xmas 히어로는 xmas 블록 안을 건드리지 않고 블록 64에서 `html.xmas-season .hero__inner` 규칙으로만 덮어씁니다(12/27 원복 뒤에도 무해).
+- 결과(로컬·라이브 실측): 문구↔카드 간격 **390px 라이트/다크 × 100/112/125% 모두 11~13.5px**, 1280px 13.8~17.1px. 첫 화면 정보량·CLS 영향 없음(운항표 카드 상단이 11~17px 내려갈 뿐).
+
+**② 홈 '최근 쓴 도구 · 이어하기' — `assets/recent-tools.js` · `airpick.recent.v1`**
+- 저장: `{ items: [{ id, s, ts }] }` 최대 **5개**. 전용 페이지 32종은 페이지를 열면 기록하고, 입력·선택을 바꾸면 `AirPickUrlState` 로 현재 입력값을 `?s=v1~키:값` 문자열로 캡처해 함께 저장(350ms 디바운스). `travel.html` 은 도구 섹션 입력·클릭·`#해시` 이동을 같은 방식으로 기록합니다.
+- 홈(`index.html`) 카드: `#recent-tools` — 제목 `최근 쓴 도구 이어하기`, `전체 지우기` 버튼, 한 줄 가로 스크롤 목록(항목마다 도구 이름 + `이어하기 →`(입력값 있음)/`다시 열기 →`, × 개별 삭제). 링크는 `liquid-carryon.html?s=v1~value:150` · `travel.html?s=v1~dest-region.japan:1#destinations` 형식으로 `url-state.js` 복원과 호환됩니다. 개별 삭제·전체 지우기는 `airpick.recent.v1` 과 `airpick.retention.v1.recent` 를 함께 지워 다시 나타나지 않게 합니다.
+- 첫 방문자(기록 없음): `<head>` 인라인 스크립트가 `airpick.recent.v1.items` 와 `airpick.retention.v1.recent` 가 모두 비어 있으면 `has-airpick-recent` 를 붙이지 않고, CSS 기본값 `.recent-tools { display: none; }` → **높이 0px · 첫 화면 높이 변화 0**. 재방문자는 첫 페인트 전에 클래스가 붙고 카드 높이를 104px(고정)로 잡아두어 **CLS 0**. 카드가 보일 때는 `html.has-airpick-recent .board { margin-top: 12px; }` 로 운항표 겹침을 풀어 카드와 겹치지 않게 합니다.
+- 홈 중복 정리: `assets/retention.js` 의 최근·즐겨찾기 스트립은 홈에 `#recent-tools` 가 있으면 **즐겨찾기만** 표시하고(`onlyFavs`), 즐겨찾기가 없으면 스트립도 숨깁니다(높이 0). `travel.html` 스트립은 기존과 동일. 23차까지의 `airpick.retention.v1.recent` 만 있는 재방문자도 홈 카드에 이어서 보입니다(입력값 없는 '다시 열기').
+- `privacy.html`: `airpick.recent.v1` 행(최근 쓴 도구 최대 5개·마지막 입력값 `?s=`)과 '전체 지우기' 안내 추가.
+
+**③ 결과 기반 쿠팡 추천 정밀화 — `assets/result-promo.js`**
+- 전용 7종 + `travel.html #destinations` 의 `.shop-pick[data-result-promo]` 블록을 결과에 맞춰 다시 씁니다. 문구(`.shop-pick__sub`)·검색 키워드 3개(`pageKey`)·`subId`(기본 `ap-<페이지>` + 상황 꼬리표)가 함께 바뀌고, 결과가 그대로면 DOM을 다시 쓰지 않습니다(변경 감지 `data-promo-state`). 공정위 대가성 고지문은 정적 HTML 그대로, 정적 링크는 JS 미실행 시의 기본값으로 유지됩니다.
+
+| 도구(페이지) | 결과에 따라 바뀌는 것 · 예시 |
+|---|---|
+| `liquid-carryon` | 100ml 이하 여유(예: "100ml 기준 여유 50ml") / 150ml 초과("100ml보다 50ml 큼") / 1L 지퍼백 초과 / 면세 STEB `duty` / 유아식 `baby` / 의약품 `med` / 국내선 `dom` / 인화성 불가 `no` / 스프레이 `spray-over`·`spray-no` — `ap-liquid-carryon-ok`·`-over`·`-bag`… |
+| `infant-child-fare` | 유아(만 2세 미만) `infant` / 소아(2~11세) `child` / 유모차 115cm 초과 `stroll`("유모차 125cm — 115cm 초과로 탑승구 위탁") / 12세 이상 `teen` |
+| `passport-issuance` | 출발 D-day — 늦음 `late` / 아슬아슬 `tight` / 긴급여권·여행증명서 `urgent` / 온라인 재발급 `online` / 미성년 `child` / 여유 `ok` |
+| `carryon-battery-check` | 규격·무게 초과 `size` / 보조배터리 100Wh 초과 `batt`·`approve`("111Wh") / 경계 `tight` / 가능 `ok` |
+| `trip-budget` | 목적지 권역(일본·중화권 `east` / 동남아 `sea`(덥고 습함→방수 파우치·우산) / 미주·유럽·호주 `west`(멀티어댑터)) × 숙박 일수(`short` 1~3박 / `mid` 4~6박 / `long` 7박+) — 예: `ap-budget-sea-long` "태국 8박 9일 …" |
+| `jetlag-planner` | 장거리(8시간+) 동향 `east` / 서향 `west` / 단거리 `short`("도쿄 단거리 약 2시간 10분 …") |
+| `baggage-fee-calc` | 무료 한도 안 `ok` / 재분배 절감 `split` / 추가 요금 `over` |
+| `travel #destinations` | 전체 기본 `ap-tr-destinations` / 일본 `japan` / 중화권 `cn` / 동남아 `sea` / 미주·대양주 `us` / 유럽 `eu` (권역 칩·검색 결과 카드 기준) |
+
+**④ 링크·버전·캐시**
+- `a.shop-pick__link` 248개(33개 HTML)와 `assets/travel-affiliate.js` 의 `rel` 을 `rel="noopener sponsored nofollow"` 로 통일(`target="_blank"`, `lptag=AF5533407`, `subId` 유지).
+- `sw.js` `CACHE_VERSION 'airpick-20261226a'`, 프리캐시에 `./assets/recent-tools.js` 추가(10개). `assets/style.css?v=20261226a`(38파일) · `assets/retention.js?v=20261226a`(34파일) · `assets/recent-tools.js?v=20261226a`(34파일) · `assets/result-promo.js?v=20261226a`(8파일).
+- `assets/style.css` 끝에 **블록 64**(24차, 67줄) 추가 — 파일 6,124행. xmas 블록(1525–1711행)과 `⛽ 유류할증료`(1712행) 아래입니다.
+
+**⑤ 검증(로컬)**
+- `python3 tests/verify_site.py`: **통과 2,754 · 실패 0**, JS 단위 **891건**(873 + `tests/recent-tools.test.js` 9 + `tests/result-promo.test.js` 9). `check_round24()` 신설(히어로 여백·recent-tools 키/최대 5/?s=/삭제 버튼·첫 방문자 숨김 분기·34페이지 연결 순서·결과 기반 추천 8페이지 규칙·rel 잔존 0·privacy·sw). 20/22/23차 블록 경계 검사는 블록 64 시작을 끝으로 자르도록 조정.
+- 로컬 Playwright(항공 API 픽스처 목킹): **38페이지 × {라이트, 다크} × {1280, 390} + 390 125% × 2 = 228회** — 가로 넘침 0 · 콘솔/페이지 오류 0 · `shop-pick` 링크 전부 `AF5533407`+`rel`+`subId` · `.trip-aff` 0 · `AFFILIATE_CONFIG.enabled === false`·`productSlots.enabled === false` · h1 1개.
+- 로컬 CLS: **첫 방문 index `#recent-tools` `display:none`·높이 0px**, 재방문(초안 시드) **390·1280 × 라이트·다크·112%·125% 모두 0.0000**. 첫 방문 index 로컬 0.0065~0.0066 은 기존 `#wx`·`#board-summary`(목 응답 0편) 이동분이고 `#recent-tools` 관련 shift 0.
+- 흐름: 전용 페이지 입력→홈 카드에 `?s=` 링크로 표시→클릭 시 `#liq-value=150`·`100ml 초과 — 위탁 필요` 복원, `travel.html?s=…#destinations` 일본 칩 복원, 즐겨찾기만 있을 때 카드 숨김+스트립 표시, 23차 `retention.v1.recent` 만 있을 때 카드 대체 표시, ×·전체 지우기 후 두 저장소 동시 정리 — 모두 확인. 결과 기반 추천은 8페이지 × 상태 전환(예: `liquid-carryon` 50→150→baby→domestic, `infant-child-fare` 1세→5세→125cm, `passport` 늦음→온라인, `carryon` 12kg→30000mAh, `budget` 태국 8박→미국, `jetlag` 도쿄, `baggage` 28kg, `destinations` 일본→전체)에서 `data-promo-key`·문구·3링크 `subId` 확인.
+
+**⑥ 배포·라이브 검증 (커밋 `ba7944c`, 2026-12-26)**
+- `origin/main` 푸시 완료(`9e22368..ba7944c`). 라이브 `https://airpick-kr.github.io/`: `style.css?v=20261226a`·`recent-tools.js` 200·`result-promo.js` 200·`sw.js` `airpick-20261226a`·`affiliate-config.js` `enabled: false`·`productSlots.enabled: false`(`enabled: true` 0건)·`privacy.html` `airpick.recent.v1` 확인.
+- 라이브 스위프 **38페이지 × {라이트, 다크} × {1280, 390} + 390 125% × 2 = 228회**: 넘침 0 · 콘솔/페이지 오류 0 · 링크 속성 위반 0 · `.trip-aff` 0. index 첫 방문 `#recent-tools` 높이 0 · 문구↔카드 간격 390 **11px**·1280 **17px**·390 125% **14px**.
+- 라이브 playthrough(390 다크): `liquid-carryon` 150 → `infant-child-fare` 1세/125cm → `budget` 태국 → `passport` 늦음 → 홈 카드 4개(이어하기) → 첫 항목 클릭 → `passport-issuance.html?s=…` 복원(`reason=new`, `depart=2027-01-05`, 배지 "출발일보다 2일 늦음", 추천 `late`). 홈 카드 104px·운항표와 10px 간격·가로 넘침 0.
+- **CLS(라이브)**: 재방문 index(카드 표시) **390·1280 × 라이트·다크·112%·125% 전부 0.0000**. 첫 방문 index — 1280 0.0000, 390 0.00738(shift 출처 `#wx` 0.00187·`#board-summary` 0.0055 — 실시간 운항 데이터가 늦게 채워지는 기존 동작, `#recent-tools` 관련 shift 0). 전용 페이지 `liquid-carryon`·`infant-child-fare`·`passport-issuance`·`carryon`·`baggage-fee`·`privacy` **1280·390 0.0000**, `budget` 0.0000, `jetlag` 390 0.00358 / 1280 0.0000, `travel` 390 0.0000 / 1280 0.00002.
+- 결과 기반 추천(라이브 8페이지): 초기 상태·상태 전환 모두 `data-promo-key`·문구·3링크 `subId`·`rel="noopener sponsored nofollow"`·`lptag=AF5533407`·대가성 고지문 확인, 페이지 오류 0.
+- 스크린샷(`downloads/round24-2026-12-26/`, 라이브): `airpick-home-fixed-390.png`(다크 홈 — "국내 8개 공항 실시간 운항 조회" 아래 11px 여백) · `airpick-recent-home-390.png`(최근 쓴 도구·이어하기 카드) · `airpick-coupang-result-1280.png` · `airpick-coupang-result-390.png`(기내 액체류 150ml → "용기 150ml · 100ml보다 50ml 큼 — 100ml 이하 공병에 나눠 담기", `ap-liquid-carryon-over`).
+
+**⑦ 한계**
+- 결과 기반 추천은 8곳(전용 7 + `travel #destinations`)만 구현했고, 나머지 전용 페이지·`travel` 섹션의 `shop-pick` 은 기존 정적 문구·`subId` 그대로입니다. 하단 쿠팡 다이나믹 배너 iframe 은 문구·`subId` 를 상황별로 바꾸지 않았습니다(결과마다 iframe 을 다시 불러오면 광고 요청·레이아웃 이동이 생겨서).
+- '이어하기' 입력값은 `url-state.js` 가 캡처하는 컨트롤(공유 링크 `?s=` 와 같은 범위)만 담깁니다. 페이지를 열기만 하고 아무것도 바꾸지 않으면 입력값 없는 '다시 열기'로 저장됩니다.
+- index 첫 방문 390 CLS 0.00738 은 기존 `#wx`·`#board-summary` 이동분으로, 이번 변경과 무관하지만(23차 라이브 0.0029 대비 네트워크 타이밍에 따라 달라짐) 남아 있는 값입니다.
+- 하단 배너·추천 링크의 실제 클릭·구매 성과(subId 별 전환)는 쿠팡 파트너스 리포트에서 며칠 뒤 확인해야 합니다.
