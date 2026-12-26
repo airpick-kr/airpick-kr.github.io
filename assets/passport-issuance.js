@@ -93,9 +93,19 @@
     { id: 'mail', label: '개별 우편배송 (5,500원 · 카드만)' }
   ];
 
+  /* 기본 접수일은 오늘(한국 시간) 이후 첫 영업일입니다. 2026-12-28보다 앞으로는 가지 않고,
+     출발일 기본값은 접수일 + 39일(2026-12-28 → 2027-02-05, 2027 설 연휴 전)입니다. */
+  function defaultStartDate() {
+    var iso;
+    try { iso = new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10); } catch (e) { iso = '2026-12-28'; }
+    if (parseISO(iso) === null || iso < '2026-12-28') iso = '2026-12-28';
+    for (var i = 0; i < 40 && !isBusinessDay(iso); i++) iso = addDays(iso, 1);
+    return iso;
+  }
+  var DEFAULT_START = defaultStartDate();
   var DEFAULTS = {
     age: 30, pages: '58', reasonId: 'expire', wayId: 'visit', receiveId: 'visit',
-    history: 'yes', date: '2026-12-28', depart: '2027-02-05'
+    history: 'yes', date: DEFAULT_START, depart: addDays(DEFAULT_START, 39)
   };
 
   var PRESETS = [
