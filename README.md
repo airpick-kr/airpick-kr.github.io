@@ -1702,3 +1702,28 @@ AdSense(`pub-2802554156227715`)·`ads.txt`·쿠팡 배너, FAQ·출처·안내 �
 - '이어하기' 입력값은 `url-state.js` 가 캡처하는 컨트롤(공유 링크 `?s=` 와 같은 범위)만 담깁니다. 페이지를 열기만 하고 아무것도 바꾸지 않으면 입력값 없는 '다시 열기'로 저장됩니다.
 - index 첫 방문 390 CLS 0.00738 은 기존 `#wx`·`#board-summary` 이동분으로, 이번 변경과 무관하지만(23차 라이브 0.0029 대비 네트워크 타이밍에 따라 달라짐) 남아 있는 값입니다.
 - 하단 배너·추천 링크의 실제 클릭·구매 성과(subId 별 전환)는 쿠팡 파트너스 리포트에서 며칠 뒤 확인해야 합니다.
+
+
+## 57. 12/27 크리스마스 시즌 장식 원복 (2026-12-27)
+
+**① 원복 범위 (커밋 `133a69d`, `50fdef9..133a69d` 푸시)**
+- **34페이지**(`index.html`·`travel.html` + 전용 32종, 22차 신규 `infant-child-fare.html`·`passport-issuance.html` 포함)에서 5블록 제거 — 헤드 `html.xmas-season` 자동 원복 스크립트(9줄) · 로고 산타 모자(`.xmas-hat` 1줄) · 전구 가랜드(`.xmas-lights` 19줄) · 시즌 배지(`.xmas-badge` 4~6줄) · 산타 썰매 장면(`.xmas-scene` 142~152줄). 합계 **6,009줄** (페이지당 176~177줄). `index.html` 은 가랜드→장면→배지 순서였고 `travel.html` 은 가랜드→배지→장면.
+- `assets/style.css` 의 `🎄 xmas-season` 블록(187줄, 구 1525–1711행) 통째로 제거 → 파일 6,126 → 5,930행. 블록 밖에 남아 있던 시즌 전용 잔여 규칙도 정리: 21차 블록 61의 `html.xmas-season .skip-link`·`html.xmas-season .hero/.page-hero:focus-visible` 2선택자, 20차 블록 60 `@media print` 숨김 목록의 `.xmas-lights, .xmas-scene, .xmas-badge, .xmas-hat` 1줄, 24차 블록 64의 `html.xmas-season .hero__inner` 2줄(시즌 전용 덮어쓰기)과 주석. 58·59·60번 블록 주석의 `(xmas 블록 밖)` 문구와 `.winter-hub` 주석 1줄 문구 정리.
+- **유지(변경 0)**: `#winter-hub`(11링크) · `⛽ 유류할증료` 띠(`.fuel-jump` · travel `#fuel`) · `#wx` 공항 날씨 카드 · `#skymap` 하늘길 지도 · FR24 링크 · `leave-2027.html` · 전용 32종·56도구 · AdSense·`ads.txt`·소유확인 메타 · 쿠팡 `AF5533407`+`rel="noopener sponsored nofollow"` · `affiliate-config.js` `enabled: false`·`productSlots.enabled: false`·`.trip-aff` 0 · `llms.txt` · PWA(`sw.js`) · 교차 유입 링크(바닥글 2·이어서 보기 8) · 22~24차 기능(`recent-tools.js`·`result-promo.js`·`prefs.js`) · 23차 다크모드·글자 크기·`<select>` 보정 · 블록 60~64.
+- **24차 히어로 아래 여백 유지**: 블록 64 끝 `@media (max-width: 559px) { .hero__inner { padding-block: 4px 24px; } }` 는 그대로 두고 시즌 전용 `html.xmas-season .hero__inner` 줄만 삭제. 원복 전 사본과 같은 하네스로 비교한 결과 index 히어로 문구↔운항표 카드 간격 **1280 14px · 390 11px**(24차 기준 11~13.5px 이내), 39페이지 body 높이 동일(index 1280 16,608 · 390 30,303).
+
+**② 버전·캐시**
+- `assets/style.css?v=20261227a` — 38 HTML 파일(404·offline 포함) 일괄 갱신. `sw.js` `CACHE_VERSION = 'airpick-20261227a'`(프리캐시 목록 10개 그대로). `retention.js`·`recent-tools.js`·`result-promo.js` 는 `20261226a` 유지.
+
+**③ 검증(로컬)**
+- `python3 tests/verify_site.py`: **통과 2,717 · 실패 0**, JS 단위 테스트 **891건** 통과. `check_xmas()` 를 원복 회귀 가드 `check_season_rollback()` 으로 교체(HTML 38+offline·assets/*.css/*.js·sw.js 에 xmas 문자열 0, `Date.UTC(2026, 11, 26, 15, 0, 0)` 0, 상시 요소·블록 64 히어로 여백 존재), SEO 페이지 5곳·round22·round24 의 시즌 단언 정리. 기준선 2,754건 → 2,717건(시즌 단언 정리 · 원복 회귀 가드 추가 반영).
+- 잔여 `xmas` grep: `*.html` 0 · `assets/style.css` 0 · `assets/*.js` 0 · `sw.js` 0(테스트의 원복 회귀 가드만 `xmas` 패턴 사용).
+- 로컬 Playwright: 38페이지+`offline.html` × {라이트 1280×720, 라이트 390×844, 다크 390×844} = **117회** — 가로 넘침 0 · 콘솔/페이지 오류 0 · xmas 노드 0 · html 클래스 잔여 0.
+- 로컬 CLS: 6페이지(leave-2027·trip-split·budget·tip-calc·dutyfree-compare·dutyfree-calc) × 2뷰포트 × 3회 **전부 0**. index·travel 은 로컬 하네스(외부 차단)에서 원복 전 사본과 같은 값(index 0.07606/0.03233, travel 0.00002 — 로컬 Worker CORS 영향).
+
+**④ 배포·라이브 검증**
+- 라이브 `https://airpick-kr.github.io/`: HTTP 200 · `assets/style.css?v=20261227a` · `index.html` xmas 0 · `sw.js` `airpick-20261227a` · `ads.txt`·`llms.txt`·`manifest.webmanifest`·`offline.html`·`affiliate-config.js`(enabled:false)·`prefs.js`·`recent-tools.js`·`result-promo.js` 모두 200 · 교차 링크 5개 URL 200.
+- 라이브 스위프 **38페이지 × {라이트, 다크} × {1280, 390} = 152회**: 가로 넘침 0 · 콘솔/페이지 오류 0 · xmas 노드 0 · 쿠팡 링크 속성 위반 0 · `.trip-aff` 0 · `affiliate-config` enabled/productSlots false · 바닥글 교차 링크 2 · index `#winter-hub` 11·`.fuel-jump`·`#wx`·`#skymap`·FR24·`leave-2027` 3링크 유지.
+- **라이브 CLS**: 6페이지 × 2뷰포트(1280×900·390×844) × {normal, slow(JS 0.6s 지연)} × 3회 = **72회 전부 0.0000**(`downloads/xmas-rollback-live-2026-12-27/airpick-live-cls_1280.json`·`_390.json`).
+- 라이브 히어로 여백: 390 **11px** · 1280 **14px**(라이트·다크 동일).
+- 스크린샷(`downloads/xmas-rollback-live-2026-12-27/`): `airpick-home-1280.png` · `airpick-home-390.png` · `airpick-dark-home-390.png`.
