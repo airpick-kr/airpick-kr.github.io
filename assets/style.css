@@ -6150,3 +6150,68 @@ html[data-theme="dark"] .sgt__badge--info { background: #12324a; color: #7dd3fc;
 html[data-theme="dark"] .sgt__numbers li { background: #102233; }
 html[data-theme="dark"] .sgt__rows li { background: #102233; }
 html[data-theme="dark"] .sgt__src a { color: #7dd3fc; }
+
+/* ===== 69. 30차: 신규 전용 1종(반려동물 비행기 기내 동반 체크) — 결과 상자·비교표 (시즌 블록 밖) ===== */
+
+/* --- 30차: 반려동물 기내 동반 체크(pfc) 폼·결과·비교표 ---
+   결과 상자 클래스는 29차 sgt 와 같은 구조(톤·배지·숫자 2열·행 목록)를 씁니다. --- */
+.pfc__form { display: grid; gap: 14px; }
+.pfc__row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.pfc__chips { margin: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.pfc__dims { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.pfc__dims .input { min-width: 0; padding-left: 8px; padding-right: 8px; }
+@media (min-width: 700px) {
+  .pfc__row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+}
+
+.pfc__top { padding: 12px 13px; border-radius: 13px; border: 1px solid var(--line); background: #f8fafc; }
+.pfc__top--ok { border-color: #bbf7d0; background: #f6fdf9; }
+.pfc__top--warn { border-color: #fde68a; background: #fffbeb; }
+.pfc__top--need { border-color: #fecaca; background: #fef2f2; }
+.pfc__top--info { border-color: #bae6fd; background: #f0f9ff; }
+.pfc__badge { display: inline-block; padding: 4px 11px; border-radius: 999px; font-size: 12px; font-weight: 800; border: 1px solid transparent; word-break: keep-all; overflow-wrap: anywhere; }
+.pfc__badge--ok { background: var(--green-soft); color: var(--green); border-color: #bbf7d0; }
+.pfc__badge--warn { background: var(--amber-soft); color: var(--amber); border-color: #fde68a; }
+.pfc__badge--need { background: #fee2e2; color: #b91c1c; border-color: #fecaca; }
+.pfc__badge--info { background: var(--accent-soft); color: var(--accent-ink); border-color: #bae6fd; }
+.pfc__headline { margin: 8px 0 0; font-size: 15px; font-weight: 800; color: var(--ink); word-break: keep-all; overflow-wrap: anywhere; }
+.pfc__desc { margin: 4px 0 0; font-size: 11.5px; line-height: 1.55; color: var(--muted); word-break: keep-all; overflow-wrap: anywhere; }
+.pfc__numbers { list-style: none; margin: 10px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.pfc__numbers li { border: 1px solid var(--line-2); border-radius: 11px; padding: 8px 10px; background: #fff; min-width: 0; }
+.pfc__numbers span { display: block; font-size: 10.5px; font-weight: 800; color: var(--muted); word-break: keep-all; }
+.pfc__numbers strong { display: block; margin-top: 2px; font-size: 14px; color: var(--ink); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.pfc__numbers em { display: block; margin-top: 1px; font-style: normal; font-size: 10.5px; color: var(--muted); overflow-wrap: anywhere; }
+.pfc__rows { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 5px; }
+.pfc__rows li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; border: 1px solid var(--line-2); border-radius: 10px; padding: 7px 9px; background: #fff; font-size: 12px; }
+.pfc__row-name { flex: none; font-weight: 800; color: var(--ink); word-break: keep-all; }
+.pfc__rows strong { flex: 1 1 auto; min-width: 0; font-variant-numeric: tabular-nums; color: var(--ink); overflow-wrap: anywhere; word-break: keep-all; }
+.pfc__rows em { flex: 1 1 100%; font-style: normal; font-size: 10.5px; color: var(--muted); overflow-wrap: anywhere; }
+.pfc__src { margin: 10px 0 0; font-size: 11px; color: var(--muted); overflow-wrap: anywhere; }
+.pfc__src a { color: var(--accent-ink); text-decoration: underline; }
+.pfc__foot { margin: 12px 0 0; font-size: 10.5px; line-height: 1.6; color: var(--muted); word-break: keep-all; overflow-wrap: anywhere; }
+@media (max-width: 400px) { .pfc__numbers { gap: 6px; } }
+
+.pfc__cmp-title { margin: 22px 0 4px; font-size: 16px; color: var(--ink); word-break: keep-all; }
+.pfc__cmp-sum { margin: 0 0 8px; font-size: 12px; color: var(--muted); word-break: keep-all; overflow-wrap: anywhere; }
+.pfc__cmp-table td.pfc__num { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.pfc__pill { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 800; border: 1px solid transparent; word-break: keep-all; }
+.pfc__pill--ok { background: var(--green-soft); color: var(--green); border-color: #bbf7d0; }
+.pfc__pill--warn { background: var(--amber-soft); color: var(--amber); border-color: #fde68a; }
+.pfc__pill--need { background: #fee2e2; color: #b91c1c; border-color: #fecaca; }
+.pfc__pill--info { background: var(--accent-soft); color: var(--accent-ink); border-color: #bae6fd; }
+.pfc__star { font-size: 11px; color: var(--muted); }
+
+html[data-theme="dark"] .pfc__top { background: #15283b; }
+html[data-theme="dark"] .pfc__top--ok { border-color: #1f5c3d; background: #0f2a22; }
+html[data-theme="dark"] .pfc__top--warn { border-color: #6b5718; background: #2c2413; }
+html[data-theme="dark"] .pfc__top--need { border-color: #7a2c2c; background: #2e181a; }
+html[data-theme="dark"] .pfc__top--info { border-color: #1d5673; background: #102a3d; }
+html[data-theme="dark"] .pfc__badge--ok { border-color: #1f5c3d; }
+html[data-theme="dark"] .pfc__badge--warn { border-color: #6b5718; }
+html[data-theme="dark"] .pfc__badge--need { background: #3a1a1c; color: #fca5a5; border-color: #7a2c2c; }
+html[data-theme="dark"] .pfc__badge--info { background: #12324a; color: #7dd3fc; border-color: #1d5673; }
+html[data-theme="dark"] .pfc__numbers li { background: #102233; }
+html[data-theme="dark"] .pfc__rows li { background: #102233; }
+html[data-theme="dark"] .pfc__src a { color: #7dd3fc; }
+html[data-theme="dark"] .pfc__pill--need { background: #3a1a1c; color: #fca5a5; border-color: #7a2c2c; }
+html[data-theme="dark"] .pfc__pill--info { background: #12324a; color: #7dd3fc; border-color: #1d5673; }
