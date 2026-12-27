@@ -1776,3 +1776,35 @@ AdSense(`pub-2802554156227715`)·`ads.txt`·쿠팡 배너, FAQ·출처·안내 �
 - 국제선 저비용항공사 2027년 1월 유류할증료는 항공사별 공지가 확인되지 않아 12월 표를 유지했습니다(대한항공 통합 요율만 1월분 반영).
 - `index.html` 첫 방문 390 CLS(0.16233)와 재방문 100% 0.00145 는 실시간 운항·날씨 데이터 도착 타이밍에 따른 기존 이동분으로 이번 라운드에서 손대지 않았습니다.
 - 외부 링크 중 403·503·타임아웃으로 응답한 항공사·기관 페이지는 봇 차단/네트워크 제한으로, 실제 브라우저 열림 여부는 일부만 확인했습니다(주요 정부·공항 페이지는 브라우저 200 확인).
+
+## 59. 26차 — leave-2027 390px 제목 고아 글자 수정 · 신규 전용 2종(항공권 총액 · 2027 신정·설 연휴 날씨·옷차림) · SEO 감사 수정 (2026-12-27)
+
+**① 25차 잔여 모바일 줄바꿈 수정 (`leave-2027.html` 390px)**
+- 증상: 390px에서 `#lp-title`(h2) 끝 `예약 골든타임`이 `골든타 / 임`으로 갈라져 3번째 줄에 17px 한 글자(`임`)만 남음(줄 폭 354/354/17, `word-break: normal`).
+- 수정: `assets/style.css` 블록 65에 `.travel-section h2 { word-break: keep-all; overflow-wrap: anywhere; }` 추가(제목 문구는 유지). 전 페이지 섹션 h2에 적용되어 한글 단어 중간 줄바꿈이 사라짐.
+- 확인: 390 라이트·다크 `#lp-title` 줄 폭 **359 / 302 / 67**(`골든타임` 4글자 통째) · 125% **315 / 309 / 306** · 1280 **737**(1줄). 넘침 0 · CLS 0.0000. 전후 스크린샷 `downloads/round26-2026-12-27/airpick-leave-2027-before-390.png` → `airpick-leave-2027-fixed-390.png`.
+
+**② 신규 전용 도구 2종 — 기존 56종·전용 32종과 중복 0 감사 후 선정**
+- 브리프 예시 4종은 기존 전용 페이지와 겹쳐 제외(혼잡·도착시간=`congestion`·`checkin`, 여권·비자=`passport-validity`·`entry-docs`, 결항·보상=`delay-comp`, 총예산=`budget`·`trip-budget`). 39개 HTML·sitemap 37 URL 전수 대조로 빈 주제 2개 선정.
+- **`airfare-total.html` — 항공권 총액·부대비용 계산기** (`assets/airfare-total.js`, API `AirPickAirfareTotal`): 여정(국제/국내)·출발 공항(인천·김포·지방)·대한항공 국제선 9개 거리 구간(2027년 1월 17단계 34,600~256,900원 ↔ 12월 25단계 50,800~377,800원)·국내선 항공사 4그룹(1월 20,900원·트리니티 19,800원)·발권월·편도/왕복·성인/어린이/유아·운임 → 유류할증료·공항이용료(인천·김포 국제 17,000·국내 5,000/4,000, 지방 국제 12,000·국내 4,000원)·출국납부금 7,000원 합계와 12월 발권 차액. 만 2세 미만 유아 면제·만 12세 미만 출국납부금 면제 반영, 예시 6종. 다른 항공사 국제선 1월분·2월분·장애인 50% 감면은 미반영 명시.
+- **`winter-weather.html` — 2027 신정·설 연휴 해외여행지 날씨·옷차림 체크** (`assets/winter-weather.js`, API `AirPickWinterWeather`): 도시 18곳(도쿄·오사카·후쿠오카·삿포로·오키나와·타이베이·홍콩·방콕·다낭·하노이·세부·발리·싱가포르·괌·호놀룰루·시드니·파리·뉴욕)의 1월·2월 1991~2020년 기후평년값(평년 최고·최저·평균, 월 강수량·강수일수) + 서울 대비 + 일수 기준 비 오는 날 추정 + 기온대별 옷차림·우산·준비물·1월↔2월 비교. 출처: JMA·CWA·HKO·태국 기상청·베트남 기상수문총국·PAGASA·BMKG·MSS·NOAA/NWS·BoM·Météo-France·기상청(괌·호놀룰루 화씨·인치 환산). 평년값(실시간 예보 아님)임을 화면·FAQ·travel 안내에 명시.
+- 공통: 5/4개 `travel-table` 가이드(airfare 29행·weather 49행), FAQ 6문항 = `FAQPage` JSON-LD, `BreadcrumbList`·`WebApplication`, OG 1200×630(`assets/og-airfare-total.png`·`og-winter-weather.png`), 쿠팡 `subId=ap-airfare-total`/`ap-winter-weather`(AF5533407 패턴, `.trip-aff` 0), 다크모드·글자 크기·공유/비교함/인쇄/QR/즐겨찾기.
+- 연동: `travel.html` **57·58번 섹션**(FAQ 59·출처 60으로 이동, 목차 60개·`서른네 가지`·지연 로더 2개·출처 2줄) · `index.html` 도구 87개·`#winter-hub` 2링크 · `guide.html` 심화 R·S · `leave-2027.html` 링크 · 전용 34페이지 `#seo-pages` 36개·바닥글 · `sitemap.xml` 39 URL(lastmod 2026-12-27) · `llms.txt` 58종·전용 34종 · `home-search.js` TOOLS 2키 · `retention.js` CATALOG 51종 · `sw.js` `airpick-20261227c` · `style.css?v=20261227c` · 블록 65(aft·wdw 스타일·table 별칭).
+
+**③ SEO·리치결과·내부링크 전수 감사(39 HTML) 및 수정**
+- `<title>`·`meta description` 중복 0 · canonical 39/39 일치 · JSON-LD 파싱 오류 0 · FAQ 화면↔JSON-LD 불일치 0 · 깨진 내부 링크 0.
+- 수정: `infant-child-fare.html`·`passport-issuance.html`의 중복 `</noscript></noscript>`(22차 잔여) 제거, 두 페이지 쿠팡 배너 `subId=ap-liquid-carryon` → `ap-infant-child-fare`/`ap-passport-issuance`, `dutyfree.html` `#seo-pages`에 두 번씩 있던 2개 li 정리(36개 균일). `home-search` 칩 숫자(정적 표기) 87/33/10/35/17/32·94/32/12/41/12/36로 실제 계산값과 일치.
+
+**④ 검증·배포(커밋 `12f11a3`)**
+- `python3 tests/verify_site.py`: **통과 2,783 · 실패 0**, JS 단위 **907건**(기존 892 + `airfare-total` 8 + `winter-weather` 7). `check_round26()` 신설(신규 2종 구조·표·FAQ·금지 코드·연동·버전·제휴 꺼짐·감사 수정).
+- 로컬 스위프 41페이지 × {라이트·다크} × {390·1280} + 390 125% ×2 = **205회**: 넘침 0 · 문제 요소 0 · 오류 0 · `shop-pick` 링크 4/4 정상 · `.trip-aff` 0. 로컬 기능 확인: 예시 클릭·국내선 전환 시 유류 필드 전환·총액 갱신 · 공유 카드 데이터 추출(`resolveData('aft'|'wdw')`) · travel 지연 로더 2섹션 초기화 · 홈 검색 "유류할증료" 2건.
+- 라이브: `airfare-total.html`·`winter-weather.html`·`sitemap.xml`·`llms.txt`·`sw.js`·신규 JS·`style.css?v=20261227c`·OG 2종 **HTTP 200**, `sw.js` `airpick-20261227c` 확인.
+- 라이브 스위프 4페이지(index·leave-2027·신규 2종) × 6조합(390/1280 × 라이트/다크/125%): 넘침 0 · 오류 0 · `.trip-aff` 0 · `affiliate-config` `enabled:false`(leave-2027) · index 히어로 여백 390 **11px**·125% 14px·1280 14px.
+- 라이브 CLS: **leave-2027 · airfare-total · winter-weather 라이트·다크 390/1280/390·125% 전부 0.0000**. (index 기존 실시간 데이터 이동분 0.006~0.186은 25차와 동일한 기존 현상으로 손대지 않음.)
+- 스크린샷(`downloads/round26-2026-12-27/`, 라이브): `airpick-leave-2027-fixed-390.png`(+`-full`) · `airpick-new1-1280.png` · `airpick-new1-390.png`(+`-full`) · `airpick-new2-1280.png` · `airpick-new2-390.png`(+`-full`) · `airpick-new1-dark-390.png` · `airpick-leave-2027-before-390.png`(수정 전).
+- `origin/main` 푸시 완료(`81f2097..12f11a3`).
+
+**⑤ 한계**
+- 다른 항공사(제주항공·진에어·트리니티·에어부산) 2027년 1월 국제선 유류할증료와 2027년 2월분은 공지 미확인이라 계산에 넣지 않았습니다(2026년 12월 값만 FAQ에 참고 표기).
+- 출국납부금 2만원 인상안·공항이용료 인상 검토는 2026-12-27 기준 미확정이라 현행 7,000원·17,000/12,000원을 유지했습니다.
+- 날씨 수치는 평년 통계(1991~2020)이며 실시간 예보·특보가 아닙니다. 괌·호놀룰루는 화씨·인치 원값 환산으로 소수점 반올림 오차가 있을 수 있습니다.
