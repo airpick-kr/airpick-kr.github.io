@@ -31,7 +31,7 @@
 <link rel="manifest" href="manifest.webmanifest" />
 <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin />
 <link rel="preconnect" href="https://ads-partners.coupang.com" />
-<link rel="stylesheet" href="assets/style.css?v=20261227a" />
+<link rel="stylesheet" href="assets/style.css?v=20261227c" />
 <!-- 23차: 다크모드 · 글자 크기 — 첫 페인트 전에 저장값(없으면 시스템 다크)을 즉시 적용합니다(FOUC 0). -->
 <script>
 (function () {
@@ -310,6 +310,8 @@
         <li><a href="#deep-liquid">기내 액체류 100ml·oz 환산·1L 지퍼백</a></li>
         <li><a href="#deep-infant">유아·소아 항공권 (항공사 7곳 요금·수모차·요람)</a></li>
         <li><a href="#deep-passport-issue">여권 발급·재발급 기간·수수료 (2026-03 인상)</a></li>
+        <li><a href="#deep-airfare-total">항공권 총액 · 유류할증료·공항이용료·출국납부금</a></li>
+        <li><a href="#deep-winter-weather">2027 설 연휴 해외여행지 날씨·옷차림</a></li>
       </ol>
       <ol start="7">
         <li><a href="#faq">자주 묻는 질문</a></li>
@@ -1669,6 +1671,53 @@
     </div>
     <p><a href="passport-issuance.html">→ 여권 발급·재발급 기간·수수료 계산기 (접수일·출발일을 넣으면 예상 수령일과 여유를 계산)</a></p>
 
+    <h3 id="deep-airfare-total">심화 R. 항공권 총액 — 2027년 1월 유류할증료 17단계·공항이용료·출국납부금</h3>
+    <p>
+      항공권 결제액은 <strong>운임 + 유류할증료 + 공항이용료 + 출국납부금</strong>입니다. 유류할증료는 탑승일이 아니라
+      <strong>발권일</strong> 기준이라 2026년 12월(25단계)보다 2027년 1월(17단계)이 저렴합니다. 대한항공 국제선은 1인 편도
+      34,600~256,900원으로 구간별 16,200~120,900원 내려가고, 국내선은 20,900원(트리니티 19,800원)입니다.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <caption class="sr-only">출발 공항별 공항이용료·출국납부금과 면제 기준</caption>
+        <thead>
+          <tr><th scope="col">구분</th><th scope="col">국제선</th><th scope="col">국내선</th><th scope="col">면제</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>인천국제공항</td><td>공항이용료 17,000원 + 출국납부금 7,000원</td><td>공항이용료 5,000원</td><td>이용료 만 2세 미만 · 출국납부금 만 12세 미만</td></tr>
+          <tr><td>김포국제공항</td><td>공항이용료 17,000원 + 출국납부금 7,000원</td><td>공항이용료 4,000원</td><td>같음</td></tr>
+          <tr><td>김해·제주·청주·대구·광주·무안 등</td><td>공항이용료 12,000원 + 출국납부금 7,000원</td><td>공항이용료 4,000원</td><td>같음</td></tr>
+          <tr><td>환승 여객(한국 공항 갈아타기만)</td><td>공항이용료 10,000원 · 출국납부금 면제</td><td>—</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><a href="airfare-total.html">→ 항공권 총액·유류할증료·공항이용료·출국납부금 계산기 (출발 공항·거리 구간·발권월·인원 입력 → 총액·12월 차액)</a></p>
+
+    <h3 id="deep-winter-weather">심화 S. 2027 신정·설 연휴 해외여행지 날씨·옷차림 — 도시 18곳 1~2월 평년값</h3>
+    <p>
+      2027년 <strong>신정 연휴는 1월 1일~3일</strong>, <strong>설 연휴는 2월 6일(토)~9일(화)</strong>입니다. 1991~2020년 기후평년값 기준으로
+      2월 설 연휴에는 <strong>다낭</strong>(1월 81.9mm·12일 → 2월 23.6mm·5.6일)과 <strong>세부</strong>(88.9mm·9일)가 비가 크게 줄고,
+      <strong>발리</strong>는 2월에도 298.7mm·16.5일로 우기가 이어집니다. <strong>삿포로</strong>는 낮 0.4℃·밤 -6.2℃에 눈이 잦고,
+      <strong>시드니</strong>는 남반구 한여름(27.1℃·20.0℃)입니다.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <caption class="sr-only">1월·2월 대표 도시 평년 기온·강수와 옷차림</caption>
+        <thead>
+          <tr><th scope="col">도시</th><th scope="col">1월 낮·밤</th><th scope="col">2월 낮·밤</th><th scope="col">2월 강수</th><th scope="col">옷차림</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>도쿄</td><td>9.8℃·1.2℃</td><td>10.9℃·2.1℃</td><td>56.5mm·6.1일</td><td>겨울 외투·목도리</td></tr>
+          <tr><td>삿포로</td><td>-0.4℃·-6.4℃</td><td>0.4℃·-6.2℃</td><td>91.9mm·19.2일</td><td>롱패딩·방수 부츠·핫팩</td></tr>
+          <tr><td>다낭</td><td>25.0℃·19.3℃</td><td>26.2℃·20.2℃</td><td>23.6mm·5.6일</td><td>얇은 겉옷·반팔</td></tr>
+          <tr><td>발리</td><td>30.9℃·25.1℃</td><td>30.9℃·25.0℃</td><td>298.7mm·16.5일</td><td>여름옷·우비·방수 신발</td></tr>
+          <tr><td>괌</td><td>29.8℃·23.9℃</td><td>29.8℃·23.7℃</td><td>105.4mm·18.0일</td><td>여름옷·우산·선크림</td></tr>
+          <tr><td>시드니</td><td>27.7℃·20.0℃</td><td>27.1℃·20.0℃</td><td>117.2mm·8.6일</td><td>반팔·자외선 차단</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><a href="winter-weather.html">→ 신정·설 연휴 해외여행지 날씨·옷차림 체크 (여행지·월·일수 입력 → 평년 기온·강수·옷차림·준비물)</a></p>
+
     <h2 id="faq">7. 자주 묻는 질문</h2>
     <details class="faq">
       <summary>인천공항 국제선은 몇 시간 전에 도착해야 하나요?</summary>
@@ -1794,6 +1843,8 @@
       <a href="index.html">운항 조회</a>
       <a href="guide.html">이용 가이드</a>
       <a href="travel.html">면세·교통</a>
+      <a href="airfare-total.html">항공권 총액</a>
+      <a href="winter-weather.html">설 연휴 날씨</a>
       <a href="about.html">사이트 소개</a>
       <a href="privacy.html">개인정보처리방침</a>
     </nav>

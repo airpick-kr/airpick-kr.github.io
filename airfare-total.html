@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>항공권 총액 계산기 — 2027년 1월 유류할증료·공항이용료·출국납부금 | 에어픽</title>
+<meta name="description" content="2027년 1월 발권분 대한항공 국제선 유류할증료(17단계)와 국내선 20,900원, 인천·김포·지방 공항이용료, 출국납부금 7,000원을 넣어 항공권 총액을 계산합니다. 12월 발권과 차액 비교, 나이별 면제 기준, 공항별 요금표까지 한 화면에." />
+<meta name="keywords" content="항공권 총액, 항공권 유류할증료, 2027년 1월 유류할증료, 유류할증료 계산기, 공항이용료 17,000원, 출국납부금 7,000원, 출국납부금 면제, 인천공항 공항이용료, 김포공항 공항이용료, 지방공항 공항이용료, 대한항공 유류할증료, 국내선 유류할증료, 항공권 부대비용, 항공권 세금, 유아 공항이용료 면제, 어린이 출국납부금 면제, 2027 설 연휴 항공권, 12월 발권 1월 발권 차이" />
+<meta name="author" content="에어픽(AirPick)" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="theme-color" content="#0b1a2b" />
+<link rel="canonical" href="https://airpick-kr.github.io/airfare-total.html" />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="에어픽(AirPick)" />
+<meta property="og:locale" content="ko_KR" />
+<meta property="og:title" content="항공권 총액 계산기 — 2027년 1월 유류할증료·공항이용료·출국납부금 | 에어픽" />
+<meta property="og:description" content="2027년 1월 발권분 대한항공 국제선 유류할증료(17단계)와 국내선 20,900원, 인천·김포·지방 공항이용료, 출국납부금 7,000원을 넣어 항공권 총액을 계산합니다. 12월 발권과 차액 비교, 나이별 면제 기준, 공항별 요금표까지 한 화면에." />
+<meta property="og:url" content="https://airpick-kr.github.io/airfare-total.html" />
+<meta property="og:image" content="https://airpick-kr.github.io/assets/og-airfare-total.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="항공권 총액·유류할증료·공항이용료·출국납부금 계산기 — 에어픽" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="항공권 총액 계산기 — 2027년 1월 유류할증료·공항이용료·출국납부금 | 에어픽" />
+<meta name="twitter:description" content="2027년 1월 발권분 대한항공 국제선 유류할증료(17단계)와 국내선 20,900원, 인천·김포·지방 공항이용료, 출국납부금 7,000원을 넣어 항공권 총액을 계산합니다. 12월 발권과 차액 비교, 나이별 면제 기준, 공항별 요금표까지 한 화면에." />
+<meta name="twitter:image" content="https://airpick-kr.github.io/assets/og-airfare-total.png" />
+
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin />
+<link rel="preconnect" href="https://ads-partners.coupang.com" />
+<link rel="stylesheet" href="assets/style.css?v=20261227c" />
+<!-- 23차: 다크모드 · 글자 크기 — 첫 페인트 전에 저장값(없으면 시스템 다크)을 즉시 적용합니다(FOUC 0). -->
+<script>
+(function () {
+  try {
+    var d = document.documentElement;
+    var t = localStorage.getItem('theme');
+    if (t !== 'light' && t !== 'dark') t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+    d.setAttribute('data-theme', t);
+    var f = localStorage.getItem('fontScale');
+    if (f === 'large' || f === 'xlarge') d.setAttribute('data-font', f);
+  } catch (e) {}
+})();
+</script>
+
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2802554156227715" crossorigin="anonymous"></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "에어픽 항공권 총액(유류할증료·공항이용료·출국납부금) 계산기",
+      "url": "https://airpick-kr.github.io/airfare-total.html",
+      "applicationCategory": "TravelApplication",
+      "operatingSystem": "All",
+      "inLanguage": "ko",
+      "isAccessibleForFree": true,
+      "description": "여정(국제선·국내선), 출발 공항(인천·김포·지방), 대한항공 국제선 9개 거리 구간 또는 국내선 항공사, 발권월(2027년 1월·2026년 12월), 편도·왕복, 성인·어린이·유아 인원, 항공 운임을 넣으면 유류할증료·공항이용료·출국납부금을 더한 항공권 총액과 반대 달 발권 시 차액을 계산합니다.",
+      "featureList": [
+        "대한항공 국제선 2027년 1월 발권분 유류할증료 17단계(34,600~256,900원)와 2026년 12월 25단계 비교 · 국내선 항공사별 1월분(20,900원·트리니티 19,800원)",
+        "출발 공항별 공항이용료(인천 국제 17,000·국내 5,000, 김포 국제 17,000·국내 4,000, 지방 국제 12,000·국내 4,000원)와 출국납부금 7,000원",
+        "만 2세 미만 유아(공항이용료·유류 면제), 만 12세 미만 어린이(출국납부금 면제) 인원별 부대비용 반영",
+        "2027년 1월 발권 vs 2026년 12월 발권 총액·차액 계산 · 운임 입력 시 실제 결제 예상액 · 예시 6종",
+        "공항별·나이별 요금표와 계산 예시 표 · 결과 복사·공유·이미지 저장·입력 초기화 · 즐겨찾기 저장"
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "에어픽(AirPick)",
+        "email": "ksakist4@gmail.com"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "에어픽 운항 조회",
+          "item": "https://airpick-kr.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "면세·교통",
+          "item": "https://airpick-kr.github.io/travel.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "항공권 총액·부대비용 계산기",
+          "item": "https://airpick-kr.github.io/airfare-total.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "2027년 1월 대한항공 국제선 유류할증료는 얼마인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2027년 1월 1일~31일 발권분은 2026년 12월(25단계)보다 8단계 내려 17단계입니다. 한국 출발 1인 편도 기준 ~499마일(후쿠오카 등) 34,600원부터 6,500~9,999마일(뉴욕 등) 256,900원까지 9개 구간이고, 12월보다 구간별 16,200~120,900원 내렸습니다. 왕복은 편도 금액의 2배이고, 좌석을 차지하지 않는 만 2세 미만 유아는 면제입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "항공권 총액에 공항이용료와 출국납부금은 얼마나 포함되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "인천공항 출발 국제선은 국제여객 공항이용료 17,000원과 출국납부금 7,000원을 합쳐 성인 1인 편도 24,000원이 항공권에 포함됩니다. 김포공항 출발 국제선도 17,000원+7,000원으로 같고, 김해·제주·청주·대구·광주·무안 등 지방 국제공항은 공항이용료 12,000원+출국납부금 7,000원으로 19,000원입니다. 국내선은 인천 5,000원, 김포·지방 4,000원이고 출국납부금은 없습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "유류할증료는 발권일과 탑승일 중 언제 기준인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "유류할증료는 탑승일이 아니라 항공권 발권일 기준으로 붙습니다. 12월 31일까지 발권하면 12월 요율(대한항공 국제선 25단계)이, 1월 1일 이후 발권하면 1월 요율(17단계)이 적용됩니다. 연말에 출국해도 1월 1일 이후 발권하면 인하된 금액이 붙고, 이미 발권한 항공권은 유류할증료가 오르거나 내려도 차액을 더 내거나 돌려받지 않습니다. 2027년 2월분은 1월 16일 전후 공지 예정입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "유아·어린이도 공항이용료와 출국납부금을 내나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "공항이용료는 만 2세 미만(좌석 미점유 유아)이 면제되고, 출국납부금은 만 12세 미만(어린이·유아)이 면제됩니다. 국제선에서 만 2세~11세 어린이는 공항이용료만(인천 17,000원, 지방 12,000원) 내고, 유아는 둘 다 내지 않습니다. 유류할증료도 좌석을 차지하지 않는 만 2세 미만 유아는 면제됩니다. 2세 이상 13세 미만 장애인 등의 50% 감면은 이 계산기에 반영하지 않았습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "2026년 12월에 발권한 항공권을 1월로 다시 발권하면 차액을 돌려받을 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아니요. 이미 발권한 항공권의 유류할증료는 환급·추가 징수 대상이 아닙니다. 1월 요율로 바꾸려면 항공권을 취소하고 다시 발권해야 하는데, 취소·변경 수수료가 유류할증료 차액보다 클 수 있으니 항공사·예약처의 운임 규정을 먼저 확인하세요. 아직 발권하지 않은 예약이라면 1월 1일 이후 결제·발권할 때 인하된 유류할증료가 적용됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "다른 항공사(제주항공·진에어 등) 국제선 유류할증료와 2월분은 계산에 들어가나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아니요. 2027년 1월 국제선 유류할증료는 대한항공(통합 대한항공·아시아나 편명) 공지가 확인되어 이 요율로 계산합니다. 제주항공·진에어·트리니티항공·에어부산의 2027년 1월 국제선 금액은 공지가 확인되지 않아 넣지 않았습니다(2026년 12월 공지: 제주항공 40~95달러, 진에어 34~88달러, 트리니티항공 40,100·69,600원, 에어부산 인천–도쿄 71달러·인천–방콕 98달러). 국내선은 2027년 1월분 항공사별 금액이 공지되어 선택할 수 있습니다. 2027년 2월분은 아직 발표되지 않아 반영하지 않았습니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+</head>
+<body>
+<a class="skip-link" href="#content">본문으로 바로 가기</a>
+
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="index.html" aria-label="에어픽 홈">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="26" height="26" fill="none" aria-hidden="true">
+          <path d="M4 19.2 15.1 15 8.4 6.2l3.1-1.1 11 7.1 5.9-1.9a2.4 2.4 0 0 1 1.5 4.6l-5.6 1.8-2.6 12-3 1 .4-9.8-8.2 2.7z" fill="currentColor"/>
+        </svg>
+      </span>
+      <span class="brand__text">
+        <strong class="brand__name">에어픽</strong>
+        <span class="brand__tag">AirPick · 국내공항 운항조회</span>
+      </span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="index.html">운항 조회</a>
+      <a href="guide.html">이용 가이드</a>
+      <a href="travel.html">면세·교통</a>
+      <a href="about.html">소개</a>
+      <a href="privacy.html">개인정보</a>
+    </nav>
+    <div class="prefs" role="group" aria-label="화면 설정">
+      <button type="button" class="prefs__btn prefs__theme" data-pref-theme aria-label="다크 모드로 전환" aria-pressed="false" title="다크 모드로 전환">🌙</button>
+      <button type="button" class="prefs__btn prefs__font" data-pref-font data-font="normal" aria-label="글자 크기: 보통 (누르면 크게)" title="글자 크기: 보통">가</button>
+    </div>
+  </div>
+</header>
+
+<nav class="jumpbar" aria-label="화면 빠른 이동">
+  <div class="wrap jumpbar__inner">
+    <span class="jumpbar__label">바로가기</span>
+    <a href="#airfare-total">이 계산기</a>
+    <a href="leave-2027.html">2027 연차 조합</a>
+    <a href="mileage.html">마일리지 가치</a>
+    <a href="budget.html">여행 예산</a>
+    <a href="travel.html">여행 도구 전체</a>
+    <a href="index.html">운항 조회</a>
+  </div>
+</nav>
+
+<main id="content" tabindex="-1">
+  <section class="page-hero">
+    <div class="wrap">
+      <div class="hero__text">
+      <h1>항공권 총액·부대비용 계산기</h1>
+      <p>운임에 유류할증료·공항이용료·출국납부금을 더해 총액을 계산합니다.</p>
+      <button type="button" class="fav-toggle" data-fav-tool="airfare-total" aria-pressed="false"><span class="fav-toggle__icon" aria-hidden="true">☆</span><span class="fav-toggle__label">즐겨찾기 저장</span></button>
+      </div>
+    </div>
+  </section>
+
+    <div class="wrap page-body page-body--tool">
+  <section id="airfare-total" class="travel-section" aria-labelledby="aft-title">
+  <h2 id="aft-title">항공권 총액 계산기 — 유류할증료·공항이용료·출국납부금 포함 실제 결제액</h2>
+  <p class="section-lead">유류할증료·공항이용료·출국납부금을 더해 2027년 1월 항공권 총액과 12월 차액을 계산합니다.</p>
+
+  <div class="calc aft">
+    <form id="aft-form" class="calc__form aft__form" novalidate>
+      <div class="aft__row">
+        <div class="field">
+          <label class="field__label" for="aft-trip">여정</label>
+          <select id="aft-trip" class="input">
+            <option value="intl" selected>국제선 (인천·김포·지방 국제공항 출발)</option>
+            <option value="dom">국내선 (김포→제주 등)</option>
+          </select>
+          <p class="field__hint">국제선은 출국납부금 7,000원이 붙고, 국내선에는 없습니다.</p>
+        </div>
+        <div class="field">
+          <label class="field__label" for="aft-airport">출발 공항</label>
+          <select id="aft-airport" class="input">
+            <option value="icn" selected>인천국제공항 (T1·T2)</option>
+            <option value="gmp">김포국제공항</option>
+            <option value="local">지방 국제공항 (김해·제주·청주·대구·광주·무안 등)</option>
+          </select>
+          <p class="field__hint">공항이용료: 인천·김포 국제 17,000원, 지방 국제 12,000원, 국내선 인천 5,000원·그 외 4,000원.</p>
+        </div>
+      </div>
+
+      <div class="aft__row">
+        <div class="field" id="aft-band-field">
+          <label class="field__label" for="aft-band">대한항공 국제선 거리 구간 (한국 출발)</label>
+          <select id="aft-band" class="input">
+            <option value="0">~499마일 — 후쿠오카·칭다오·다롄·선양</option>
+            <option value="1" selected>500~999마일 — 도쿄(나리타)·오사카·삿포로·타이베이·김포–하네다</option>
+            <option value="2">1,000~1,499마일 — 홍콩·마카오·광저우·울란바타르</option>
+            <option value="3">1,500~1,999마일 — 다낭·하노이·세부·마닐라</option>
+            <option value="4">2,000~2,999마일 — 방콕·싱가포르·호찌민·괌·푸껫</option>
+            <option value="5">3,000~3,999마일 — 자카르타·덴파사르(발리)</option>
+            <option value="6">4,000~4,999마일 — 두바이·호놀룰루·이스탄불·브리즈번</option>
+            <option value="7">5,000~6,499마일 — LA·런던·파리·로마·시드니·밴쿠버</option>
+            <option value="8">6,500~9,999마일 — 뉴욕·시카고·워싱턴·댈러스·토론토</option>
+          </select>
+          <p class="field__hint">대한항공(통합 대한항공·아시아나 편명) 2027년 1월 발권분 17단계 · 12월은 25단계입니다.</p>
+        </div>
+        <div class="field" id="aft-airline-field" hidden>
+          <label class="field__label" for="aft-airline">국내선 항공사</label>
+          <select id="aft-airline" class="input">
+            <option value="ke">대한항공·아시아나(통합) — 20,900원</option>
+            <option value="lcc">제주항공·진에어·에어서울·이스타항공 — 20,900원</option>
+            <option value="busan">에어부산 — 20,900원</option>
+            <option value="trinity">트리니티항공 — 19,800원</option>
+          </select>
+          <p class="field__hint">국내선 유류할증료는 전 노선 같은 금액입니다.</p>
+        </div>
+        <p class="field__hint" id="aft-airline-intl-note">국제선 유류할증료는 2027년 1월분이 공지된 대한항공(통합)만 계산합니다. 제주항공·진에어·트리니티항공·에어부산의 1월 국제선 금액은 항공사 공지 확인이 필요합니다.</p>
+      </div>
+
+      <div class="aft__row">
+        <div class="field">
+          <label class="field__label" for="aft-month">발권월 (유류할증료 기준)</label>
+          <select id="aft-month" class="input">
+            <option value="2027-01" selected>2027년 1월 발권 (17단계 · 인하)</option>
+            <option value="2026-12">2026년 12월 발권 (25단계)</option>
+          </select>
+          <p class="field__hint">유류할증료는 탑승일이 아니라 발권일 기준입니다.</p>
+        </div>
+        <div class="field">
+          <label class="field__label" for="aft-legs">편도 / 왕복</label>
+          <select id="aft-legs" class="input">
+            <option value="round" selected>왕복 (유류·공항이용료·출국납부금 2배)</option>
+            <option value="oneway">편도</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="aft__row aft__row--pax">
+        <div class="field">
+          <label class="field__label" for="aft-adults">성인 (만 12세 이상)</label>
+          <input id="aft-adults" class="input" type="number" inputmode="numeric" min="0" max="9" step="1" value="1" />
+        </div>
+        <div class="field">
+          <label class="field__label" for="aft-children">어린이 (만 2~11세)</label>
+          <input id="aft-children" class="input" type="number" inputmode="numeric" min="0" max="9" step="1" value="0" />
+          <p class="field__hint">출국납부금 면제 · 유류·공항이용료는 냅니다.</p>
+        </div>
+        <div class="field">
+          <label class="field__label" for="aft-infants">유아 (만 2세 미만)</label>
+          <input id="aft-infants" class="input" type="number" inputmode="numeric" min="0" max="9" step="1" value="0" />
+          <p class="field__hint">좌석 미점유 · 유류·공항이용료·출국납부금 모두 면제.</p>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="field__label" for="aft-fare">항공 운임 — 성인 1인 편도 (원 · 유류·세금 제외)</label>
+        <input id="aft-fare" class="input" type="number" inputmode="numeric" min="0" max="50000000" step="1000" value="180000" />
+        <p class="field__hint">예약 화면의 운임(세금·유류할증료 별도)을 넣으세요. 0원이면 부대비용만 계산하고, 어린이·유아 운임은 합산하지 않습니다.</p>
+      </div>
+
+      <div id="aft-presets" class="chips aft__chips" role="group" aria-label="자주 쓰는 예시">
+        <button type="button" class="chip chip--filter" data-aft-preset="tokyo-2">도쿄 왕복 2인 · 1월 발권</button>
+        <button type="button" class="chip chip--filter" data-aft-preset="tokyo-dec">같은 일정 12월 발권</button>
+        <button type="button" class="chip chip--filter" data-aft-preset="fukuoka-1">후쿠오카 1인 왕복</button>
+        <button type="button" class="chip chip--filter" data-aft-preset="nyc-family">뉴욕 성인 2+어린이 1</button>
+        <button type="button" class="chip chip--filter" data-aft-preset="jeju-dom">김포→제주 국내선 2인</button>
+        <button type="button" class="chip chip--filter" data-aft-preset="busan-infant">김해→도쿄 성인 2+유아 1</button>
+      </div>
+
+      <div class="calc__actions">
+        <button type="button" id="aft-copy" class="ghost">결과 복사</button>
+        <button type="button" id="aft-share" class="ghost">결과 공유</button>
+        <button type="button" id="aft-img" class="ghost" data-share-card="aft">이미지 저장</button>
+        <button type="button" id="aft-cmp-save" class="ghost" data-compare-save="aft">비교함에 저장</button>
+        <button type="button" class="ghost" data-print-report="1">인쇄·PDF</button>
+        <button type="button" class="ghost" data-qr-share="1">QR · 공유</button>
+        <button type="button" id="aft-reset" class="ghost">입력 초기화</button>
+      </div>
+      <p class="field__hint" id="aft-copy-status" role="status" aria-live="polite"></p>
+    </form>
+
+    <aside id="aft-result" class="calc__result aft__result" aria-live="polite" aria-label="항공권 총액 계산 결과"><div class="aft__top aft__top--ok"><span class="aft__badge aft__badge--ok">2027년 1월 발권 · 왕복 1인 501,200원</span><p class="aft__headline">2027년 1월 발권이 12월보다 45,800원 저렴합니다</p><p class="aft__desc">인천 출발 500~999마일 대한항공 국제선 — 유류할증료 1인 편도 46,600원 × 왕복 2(1명), 공항이용료 17,000원 · 출국납부금 7,000원을 더한 예상 총액입니다.</p><ul class="aft__numbers"><li><span>총 결제 예상액</span><strong>501,200원</strong><em>운임 + 유류 + 공항이용료 + 출국납부금</em></li><li><span>유류할증료</span><strong>93,200원</strong><em>1인 93,200원 × 1명 · 대한항공 국제선 500~999마일</em></li><li><span>공항이용료·출국납부금</span><strong>48,000원</strong><em>공항이용료 34,000원 + 출국납부금 14,000원</em></li><li><span>12월 대비</span><strong>45,800원 저렴</strong><em>12월 발권 총액 547,000원</em></li></ul><ul class="aft__rows"><li><span class="aft__row-name">항공 운임</span><strong>360,000원</strong><em>성인 1인 편도 180,000원 × 왕복 2 × 성인 1명</em></li><li><span class="aft__row-name">유류할증료 (1인 왕복)</span><strong>93,200원</strong><em>대한항공 통합 · 500~999마일 (도쿄(나리타)·오사카·삿포로·타이베이·김포–하네다) · 2027년 1월 발권 46,600원 × 2 · 좌석 미점유 만 2세 미만 유아 면제</em></li><li><span class="aft__row-name">국제여객공항이용료</span><strong>17,000원 / 1인 왕복</strong><em>인천국제공항 (T1·T2) · 인천공항공사 · 국제여객 17,000원 · 국내여객 5,000원 · 만 2세 미만 면제</em></li><li><span class="aft__row-name">출국납부금</span><strong>7,000원 / 성인 1인 왕복</strong><em>출국납부금 7,000원 · 만 12세 미만 면제(어린이·유아 0원) · 국제질병퇴치기금 1,000원은 2025-01-01 폐지</em></li><li><span class="aft__row-name">1인 기준 (성인)</span><strong>501,200원</strong><em>운임 360,000원 + 유류 93,200원 + 공항이용료 34,000원 + 출국납부금 14,000원</em></li><li><span class="aft__row-name">12월 발권 시 총액</span><strong>547,000원</strong><em>같은 운임·인원에서 유류할증료만 12월 요율로 바꾼 값 · 차액 45,800원</em></li><li><span class="aft__row-name">탑승 인원</span><strong>성인 1 · 어린이 0 · 유아 0</strong><em>어린이(만 2~11세): 유류·공항이용료 부담, 출국납부금 면제 · 유아(만 2세 미만): 유류·공항이용료·출국납부금 모두 면제</em></li><li><span class="aft__row-name">다른 항공사 국제선</span><strong>별도 확인 필요</strong><em>2027년 1월 국제선 유류할증료는 대한항공(통합)만 공지 확인 — 제주항공·진에어·트리니티항공·에어부산 1월분은 항공사 공지·결제 화면 확인</em></li><li><span class="aft__row-name">납부 방법</span><strong>항공권에 포함</strong><em>공항이용료·출국납부금은 항공권을 살 때 함께 받습니다(공항 창구 별도 납부 없음) · 요금은 부가세 포함</em></li></ul><p class="aft__foot">기준일 2026-12-27 · 대한항공 2027년 1월 발권분 유류할증료 공지(2026-12-16), 항공사별 국내선 1월분 공지, 인천국제공항공사·한국공항공사 공항이용료 안내(국토교통부 eAIP GEN 4.1), 관광진흥개발기금법 시행령(출국납부금 7,000원)을 정리한 참고값입니다. 실제 결제 금액은 항공사·여행사 예약 화면의 세금·수수료를 확인하세요. 공항이용료 인상안(2026년 보도)은 아직 확정되지 않아 반영하지 않았습니다.</p></div></aside>
+  </div>
+
+  <aside class="shop-pick" aria-label="상황별 쿠팡 추천 상품">
+      <p class="shop-pick__head"><strong class="shop-pick__title">쿠팡 추천 상품</strong> <span class="shop-pick__sub">출국 준비 — 여권 케이스·캐리어·기내 보온·멀티어댑터</span></p>
+      <ul class="shop-pick__list">
+        <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%97%AC%EA%B6%8C%20%EC%BC%80%EC%9D%B4%EC%8A%A4&amp;subId=ap-airfare-total" target="_blank" rel="noopener sponsored nofollow">여권 케이스</a></li>
+        <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%97%AC%ED%96%89%EC%9A%A9%20%EC%BA%90%EB%A6%AC%EC%96%B4&amp;subId=ap-airfare-total" target="_blank" rel="noopener sponsored nofollow">여행용 캐리어</a></li>
+        <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EA%B8%B0%EB%82%B4%EC%9A%A9%20%EB%AC%B4%EB%A6%8E%20%EB%8B%B4%EC%9A%94&amp;subId=ap-airfare-total" target="_blank" rel="noopener sponsored nofollow">기내용 무릎 담요</a></li>
+        <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EA%B8%80%EB%A1%9C%EB%B2%8C%20%EB%A9%80%ED%8B%B0%EC%96%B4%EB%8C%91%ED%84%B0&amp;subId=ap-airfare-total" target="_blank" rel="noopener sponsored nofollow">글로벌 멀티어댑터</a></li>
+      </ul>
+      <p class="shop-pick__disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+    </aside>
+
+  <noscript>
+    <p class="notice">항공권 총액 계산기는 자바스크립트로 동작합니다. 자바스크립트를 허용하면 유류할증료·공항이용료·출국납부금을 더한 총액과 12월 발권 차액이 표시됩니다.</p>
+  </noscript>
+
+  <div class="notice">
+    <p><strong>2027년 1월 발권분은 12월보다 내려갑니다</strong> — 대한항공 국제선 유류할증료가 25단계에서 17단계로 8단계 내려 편도 34,600~256,900원(12월 50,800~377,800원)이 됩니다. 국내선도 20,900원(트리니티 19,800원)으로 3,300~4,400원 내립니다.</p>
+    <p><strong>공항이용료·출국납부금은 항공권에 포함</strong> — 인천·김포 국제선 성인 1인 편도 24,000원(공항이용료 17,000원 + 출국납부금 7,000원), 지방 국제공항 19,000원(12,000 + 7,000원)입니다. 국내선은 인천 5,000원·김포·지방 4,000원이고 출국납부금은 없습니다.</p>
+    <p><strong>면제 기준</strong> — 공항이용료·유류할증료는 좌석을 차지하지 않는 만 2세 미만 유아가, 출국납부금은 만 12세 미만이 면제됩니다. 2027년 2월분 유류할증료와 다른 항공사 국제선 1월분은 아직 공지가 확인되지 않아 반영하지 않았습니다.</p>
+  </div>
+
+  <p class="travel-note">
+        기준일 2026-12-27 · 대한항공 2027년 1월 발권분 유류할증료 공지(2026-12-16), 항공사별 국내선 1월분 공지, 인천국제공항공사·한국공항공사 공항이용료 안내(국토교통부 eAIP GEN 4.1), 관광진흥개발기금법 시행령(출국납부금 7,000원)을 정리했습니다. 같은 주제를 <a href="travel.html#fuel">면세·교통 페이지의 항공 유류할증료(29번)</a>에서도 볼 수 있고, 출국 일정이 정해지면 <a href="leave-2027.html">2027 황금연휴 연차 조합</a> · <a href="mileage.html">마일리지 가치 계산기</a> · <a href="budget.html">여행 예산 계산기</a>도 함께 확인하세요. 설 연휴 목적지 날씨는 <a href="winter-weather.html">신정·설 연휴 해외여행지 날씨·옷차림 체크</a>에서 볼 수 있습니다.
+      </p>
+</section>
+
+<section class="travel-section prose prose--tables" id="guide" aria-labelledby="guide-title">
+      <h2 id="guide-title">2027년 1월 항공권 총액 — 유류할증료 17단계·공항이용료·출국납부금 한눈에</h2>
+      <p>항공권 결제액은 <strong>운임 + 유류할증료 + 공항이용료 + 출국납부금</strong>의 합입니다. 유류할증료는 탑승일이 아니라 <strong>발권일</strong> 기준으로 붙어서, 2026년 12월(25단계)에 발권하면 2027년 1월(17단계)보다 비쌉니다. 아래 표는 2026-12-27에 확인한 공식 공지·안내를 정리한 값입니다.</p>
+
+      <h3>대한항공 국제선 유류할증료 (한국 출발 · 1인 편도)</h3>
+      <div class="table-wrap">
+        <table class="travel-table travel-table--wide">
+          <caption class="sr-only">대한항공 국제선 유류할증료 2026년 12월·2027년 1월과 인하폭</caption>
+          <thead>
+            <tr><th scope="col">대권거리(마일)</th><th scope="col">대표 노선</th><th scope="col">2026년 12월</th><th scope="col">2027년 1월</th><th scope="col">12월→1월</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>~499마일</td><td>후쿠오카·칭다오·다롄·선양</td><td>50,800원</td><td>34,600원</td><td>16,200원↓</td></tr>
+            <tr><td>500~999마일</td><td>도쿄(나리타)·오사카·삿포로·타이베이·김포–하네다</td><td>69,500원</td><td>46,600원</td><td>22,900원↓</td></tr>
+            <tr><td>1,000~1,499마일</td><td>홍콩·마카오·광저우·울란바타르</td><td>97,500원</td><td>65,300원</td><td>32,200원↓</td></tr>
+            <tr><td>1,500~1,999마일</td><td>다낭·하노이·세부·마닐라</td><td>120,200원</td><td>81,200원</td><td>39,000원↓</td></tr>
+            <tr><td>2,000~2,999마일</td><td>방콕·싱가포르·호찌민·괌·푸껫</td><td>169,600원</td><td>102,500원</td><td>67,100원↓</td></tr>
+            <tr><td>3,000~3,999마일</td><td>자카르타·덴파사르(발리)</td><td>172,200원</td><td>103,800원</td><td>68,400원↓</td></tr>
+            <tr><td>4,000~4,999마일</td><td>두바이·호놀룰루·이스탄불·브리즈번</td><td>231,000원</td><td>171,700원</td><td>59,300원↓</td></tr>
+            <tr><td>5,000~6,499마일</td><td>LA·런던·파리·로마·시드니·밴쿠버</td><td>336,400원</td><td>232,900원</td><td>103,500원↓</td></tr>
+            <tr><td>6,500~9,999마일</td><td>뉴욕·시카고·워싱턴·댈러스·토론토</td><td>377,800원</td><td>256,900원</td><td>120,900원↓</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="scroll-hint">표를 좌우로 넘기면 전체 내용이 보입니다.</p>
+      <p>2027년 1월 발권분은 1월 1일~31일 발권 기준이며, 2026년 12월 16일 대한항공 공지 값입니다. 왕복은 편도 금액의 2배, 좌석을 차지하지 않는 만 2세 미만 유아는 면제입니다. 2027년 2월분은 1월 16일 전후 공지 예정으로 아직 반영하지 않았습니다.</p>
+
+      <h3>국내선 항공사별 유류할증료 (전 노선 동일 · 1인 편도)</h3>
+      <div class="table-wrap">
+        <table class="travel-table travel-table--wide">
+          <caption class="sr-only">국내선 항공사별 유류할증료 2026년 12월·2027년 1월</caption>
+          <thead>
+            <tr><th scope="col">항공사</th><th scope="col">2026년 12월</th><th scope="col">2027년 1월</th><th scope="col">12월→1월</th><th scope="col">비고</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>대한항공·아시아나(통합)</td><td>24,200원</td><td>20,900원</td><td>3,300원↓</td><td>통합 대한항공 출범(2026-12-17) 이후 아시아나 편명도 대한항공 요율</td></tr>
+            <tr><td>제주항공·진에어·에어서울·이스타항공</td><td>25,300원</td><td>20,900원</td><td>4,400원↓</td><td>4개사 모두 1월 20,900원</td></tr>
+            <tr><td>에어부산</td><td>24,200원</td><td>20,900원</td><td>3,300원↓</td><td>1월 20,900원</td></tr>
+            <tr><td>트리니티항공(옛 티웨이항공)</td><td>24,200원</td><td>19,800원</td><td>4,400원↓</td><td>1월 19,800원 — 국내선 중 가장 낮음</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="scroll-hint">표를 좌우로 넘기면 전체 내용이 보입니다.</p>
+      <p>국내선 유류할증료는 김포–제주 등 전 노선이 같은 금액입니다. 2027년 1월분은 대한항공·제주항공·진에어·에어서울·에어부산·이스타항공이 20,900원, 트리니티항공이 19,800원으로 공지됐습니다(대한항공 공지 2026-12-02 · 항공사별 1월분 금액은 2026-12-27 재확인).</p>
+
+      <h3>출발 공항별 공항이용료·출국납부금 (1인 1회 기준)</h3>
+      <div class="table-wrap">
+        <table class="travel-table travel-table--wide">
+          <caption class="sr-only">출발 공항별 국제선·국내선 공항이용료와 출국납부금</caption>
+          <thead>
+            <tr><th scope="col">출발 공항</th><th scope="col">국제선 공항이용료</th><th scope="col">국내선 공항이용료</th><th scope="col">출국납부금</th><th scope="col">면제·비고</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>인천국제공항 (T1·T2)</td><td>17,000원</td><td>5,000원</td><td>7,000원</td><td>공항이용료 만 2세 미만 면제 · 출국납부금 만 12세 미만 면제</td></tr>
+            <tr><td>김포국제공항</td><td>17,000원</td><td>4,000원</td><td>7,000원</td><td>한국공항공사 운영 · 국내선 4,000원</td></tr>
+            <tr><td>김해·제주·청주·대구·광주·무안 등 지방 국제공항</td><td>12,000원</td><td>4,000원</td><td>7,000원</td><td>한국공항공사 운영 공항 국제선 12,000원</td></tr>
+            <tr><td>환승 여객 (한국 공항에서 갈아타기만 하는 경우)</td><td>10,000원</td><td>—</td><td>면제</td><td>인천·김포·지방 공항 모두 환승 10,000원 · 출국납부금 면제</td></tr>
+            <tr><td>국내선 (인천 제외)</td><td>—</td><td>4,000원</td><td>없음</td><td>국내선에는 출국납부금이 없습니다</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="scroll-hint">표를 좌우로 넘기면 전체 내용이 보입니다.</p>
+      <p>공항이용료는 부가세 포함 금액이며(국토교통부 eAIP GEN 4.1), 국제선·국내선 모두 만 2세 미만 어린이가 면제됩니다. 출국납부금 7,000원은 국제선 출국 여객에게만 붙고 만 12세 미만은 면제입니다(2024-07-01 개정). 2025-01-01 폐지된 국제질병퇴치기금 출국납부금 1,000원은 2026-12-27 기준 붙지 않습니다.</p>
+
+      <h3>나이·노선별 부대비용 면제 기준</h3>
+      <div class="table-wrap">
+        <table class="travel-table travel-table--wide">
+          <caption class="sr-only">나이와 노선에 따른 유류할증료·공항이용료·출국납부금 부담</caption>
+          <thead>
+            <tr><th scope="col">나이 구분</th><th scope="col">노선</th><th scope="col">내는 항목</th><th scope="col">비고</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>만 12세 이상 (성인)</td><td>국제선</td><td>유류할증료 + 공항이용료(17,000·12,000원) + 출국납부금 7,000원</td><td>편도 기준 · 왕복은 각 2배</td></tr>
+            <tr><td>만 2~11세 (어린이)</td><td>국제선</td><td>유류할증료 + 공항이용료 (출국납부금 7,000원 면제)</td><td>어린이 운임은 항공사 요금표 확인(총액 합산에서 제외)</td></tr>
+            <tr><td>만 2세 미만 (유아·좌석 미점유)</td><td>국제선</td><td>유류할증료·공항이용료·출국납부금 모두 면제(0원)</td><td>유아 운임만 별도</td></tr>
+            <tr><td>만 12세 이상 (성인)</td><td>국내선</td><td>유류할증료 + 국내선 공항이용료(인천 5,000·김포·지방 4,000원)</td><td>출국납부금 없음</td></tr>
+            <tr><td>만 2세 미만 (유아)</td><td>국내선</td><td>유류할증료·국내선 공항이용료 모두 면제(0원)</td><td>—</td></tr>
+            <tr><td>2세 이상 13세 미만 장애인 등</td><td>국내선·국제선</td><td>공항이용료 50% 감면 대상</td><td>계산기 미반영 — 공항·항공사 안내 확인</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="scroll-hint">표를 좌우로 넘기면 전체 내용이 보입니다.</p>
+      <p>유아는 좌석을 차지하지 않는 만 2세 미만을 말하고, 성인 1명당 1명까지 동반할 수 있습니다. 어린이 운임은 항공사·운임 규정마다 달라 이 계산기의 총액에는 성인 운임만 합산합니다.</p>
+
+      <h3>항공권 총액 계산 예시 — 2027년 1월 vs 2026년 12월 발권</h3>
+      <div class="table-wrap">
+        <table class="travel-table travel-table--wide">
+          <caption class="sr-only">조건별 2027년 1월·2026년 12월 항공권 총액 계산 예시</caption>
+          <thead>
+            <tr><th scope="col">조건 (인천·김포 출발)</th><th scope="col">2027년 1월 발권</th><th scope="col">2026년 12월 발권</th><th scope="col">차액</th><th scope="col">메모</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>인천→도쿄(나리타) 왕복 2인 · 운임 260,000원</td><td>1,322,400원</td><td>1,414,000원</td><td>91,600원↓</td><td>500~999마일 · 유류 46,600→69,500원</td></tr>
+            <tr><td>김포→후쿠오카 왕복 1인 · 운임 140,000원</td><td>397,200원</td><td>429,600원</td><td>32,400원↓</td><td>~499마일 · 유류 34,600→50,800원</td></tr>
+            <tr><td>인천→뉴욕 왕복 성인 2+어린이 1 · 운임 1,250,000원</td><td>6,671,400원</td><td>7,396,800원</td><td>725,400원↓</td><td>6,500~9,999마일 · 어린이 출국납부금 면제</td></tr>
+            <tr><td>김포→제주 국내선 왕복 2인(제주항공) · 운임 55,000원</td><td>319,600원</td><td>337,200원</td><td>17,600원↓</td><td>국내선 · 공항이용료 4,000원 · 출국납부금 없음</td></tr>
+            <tr><td>김해→도쿄 편도 성인 2+유아 1 · 운임 150,000원</td><td>431,200원</td><td>477,000원</td><td>45,800원↓</td><td>지방 국제공항 12,000원 · 유아 면제</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="scroll-hint">표를 좌우로 넘기면 전체 내용이 보입니다.</p>
+      <p>예시는 계산기에 입력한 조건 그대로의 값입니다. 운임을 0원으로 두면 유류할증료·공항이용료·출국납부금만 계산하므로, 예약 화면에서 본 운임을 넣어 실제 결제 예상액을 확인하세요.</p>
+
+      <h3>실사용 팁 — 항공권 총액을 비교할 때</h3>
+      <ul>
+        <li><strong>발권일을 확인하세요</strong> — 12월 31일 이전 결제·발권이면 12월 요율이, 1월 1일 이후면 1월 요율이 붙습니다. 예약만 하고 발권을 미룰 수 있는지 예약처에 확인하세요.</li>
+        <li><strong>유류할증료는 항공사마다 다릅니다</strong> — 이 계산기는 2027년 1월 공지가 확인된 대한항공(통합) 국제선 요율과 국내선 4개 항공사 그룹만 계산합니다. LCC 국제선은 결제 화면의 유류할증료를 직접 확인하세요.</li>
+        <li><strong>공항이용료·출국납부금은 항공권에 포함</strong> — 공항 창구에서 따로 내지 않습니다. 지방 국제공항(12,000원)이 인천·김포(17,000원)보다 5,000원 쌉니다.</li>
+        <li><strong>어린이·유아 면제를 반영하세요</strong> — 출국납부금은 만 12세 미만, 공항이용료·유류할증료는 만 2세 미만(좌석 미점유)이 면제됩니다.</li>
+        <li><strong>운임은 세금·유류를 뺀 금액으로</strong> — 예약 화면의 '항공 운임'과 '세금·유류할증료'가 나뉘어 표시되면 운임 칸에는 세금을 뺀 금액을 넣으세요.</li>
+        <li><strong>항공권 가격이 부담될 때</strong> — 마일리지 가치 계산기와 여행 예산 계산기로 대안을 함께 비교해 보세요.</li>
+      </ul>
+      <p class="travel-note">기준일 2026-12-27 · 대한항공 2027년 1월 발권분 국제선·국내선 유류할증료 공지, 항공사별 국내선 1월분 공지, 인천국제공항공사·한국공항공사 공항이용료 안내(국토교통부 eAIP GEN 4.1), 관광진흥개발기금법 시행령(출국납부금 7,000원)을 정리했습니다. 같은 계산기를 <a href="travel.html#airfare-total">면세·교통 페이지의 항공권 총액 계산기(57번)</a>에서도 실행할 수 있습니다.</p>
+    </section>
+    <section class="travel-section" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">자주 묻는 질문</h2>
+      <details class="faq">
+        <summary>2027년 1월 대한항공 국제선 유류할증료는 얼마인가요?</summary>
+        <p>2027년 1월 1일~31일 발권분은 2026년 12월(25단계)보다 8단계 내려 17단계입니다. 한국 출발 1인 편도 기준 ~499마일(후쿠오카 등) 34,600원부터 6,500~9,999마일(뉴욕 등) 256,900원까지 9개 구간이고, 12월보다 구간별 16,200~120,900원 내렸습니다. 왕복은 편도 금액의 2배이고, 좌석을 차지하지 않는 만 2세 미만 유아는 면제입니다.</p>
+      </details>
+      <details class="faq">
+        <summary>항공권 총액에 공항이용료와 출국납부금은 얼마나 포함되나요?</summary>
+        <p>인천공항 출발 국제선은 국제여객 공항이용료 17,000원과 출국납부금 7,000원을 합쳐 성인 1인 편도 24,000원이 항공권에 포함됩니다. 김포공항 출발 국제선도 17,000원+7,000원으로 같고, 김해·제주·청주·대구·광주·무안 등 지방 국제공항은 공항이용료 12,000원+출국납부금 7,000원으로 19,000원입니다. 국내선은 인천 5,000원, 김포·지방 4,000원이고 출국납부금은 없습니다.</p>
+      </details>
+      <details class="faq">
+        <summary>유류할증료는 발권일과 탑승일 중 언제 기준인가요?</summary>
+        <p>유류할증료는 탑승일이 아니라 항공권 발권일 기준으로 붙습니다. 12월 31일까지 발권하면 12월 요율(대한항공 국제선 25단계)이, 1월 1일 이후 발권하면 1월 요율(17단계)이 적용됩니다. 연말에 출국해도 1월 1일 이후 발권하면 인하된 금액이 붙고, 이미 발권한 항공권은 유류할증료가 오르거나 내려도 차액을 더 내거나 돌려받지 않습니다. 2027년 2월분은 1월 16일 전후 공지 예정입니다.</p>
+      </details>
+      <details class="faq">
+        <summary>유아·어린이도 공항이용료와 출국납부금을 내나요?</summary>
+        <p>공항이용료는 만 2세 미만(좌석 미점유 유아)이 면제되고, 출국납부금은 만 12세 미만(어린이·유아)이 면제됩니다. 국제선에서 만 2세~11세 어린이는 공항이용료만(인천 17,000원, 지방 12,000원) 내고, 유아는 둘 다 내지 않습니다. 유류할증료도 좌석을 차지하지 않는 만 2세 미만 유아는 면제됩니다. 2세 이상 13세 미만 장애인 등의 50% 감면은 이 계산기에 반영하지 않았습니다.</p>
+      </details>
+      <details class="faq">
+        <summary>2026년 12월에 발권한 항공권을 1월로 다시 발권하면 차액을 돌려받을 수 있나요?</summary>
+        <p>아니요. 이미 발권한 항공권의 유류할증료는 환급·추가 징수 대상이 아닙니다. 1월 요율로 바꾸려면 항공권을 취소하고 다시 발권해야 하는데, 취소·변경 수수료가 유류할증료 차액보다 클 수 있으니 항공사·예약처의 운임 규정을 먼저 확인하세요. 아직 발권하지 않은 예약이라면 1월 1일 이후 결제·발권할 때 인하된 유류할증료가 적용됩니다.</p>
+      </details>
+      <details class="faq">
+        <summary>다른 항공사(제주항공·진에어 등) 국제선 유류할증료와 2월분은 계산에 들어가나요?</summary>
+        <p>아니요. 2027년 1월 국제선 유류할증료는 대한항공(통합 대한항공·아시아나 편명) 공지가 확인되어 이 요율로 계산합니다. 제주항공·진에어·트리니티항공·에어부산의 2027년 1월 국제선 금액은 공지가 확인되지 않아 넣지 않았습니다(2026년 12월 공지: 제주항공 40~95달러, 진에어 34~88달러, 트리니티항공 40,100·69,600원, 에어부산 인천–도쿄 71달러·인천–방콕 98달러). 국내선은 2027년 1월분 항공사별 금액이 공지되어 선택할 수 있습니다. 2027년 2월분은 아직 발표되지 않아 반영하지 않았습니다.</p>
+      </details>
+    </section>
+
+<section class="promo" aria-labelledby="promo-title">
+      <div class="promo__head">
+        <h2 id="promo-title">쿠팡 추천 상품</h2>
+        <p class="promo__sub">쿠팡에서 지금 많이 찾는 상품을 모아 두었습니다.</p>
+      </div>
+      <div class="coupang-banner">
+        <iframe class="coupang-banner__frame"
+                src="https://ads-partners.coupang.com/widgets.html?id=1068092&amp;template=carousel&amp;trackingCode=AF5533407&amp;subId=ap-airfare-total&amp;width=680&amp;height=140&amp;tsource="
+                width="680" height="140" frameborder="0" scrolling="no"
+                referrerpolicy="unsafe-url" loading="lazy"
+                title="쿠팡 추천 상품 배너"></iframe>
+      </div>
+      <p class="promo__disclosure">
+        이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
+        배너로 상품을 구매하셔도 이용자에게 추가 비용은 없습니다.
+      </p>
+    </section>
+
+    <aside class="ad-slot ad-slot--footer" aria-label="광고 영역" hidden>
+      <!-- 광고 슬롯 (계산기·교통 안내 아래, 반응형) — AdSense 승인 후 이 자리에 정식 광고 단위 코드(data-ad-client="ca-pub-2802554156227715")를 넣고 hidden 속성을 제거합니다. -->
+    </aside>
+
+    <nav class="guide-toc guide-toc--compact seo-pages" id="seo-pages" aria-labelledby="seo-pages-title">
+      <h2 id="seo-pages-title">에어픽의 다른 여행 도구</h2>
+      <ol>
+        <li><a href="lounge.html">공항 라운지 카드·PP 손익 계산기</a> <span class="muted">연회비 본전 · 인천·김포·김해 제휴 라운지 14곳</span></li>
+        <li><a href="dutyfree.html">면세 한도 $800 초과 관세·텍스리펀 계산기</a> <span class="muted">자진신고 30% · 일본·유럽·태국·싱가포르 VAT 환급</span></li>
+        <li><a href="budget.html">해외여행 일별 예산·환전·트래블카드 배분 계산기</a> <span class="muted">여행지 10곳 · 1인 1일 경비 · 현금 vs 카드</span></li>
+        <li><a href="transit.html">경유·환승 시간 안전도 &amp; 시내 나들이 판정기</a> <span class="muted">경유 공항 12곳 · 무료 환승투어 · 시내 왕복</span></li>
+        <li><a href="entry-docs.html">국가별 입국서류·전자여행허가 D-Day 체크리스트</a> <span class="muted">ESTA·Visit Japan Web·ETIAS·TDAC 15개국</span></li>
+        <li><a href="night-bus.html">심야·새벽 공항버스·공항철도 첫차·막차 찾기</a> <span class="muted">인천 T1·T2·김포 · 심야버스 14개 노선 · 택시 심야 할증</span></li>
+        <li><a href="overseas-customs.html">해외 직구·면세 합산 관세 계산기</a> <span class="muted">목록통관 $150 · 미국 $200 · 합산과세 · 영양제 6병</span></li>
+        <li><a href="congestion.html">공항 출국장·보안검색 혼잡도 예측·도착 타임라인</a> <span class="muted">인천 T1·T2·김포 · 시간대별 대기 · SES·스마트패스</span></li>
+        <li><a href="dutyfree-compare.html">면세점 주류·향수·담배 한도 &amp; 시중가 비교 체크기</a> <span class="muted">술 2L·$400 · 향수 100ml · 담배 200개비 · 세후 절약액</span></li>
+        <li><a href="roaming.html">로밍 vs eSIM vs 포켓와이파이 3종 손익 비교기</a> <span class="muted">여행지 9개국 · 1~30일 · 1~5명 · 1인/전체 비용</span></li>
+        <li><a href="checkin.html">항공사별 터미널·셀프백드랍·공항 도착 시각 계산기</a> <span class="muted">인천 T1·T2·김포 52개 항공사 · 카운터 · 집 출발 역산</span></li>
+        <li><a href="jetlag.html">시차 적응·수면 스케줄 플래너</a> <span class="muted">도착 도시 21곳 · 동향·서향 · 출발 2일 전~도착 후 3일</span></li>
+        <li><a href="emergency.html">여권 분실·질병·수하물 지연 현장 대처 5개국어 문구</a> <span class="muted">5가지 상황 · 5개국어 25문장 · 증빙 체크리스트 · 영사콜센터</span></li>
+        <li><a href="insurance.html">여행자보험 보장·항공권 취소수수료 체크기</a> <span class="muted">권역 3곳 · 동반자 4종 · 필수 특약 · 24시간 무료취소</span></li>
+        <li><a href="terminal.html">인천·김포·김해 공항 편의시설 위치 가이드</a> <span class="muted">5개 터미널 · 73개 시설 · 샤워·수유실·약국·유심·물품보관</span></li>
+        <li><a href="carryon.html">기내 수하물·보조배터리 항공사별 규격 체크기</a> <span class="muted">국내 12곳·외항사 9곳 · 세 변 합·무게 · Wh 계산 100Wh/160Wh · 1인 2개</span></li>
+        <li><a href="safety.html">해외 소매치기·분실·응급 병원/약국 대처 가이드</a> <span class="muted">여행지 16곳 · 긴급 전화·대사관 · 소매치기 수법 · 증상별 5개국어</span></li>
+        <li><a href="dcc-compare.html">해외 카드 결제 DCC vs 현지통화·트래블카드 비교기</a> <span class="muted">결제 금액·통화 12종 · DCC 3~8% · 국제브랜드 1~1.4% · 손실액 비교</span></li>
+        <li><a href="dutyfree-calc.html">면세점 적립금·쿠폰·카드할인 실구매가 계산기</a> <span class="muted">등급할인 · 제휴 적립금 30% 한도 · 카드 청구할인 · 국내 최저가·손익분기 환율</span></li>
+        <li><a href="delay-comp.html">항공 지연·결항 보상금 계산기 (국내선·국제선·EU261)</a> <span class="muted">소비자분쟁해결기준 10~30% · EU261 €250/€400/€600 · USD 200~600 · 식음료·숙박 지원</span></li>
+        <li><a href="baggage-fee.html">항공사 초과 수하물 요금·캐리어 분배 계산기</a> <span class="muted">항공사 8곳 · 무료 위탁 15~23kg · 1kg 초과 12,000~30,000원 · 무게 나누기</span></li>
+        <li><a href="mileage.html">항공 마일리지 가치·소멸 활용 계산기 (스카이패스·아시아나 공제표)</a> <span class="muted">공제표 5개 지역 · 1마일 원화 가치 · 소멸 예정 마일리지 · 아시아나 전환 1:1·0.82</span></li>
+        <li><a href="tip-calc.html">해외 식당·카페 팁·영수증 계산기 (12개국 팁·세금·서비스차지)</a> <span class="muted">미국 18%·영국 12.5% 서비스차지·싱가포르 ++ · 세전 역산 · N인 분담 · 원화 환산</span></li>
+        <li><a href="trip-split.html">여행 경비 N인 정산기 (다통화 13종·최소 송금)</a> <span class="muted">2~10명 · 엔·달러·유로 등 13통화 환율 환산 · 최소 송금 비트마스크 DP · 결과 복사·공유</span></li>
+        <li><a href="airport-access.html">공항 가는 방법 총비용 비교 (인천 T1·T2)</a> <span class="muted">자가용 주차·발렛 vs 택시 vs 공항버스 vs 공항철도 · 출발 지역 6곳 · 1~30일 · 9가지 왕복 비용</span></li>
+        <li><a href="leave-2027.html">2027 황금연휴·설 연휴 연차 조합 여행일 계산기</a> <span class="muted">공휴일 24일·대체공휴일 7일 · 연차 N일 최대 연휴 · 출국 추천일 · 예약 골든타임</span></li>
+        <li><a href="passport-validity.html">여권 유효기간·만료 D-day 체크 계산기</a> <span class="muted">여행지 14곳 규정 · 6개월 기준 · 만료 D-day · 필요 최소 만료일 · 솅겐 10년</span></li>
+        <li><a href="baggage-comp.html">수하물 파손·분실·지연 보상 한도 계산기 (SDR)</a> <span class="muted">몬트리올 협약 1,519 SDR · 상법 1,131 계산단위 · SDR 원화 환산 · 통지 기한 7일·21일</span></li>
+        <li><a href="minor-travel-docs.html">미성년자 동반 해외출국 서류 체크기</a> <span class="muted">캐나다·미국·남아공·필리핀·영국 · 부모동의서 · 영문 가족관계증명서 · WEG · UM</span></li>
+        <li><a href="liquid-carryon.html">기내 액체류 100ml·oz 환산 계산기</a> <span class="muted">용기 용량 · 1L 지퍼백 · 면세 STEB · 스프레이 위탁 · 국내선</span></li>
+        <li><a href="infant-child-fare.html">국제선 유아·소아 항공권 요금·수하물 비교기</a> <span class="muted">항공사 7곳 · 유아 10%·소아 75% · 무료 위탁 10kg · 유모차 115cm · 요람</span></li>
+        <li><a href="passport-issuance.html">여권 발급·재발급 기간·수수료 계산기</a> <span class="muted">10년 58면 52,000원 · 영업일 8일 · 온라인 재발급 · 2027 설 연휴 역산</span></li>
+        <li><a href="airfare-total.html" aria-current="page">항공권 총액·유류할증료·공항이용료·출국납부금 계산기</a> <span class="muted">2027년 1월 유류할증료 17단계 · 12월 차액 · 인천·김포·지방 공항이용료 · 출국납부금 7,000원</span></li>
+        <li><a href="winter-weather.html">2027 신정·설 연휴 해외여행지 날씨·옷차림 체크</a> <span class="muted">도시 18곳 1~2월 평년 기온·강수 · 서울 대비 · 기온대별 옷차림·우산</span></li>
+        <li><a href="travel.html">면세·교통 도구 전체</a> <span class="muted">수하물·주차·환율·로밍·보험·세관·버스</span></li>
+        <li><a href="index.html">국내공항 실시간 운항 조회</a> <span class="muted">인천·김포·김해 등 8개 공항 출발·도착</span></li>
+      </ol>
+    </nav>
+
+    <p><a class="back-link" href="travel.html">← 면세·교통 전체 도구로 돌아가기</a></p>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <div class="site-footer__brand">
+      <strong>에어픽 · AirPick</strong>
+      <p>국내공항 출발·도착 운항 조회</p>
+      <p class="muted">문의 <a href="mailto:ksakist4@gmail.com">ksakist4@gmail.com</a></p>
+    </div>
+    <nav class="site-footer__nav" aria-label="바닥글 메뉴">
+      <a href="index.html">운항 조회</a>
+      <a href="guide.html">이용 가이드</a>
+      <a href="travel.html">면세·교통</a>
+      <a href="lounge.html">라운지 손익</a>
+      <a href="dutyfree.html">면세·텍스리펀</a>
+      <a href="budget.html">여행 예산</a>
+      <a href="transit.html">환승 판정</a>
+      <a href="entry-docs.html">입국서류</a>
+      <a href="night-bus.html">심야버스</a>
+      <a href="overseas-customs.html">직구 관세</a>
+      <a href="congestion.html">공항 혼잡</a>
+      <a href="dutyfree-compare.html">면세 비교</a>
+      <a href="roaming.html">로밍 비교</a>
+      <a href="checkin.html">도착 계산</a>
+      <a href="jetlag.html">시차 적응</a>
+      <a href="emergency.html">현장 대처</a>
+      <a href="insurance.html">보험·취소</a>
+      <a href="terminal.html">공항 시설</a>
+      <a href="carryon.html">기내 규격</a>
+      <a href="safety.html">안전·의료</a>
+      <a href="dcc-compare.html">DCC 비교</a>
+      <a href="dutyfree-calc.html">면세 실구매가</a>
+      <a href="delay-comp.html">지연보상</a>
+      <a href="baggage-fee.html">수하물 요금</a>
+      <a href="mileage.html">마일리지 가치</a>
+      <a href="tip-calc.html">팁·영수증</a>
+      <a href="trip-split.html">여행 경비 정산</a>
+      <a href="airport-access.html">공항 교통비</a>
+      <a href="leave-2027.html">2027 연차 조합</a>
+      <a href="passport-validity.html">여권 유효기간</a>
+      <a href="baggage-comp.html">수하물 보상 한도</a>
+      <a href="minor-travel-docs.html">미성년자 출국</a>
+      <a href="liquid-carryon.html">액체류 100ml</a>
+      <a href="infant-child-fare.html">유아·소아 항공권</a>
+      <a href="passport-issuance.html">여권 발급 기간</a>
+      <a href="airfare-total.html">항공권 총액</a>
+      <a href="winter-weather.html">설 연휴 날씨</a>
+      <a href="about.html">사이트 소개</a>
+      <a href="privacy.html">개인정보처리방침</a>
+    </nav>
+  </div>
+  <div class="wrap site-footer__bottom">
+    <p>© 2027 에어픽(AirPick). 운항정보 출처: 인천국제공항공사 · 한국공항공사 · 공공데이터포털.</p>
+    <p class="site-footer__siblings">함께 쓰는 도구 · <a href="https://moneylab-kr.github.io/" target="_blank" rel="noopener">머니랩</a> (연봉·연말정산·세금 계산기) · <a href="https://today-food-pick.github.io/" target="_blank" rel="noopener">푸드픽</a> (메뉴 추천·모임 정산·식비 계산)</p>
+  </div>
+</footer>
+
+
+<script src="assets/share-result.js?v=20261221a" defer></script>
+<script src="assets/share-card.js?v=20261225a" defer></script>
+<script src="assets/airfare-total.js?v=20261227a" defer></script>
+<script src="assets/promo.js?v=20261218a" defer></script>
+<script src="assets/retention.js?v=20261226a" defer></script>
+<script src="assets/recent-tools.js?v=20261226a" defer></script>
+<script src="assets/compare-box.js?v=20261225b" defer></script>
+<script src="assets/print-report.js?v=20261224b" defer></script>
+<script src="assets/qr-share.js?v=20261225b" defer></script>
+<script src="assets/url-state.js?v=20261225a" defer></script>
+<script src="assets/pwa.js?v=20261225a" defer></script>
+<script src="assets/prefs.js?v=20261225c" defer></script>
+</body>
+</html>
