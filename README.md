@@ -1887,8 +1887,7 @@ AdSense(`pub-2802554156227715`)·`ads.txt`·쿠팡 배너, FAQ·출처·안내 �
 
 27차 보고의 잔여 2건(면세 비교기 소형 셀렉트 잘림 · `leave-2027` 히어로 부제)을 마감하고, 기존 58종 도구·34개 전용 페이지와 겹침 0인 **신규 전용 페이지 1종**을 더했습니다. 58종 → **59종**, 전용 34종 → **35종**, sitemap **40 URL**. `affiliate-config.js` `enabled: false` · `productSlots.enabled: false` · `.trip-aff` 0 · `xmas` 0 유지.
 
-**① `leave-2027.html` 390px 히어로 부제 — '
-골든타 / 임을' 재현 안 됨 확인 + 두 줄 균형(`text-wrap: balance`)**
+**① `leave-2027.html` 390px 히어로 부제 — '골든타/임을' 중간 분리 재현 안 됨 확인 + 두 줄 균형(`text-wrap: balance`)**
 - `airpick-leave-2027-sublead-390.png` 를 다시 재보니 부제 `.page-hero p` 는 이미 `word-break: keep-all` 이고 `overflow-wrap: normal` 이라 **단어 중간 줄바꿈은 일어나지 않았습니다**. 390·360·375·414px × 라이트·다크 × 100·125% 에서 Range 줄 측정 결과 `골든타임을` 이 항상 통짜(예: 390 → 1줄 `…예약 ` 332px / 2줄 `골든타임을 찾습니다.` 114px).
 - 다만 1줄이 길고 2줄이 짧아(`예약` 이 1줄 끝에 걸리며 `골든타임을` 이 다음 줄로) 어색해 보일 수 있어, 블록 67에 `@supports (text-wrap: balance) { .page-hero p { text-wrap: balance; } }` 를 추가했습니다(기존 `keep-all` 규칙은 그대로 유지, 미지원 브라우저는 기존 줄바꿈 그대로).
 - 라이브 실측: 390 **225 / 222px**(1줄 `2027년 공휴일 24일 기준으로 연차를 붙여` · 2줄 `가장 긴 연휴와 예약 골든타임을 찾습니다.`), 125% **278 / 279px**, 1280 **450px 한 줄**(1줄). `골든타임을` 중간 분리 0 · 넘침 0 · CLS 0. 스크린샷 `downloads/round28-2026-12-27/airpick-leave-2027-sublead-fixed-390.png`.
