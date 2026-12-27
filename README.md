@@ -1808,3 +1808,76 @@ AdSense(`pub-2802554156227715`)·`ads.txt`·쿠팡 배너, FAQ·출처·안내 �
 - 다른 항공사(제주항공·진에어·트리니티·에어부산) 2027년 1월 국제선 유류할증료와 2027년 2월분은 공지 미확인이라 계산에 넣지 않았습니다(2026년 12월 값만 FAQ에 참고 표기).
 - 출국납부금 2만원 인상안·공항이용료 인상 검토는 2026-12-27 기준 미확정이라 현행 7,000원·17,000/12,000원을 유지했습니다.
 - 날씨 수치는 평년 통계(1991~2020)이며 실시간 예보·특보가 아닙니다. 괌·호놀룰루는 화씨·인치 원값 환산으로 소수점 반올림 오차가 있을 수 있습니다.
+
+## 60. 27차 — 셀렉트 잘림 마감 · 점프 바 스크롤 페이드 · 전용 34종 재방문 스트립 · 접근성 · 홈 실시간 CLS 빈자리 예약 (2026-12-27)
+
+26차 스크린샷에서 잡은 옥에 티 두 가지(항공권 총액 셀렉트 글자 잘림·390px 점프 바 끝 잘림)를 마감하고, 쿠팡 파트너스 전수 감사 · 재방문(최근/즐겨찾기/비교함) 동선 · 새 전용 2종 접근성 · 홈 실시간 데이터의 기존 CLS 를 다뤘습니다. **새 도구·새 페이지는 없고(56종·전용 34종 그대로)**, `affiliate-config.js` 는 `enabled: false` · `productSlots.enabled: false` · `.trip-aff` 0 · `xmas` 0 유지입니다.
+
+**① 셀렉트 글자 잘림 마감 (`airfare-total.html` · `winter-weather.html` · `travel.html` 같은 도구 사본)**
+- 원인: 1280px 2단 폼에서 한 칸이 250px(안쪽 글자 폭 206px)이라 `500~999마일 — 도쿄(나리타)·오사카·삿포로·타이베이·김포–하네다`(421px), `왕복 (유류·공항이용료·출국납부금 2배)`(244px), `국제선 (인천·김포·지방 국제공항 출발)`(240px)이 잘렸고, 900~1079px 에서는 2단 계산기 안 폼 칸이 198px 로 눌려 더 심했습니다.
+- 옵션 문구를 짧게 다듬고(가장 긴 것 `1,000~1,499마일·홍콩·마카오` 186px) 빠진 정보는 바로 아래 안내(hint)로 옮겼습니다.
+
+| 셀렉트 | 이전(잘림) | 변경 후 | 폭 |
+|---|---|---|---|
+| 여정 | 국제선 (인천·김포·지방 국제공항 출발) 240px | 국제선 — 인천·김포·지방 출발 | 189px |
+| 출발 공항(지방) | 지방 국제공항 (김해·제주·청주·대구·광주·무안 등) 308px | 지방 국제공항 (김해·제주 등) — 공항 목록은 hint 로 | 180px |
+| 거리 구간 9개 | `500~999마일 — 도쿄(나리타)·오사카·삿포로·타이베이·김포–하네다` 421px 등 | `~499마일 · 후쿠오카·칭다오` / `500~999마일 · 도쿄·오사카` / `1,000~1,499마일·홍콩·마카오` … `6,500~9,999마일·뉴욕·시카고` (대표 도시 1~2곳, 전체 노선은 아래 표) | 140~186px |
+| 국내선 항공사 | 제주항공·진에어·에어서울·이스타항공 — 20,900원 317px | 대한항공·아시아나 (통합) / 제주항공·진에어 등 4곳 / 에어부산 / 트리니티항공 (옛 티웨이항공) — 금액은 hint 로 | 56~186px |
+| 발권월 | 2027년 1월 발권 (17단계 · 인하) 202px | 2027년 1월 발권 (17단계) / 2026년 12월 발권 (25단계) — '8단계 인하'는 hint 로 | 162 / 170px |
+| 편도/왕복 | 왕복 (유류·공항이용료·출국납부금 2배) 244px | 왕복 (부대비용 ×2) / 편도 (1회) — '각각 2배' 설명은 hint 로 | 120 / 64px |
+| 날씨 여행지(호놀룰루) | 호놀룰루(하와이) — 미국(하와이) 211px | 호놀룰루(하와이) — 미국 | 159px |
+
+- CSS 블록 66: `@media (min-width: 900px) and (max-width: 1079px)` 에서 `.calc.aft, .calc.wdw, .calc.lp` 만 폼과 결과를 위아래로 쌓음(행 2열 유지 → 셀렉트 안쪽 393~455px). 1080px 부터는 다시 2단이며 셀렉트 안쪽 203px(가장 긴 옵션 189px 들어감).
+- 실측: airfare-total·winter-weather·leave-2027·travel 사본 — 1280(206px)·390(285px)·390 125%(270px)·900·1024·1060·700 전부 **옵션 잘림 0**, 넘침 0. `travel.html` 의 `dutyfree-compare` 소형 셀렉트(`dfc-row__subtype`, `crow__select`)는 390 125%에서만 기존부터 1~2개 옵션이 좁은 칸에 걸리는 별개 사안이라 이번 라운드에서 손대지 않았습니다.
+
+**② 390px 점프 바 오른쪽 끝 페이드 — `assets/prefs.js` + 블록 66**
+- 문제: 390px 36페이지 중 35페이지(640px 에서도 31페이지)에서 `.jumpbar__inner` 가 가로 스크롤인데, 끝이 그냥 잘려('여행 도구' 반쪽) 스크롤 가능함이 눈에 띄지 않았습니다.
+- 수정: 넘치는 동안에만 오른쪽 끝 24px 을 `mask-image: linear-gradient(...)` 로 부드럽게 사라지게 합니다. `prefs.js` 가 `.jumpbar__inner.is-jb-scroll` / 끝까지 넘기면 `.is-jb-end`(페이드 해제) 클래스를 토글하고, 넘치지 않는 데스크톱(1280px prefix 없음)은 아무 클래스도 붙이지 않습니다. 스크롤·리사이즈·회전·글자 크기 변경 때 다시 계산합니다(`jumpbarState(left, clientWidth, scrollWidth)` 순수 함수로 단위 테스트 1건 추가).
+- 실측(라이브 390): 초기 `is-jb-scroll` + mask 적용, 끝까지 넘기면 `is-jb-scroll is-jb-end` + mask none · 1280 양 페이지 클래스 없음 · 넘침 0 · 높이 변화 0(CLS 0).
+
+**③ 재방문 동선 — 전용(SEO) 34종 상단 스트립 + 비교함 칩 접근성**
+- 전용 34종(26차 신규 `airfare-total`·`winter-weather` 포함)에 index·travel 에 있던 한 줄 `#retention-strip`('최근 · ★ 즐겨찾기')을 점프 바 아래·본문 위에 추가했습니다. `<head>` 첫 페인트 전 스크립트가 **지금 이 도구를 뺀 다른 최근 도구나 즐겨찾기**가 있을 때만 `has-airpick-history` 를 붙여 높이(40/42px)를 미리 잡고, 없으면 `display:none`(높이 0) — 첫 방문자는 빈 자리 없이 아무것도 보이지 않고, 재방문자는 다른 저장 도구로 바로 이동합니다.
+- `assets/retention.js`: `stripItems(state, opts)` · `currentToolId(d)` 추가 — 히어로 `.fav-toggle[data-fav-tool]` 의 현재 도구를 '최근' 칩에서 제외(이미 그 화면이라 중복 제거). 홈 `onlyFavs` 동작·travel 스트립은 그대로.
+- `assets/compare-box.js`: '비교함 N' 칩에 `aria-label="비교함 N개 열기 — 저장한 결과 나란히 비교"` · `title` · `aria-expanded`(드로어 열기/닫기 동기화) 추가, 겉글자는 그대로.
+- 실측(로컬·라이브 390/1280): 첫 방문 전용 페이지 스트립 높이 0 · 기록 있는 재방문자는 `has-airpick-history` + 40/42px, 현재 도구 칩 제외 · 홈 최근 도구 카드(`?s=` 이어하기) 로직 불변 · CLS 0(첫 방문·재방문 모두).
+
+**④ 새 전용 2종 접근성 (`airfare-total.html` · `winter-weather.html`)**
+- 자동 점검(Playwright): 입력·선택·버튼·링크 **접근성 이름 누락 0**, `aria-live`(`aft-result`·`aft-copy-status` 등) 유지, 탭 순서 27개 컨트롤 모두 포커스 링 표시.
+- 고친 것: ① 라이트 모드에서 셀렉트 포커스가 흐린 하늘색 테두리뿐이던 것을 버튼과 같은 3px 진한 파랑 링으로 통일(`.calc .input:focus-visible` `#0369a1`, 다크 `#7dd3fc`), ② `.fav-toggle__icon` 별 아이콘이 라이트에서 흰 배경 대비 2.56:1 이던 것을 `#94a3b8 → #64748b`(4.76:1)로.
+- 대비 감사(WCAG AA, 라이트·다크 × 기본/warn/need/ok 배지 상태): 0건 미달 — 수정 전에는 별 아이콘 1건뿐이었습니다.
+
+**⑤ 쿠팡 파트너스 전수 감사 (39 HTML · 결과 위반 0 → 코드 수정 없음)**
+- `link.coupang.com/re/AFFSRP?lptag=AF5533407` 링크 **264개**(전용 34종 106 · travel 51개 섹션 158) 전부: `lptag=AF5533407` · `rel="noopener sponsored nofollow"` · `target="_blank"` · `class="shop-pick__link"` · `subId=ap-*`.
+- `subId` 고유값 **85개** — 전용 34종은 전부 `ap-<페이지>`(예: `ap-airfare-total`·`ap-winter-weather`), travel 51개 섹션은 전부 그 섹션 id 와 1:1(`ap-tr-<섹션>`). 잘못 복사된 `ap-liquid-carryon` 류 **0건**. 결과 기반 추천(`result-promo.js`) 8개 규칙의 동적 `subId`(`ap-liquid-carryon-over` 등)도 기본 `ap-<페이지>` 와 일치.
+- 다이나믹 배너 iframe **37개**(전용 34 + travel·index·guide): `trackingCode=AF5533407&subId=ap-<페이지>` 37/37 일치 · `loading="lazy"` 37/37.
+- 대가성 고지: `.shop-pick` 51+34개 블록 모두 `shop-pick__disclosure`, 배너 페이지 모두 `promo__disclosure` — 누락 0.
+- 하드 경계: `affiliate-config.js` `enabled: false` · `productSlots.enabled: false` · `.trip-aff` 0 · `xmas` 0 (로컬 스위프·라이브 평가 모두).
+
+**⑥ 홈 실시간 운항표 CLS — 안전한 빈자리 예약 적용 (390 · 1280 모두 개선)**
+- 원인(라이브 실측): 첫 페인트 때 `#flight-list` 가 비어 있다가 데이터 도착과 함께 0 → 5,343px(1280)/11,400px(390)로 커지며, 1화면 맨 아래에 걸쳐 있던 '공항 날씨'(#wx)를 화면 밖으로 밀어냄 + 390px 에서 `#board-summary` 가 28→47px 로 두 줄이 됨 → R26 보고 0.006~0.186.
+- 적용(블록 66): `@media (scripting: enabled) { #flight-list:empty { min-height: 70vh; } #board:has(#board-empty:not([hidden])) #flight-list, #board:has(#board-error:not([hidden])) #flight-list { min-height: 0; } }` — 목록이 비어 있는 동안(첫 페인트·불러오는 중)만 70vh 를 잡아 두고, **'조건에 맞는 항공편이 없습니다'/'오류' 안내가 뜨면 0으로 되돌려 빈 공간이 남지 않게** 했습니다. 자바스크립트를 끈 환경(`@media scripting`)에서는 규칙 자체가 적용되지 않습니다. `:has()`·`scripting` 미지원 브라우저는 규칙을 무시해 기존과 동일하게 동작합니다.
+- 라이브 CLS (각 3회, 같은 조건):
+
+| 페이지 | 390 첫 방문 | 390 재방문 | 1280 첫 방문 | 1280 재방문 |
+|---|---|---|---|---|
+| index.html — 적용 전 | 0.18585 | (0.00145~) | 0.04263 | — |
+| index.html — 적용 후 | **0.00604** (390 125% 0.00853) | **0.00003** | **0.00017** | **0** |
+| leave-2027 · airfare-total · winter-weather | 0 (winter-weather 재방문 0.00002) | 0 | 0 | 0 |
+
+- 남은 0.00604(390)·0.00017(1280)는 `#board-summary` 안 숫자 폭이 0→334 편으로 바뀌며 생기는 내부 이동분으로, min-height 로 막을 수 없는 작은 값입니다. 데이터 없는 상태(로컬 API 차단)에서도 `#flight-list` min-height 0 확인.
+- A/B 검증: 같은 index HTML 에 CSS만 주입해 비교 — 390 0.18585 → 0.00604(3/3), 1280 0.04263 → 0.00017(3/3).
+
+**⑦ 검증·배포 (커밋 `f6c94ae`)**
+- `python3 tests/verify_site.py`: **통과 2,793 · 실패 0**, JS 단위 **909건**(기존 907 + `prefs` jumpbarState 1 + `retention` skipId 1). `check_round27()` 신설(옵션 문구 축약·블록 66·prefs 점프 바·전용 34종 스트립/헤드 스크립트 id·compare-box 칩 aria·쿠팡 264링크/37 iframe 전수·경계·버전).
+- 버전: `style.css?v=20261227d`(40파일) · `prefs.js?v=20261227d`(40) · `retention.js?v=20261227d`(36) · `compare-box.js?v=20261227d`(36) · `sw.js` `airpick-20261227d`.
+- 로컬 스위프 41페이지 × {라이트·다크} × {1280·390} + 390 125% ×2 = **246회**: 가로 넘침 0 · 문제 요소 0 · 오류 0 · 쿠팡 링크 속성 위반 0 · `.trip-aff` 0 · 점프 바 페이드 클래스/마스크 일치 · index 히어로 여백 390 11px(125% 14px)·1280 14px. 로컬 CLS: leave-2027·airfare-total 0(첫 방문·재방문), winter-weather 0~0.00008.
+- 라이브(`https://airpick-kr.github.io/`): `style.css?v=20261227d` · `sw.js airpick-20261227d` · `airfare-total.html` 새 옵션 문구 확인. 라이브 스위프 4페이지 × 6조합(390/1280 × 라이트/다크/125%) = **24회**: 넘침 0 · 잘림 0 · 오류 0 · `.trip-aff` 0 · `xmas` 0 · `affiliate-config` `enabled:false`(leave-2027) · index 히어로 여백 390 11px·125% 14px·1280 14px. leave-2027 부제 `.page-hero p` 줄 폭 390 **333/114**(`골든타임을` 단어 중간 줄바꿈 없음, keep-all 은 이미 적용돼 있어 CSS 변경 없음)·125% 331/226, `#lp-title` 359/302/67 유지.
+- 라이브 재방문 확인(390): 전용 페이지 스트립 40px · 현재 도구 제외 칩 3개(여권 발급·2027 연차·마일리지) · 비교함 칩 `aria-label` 적용 · 점프 바 끝까지 넘기면 mask none · 셀렉트 포커스 링 라이트 `#0369a1`/다크 `#7dd3fc`.
+- `origin/main` 푸시 완료(`2e491a4..f6c94ae`). 스크린샷(`downloads/round27-2026-12-27/`, 라이브): `airpick-airfare-fixed-1280.png` · `airpick-airfare-fixed-390.png` · `airpick-leave-2027-sublead-390.png` · `airpick-home-390.png` (+ `airpick-airfare-fixed-dark-390.png` · `airpick-airfare-return-390.png` 재방문 스트립 · `airpick-winter-390.png`).
+
+**⑧ 한계**
+- `travel.html` 의 `dutyfree-compare` 소형 셀렉트 2종은 390 125%에서만 기존부터 옵션 1~2개가 좁은 칸에 걸립니다(이번 대상 3페이지 아님, 손대지 않음).
+- 홈 첫 방문 390 CLS 0.00604 는 `#board-summary` 숫자 폭 변화로 인한 내부 이동분이라 정적 예약으로는 막지 못했습니다.
+- 전용 페이지 재방문 스트립은 '지금 도구를 뺀 다른 최근 도구·즐겨찾기'만 보여 주므로, 한 도구만 써 온 방문자는 스트립 없이 즐겨찾기 버튼만 보입니다(의도한 동작).
+- 점프 바 페이드는 `mask-image` 를 지원하는 모던 브라우저 기준이며, 미지원 브라우저에서는 기존처럼 끝이 그대로 잘려 보입니다.
+- 쿠팡 실제 클릭·구매 성과(`subId` 별 전환)는 이번 라운드에서도 쿠팡 파트너스 리포트로만 확인할 수 있습니다(사이트 코드에 전환 추적은 없음).
