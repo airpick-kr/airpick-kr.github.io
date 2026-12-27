@@ -1920,3 +1920,39 @@ AdSense(`pub-2802554156227715`)·`ads.txt`·쿠팡 배너, FAQ·출처·안내 �
 - “문 닫는 곳·여는 곳·팁”은 공휴일 일정과 일반적인 여행 관행을 바탕으로 한 참고 안내이며 개별 식당·상점 영업 여부를 보장하지 않습니다.
 - `leave-2027` 부제의 “골든타 / 임을” 중간 분리는 재현되지 않았습니다(`keep-all` 유지). 이번 조치는 두 줄 균형(`text-wrap: balance`)으로 가독성만 다듬은 것입니다.
 - `travel.html` 의 다른 기존 셀렉트 2곳(지연보상 사유·출발 공항)은 390 125%에서 긴 옵션이 여전히 잘립니다(이번 대상 아님).
+
+
+## 62. 29차 — 390px 125% 셀렉트 2곳 잘림 마감(옵션 라벨 축약) · 신규 전용 1종(항공사별 이코노미 좌석 간격·너비·충전 비교) (2026-12-27)
+
+28차 보고의 잔여 2건(`travel.html` 390px 125% 셀렉트 잘림 — 지연보상 사유 · 경유 공항)을 마감하고, 35개 SEO 페이지·59개 도구 전수 대조에서 겹침 0인 **신규 전용 페이지 1종**을 더했습니다. 59종 → **60종**, 전용 35종 → **36종**, sitemap **41 URL**. `affiliate-config.js` `enabled: false` · `productSlots.enabled: false` · `.trip-aff` 0 · `xmas` 0 유지.
+
+**① `travel.html` 390px 125% 셀렉트 2곳 잘림 마감 — 옵션 라벨만 축약(값·데이터 유지)**
+- 원인: 390px 125%(zoom 1.25)에서 `.input` 셀렉트의 글자 폭 208px(기본 px) 안에 옵션 라벨이 넘침.
+- `assets/compensation.js`(여행 보상금 사유): `항공사 사정 (승무원·운항계획·과실 등)` → **`항공사 사정 (승무원·운항·과실)`**(194px), `공항 사정·항공교통관제(ATC)·보안` → **`공항 사정·관제(ATC)·보안`**(165px). `id`(`airline`·`airport`)와 결과 문구는 그대로.
+- `assets/transit-layover.js`(경유 공항): `fillAirports()` 에 표시 전용 `AIRPORT_OPTION_LABEL` 맵 추가 — ICN `서울 인천 (ICN)` · NRT `도쿄 나리타 (NRT)` · HND `도쿄 하네다 (HND)` · TPE `타이베이 타오위안 (TPE)` · HKG `홍콩 (HKG)` · SIN `싱가포르 창이 (SIN)` · BKK `방콕 수완나품 (BKK)` · DXB `두바이 (DXB)` · IST `이스탄불 (IST)` · CDG `파리 샤를드골 (CDG)` · FRA `프랑크푸르트 (FRA)` · LHR `런던 히스로 (LHR)`. 결과 안내문은 기존 전체 `name`·`city` 그대로.
+- `assets/seollal-abroad.js`·`travel.html`·`seollal-abroad.html`(28차 잔여): 여행지 3개 라벨 축약 — `말레이시아 — 쿠알라룸푸르`(177px) · `일본 — 도쿄·오사카·후쿠오카`(185px) · `괌·사이판 (미국)`(102px).
+- 실측(로컬·라이브 동일, `travel.html` 셀렉트 62개): **390×125%(라이트·다크) 0 잘림 · 390×100% 0 · 390×112% 0 · 1280 0**. `seat-guide.html` 2개·`seollal-abroad.html` 1개도 390×125% 0. 스크린샷 `airpick-travel-selects-fixed-390-xl.png`(+ transit·seollal 보조 컷).
+- 한계: 360px×125%(글자 폭 186px)에서는 기존 셀렉트 14개가 여전히 잘립니다(28차부터의 기존 한계, 360×100%·390×125%·1280 은 0). `flight-delay-comp` 의 `#fdc-reason` 은 390×125% 기준 잘림 0이라 손대지 않았습니다.
+
+**② 신규 전용 1종 — `seat-guide.html` (항공사별 이코노미 좌석 간격·너비·충전 비교)**
+- 브리프 후보 3종 중 겹침 대조 결과: ① `fx-dcc`(해외결제 DCC vs 현지통화 vs 환전 수수료) = 기존 `dcc-compare.html`(DCC vs 현지통화·트래블카드, 12 통화)과 100% 겹침 → 제외, ② `japan-taxfree`(일본 면세·리펀드) = `dutyfree.html`·travel #24 `dutyfree-taxrefund.js`(일본 10% 부가세 환급·¥5,000·2026-11-01 전환)와 겹침 → 제외, ③ **항공사별 이코노미 좌석 간격·너비·기내 콘센트** = 기존 59도구·35전용 페이지에 좌석 피치·너비·전원 커버리지 0 확인 → 선정.
+- 구성(`assets/seat-guide.js`, API `AirPickSeatGuide`·`SeatGuideUI`): **7개 항공사 37개 기종 구성** — 대한항공 11(B787-10·B787-9·B777-300ER·A380-800·A350-900·A330-300·B737-8·B737-800·B737-900·A321neo·A220-300), 트리니티항공 6, 제주항공 2(737-8 7E·737-800 NG), 에어프레미아 4(B787-9 309·320·326·344석), 에어부산 4(A321neo LR·A321neo·A321-200·A320-200), ANA 6, JAL 4. 항공사 → 기종(구성) → 비행 시간(0.5~20h) 입력, 예시 6종.
+- 데이터 원칙: **각 항공사 공식 홈페이지 좌석 안내(2026-12-27 확인)에 적힌 값만** 옮기고 없는 값은 지어내지 않고 `미표기`(null). 예: 대한항공 B787-10 32인치(81cm)·17.2인치(44cm), B777-300ER 33~34인치(84~86cm)·18.1인치(46cm), B737-900 30~31인치(76~79cm)·전원 미설치, 트리니티항공 B737-8 29~30인치(74~76cm)·16.8~17.2인치·96.44°, 제주항공 7E 29인치(73cm), 에어프레미아 309석 35인치(88cm)↔344석 31인치(78cm), 에어부산 A321neo LR 평균 30·최대 35인치·너비 18.3인치, ANA B787-10 34인치(86cm)·폭 미표기, JAL A350-1000 약 84~86cm·46cm·13인치 4K 모니터.
+- 판정: 비행 시간별 **에어픽 자체 참고 기준**(3시간 이하 29 · 3~6시간 31 · 6~10시간 32 · 10시간 초과 33인치 — 항공사 공식 기준 아님을 화면·표·FAQ에 명시) 대비 5단계(`권장 이상` · `일부 좌석만 권장 충족` · `권장보다 1인치 이내 부족` · `권장보다 N인치 좁음` · `간격 미표기`), 너비 참고 구분(17.5인치 이상 넓은 편 · 17~17.5 보통 · 17 미만 좁은 편), **같은 기종 항공사별 간격**(9개 기종 패밀리), **같은 항공사 더 넓은 기종**, 원문 출처 링크.
+- 가이드 표 3개(① 37개 구성 전체 표 · ② 같은 기종 항공사별 비교 9행 · ③ 시간별 권장 기준 4행), FAQ 6문항 = `FAQPage` JSON-LD, `BreadcrumbList`·`WebApplication`, OG 1200×630(`assets/og-seat-guide.png`), 쿠팡 `subId=ap-seat-guide`(AF5533407 · 4링크 + 배너, `.trip-aff` 0), 다크모드·글자 크기·공유/이미지 저장/비교함/인쇄/QR/입력값 링크(`?s=`)·즐겨찾기.
+- 연동: `travel.html` **60번 섹션**(FAQ 61·출처 62·목차 62개·'서른여섯 가지'·지연 로더 `seat-guide.js`·같은 기종 표·출처 1줄·`subId=ap-tr-seat-guide`), `index.html` 도구 목록(89개·chips 재계산)·바닥글, `guide.html` 심화 U, 전용 **36페이지** `#seo-pages`(38항목)·바닥글, `sitemap.xml` 41 URL(lastmod 2026-12-27), `llms.txt` 60종·전용 36종, `home-search.js` TOOLS(`prep`)·`retention.js` CATALOG(53종)·`recent-tools.js` 주석.
+
+**③ 검증·배포 (커밋 `7d684a6`)**
+- `python3 tests/verify_site.py`: **통과 2,847 · 실패 0**, JS 단위 **930건**(기존 920 + `seat-guide` 10). `check_round29()` 신설(블록 68·셀렉트 라벨 축약·신규 페이지 구조/공식 수치/FAQ 6·연동 36페이지·경계·버전).
+- 버전: `style.css?v=20261227f`(42파일) · `retention.js?v=20261227f` · `home-search.js?v=20261227f`(index·travel) · `compensation.js?v=20261227a` · `transit-layover.js?v=20261227a` · `seollal-abroad.js?v=20261227b` · `seat-guide.js?v=20261227a` · `sw.js` `airpick-20261227f`.
+- 로컬 스위프 **258회**(43페이지 × 6조합: 1280/390 × 라이트·다크 + 390 125% ×2): 가로 넘침 0 · 오류 0 · 쿠팡 링크 위반 0 · `.trip-aff` 0 · `xmas` 0 · `affiliate-config` `enabled:false`/`productSlots:false` · 점프 바 페이드 일치 · h1 1. 로컬 390×125% `travel.html` 62셀렉트 **잘림 0**.
+- 라이브(`https://airpick-kr.github.io/`): `seat-guide.html`·`assets/seat-guide.js?v=20261227a`·`assets/og-seat-guide.png`·`style.css?v=20261227f`·`retention.js?v=20261227f`·`home-search.js?v=20261227f`·`compensation.js?v=20261227a`·`transit-layover.js?v=20261227a`·`seollal-abroad.js?v=20261227b`·`sitemap.xml`(41 URL)·`llms.txt`·`sw.js` **HTTP 200**.
+- 라이브 스위프 5페이지(index·seat-guide·travel·seollal-abroad·transit) × 6조합 = **30회**: 넘침 0 · 오류 0 · 쿠팡 링크 위반 0 · `.trip-aff` 0 · `xmas` 0 · `affiliate-config` `enabled:false` · index 히어로 여백 390 **11px**·125% 14px·1280 14px. 라이브 390×125% 셀렉트 재측정: `travel.html` 62/62 **잘림 0** · `seat-guide.html` 2/2 0 · `seollal-abroad.html` 1/1 0 (라이트·다크).
+- 라이브 CLS: **`seat-guide.html` 6조합(390/1280 × 라이트·다크 + 390 125% ×2) 전부 0.0000**. (travel 390 0 · 1280 0.00629 — 28차와 같은 기존 FIELDSET 이동분, `seollal-abroad`·`transit` 0.)
+- 스크린샷(`downloads/round29-2026-12-27/`, 라이브): `airpick-new-1280.png` · `airpick-new-390.png`(+`-full`) · `airpick-new-dark-390.png` · `airpick-travel-selects-fixed-390-xl.png` · `airpick-travel-transit-selects-fixed-390-xl.png` · `airpick-travel-seollal-selects-fixed-390-xl.png`.
+- **GSC 색인 요청 대기 URL**: `https://airpick-kr.github.io/seat-guide.html` (sitemap lastmod 2026-12-27).
+
+**④ 한계**
+- 좌석 치수는 2026-12-27 각 항공사 공식 좌석 안내 기준입니다. 같은 기종도 구성·개조·기재 변경에 따라 달라질 수 있어 화면에 “예약·탑승 전 좌석 배치도 재확인”을 명시했습니다. 공식 페이지에 없는 값(에어부산 3기종 간격, ANA 4기종 폭, 진에어·에어서울·이스타 등 공식 좌석 페이지 미확인 항공사)은 `미표기` 또는 미포함입니다.
+- 비행 시간별 권장 기준·너비 구분은 에어픽 자체 참고 기준이며 항공사 공식 기준이 아닙니다.
+- 360px×125% 에서는 기존 셀렉트 14개가 여전히 잘립니다(이번 대상은 390px 125%·1280).
