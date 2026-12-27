@@ -1882,3 +1882,42 @@ AdSense(`pub-2802554156227715`)·`ads.txt`·쿠팡 배너, FAQ·출처·안내 �
 - 전용 페이지 재방문 스트립은 '지금 도구를 뺀 다른 최근 도구·즐겨찾기'만 보여 주므로, 한 도구만 써 온 방문자는 스트립 없이 즐겨찾기 버튼만 보입니다(의도한 동작).
 - 점프 바 페이드는 `mask-image` 를 지원하는 모던 브라우저 기준이며, 미지원 브라우저에서는 기존처럼 끝이 그대로 잘려 보입니다.
 - 쿠팡 실제 클릭·구매 성과(`subId` 별 전환)는 이번 라운드에서도 쿠팡 파트너스 리포트로만 확인할 수 있습니다(사이트 코드에 전환 추적은 없음).
+
+## 61. 28차 — 390px 글자 크게 면세 비교기 소형 셀렉트 잘림 수정 · 히어로 부제 균형 줄바꿈 · 신규 전용 1종(2027 설 연휴 해외여행 현지 명절 체크) (2026-12-27)
+
+27차 보고의 잔여 2건(면세 비교기 소형 셀렉트 잘림 · `leave-2027` 히어로 부제)을 마감하고, 기존 58종 도구·34개 전용 페이지와 겹침 0인 **신규 전용 페이지 1종**을 더했습니다. 58종 → **59종**, 전용 34종 → **35종**, sitemap **40 URL**. `affiliate-config.js` `enabled: false` · `productSlots.enabled: false` · `.trip-aff` 0 · `xmas` 0 유지.
+
+**① `leave-2027.html` 390px 히어로 부제 — '
+골든타 / 임을' 재현 안 됨 확인 + 두 줄 균형(`text-wrap: balance`)**
+- `airpick-leave-2027-sublead-390.png` 를 다시 재보니 부제 `.page-hero p` 는 이미 `word-break: keep-all` 이고 `overflow-wrap: normal` 이라 **단어 중간 줄바꿈은 일어나지 않았습니다**. 390·360·375·414px × 라이트·다크 × 100·125% 에서 Range 줄 측정 결과 `골든타임을` 이 항상 통짜(예: 390 → 1줄 `…예약 ` 332px / 2줄 `골든타임을 찾습니다.` 114px).
+- 다만 1줄이 길고 2줄이 짧아(`예약` 이 1줄 끝에 걸리며 `골든타임을` 이 다음 줄로) 어색해 보일 수 있어, 블록 67에 `@supports (text-wrap: balance) { .page-hero p { text-wrap: balance; } }` 를 추가했습니다(기존 `keep-all` 규칙은 그대로 유지, 미지원 브라우저는 기존 줄바꿈 그대로).
+- 라이브 실측: 390 **225 / 222px**(1줄 `2027년 공휴일 24일 기준으로 연차를 붙여` · 2줄 `가장 긴 연휴와 예약 골든타임을 찾습니다.`), 125% **278 / 279px**, 1280 **450px 한 줄**(1줄). `골든타임을` 중간 분리 0 · 넘침 0 · CLS 0. 스크린샷 `downloads/round28-2026-12-27/airpick-leave-2027-sublead-fixed-390.png`.
+
+**② `travel.html` 면세 비교기 소형 셀렉트 잘림 수정 (390px 125%, 112% 포함)**
+- 원인: 390px 125%(zoom 1.25)에서 `#dutyfree-compare` 주종 셀렉트(`.dfc-row__subtype`)가 2열 칸(120px·글자 폭 73px)에 갇혀 `와인·사케·과실주`(103.8px)·`궐련 (일반 담배)`(100px)가, `#duty-free` 세관 물품 종류 셀렉트(`.crow__select`)가 122px(글자 폭 83px)에 갇혀 `의류·신발·가방`·`고급 시계·가방`(90px)이 잘렸습니다(112% 에서도 1~2개 잘림).
+- 수정(style.css 블록 67): `html[data-font] .dfc-row__field--subtype { grid-column: 1 / -1; }` 로 주종만 한 줄 전체 폭(행 수 그대로 3줄 — 주종 1줄 + 나머지 2열), `@media (max-width: 559px) { html[data-font] .crow { grid-template-columns: minmax(0, 1fr) 32px; } html[data-font] .crow__cell--cat { grid-column: 1 / -1; } }` 로 물품 종류 셀렉트를 1줄 전체 폭·금액/삭제를 2줄에 배치.
+- 라이브 실측(390 125%): `.dfc-row__subtype` 120→**250px**(글자 폭 203px vs 최대 103.8px), `.crow__select` 122→**280px**(글자 폭 240px vs 최대 90px), `.dfc-row__kind` 글자 폭 63px vs 58.8px — **잘림 0**(0/8 셀렉트). 390 100%·1280·112% 도 0. 스크린샷 `airpick-travel-dfc-fixed-390-xl.png` · `airpick-travel-crow-fixed-390-xl.png`.
+- 한계: `travel.html` 의 다른 기존 셀렉트 2곳(지연보상 사유 `.input` 314px·출발 공항 선택)은 390 125%에서 여전히 긴 옵션이 잘립니다(이번 대상 아님, 100%·1280 은 0).
+
+**③ 신규 전용 1종 — `seollal-abroad.html` (2027 설 연휴 해외여행 현지 명절 체크)**
+- 브리프 예시 2종은 기존 도구와 겹쳐 제외: ① 설 연휴 국내선·제주·공항주차·수하물 = `leave-2027`·`airfare-total`·parking(#9)·`airport-access`·`baggage-fee`·`carryon` 과 중복, ② 멀티어댑터·전압·콘센트 = travel #18 `local-guide.js`(국가별 전압·플러그·어댑터 16개국)·#15 `destinations`·#7 `checklist` 와 중복. 39 HTML·58 도구·34 전용 페이지 전수 대조로 **현지 음력설 공휴일(뗏·춘절)·휴무** 주제가 겹침 0임을 확인(기존엔 `customs-quarantine.js` 검역 문구 1줄뿐)해 선정.
+- 구성(`assets/seollal-abroad.js`, API `AirPickSeollalAbroad`·`SeollalAbroadUI`): 여행지 **15곳**(베트남·중국·대만·홍콩·마카오·싱가포르·말레이시아·인도네시아·필리핀·브루나이·태국·일본·괌·사이판·하와이·호주) × 출발일(2027년) × 여행 일수(1~21일) → 여행 기간과 현지 공휴일 기간이 겹치는 날, **겹침 위험(매우 큼·큼·조금·없음)**(영향도×겹침 비율), 2월 3~14일 **달력 띠**(여행·현지 공휴일·공공부문 휴일·한국 설 연휴 표시), 문 닫는 곳·여는 곳·팁·출처, 예시 6종, 결과 복사·공유·이미지 저장·비교함·인쇄·QR·초기화·즐겨찾기.
+- 2027년 공식 일정(기준일 2026-12-27): 한국 설날 **2/7(일)**·설 연휴 **2/6~9**(우주항공청 「2027년 월력요항」) ↔ 중국·베트남·홍콩·대만 등은 음력 1/1이 **2/6(토)**(표준시 UTC+8 차이). 베트남 뗏 **2/4~10**(공무원 7일, 민간 2/3~9·2/4~10·2/5~11 중 선택 · VPCP 10065/KGVX), 중국 춘절 **2/5~13**(9일 · 国办发明电〔2026〕10号), 대만 **2/4~10**(7일 · 인사행정총처), 홍콩 **2/6·8·9**(2/7 일요일 포함 4일 · 정부 공보), 마카오 **2/6~8**(공무원 2/9~10 보충 · 관보 제16기), 싱가포르 **2/6~8**(MOM), 말레이시아 **2/6~7+대체 2/8**(조호르 2/9 · 총리부 BKPP), 인도네시아 **2/6+cuti bersama 2/5**(SKB 3 Menteri), 필리핀 **2/6**(포고령 1427), 브루나이 **2/6·2/8 라마단 시작일 예정**(총리부 공고 4/2026), 태국 **국가 공휴일 없음**(중앙은행 37/2569), 일본 **음력설 없음**(2/11 건국기념일·2/23 천황탄생일 · 내각부), 미국 **2/15 워싱턴 탄생일**(OPM), 호주 없음.
+- 가이드 표 3개(① 15곳 비교 15행 · ② 2/4~13 날짜별 공휴일 달력 15행 · ③ 문 닫는 곳·여는 곳 7행), FAQ 6문항 = `FAQPage` JSON-LD, `BreadcrumbList`·`WebApplication`, OG 1200×630(`assets/og-seollal-abroad.png`), 쿠팡 `subId=ap-seollal-abroad`(AF5533407 · 4링크 + 배너, `.trip-aff` 0), 다크모드·글자 크기·공유/비교함/인쇄/QR.
+- 연동: `travel.html` **59번 섹션**(FAQ 60·출처 61·목차 61개·'서른다섯 가지'·지연 로더 `seollal-abroad.js`), `index.html` 도구 목록(88개·chips 재계산)·`#winter-hub` 링크, `guide.html` 심화 T, 전용 **35페이지** `#seo-pages`(37항목)·바닥글, `sitemap.xml` 40 URL(lastmod 2026-12-27), `llms.txt` 59종·전용 35종, `home-search.js` TOOLS·`retention.js` CATALOG(52종)·`recent-tools.js` 주석.
+
+**④ 검증·배포 (커밋 `5b6a232`)**
+- `python3 tests/verify_site.py`: **통과 2,819 · 실패 0**, JS 단위 **920건**(기존 909 + `seollal-abroad` 11). `check_round28()` 신설(블록 67·히어로 부제·신규 페이지 구조/공식 일정/FAQ 6·연동 35페이지·경계·버전).
+- 버전: `style.css?v=20261227e`(40파일) · `retention.js?v=20261227e`(36) · `home-search.js?v=20261227e`(index·travel) · `seollal-abroad.js?v=20261227a` · `sw.js` `airpick-20261227e`.
+- 로컬 스위프 **252회**(42페이지 × 6조합: 1280/390 × 라이트·다크 + 390 125% ×2): 가로 넘침 0 · 오류 0 · 쿠팡 링크 위반 0 · `.trip-aff` 0 · `xmas` 0 · `affiliate-config` `enabled:false` · 점프 바 페이드 클래스/마스크 일치 · 390 hero 여백 **11px**(125% 14px)·1280 14px. 로컬 CLS: seollal-abroad 0(6조합·재방문 포함) · leave-2027 0 · travel 390 0(1280 0.00815 — 기준선 `b4e35d4` travel.html 도 동일 0.00815, 기존 FIELDSET 이동분).
+- 라이브(`https://airpick-kr.github.io/`): `seollal-abroad.html`·`assets/seollal-abroad.js?v=20261227a`·`assets/og-seollal-abroad.png`·`style.css?v=20261227e`·`retention.js?v=20261227e`·`home-search.js?v=20261227e`·`sitemap.xml`(40 URL, 신규 lastmod 2026-12-27)·`llms.txt` **HTTP 200**, `sw.js` `airpick-20261227e` 확인.
+- 라이브 스위프 4페이지(index·leave-2027·travel·seollal-abroad) × 6조합 = **24회**: 넘침 0 · 오류 0 · 쿠팡 링크 위반 0 · `.trip-aff` 0 · `xmas` 0 · `affiliate-config` `enabled:false` · index 히어로 여백 390 **11px**·125% 14px·1280 14px. 라이브 390 125% 셀렉트 잘림 재측정: 면세 비교기 8/8 셀렉트 **잘림 0**.
+- 라이브 CLS: **seollal-abroad 라이트·다크 390/1280/390·125% 전부 0.0000 · leave-2027 6조합 전부 0.0000**. (travel 390 0, 1280 0.00629 — 로컬 기준선과 같은 기존 FIELDSET 이동분. index 0.00604·0.00017·0.00853 은 27차와 동일한 기존 실시간 데이터 이동분.)
+- 스크린샷(`downloads/round28-2026-12-27/`, 라이브): `airpick-leave-2027-sublead-fixed-390.png` · `airpick-new-1280.png` · `airpick-new-390.png`(+`-full`) · `airpick-new-dark-390.png` · `airpick-travel-dfc-fixed-390-xl.png` · `airpick-travel-crow-fixed-390-xl.png`.
+- `origin/main` 푸시 완료(`b4e35d4..5b6a232`). **GSC 색인 요청 대기 URL**: `https://airpick-kr.github.io/seollal-abroad.html` (sitemap lastmod 2026-12-27).
+
+**⑤ 한계**
+- 각국 공휴일은 2026-12-27 기준 발표된 공식 일정입니다. 임시공휴일·추가 발표(예: 브루나이 2/8 라마단 시작일, 태국 정부 2027 공휴일 목록 미발표)로 바뀔 수 있어 화면·FAQ 에 “출발 전 재확인”을 명시했습니다.
+- “문 닫는 곳·여는 곳·팁”은 공휴일 일정과 일반적인 여행 관행을 바탕으로 한 참고 안내이며 개별 식당·상점 영업 여부를 보장하지 않습니다.
+- `leave-2027` 부제의 “골든타 / 임을” 중간 분리는 재현되지 않았습니다(`keep-all` 유지). 이번 조치는 두 줄 균형(`text-wrap: balance`)으로 가독성만 다듬은 것입니다.
+- `travel.html` 의 다른 기존 셀렉트 2곳(지연보상 사유·출발 공항)은 390 125%에서 긴 옵션이 여전히 잘립니다(이번 대상 아님).
