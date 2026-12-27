@@ -48,7 +48,7 @@
 
   var REASONS = [
     {
-      id: 'airline', label: '항공사 사정 (승무원·운항계획·과실 등)',
+      id: 'airline', label: '항공사 사정 (승무원·운항·과실)',
       krExempt: false, euExempt: false,
       note: '항공사 귀책으로 보는 사유입니다. 증빙 부담은 항공사에 있습니다.'
     },
@@ -64,7 +64,7 @@
       note: '항공사가 증명하면 배상 면책이지만, 체재가 필요할 때 숙식비 등 경비 부담은 별도 협의 대상입니다. EU261에서도 식사·호텔 등 지원 의무는 남을 수 있습니다.'
     },
     {
-      id: 'airport', label: '공항 사정·항공교통관제(ATC)·보안',
+      id: 'airport', label: '공항 사정·관제(ATC)·보안',
       krExempt: true, euExempt: true,
       note: '공항 폐쇄·관제 제한·보안 위협 등은 면책 사유로 인정될 수 있습니다. 항공사가 구체적 근거와 조치 내용을 입증해야 합니다.'
     },

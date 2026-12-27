@@ -369,13 +369,22 @@
     if (node) node.textContent = msg || '';
   }
 
+  /* 29차: 390px 글자 크게(125%)에서도 옵션이 잘리지 않게 셀렉트 표기만 짧게 — '도시 + 공항 약칭 (코드)'.
+     결과·안내 문구에는 기존 공식 공항 이름(a.name)을 그대로 씁니다. */
+  var AIRPORT_OPTION_LABEL = {
+    icn: '서울 인천 (ICN)', nrt: '도쿄 나리타 (NRT)', hnd: '도쿄 하네다 (HND)',
+    tpe: '타이베이 타오위안 (TPE)', hkg: '홍콩 (HKG)', sin: '싱가포르 창이 (SIN)',
+    bkk: '방콕 수완나품 (BKK)', dxb: '두바이 (DXB)', ist: '이스탄불 (IST)',
+    cdg: '파리 샤를드골 (CDG)', fra: '프랑크푸르트 (FRA)', lhr: '런던 히스로 (LHR)'
+  };
+
   function fillAirports() {
     var sel = el('tl-airport');
     if (!sel) return;
     var html = [];
     for (var i = 0; i < AIRPORTS.length; i++) {
       var a = AIRPORTS[i];
-      html.push('<option value="' + esc(a.id) + '">' + esc(a.name + ' (' + a.code + ') · ' + a.city) + '</option>');
+      html.push('<option value="' + esc(a.id) + '">' + esc(AIRPORT_OPTION_LABEL[a.id] || (a.name + ' (' + a.code + ')')) + '</option>');
     }
     sel.innerHTML = html.join('');
   }

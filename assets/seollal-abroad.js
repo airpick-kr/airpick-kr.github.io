@@ -143,7 +143,7 @@
       source: '싱가포르 인력부(MOM) 2027년 공휴일(2026-06-18): 2/6·2/7·2/8(월 대체)'
     },
     {
-      id: 'malaysia', name: '말레이시아', label: '말레이시아 — 쿠알라룸푸르·코타키나발루', aliases: '쿠알라룸푸르 KL 페낭 코타키나발루 조호르',
+      id: 'malaysia', name: '말레이시아', label: '말레이시아 — 쿠알라룸푸르', aliases: '쿠알라룸푸르 KL 페낭 코타키나발루 조호르',
       lnyDate: '2027-02-06', lnyName: '중국설 (Tahun Baharu Cina)', lnyShort: '중국설',
       holidayKind: '전국 공휴일 (주별 대체휴일 차이)',
       breakStart: '2027-02-06', breakEnd: '2027-02-08',
@@ -218,7 +218,7 @@
       source: '태국 중앙은행 공고 37/2569(2026-08-17): 2027년 은행 공휴일에 음력설 없음'
     },
     {
-      id: 'japan', name: '일본', label: '일본 — 도쿄·오사카·후쿠오카·삿포로', aliases: '도쿄 오사카 후쿠오카 삿포로 오키나와 나하',
+      id: 'japan', name: '일본', label: '일본 — 도쿄·오사카·후쿠오카', aliases: '도쿄 오사카 후쿠오카 삿포로 오키나와 나하',
       lnyDate: null, lnyName: '음력설 공휴일 없음', lnyShort: '음력설 없음',
       holidayKind: '공휴일 없음 (2/11·2/23 일본 공휴일)',
       breakStart: '', breakEnd: '',
@@ -233,7 +233,7 @@
       source: '일본 내각부 「국민의 축일」 2027년: 2/11 建国記念の日 · 2/23 天皇誕生日 (음력설 없음)'
     },
     {
-      id: 'guam', name: '괌·사이판', label: '괌·사이판 — 미국(괌·북마리아나)', aliases: '괌 GUM 사이판 SPN 투몬',
+      id: 'guam', name: '괌·사이판', label: '괌·사이판 (미국)', aliases: '괌 GUM 사이판 SPN 투몬',
       lnyDate: null, lnyName: '음력설 공휴일 없음', lnyShort: '음력설 없음',
       holidayKind: '공휴일 없음',
       breakStart: '', breakEnd: '',

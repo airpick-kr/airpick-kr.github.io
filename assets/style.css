@@ -6099,3 +6099,54 @@ html[data-theme="dark"] .lnb__d.is-half b { color: #fcd34d; }
 html[data-theme="dark"] .lnb__lg::before { background: #102233; border-color: #1e3a52; }
 html[data-theme="dark"] .lnb__lg--off::before { background: #3a1a1c; border-color: #7a2c2c; }
 html[data-theme="dark"] .lnb__lg--half::before { background: #3b2f14; border-color: #6b5718; }
+
+
+/* ===== 68. 29차: travel 셀렉트 2곳·설 연휴 여행지 셀렉트 잘림 마감 · 신규 전용 1종(항공사별 좌석 간격·너비) (시즌 블록 밖) ===== */
+
+/* --- 29차: 항공사별 이코노미 좌석 간격·너비·충전 비교(sgt) 폼·결과 ---
+   결과 상자 클래스는 28차 lnb 와 같은 구조(톤·배지·숫자 2열·행 목록)를 씁니다. --- */
+.sgt__form { display: grid; gap: 14px; }
+.sgt__row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.sgt__chips { margin: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+@media (min-width: 700px) {
+  .sgt__row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+}
+
+.sgt__top { padding: 12px 13px; border-radius: 13px; border: 1px solid var(--line); background: #f8fafc; }
+.sgt__top--ok { border-color: #bbf7d0; background: #f6fdf9; }
+.sgt__top--warn { border-color: #fde68a; background: #fffbeb; }
+.sgt__top--need { border-color: #fecaca; background: #fef2f2; }
+.sgt__top--info { border-color: #bae6fd; background: #f0f9ff; }
+.sgt__badge { display: inline-block; padding: 4px 11px; border-radius: 999px; font-size: 12px; font-weight: 800; border: 1px solid transparent; word-break: keep-all; overflow-wrap: anywhere; }
+.sgt__badge--ok { background: var(--green-soft); color: var(--green); border-color: #bbf7d0; }
+.sgt__badge--warn { background: var(--amber-soft); color: var(--amber); border-color: #fde68a; }
+.sgt__badge--need { background: #fee2e2; color: #b91c1c; border-color: #fecaca; }
+.sgt__badge--info { background: var(--accent-soft); color: var(--accent-ink); border-color: #bae6fd; }
+.sgt__headline { margin: 8px 0 0; font-size: 15px; font-weight: 800; color: var(--ink); word-break: keep-all; overflow-wrap: anywhere; }
+.sgt__desc { margin: 4px 0 0; font-size: 11.5px; line-height: 1.55; color: var(--muted); word-break: keep-all; overflow-wrap: anywhere; }
+.sgt__numbers { list-style: none; margin: 10px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.sgt__numbers li { border: 1px solid var(--line-2); border-radius: 11px; padding: 8px 10px; background: #fff; min-width: 0; }
+.sgt__numbers span { display: block; font-size: 10.5px; font-weight: 800; color: var(--muted); word-break: keep-all; }
+.sgt__numbers strong { display: block; margin-top: 2px; font-size: 14px; color: var(--ink); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.sgt__numbers em { display: block; margin-top: 1px; font-style: normal; font-size: 10.5px; color: var(--muted); overflow-wrap: anywhere; }
+.sgt__rows { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 5px; }
+.sgt__rows li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; border: 1px solid var(--line-2); border-radius: 10px; padding: 7px 9px; background: #fff; font-size: 12px; }
+.sgt__row-name { flex: none; font-weight: 800; color: var(--ink); word-break: keep-all; }
+.sgt__rows strong { flex: 1 1 auto; min-width: 0; font-variant-numeric: tabular-nums; color: var(--ink); overflow-wrap: anywhere; word-break: keep-all; }
+.sgt__rows em { flex: 1 1 100%; font-style: normal; font-size: 10.5px; color: var(--muted); overflow-wrap: anywhere; }
+.sgt__src { margin: 10px 0 0; font-size: 11px; color: var(--muted); overflow-wrap: anywhere; }
+.sgt__src a { color: var(--accent-ink); text-decoration: underline; }
+.sgt__foot { margin: 12px 0 0; font-size: 10.5px; line-height: 1.6; color: var(--muted); word-break: keep-all; overflow-wrap: anywhere; }
+@media (max-width: 400px) { .sgt__numbers { gap: 6px; } }
+html[data-theme="dark"] .sgt__top { background: #15283b; }
+html[data-theme="dark"] .sgt__top--ok { border-color: #1f5c3d; background: #0f2a22; }
+html[data-theme="dark"] .sgt__top--warn { border-color: #6b5718; background: #2c2413; }
+html[data-theme="dark"] .sgt__top--need { border-color: #7a2c2c; background: #2e181a; }
+html[data-theme="dark"] .sgt__top--info { border-color: #1d5673; background: #102a3d; }
+html[data-theme="dark"] .sgt__badge--ok { border-color: #1f5c3d; }
+html[data-theme="dark"] .sgt__badge--warn { border-color: #6b5718; }
+html[data-theme="dark"] .sgt__badge--need { background: #3a1a1c; color: #fca5a5; border-color: #7a2c2c; }
+html[data-theme="dark"] .sgt__badge--info { background: #12324a; color: #7dd3fc; border-color: #1d5673; }
+html[data-theme="dark"] .sgt__numbers li { background: #102233; }
+html[data-theme="dark"] .sgt__rows li { background: #102233; }
+html[data-theme="dark"] .sgt__src a { color: #7dd3fc; }
