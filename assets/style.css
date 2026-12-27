@@ -6009,3 +6009,93 @@ html[data-theme="dark"] .calc .input:focus-visible { outline: 3px solid #7dd3fc;
   #board:has(#board-empty:not([hidden])) #flight-list,
   #board:has(#board-error:not([hidden])) #flight-list { min-height: 0; }
 }
+
+/* ===== 67. 28차: 390px 글자 크게 면세 비교기 소형 셀렉트 잘림 수정 · 히어로 부제 균형 줄바꿈 · 설 연휴 현지 명절 체크(lnb) (시즌 블록 밖) ===== */
+
+/* --- 28차: 390px 글자 크게(112~125%)에서 좁은 2열 칸에 갇히던 주종 셀렉트(.dfc-row__subtype)를 한 줄 전체 폭으로 올려
+   '와인·사케·과실주'·'궐련 (일반 담배)' 같은 긴 옵션이 잘리지 않게 합니다(행 수는 그대로: 주종 1줄 + 나머지 2열). --- */
+html[data-font] .dfc-row__field--subtype { grid-column: 1 / -1; }
+
+/* --- 28차: 세관 물품 줄(.crow) 종류 셀렉트(.crow__select)도 글자 크게 + 좁은 화면에서 한 줄 전체 폭으로 올립니다.
+   종류 셀렉트(1줄) 아래에 금액·삭제(2줄)로 놓여 '의류·신발·가방' 같은 옵션이 잘리지 않습니다. --- */
+@media (max-width: 559px) {
+  html[data-font] .crow { grid-template-columns: minmax(0, 1fr) 32px; }
+  html[data-font] .crow__cell--cat { grid-column: 1 / -1; }
+}
+
+/* --- 28차: 히어로 부제(.page-hero p) 두 줄 균형 줄바꿈 — 390px에서 '…와 예약 / 골든타임을 찾습니다.'처럼
+   마지막 줄이 짧게 남지 않게 줄 길이를 고르게 맞춥니다. word-break: keep-all(블록 65 이전 규칙)과 함께
+   단어 중간 줄바꿈은 그대로 막습니다. 미지원 브라우저는 무시(기존 줄바꿈 유지). --- */
+@supports (text-wrap: balance) {
+  .page-hero p { text-wrap: balance; }
+}
+
+/* --- 28차: 설 연휴 해외여행 현지 명절 체크(lnb) 폼·결과 --- */
+.lnb__form { display: grid; gap: 14px; }
+.lnb__row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.lnb__chips { margin: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+@media (min-width: 700px) {
+  .lnb__row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+}
+
+.lnb__top { padding: 12px 13px; border-radius: 13px; border: 1px solid var(--line); background: #f8fafc; }
+.lnb__top--ok { border-color: #bbf7d0; background: #f6fdf9; }
+.lnb__top--warn { border-color: #fde68a; background: #fffbeb; }
+.lnb__top--need { border-color: #fecaca; background: #fef2f2; }
+.lnb__top--info { border-color: #bae6fd; background: #f0f9ff; }
+.lnb__badge { display: inline-block; padding: 4px 11px; border-radius: 999px; font-size: 12px; font-weight: 800; border: 1px solid transparent; word-break: keep-all; }
+.lnb__badge--ok { background: var(--green-soft); color: var(--green); border-color: #bbf7d0; }
+.lnb__badge--warn { background: var(--amber-soft); color: var(--amber); border-color: #fde68a; }
+.lnb__badge--need { background: #fee2e2; color: #b91c1c; border-color: #fecaca; }
+.lnb__badge--info { background: var(--accent-soft); color: var(--accent-ink); border-color: #bae6fd; }
+.lnb__headline { margin: 8px 0 0; font-size: 15px; font-weight: 800; color: var(--ink); word-break: keep-all; overflow-wrap: anywhere; }
+.lnb__desc { margin: 4px 0 0; font-size: 11.5px; line-height: 1.55; color: var(--muted); word-break: keep-all; overflow-wrap: anywhere; }
+.lnb__numbers { list-style: none; margin: 10px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.lnb__numbers li { border: 1px solid var(--line-2); border-radius: 11px; padding: 8px 10px; background: #fff; min-width: 0; }
+.lnb__numbers span { display: block; font-size: 10.5px; font-weight: 800; color: var(--muted); word-break: keep-all; }
+.lnb__numbers strong { display: block; margin-top: 2px; font-size: 14px; color: var(--ink); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.lnb__numbers em { display: block; margin-top: 1px; font-style: normal; font-size: 10.5px; color: var(--muted); overflow-wrap: anywhere; }
+.lnb__cal { margin: 10px 0 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; }
+.lnb__d { display: grid; place-items: center; padding: 4px 0 3px; border-radius: 9px; border: 1px solid var(--line-2); background: #fff; line-height: 1.15; }
+.lnb__d b { font-size: 12px; font-weight: 800; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.lnb__d i { font-style: normal; font-size: 9.5px; color: var(--muted); }
+.lnb__d.is-trip { box-shadow: inset 0 0 0 2px var(--sky); }
+.lnb__d.is-kr { border-bottom: 3px solid #f59e0b; }
+.lnb__d.is-off { background: #fee2e2; border-color: #fca5a5; }
+.lnb__d.is-off b { color: #991b1b; }
+.lnb__d.is-half { background: #fef3c7; border-color: #fcd34d; }
+.lnb__d.is-half b { color: #92400e; }
+.lnb__d.is-lny { border-top: 3px solid #dc2626; }
+.lnb__legend { display: flex; flex-wrap: wrap; gap: 4px 10px; margin: 6px 0 0; font-size: 10.5px; color: var(--muted); }
+.lnb__lg { display: inline-flex; align-items: center; gap: 4px; word-break: keep-all; }
+.lnb__lg::before { content: ''; display: inline-block; width: 10px; height: 10px; border-radius: 3px; border: 1px solid var(--line); background: #fff; }
+.lnb__lg--trip::before { box-shadow: inset 0 0 0 2px var(--sky); }
+.lnb__lg--off::before { background: #fee2e2; border-color: #fca5a5; }
+.lnb__lg--half::before { background: #fef3c7; border-color: #fcd34d; }
+.lnb__lg--kr::before { border-bottom: 3px solid #f59e0b; }
+.lnb__rows { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 5px; }
+.lnb__rows li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; border: 1px solid var(--line-2); border-radius: 10px; padding: 7px 9px; background: #fff; font-size: 11.5px; line-height: 1.5; color: var(--ink-2); min-width: 0; }
+.lnb__row-name { flex: none; font-weight: 800; color: var(--ink); word-break: keep-all; }
+.lnb__rows strong { flex: 1 1 auto; min-width: 0; font-variant-numeric: tabular-nums; color: var(--ink); overflow-wrap: anywhere; word-break: keep-all; }
+.lnb__rows em { flex: 1 1 100%; font-style: normal; font-size: 10.5px; color: var(--muted); overflow-wrap: anywhere; }
+.lnb__foot { margin: 12px 0 0; font-size: 10.5px; line-height: 1.6; color: var(--muted); word-break: keep-all; overflow-wrap: anywhere; }
+@media (max-width: 400px) { .lnb__numbers { gap: 6px; } }
+html[data-theme="dark"] .lnb__top { background: #15283b; }
+html[data-theme="dark"] .lnb__top--ok { border-color: #1f5c3d; background: #0f2a22; }
+html[data-theme="dark"] .lnb__top--warn { border-color: #6b5718; background: #2c2413; }
+html[data-theme="dark"] .lnb__top--need { border-color: #7a2c2c; background: #2e181a; }
+html[data-theme="dark"] .lnb__top--info { border-color: #1d5673; background: #102a3d; }
+html[data-theme="dark"] .lnb__badge--ok { border-color: #1f5c3d; }
+html[data-theme="dark"] .lnb__badge--warn { border-color: #6b5718; }
+html[data-theme="dark"] .lnb__badge--need { background: #3a1a1c; color: #fca5a5; border-color: #7a2c2c; }
+html[data-theme="dark"] .lnb__badge--info { background: #12324a; color: #7dd3fc; border-color: #1d5673; }
+html[data-theme="dark"] .lnb__numbers li { background: #102233; }
+html[data-theme="dark"] .lnb__rows li { background: #102233; }
+html[data-theme="dark"] .lnb__d { background: #102233; border-color: #1e3a52; }
+html[data-theme="dark"] .lnb__d.is-off { background: #3a1a1c; border-color: #7a2c2c; }
+html[data-theme="dark"] .lnb__d.is-off b { color: #fca5a5; }
+html[data-theme="dark"] .lnb__d.is-half { background: #3b2f14; border-color: #6b5718; }
+html[data-theme="dark"] .lnb__d.is-half b { color: #fcd34d; }
+html[data-theme="dark"] .lnb__lg::before { background: #102233; border-color: #1e3a52; }
+html[data-theme="dark"] .lnb__lg--off::before { background: #3a1a1c; border-color: #7a2c2c; }
+html[data-theme="dark"] .lnb__lg--half::before { background: #3b2f14; border-color: #6b5718; }
