@@ -4302,7 +4302,7 @@ html.has-airpick-history .retention-strip {
   transition: background .15s ease, border-color .15s ease, color .15s ease;
 }
 .fav-toggle:hover { border-color: #bae6fd; background: #f8fcff; }
-.fav-toggle__icon { font-size: 14px; line-height: 1; color: #94a3b8; }
+.fav-toggle__icon { font-size: 14px; line-height: 1; color: #64748b; }
 .fav-toggle[aria-pressed="true"] { border-color: #fcd34d; background: #fffbeb; color: #78350f; }
 .fav-toggle[aria-pressed="true"] .fav-toggle__icon { color: #d97706; }
 .fav-toggle:focus-visible { outline: 2px solid var(--sky); outline-offset: 2px; }
@@ -5977,3 +5977,35 @@ html[data-theme="dark"] .aft__badge--need, html[data-theme="dark"] .wdw__badge--
 html[data-theme="dark"] .aft__badge--info, html[data-theme="dark"] .wdw__badge--info { background: #12324a; color: #7dd3fc; border-color: #1d5673; }
 html[data-theme="dark"] .aft__numbers li, html[data-theme="dark"] .wdw__numbers li { background: #102233; }
 html[data-theme="dark"] .aft__rows li, html[data-theme="dark"] .wdw__rows li { background: #102233; }
+
+
+/* ===== 66. 27차: 셀렉트 잘림 마감 · 점프 바 가로 스크롤 안내 · 접근성 · 홈 실시간 CLS 예약 (시즌 블록 밖) ===== */
+
+/* --- 27차: 900~1079px — 2단 계산기(.calc) 안에서 폼 칸이 198~239px 로 눌려 셀렉트 글자가 잘리던 구간.
+   항공권 총액(aft)·날씨(wdw)·연차(lp)는 이 폭에서만 폼과 결과를 위아래로 쌓고(행은 2열 유지) 넓은 셀렉트를 지킵니다.
+   (1080px 부터는 2단으로 돌아가도 셀렉트 안쪽 폭이 203px 이상이라 가장 긴 옵션 189px 이 들어갑니다.) --- */
+@media (min-width: 900px) and (max-width: 1079px) {
+  .calc.aft, .calc.wdw, .calc.lp { grid-template-columns: minmax(0, 1fr); }
+  .calc.aft .calc__result, .calc.wdw .calc__result, .calc.lp .calc__result { position: static; top: auto; }
+}
+
+/* --- 27차: 점프 바 가로 스크롤 안내 — 가로로 넘치는 동안에만 오른쪽 끝이 부드럽게 사라집니다(prefs.js 가
+   is-jb-scroll / is-jb-end 클래스 토글). 끝까지 넘기면 페이드가 사라지고, 넘치지 않는 데스크톱은 변화 없음. --- */
+.jumpbar__inner.is-jb-scroll {
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent 100%);
+  mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent 100%);
+}
+.jumpbar__inner.is-jb-scroll.is-jb-end { -webkit-mask-image: none; mask-image: none; }
+
+/* --- 27차: 계산기 입력·선택 칸 키보드 포커스 링 — 라이트에서도 버튼과 같은 3px 진한 파랑 링(다크는 밝은 하늘색) --- */
+.calc .input:focus-visible { outline: 3px solid #0369a1; outline-offset: 2px; }
+html[data-theme="dark"] .calc .input:focus-visible { outline: 3px solid #7dd3fc; }
+
+/* --- 27차: 홈 실시간 운항표 도착 전 빈자리 예약 — 목록이 0 → 수천 px 로 커지며 아래 '공항 날씨'를 밀어내던
+   CLS 완화(라이브 실측 390 0.186→0.006 · 1280 0.043→0.000). 목록이 비어 있는 동안만 높이를 잡아 두고,
+   결과 없음/오류 안내가 뜨면 0으로 되돌려 빈 공간이 남지 않게 합니다. 자바스크립트를 끈 환경(@media scripting)에서는 예약하지 않습니다. --- */
+@media (scripting: enabled) {
+  #flight-list:empty { min-height: 70vh; }
+  #board:has(#board-empty:not([hidden])) #flight-list,
+  #board:has(#board-error:not([hidden])) #flight-list { min-height: 0; }
+}

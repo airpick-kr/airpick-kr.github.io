@@ -476,6 +476,10 @@
       d.body.appendChild(chip);
     }
     chip.textContent = '비교함 ' + list.length;
+    /* 27차: 화면 읽기 프로그램·호버 안내 — 겉글자는 '비교함 N' 그대로 두고 이름만 풀어 씁니다. */
+    chip.setAttribute('aria-label', '비교함 ' + list.length + '개 열기 — 저장한 결과 나란히 비교');
+    chip.setAttribute('title', '비교함 ' + list.length + '개 — 저장한 결과 나란히 비교');
+    chip.setAttribute('aria-expanded', state.open ? 'true' : 'false');
   }
 
   /* ---------- 드로어 ---------- */
@@ -594,6 +598,8 @@
     refs.overlay.hidden = false;
     refs.drawer.hidden = false;
     if (doc().body && doc().body.classList) doc().body.classList.add('cmp-open');
+    var chipOpen = doc().getElementById('compare-chip');
+    if (chipOpen && chipOpen.setAttribute) chipOpen.setAttribute('aria-expanded', 'true');
     setNote('');
     renderDrawer();
     try { refs.closeBtn.focus(); } catch (e) { /* 무시 */ }
@@ -609,6 +615,7 @@
     if (refs.clearBtn) { refs.clearBtn.textContent = '전체 비우기'; if (refs.clearBtn.classList) refs.clearBtn.classList.remove('is-confirm'); }
     if (doc().body && doc().body.classList) doc().body.classList.remove('cmp-open');
     var chip = doc().getElementById('compare-chip');
+    if (chip && chip.setAttribute) chip.setAttribute('aria-expanded', 'false');
     if (chip && typeof chip.focus === 'function') { try { chip.focus(); } catch (e2) { /* 무시 */ } }
   }
 

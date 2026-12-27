@@ -1,11 +1,13 @@
 /* =========================================================================
-   에어픽(AirPick) — 화면 설정(23차): 다크모드 · 글자 크게 보기
+   에어픽(AirPick) — 화면 설정(23차): 다크모드 · 글자 크게 보기 + 27차 점프 바 스크롤 안내
    -------------------------------------------------------------------------
    · 저장 키 (localStorage, 서버 전송 없음)
        theme     : 'light' | 'dark'      (없으면 <head> 인라인 스니펫이 시스템 설정을 참고)
        fontScale : 'normal' | 'large' | 'xlarge'  → html[data-font] (100% / 112% / 125%)
    · 첫 페인트 전 적용은 각 페이지 <head> 인라인 스니펫이 담당합니다(FOUC 0).
      이 스크립트는 헤더 버튼(.prefs)을 연결하고 상태를 동기화합니다.
+   · 27차: 상단 점프 바(.jumpbar__inner)가 가로로 넘칠 때만 오른쪽 끝 페이드 안내(html 클래스 없이
+     요소 클래스 is-jb-scroll · 끝까지 넘기면 is-jb-end)를 켜고 끕니다. 넘치지 않으면 아무 클래스도 붙이지 않습니다.
    ========================================================================= */
 (function (g) {
   'use strict';
@@ -87,6 +89,7 @@
     else r.setAttribute('data-font', f);
     if (persist !== false) safeSet(FONT_KEY, f);
     syncButtons();
+    refreshJumpbars();
     return f;
   }
 
@@ -104,6 +107,53 @@
     if (fontBtn) { cycleFont(); }
   }
 
+  /* ------------------------------------------------------- 27차: 점프 바 가로 스크롤 안내 */
+  var JB_SCROLL = 'is-jb-scroll';
+  var JB_END = 'is-jb-end';
+
+  /* 넘침 여부와 '끝까지 넘겼는지' 판정 — 순수 함수(테스트용) */
+  function jumpbarState(left, clientWidth, scrollWidth) {
+    var l = Number(left) || 0, cw = Number(clientWidth) || 0, sw = Number(scrollWidth) || 0;
+    var scrollable = (sw - cw) > 2;
+    var atEnd = !scrollable || (l + cw) >= (sw - 2);
+    return { scrollable: scrollable, atEnd: atEnd };
+  }
+
+  function syncJumpbar(box) {
+    if (!box || !box.classList) return null;
+    var st = jumpbarState(box.scrollLeft, box.clientWidth, box.scrollWidth);
+    if (st.scrollable) box.classList.add(JB_SCROLL); else box.classList.remove(JB_SCROLL);
+    if (st.scrollable && st.atEnd) box.classList.add(JB_END); else box.classList.remove(JB_END);
+    return st;
+  }
+
+  function refreshJumpbars() {
+    var d = doc();
+    if (!d || !d.querySelectorAll) return;
+    var boxes = d.querySelectorAll('.jumpbar__inner');
+    for (var i = 0; i < boxes.length; i++) syncJumpbar(boxes[i]);
+  }
+
+  function bindJumpbars() {
+    var d = doc();
+    if (!d || !d.querySelectorAll) return;
+    var boxes = d.querySelectorAll('.jumpbar__inner');
+    for (var i = 0; i < boxes.length; i++) {
+      (function (box) {
+        if (!box || box.__airpickJbBound) return;
+        box.__airpickJbBound = true;
+        if (box.addEventListener) box.addEventListener('scroll', function () { syncJumpbar(box); }, { passive: true });
+        syncJumpbar(box);
+      })(boxes[i]);
+    }
+    if (g.addEventListener && !d.__airpickJbResizeBound) {
+      d.__airpickJbResizeBound = true;
+      g.addEventListener('resize', refreshJumpbars);
+      g.addEventListener('load', refreshJumpbars);
+      g.addEventListener('orientationchange', refreshJumpbars);
+    }
+  }
+
   var api = {
     THEME_KEY: THEME_KEY,
     FONT_KEY: FONT_KEY,
@@ -115,7 +165,10 @@
     toggleTheme: toggleTheme,
     setFont: setFont,
     cycleFont: cycleFont,
-    syncButtons: syncButtons
+    syncButtons: syncButtons,
+    jumpbarState: jumpbarState,
+    syncJumpbar: syncJumpbar,
+    refreshJumpbars: refreshJumpbars
   };
   g.AirPickPrefs = api;
 
@@ -123,6 +176,7 @@
     var d = doc();
     if (!d) return;
     syncButtons();
+    bindJumpbars();
     if (d.addEventListener && !d.__airpickPrefsBound) {
       d.addEventListener('click', onClick);
       d.__airpickPrefsBound = true;

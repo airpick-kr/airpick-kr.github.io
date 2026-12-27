@@ -31,7 +31,7 @@
 <link rel="manifest" href="manifest.webmanifest" />
 <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin />
 <link rel="preconnect" href="https://ads-partners.coupang.com" />
-<link rel="stylesheet" href="assets/style.css?v=20261227c" />
+<link rel="stylesheet" href="assets/style.css?v=20261227d" />
 <!-- 23차: 다크모드 · 글자 크기 — 첫 페인트 전에 저장값(없으면 시스템 다크)을 즉시 적용합니다(FOUC 0). -->
 <script>
 (function () {
@@ -6448,7 +6448,7 @@
         <div class="field">
           <label class="field__label" for="aft-trip">여정</label>
           <select id="aft-trip" class="input">
-            <option value="intl" selected>국제선 (인천·김포·지방 국제공항 출발)</option>
+            <option value="intl" selected>국제선 — 인천·김포·지방 출발</option>
             <option value="dom">국내선 (김포→제주 등)</option>
           </select>
           <p class="field__hint">국제선은 출국납부금 7,000원이 붙고, 국내선에는 없습니다.</p>
@@ -6458,9 +6458,9 @@
           <select id="aft-airport" class="input">
             <option value="icn" selected>인천국제공항 (T1·T2)</option>
             <option value="gmp">김포국제공항</option>
-            <option value="local">지방 국제공항 (김해·제주·청주·대구·광주·무안 등)</option>
+            <option value="local">지방 국제공항 (김해·제주 등)</option>
           </select>
-          <p class="field__hint">공항이용료: 인천·김포 국제 17,000원, 지방 국제 12,000원, 국내선 인천 5,000원·그 외 4,000원.</p>
+          <p class="field__hint">공항이용료: 인천·김포 국제 17,000원, 지방 국제 12,000원(김해·제주·청주·대구·광주·무안 등), 국내선 인천 5,000원·그 외 4,000원.</p>
         </div>
       </div>
 
@@ -6468,27 +6468,27 @@
         <div class="field" id="aft-band-field">
           <label class="field__label" for="aft-band">대한항공 국제선 거리 구간 (한국 출발)</label>
           <select id="aft-band" class="input">
-            <option value="0">~499마일 — 후쿠오카·칭다오·다롄·선양</option>
-            <option value="1" selected>500~999마일 — 도쿄(나리타)·오사카·삿포로·타이베이·김포–하네다</option>
-            <option value="2">1,000~1,499마일 — 홍콩·마카오·광저우·울란바타르</option>
-            <option value="3">1,500~1,999마일 — 다낭·하노이·세부·마닐라</option>
-            <option value="4">2,000~2,999마일 — 방콕·싱가포르·호찌민·괌·푸껫</option>
-            <option value="5">3,000~3,999마일 — 자카르타·덴파사르(발리)</option>
-            <option value="6">4,000~4,999마일 — 두바이·호놀룰루·이스탄불·브리즈번</option>
-            <option value="7">5,000~6,499마일 — LA·런던·파리·로마·시드니·밴쿠버</option>
-            <option value="8">6,500~9,999마일 — 뉴욕·시카고·워싱턴·댈러스·토론토</option>
+            <option value="0">~499마일 · 후쿠오카·칭다오</option>
+            <option value="1" selected>500~999마일 · 도쿄·오사카</option>
+            <option value="2">1,000~1,499마일·홍콩·마카오</option>
+            <option value="3">1,500~1,999마일·다낭·하노이</option>
+            <option value="4">2,000~2,999마일 · 방콕·푸껫</option>
+            <option value="5">3,000~3,999마일 · 발리</option>
+            <option value="6">4,000~4,999마일 · 호놀룰루</option>
+            <option value="7">5,000~6,499마일 · LA·런던</option>
+            <option value="8">6,500~9,999마일·뉴욕·시카고</option>
           </select>
-          <p class="field__hint">대한항공(통합 대한항공·아시아나 편명) 2027년 1월 발권분 17단계 · 12월은 25단계입니다.</p>
+          <p class="field__hint">대한항공(통합 대한항공·아시아나 편명) 2027년 1월 발권분 17단계 · 12월은 25단계입니다. 구간별 대표 노선 전체는 아래 표에 있습니다.</p>
         </div>
         <div class="field" id="aft-airline-field" hidden>
           <label class="field__label" for="aft-airline">국내선 항공사</label>
           <select id="aft-airline" class="input">
-            <option value="ke">대한항공·아시아나(통합) — 20,900원</option>
-            <option value="lcc">제주항공·진에어·에어서울·이스타항공 — 20,900원</option>
-            <option value="busan">에어부산 — 20,900원</option>
-            <option value="trinity">트리니티항공 — 19,800원</option>
+            <option value="ke">대한항공·아시아나 (통합)</option>
+            <option value="lcc">제주항공·진에어 등 4곳</option>
+            <option value="busan">에어부산</option>
+            <option value="trinity">트리니티항공 (옛 티웨이항공)</option>
           </select>
-          <p class="field__hint">국내선 유류할증료는 전 노선 같은 금액입니다.</p>
+          <p class="field__hint">2027년 1월 1인 편도 기준 — 대한항공·아시아나·제주항공·진에어·에어서울·이스타항공·에어부산 20,900원, 트리니티항공 19,800원입니다.</p>
         </div>
         <p class="field__hint" id="aft-airline-intl-note">국제선 유류할증료는 2027년 1월분이 공지된 대한항공(통합)만 계산합니다. 제주항공·진에어·트리니티항공·에어부산의 1월 국제선 금액은 항공사 공지 확인이 필요합니다.</p>
       </div>
@@ -6497,17 +6497,18 @@
         <div class="field">
           <label class="field__label" for="aft-month">발권월 (유류할증료 기준)</label>
           <select id="aft-month" class="input">
-            <option value="2027-01" selected>2027년 1월 발권 (17단계 · 인하)</option>
+            <option value="2027-01" selected>2027년 1월 발권 (17단계)</option>
             <option value="2026-12">2026년 12월 발권 (25단계)</option>
           </select>
-          <p class="field__hint">유류할증료는 탑승일이 아니라 발권일 기준입니다.</p>
+          <p class="field__hint">유류할증료는 탑승일이 아니라 발권일 기준입니다. 1월(17단계)이 12월(25단계)보다 8단계 낮습니다.</p>
         </div>
         <div class="field">
           <label class="field__label" for="aft-legs">편도 / 왕복</label>
           <select id="aft-legs" class="input">
-            <option value="round" selected>왕복 (유류·공항이용료·출국납부금 2배)</option>
-            <option value="oneway">편도</option>
+            <option value="round" selected>왕복 (부대비용 ×2)</option>
+            <option value="oneway">편도 (1회)</option>
           </select>
+          <p class="field__hint">왕복은 유류할증료·공항이용료·출국납부금을 각각 2배로 계산합니다.</p>
         </div>
       </div>
 
@@ -6629,7 +6630,7 @@
             <option value="denpasar">발리(덴파사르) — 인도네시아</option>
             <option value="singapore">싱가포르 — 싱가포르</option>
             <option value="guam">괌 — 미국(괌)</option>
-            <option value="honolulu">호놀룰루(하와이) — 미국(하와이)</option>
+            <option value="honolulu">호놀룰루(하와이) — 미국</option>
             <option value="sydney">시드니 — 호주</option>
             <option value="paris">파리 — 프랑스</option>
             <option value="nyc">뉴욕 — 미국</option>
@@ -7184,9 +7185,9 @@
 <script src="assets/travel.js?v=20261225c" defer></script>
 <script src="assets/promo.js?v=20261218a" defer></script>
 <script src="assets/travel-lazy.js?v=20261222a" defer></script>
-<script src="assets/retention.js?v=20261226a" defer></script>
+<script src="assets/retention.js?v=20261227d" defer></script>
 <script src="assets/recent-tools.js?v=20261226a" defer></script>
-<script src="assets/compare-box.js?v=20261225b" defer></script>
+<script src="assets/compare-box.js?v=20261227d" defer></script>
 <script src="assets/home-search.js?v=20261225a" defer></script>
 <script>
 /* 해시 직접 이동 보강 — 스크립트가 섹션 내용을 그리며 페이지 높이가 바뀌어도
@@ -7245,6 +7246,6 @@
 <script src="assets/url-state.js?v=20261225a" defer></script>
 <script src="assets/pwa.js?v=20261225a" defer></script>
 <script src="assets/result-promo.js?v=20261226a" defer></script>
-<script src="assets/prefs.js?v=20261225c" defer></script>
+<script src="assets/prefs.js?v=20261227d" defer></script>
 </body>
 </html>

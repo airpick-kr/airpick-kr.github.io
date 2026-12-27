@@ -9,8 +9,10 @@
        - 히어로의 .fav-toggle[data-fav-tool] 버튼으로 즐겨찾기(저장)를 켜고 끕니다.
    · travel.html
        - 도구 섹션 안에서 입력·변경·클릭하거나 해시로 이동하면 그 섹션을 recent 에 기록합니다.
-   · index.html · travel.html
+   · index.html · travel.html · 전용 페이지 34종 (27차)
        - #retention-strip 이 비어 있지 않으면 '최근 · 즐겨찾기' 한 줄 스트립을 그립니다.
+         전용 페이지에서는 지금 보고 있는 도구를 '최근' 칩에서 빼고(이미 그 화면이라), 다른 최근 도구나
+         즐겨찾기가 있을 때만 <head> 스크립트가 has-airpick-history 를 먼저 붙여 보여 줍니다(CLS 0).
          즐겨찾기는 앞의 12개까지 보여 주고, 칩 옆 ×(data-fav-remove)로 개별 해제합니다.
          스트립 표시 여부(html.has-airpick-history)는 <head> 인라인 스크립트가 첫 페인트 전에
          정하므로 첫 방문자는 높이 0px, 재방문자도 레이아웃 이동(CLS)이 없습니다.
@@ -226,14 +228,27 @@
   }
 
   /* opts.onlyFavs — 홈(index.html)에 24차 '최근 쓴 도구 · 이어하기' 카드(#recent-tools)가 있으면
-     최근 목록은 그 카드가 맡으므로 스트립은 즐겨찾기만 보여 줍니다(같은 목록 중복 방지). */
-  function stripHTML(state, opts) {
-    var cur = normalizeState(state);
-    var items = visibleItems(cur);
+     최근 목록은 그 카드가 맡으므로 스트립은 즐겨찾기만 보여 줍니다(같은 목록 중복 방지).
+     opts.skipId — 27차: 지금 보고 있는 전용 도구(히어로의 .fav-toggle[data-fav-tool])를 '최근' 칩에서
+     뺍니다. 첫 방문자는 빼고 나면 남는 기록이 없어 스트립이 숨고(높이 0 · CLS 0), 다시 찾는 도구만 보입니다. */
+  function stripItems(state, opts) {
+    var items = visibleItems(state || emptyState());
     var onlyFavs = !!(opts && opts.onlyFavs);
+    var skipId = (opts && opts.skipId) ? String(opts.skipId) : '';
+    if (skipId) {
+      var kept = [];
+      for (var i = 0; i < items.recent.length; i++) if (items.recent[i].id !== skipId) kept.push(items.recent[i]);
+      items.recent = kept;
+    }
+    if (onlyFavs) items.recent = [];
+    return items;
+  }
+
+  function stripHTML(state, opts) {
+    var items = stripItems(state, opts);
     if (!items.recent.length && !items.favs.length) return '';
     var parts = [];
-    if (items.recent.length && !onlyFavs) {
+    if (items.recent.length) {
       parts.push(groupHTML('최근', '', '최근 본 여행 도구', items.recent, 'retention-chip'));
     }
     if (items.favs.length) {
@@ -267,6 +282,19 @@
     } else { box.textContent = msg || ''; }
   }
 
+  /* 27차: 지금 보고 있는 전용 도구 id — 히어로의 .fav-toggle[data-fav-tool]. 없으면 '' (index·travel). */
+  function currentToolId(d) {
+    var t = (d && d.querySelector) ? d.querySelector('.fav-toggle[data-fav-tool]') : null;
+    return (t && t.getAttribute) ? (t.getAttribute('data-fav-tool') || '') : '';
+  }
+
+  /* 스트립에 실제로 그릴 항목과 표시 여부를 정합니다. */
+  function stripOpts(d, onlyFavs) {
+    if (onlyFavs) return { onlyFavs: true };
+    var selfId = currentToolId(d);
+    return selfId ? { skipId: selfId } : null;
+  }
+
   function renderStrip(state) {
     var d = doc();
     if (!d || !d.getElementById) return;
@@ -274,8 +302,10 @@
     if (!strip) return;
     var cur = state ? normalizeState(state) : readState();
     var onlyFavs = !!(d.getElementById('recent-tools'));
-    strip.innerHTML = stripHTML(cur, onlyFavs ? { onlyFavs: true } : null);
-    var visible = onlyFavs ? (cur.favs.length > 0) : hasItems(cur);
+    var opts = stripOpts(d, onlyFavs);
+    strip.innerHTML = stripHTML(cur, opts);
+    var left = stripItems(cur, opts);
+    var visible = left.recent.length > 0 || left.favs.length > 0;
     if (d.documentElement && d.documentElement.classList) {
       if (visible) d.documentElement.classList.add(HTML_CLASS);
       else d.documentElement.classList.remove(HTML_CLASS);
@@ -428,7 +458,9 @@
     hasItems: hasItems,
     readState: readState,
     writeState: writeState,
+    stripItems: stripItems,
     stripHTML: stripHTML,
+    currentToolId: currentToolId,
     renderStrip: renderStrip,
     syncToggle: syncToggle,
     syncAllToggles: syncAllToggles,
