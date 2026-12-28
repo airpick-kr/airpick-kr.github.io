@@ -6446,3 +6446,81 @@ html[data-theme="dark"] .pph__pill--ok { border-color: #1f5c3d; }
 html[data-theme="dark"] .pph__pill--warn { border-color: #6b5718; }
 html[data-theme="dark"] .pph__pill--need { background: #3a1a1c; color: #fca5a5; border-color: #7a2c2c; }
 html[data-theme="dark"] .pph__pill--info { background: #12324a; color: #7dd3fc; border-color: #1d5673; }
+
+
+/* ===== 73. 34차: 신규 전용 1종(병역 미필 국외여행허가 체크·계산기) (시즌 블록 밖) ===== */
+
+/* --- 34차: 병역 미필 국외여행허가 체크(ovp) 폼·판정표·결과 --- */
+.ovp__form { display: grid; gap: 14px; }
+.ovp__row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.ovp__row .field { min-width: 0; }
+.ovp__form .input { min-width: 0; }
+.ovp__chips { margin: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.ovp__sub-label { font-size: 11px; }
+.ovp__rule { margin: 0; padding: 9px 11px; border-radius: 11px; border: 1px solid var(--line-2); background: #f8fafc; font-size: 12px; line-height: 1.6; color: var(--ink-2); word-break: keep-all; overflow-wrap: anywhere; }
+.ovp__rule strong { color: var(--ink); }
+@media (min-width: 420px) and (max-width: 699px) {
+  .ovp__row--3, .ovp__row--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 700px) {
+  .ovp__row--2 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+  .ovp__row--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; }
+  .ovp__row--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: start; }
+}
+
+.ovp__top { padding: 12px 13px; border-radius: 13px; border: 1px solid var(--line); background: #f8fafc; }
+.ovp__top--ok { border-color: #bbf7d0; background: #f6fdf9; }
+.ovp__top--warn { border-color: #fde68a; background: #fffbeb; }
+.ovp__top--need { border-color: #fecaca; background: #fef2f2; }
+.ovp__top--info { border-color: #bae6fd; background: #f0f9ff; }
+.ovp__badge { display: inline-block; padding: 4px 11px; border-radius: 999px; font-size: 12px; font-weight: 800; border: 1px solid transparent; word-break: keep-all; overflow-wrap: anywhere; }
+.ovp__badge--ok { background: var(--green-soft); color: var(--green); border-color: #bbf7d0; }
+.ovp__badge--warn { background: var(--amber-soft); color: var(--amber); border-color: #fde68a; }
+.ovp__badge--need { background: #fee2e2; color: #b91c1c; border-color: #fecaca; }
+.ovp__badge--info { background: var(--accent-soft); color: var(--accent-ink); border-color: #bae6fd; }
+.ovp__headline { margin: 8px 0 0; font-size: 15px; font-weight: 800; color: var(--ink); word-break: keep-all; overflow-wrap: anywhere; }
+.ovp__desc { margin: 4px 0 0; font-size: 11.5px; line-height: 1.55; color: var(--muted); word-break: keep-all; overflow-wrap: anywhere; }
+.ovp__numbers { list-style: none; margin: 10px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.ovp__numbers li { border: 1px solid var(--line-2); border-radius: 11px; padding: 8px 10px; background: #fff; min-width: 0; }
+.ovp__numbers span { display: block; font-size: 10.5px; font-weight: 800; color: var(--muted); word-break: keep-all; }
+.ovp__numbers strong { display: block; margin-top: 2px; font-size: 14px; color: var(--ink); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.ovp__numbers em { display: block; margin-top: 1px; font-style: normal; font-size: 10.5px; color: var(--muted); overflow-wrap: anywhere; word-break: keep-all; }
+.ovp__rows { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 5px; }
+.ovp__rows li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; border: 1px solid var(--line-2); border-radius: 10px; padding: 7px 9px; background: #fff; font-size: 12px; }
+.ovp__row-name { flex: none; font-weight: 800; color: var(--ink); word-break: keep-all; }
+.ovp__rows strong { flex: 1 1 auto; min-width: 0; font-variant-numeric: tabular-nums; color: var(--ink); overflow-wrap: anywhere; word-break: keep-all; }
+.ovp__rows em { flex: 1 1 100%; font-style: normal; font-size: 10.5px; color: var(--muted); overflow-wrap: anywhere; word-break: keep-all; }
+.ovp__src { margin: 10px 0 0; font-size: 11px; color: var(--muted); overflow-wrap: anywhere; }
+.ovp__src a { color: var(--accent-ink); text-decoration: underline; }
+.ovp__foot { margin: 12px 0 0; font-size: 10.5px; line-height: 1.6; color: var(--muted); word-break: keep-all; overflow-wrap: anywhere; }
+
+.ovp__check-title { margin: 22px 0 4px; font-size: 16px; color: var(--ink); word-break: keep-all; }
+.ovp__check-sum { margin: 0 0 8px; font-size: 12px; color: var(--muted); word-break: keep-all; overflow-wrap: anywhere; }
+.ovp__check-table td.ovp__num, .ovp__check-table th.ovp__num { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ovp__pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 800; border: 1px solid transparent; white-space: nowrap; }
+.ovp__pill--ok { background: var(--green-soft); color: var(--green); border-color: #bbf7d0; }
+.ovp__pill--warn { background: var(--amber-soft); color: var(--amber); border-color: #fde68a; }
+.ovp__pill--need { background: #fee2e2; color: #b91c1c; border-color: #fecaca; }
+.ovp__pill--info { background: var(--accent-soft); color: var(--accent-ink); border-color: #bae6fd; }
+.ovp__steps { margin: 8px 0 0; padding-left: 20px; font-size: 12.5px; line-height: 1.65; color: var(--ink-2); word-break: keep-all; overflow-wrap: anywhere; }
+.ovp__steps li { margin: 0 0 6px; }
+@media (max-width: 400px) { .ovp__numbers { gap: 6px; } }
+
+html[data-theme="dark"] .ovp__rule { background: #102233; border-color: #1e3a52; color: #cbd5e1; }
+html[data-theme="dark"] .ovp__rule strong { color: #e2e8f0; }
+html[data-theme="dark"] .ovp__top { background: #15283b; }
+html[data-theme="dark"] .ovp__top--ok { border-color: #1f5c3d; background: #0f2a22; }
+html[data-theme="dark"] .ovp__top--warn { border-color: #6b5718; background: #2c2413; }
+html[data-theme="dark"] .ovp__top--need { border-color: #7a2c2c; background: #2e181a; }
+html[data-theme="dark"] .ovp__top--info { border-color: #1d5673; background: #102a3d; }
+html[data-theme="dark"] .ovp__badge--ok { border-color: #1f5c3d; }
+html[data-theme="dark"] .ovp__badge--warn { border-color: #6b5718; }
+html[data-theme="dark"] .ovp__badge--need { background: #3a1a1c; color: #fca5a5; border-color: #7a2c2c; }
+html[data-theme="dark"] .ovp__badge--info { background: #12324a; color: #7dd3fc; border-color: #1d5673; }
+html[data-theme="dark"] .ovp__numbers li { background: #102233; }
+html[data-theme="dark"] .ovp__rows li { background: #102233; }
+html[data-theme="dark"] .ovp__src a { color: #7dd3fc; }
+html[data-theme="dark"] .ovp__pill--ok { border-color: #1f5c3d; }
+html[data-theme="dark"] .ovp__pill--warn { border-color: #6b5718; }
+html[data-theme="dark"] .ovp__pill--need { background: #3a1a1c; color: #fca5a5; border-color: #7a2c2c; }
+html[data-theme="dark"] .ovp__pill--info { background: #12324a; color: #7dd3fc; border-color: #1d5673; }
