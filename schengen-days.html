@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>솅겐 90/180 체류일수 계산기 — 유럽 무비자 체류 가능일·초과 판정 | 에어픽</title>
+<meta name="description" content="솅겐 29개국 입국·출국 날짜를 넣으면 90일/180일 규칙으로 남은 체류일·최대 체류 가능일·초과 여부를 바로 계산합니다. 입국일·출국일 모두 1일로 세고, EES·ETIAS와 프랑스 양자협정 90일 추가도 안내합니다." />
+<meta name="keywords" content="솅겐 계산기, 솅겐 90일, 유럽 체류일수 계산, 90/180 계산기, 솅겐 체류일 계산, 유럽 무비자 90일, 솅겐 29개국, EES 출입국 시스템, ETIAS, 프랑스 양자협정 90일, 불가리아 루마니아 솅겐, 유럽 초과 체류" />
+<meta name="author" content="에어픽(AirPick)" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="theme-color" content="#0b1a2b" />
+<link rel="canonical" href="https://airpick-kr.github.io/schengen-days.html" />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="에어픽(AirPick)" />
+<meta property="og:locale" content="ko_KR" />
+<meta property="og:title" content="솅겐 90/180 체류일수 계산기 — 유럽 무비자 체류 가능일·초과 판정 | 에어픽" />
+<meta property="og:description" content="솅겐 29개국 입국·출국 날짜를 넣으면 90일/180일 규칙으로 남은 체류일·최대 체류 가능일·초과 여부를 바로 계산합니다. 입국일·출국일 모두 1일로 세고, EES·ETIAS와 프랑스 양자협정 90일 추가도 안내합니다." />
+<meta property="og:url" content="https://airpick-kr.github.io/schengen-days.html" />
+<meta property="og:image" content="https://airpick-kr.github.io/assets/og-schengen-days.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="솅겐 90/180 체류일수 계산기 — 에어픽" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="솅겐 90/180 체류일수 계산기 — 유럽 무비자 체류 가능일·초과 판정 | 에어픽" />
+<meta name="twitter:description" content="솅겐 29개국 입국·출국 날짜를 넣으면 90일/180일 규칙으로 남은 체류일·최대 체류 가능일·초과 여부를 바로 계산합니다. 입국일·출국일 모두 1일로 세고, EES·ETIAS와 프랑스 양자협정 90일 추가도 안내합니다." />
+<meta name="twitter:image" content="https://airpick-kr.github.io/assets/og-schengen-days.png" />
+
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin />
+<link rel="preconnect" href="https://ads-partners.coupang.com" />
+<link rel="stylesheet" href="assets/style.css?v=20261228a" />
+<!-- 23차: 다크모드 · 글자 크기 — 첫 페인트 전에 저장값(없으면 시스템 다크)을 즉시 적용합니다(FOUC 0). -->
+<script>
+(function () {
+  try {
+    var d = document.documentElement;
+    var t = localStorage.getItem('theme');
+    if (t !== 'light' && t !== 'dark') t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+    d.setAttribute('data-theme', t);
+    var f = localStorage.getItem('fontScale');
+    if (f === 'large' || f === 'xlarge') d.setAttribute('data-font', f);
+  } catch (e) {}
+})();
+</script>
+<!-- 27차: 재방문 스트립(최근 본 도구·즐겨찾기) 표시 여부를 첫 페인트 전에 정합니다 — 지금 이 도구를 뺀 다른 최근 도구나 즐겨찾기가 있을 때만 보이고, 없으면 숨김(높이 0px · CLS 0). -->
+<script>
+(function () {
+  try {
+    var s = JSON.parse(localStorage.getItem('airpick.retention.v1') || 'null');
+    var r = (s && s.recent && s.recent.length) ? s.recent.filter(function (x) { return x !== 'schengen-days'; }) : [];
+    if (r.length || (s && s.favs && s.favs.length)) document.documentElement.classList.add('has-airpick-history');
+  } catch (e) {}
+})();
+</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2802554156227715" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "에어픽 솅겐 90/180 체류일수 계산기",
+      "url": "https://airpick-kr.github.io/schengen-days.html",
+      "applicationCategory": "TravelApplication",
+      "operatingSystem": "All",
+      "inLanguage": "ko",
+      "isAccessibleForFree": true,
+      "description": "솅겐 29개국 입국·출국 날짜(최대 6회)와 기준일을 넣어 Regulation (EU) 2016/399 제6조의 90일/180일 규칙으로 기준일 창 사용일수·남은 체류일·최대 체류 가능일·90일 가득 입국 가능일·초과 여부를 계산합니다. 입국일과 출국일을 모두 1일로 세고, 거주 허가·장기 비자 체류는 제외합니다. (2026-12-28 EU 집행위원회 Short-stay calculator·국경법 기준)",
+      "featureList": [
+        "입국일·출국일로 체류 기록 최대 6회 입력(출국일을 비우면 기준일까지 체류로 계산)",
+        "기준일 포함 직전 180일 창의 체류일수·남은 일수·90일 초과 판정",
+        "기준일부터 최대 체류 가능 일수와 출국 가능일(계획 모드)",
+        "90일 가득 입국 가능일·180일 창 완전 회복일",
+        "솅겐 29개국(불가리아·루마니아 2025-01-01 가입, 키프로스·아일랜드 제외)과 비솅겐 유럽 구분",
+        "프랑스 양자협정 90일 추가·EES(2026-04-10 전면 시행)·ETIAS(2027년 2분기 예정) 안내",
+        "예시 6종 · 결과 복사·공유·이미지 저장·비교함·인쇄·QR · 입력값 링크(?s=) 복원 · 즐겨찾기"
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "에어픽(AirPick)",
+        "email": "ksakist4@gmail.com"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "에어픽 운항 조회",
+          "item": "https://airpick-kr.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "면세·교통",
+          "item": "https://airpick-kr.github.io/travel.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "솅겐 90/180 체류일수 계산기",
+          "item": "https://airpick-kr.github.io/schengen-days.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "솅겐 90일/180일은 어떻게 계산하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "솅겐 지역에서는 최근 180일 안에 머문 날이 90일을 넘으면 안 됩니다. 체류 중인 각 날마다 그 날을 포함한 직전 180일을 거꾸로 세어 합계가 90일 이하인지 봅니다(Regulation (EU) 2016/399 제6조 제1항). 예를 들어 6월 30일에 입국해 9월 27일까지 머무는 90일이 가능한 이유는, 9월 27일 기준 직전 180일에는 그 전 체류가 빠지기 때문입니다. 이 계산기에 기준일과 입국·출국 날짜를 넣으면 자동으로 계산합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "입국일과 출국일도 일수에 포함되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네. 솅겐 국경법 제6조 제2항은 입국일을 체류 첫째 날, 출국일을 체류 마지막 날로 봅니다. 두 날 모두 1일로 셉니다. 그래서 12월 1일 입국해 12월 1일 출국하면 1일, 12월 1일 입국해 12월 5일 출국하면 5일입니다. 거주 허가나 장기 비자(D)로 머문 기간은 계산에서 제외합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "유럽에서 90일을 다 쓴 뒤 90일을 쉬면 다시 90일을 머물 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "출국 뒤 솅겐 밖에서 90일을 연속으로 지내면 새로 90일을 머물 수 있습니다. 다만 180일 창이 움직이므로 재입국 날짜에 따라 남은 일수가 달라집니다. 2026년 1월 1일~3월 31일(90일)을 머물렀다면 6월 29일에는 90일을 꽉 채워 입국할 수 없고, 6월 30일부터 다시 90일(9월 27일까지)이 가능합니다. 계산기의 '90일 가득 입국 가능일'이 이 날짜를 알려 줍니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "영국·아일랜드·키프로스나 불가리아·루마니아도 같은 규정인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "불가리아와 루마니아는 2025년 1월 1일부터 솅겐에 완전히 가입해 같은 90/180 규칙이 적용됩니다. 반면 영국, 아일랜드(옵트아웃), 키프로스(내부 국경 통제 유지·가입 준비 중), 그린란드·페로제도, 스발바르는 솅겐이 아니므로 체류일 계산에 넣지 않습니다. 비솅겐 국가에서 보낸 날은 180일 창은 그대로 흐르지만 체류일수에는 들어가지 않습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "프랑스에서는 솅겐 90일 외에 90일을 더 머물 수 있다고 들었어요.",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "주한 프랑스대사관 안내(2026-01-15)에 따르면 대한민국 국민은 솅겐 무비자 90일을 채운 뒤 프랑스 본토에서 양자협정으로 90일을 더 머물 수 있습니다(최대 180일). 단, 프랑스 국경을 지날 때 양자협정 적용 의사를 밝혀야 국경 담당자가 EES 기록을 수정하고, 협정 체류 중에는 다른 솅겐 국가로 가거나 다른 솅겐 국가로 출국할 수 없습니다. 이 계산기는 솅겐 90/180 규칙만 계산하므로 프랑스 추가 체류는 별도로 확인하세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "EES·ETIAS가 시행되면 체류일 계산이 달라지나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "계산 규칙 자체는 그대로 90일/180일입니다. 다만 EES(출입국 시스템)가 2025년 10월 12일 단계적 시행을 거쳐 2026년 4월 10일 전면 시행되어 여권 도장 대신 입출국 날짜가 전자로 기록되고 90일 초과가 자동으로 적발됩니다. ETIAS(전자 여행 허가)는 유럽연합 집행위원회 기준 2027년 2분기 시행 예정이며 현재는 신청할 수 없습니다. 출국 예정일 기준 3개월 이상 남은 여권도 필요합니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+</head>
+<body>
+<a class="skip-link" href="#content">본문으로 바로 가기</a>
+
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="index.html" aria-label="에어픽 홈">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="26" height="26" fill="none" aria-hidden="true">
+          <path d="M4 19.2 15.1 15 8.4 6.2l3.1-1.1 11 7.1 5.9-1.9a2.4 2.4 0 0 1 1.5 4.6l-5.6 1.8-2.6 12-3 1 .4-9.8-8.2 2.7z" fill="currentColor"/>
+        </svg>
+      </span>
+      <span class="brand__text">
+        <strong class="brand__name">에어픽</strong>
+        <span class="brand__tag">AirPick · 국내공항 운항조회</span>
+      </span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="index.html">운항 조회</a>
+      <a href="guide.html">이용 가이드</a>
+      <a href="travel.html">면세·교통</a>
+      <a href="about.html">소개</a>
+      <a href="privacy.html">개인정보</a>
+    </nav>
+    <div class="prefs" role="group" aria-label="화면 설정">
+      <button type="button" class="prefs__btn prefs__theme" data-pref-theme aria-label="다크 모드로 전환" aria-pressed="false" title="다크 모드로 전환">🌙</button>
+      <button type="button" class="prefs__btn prefs__font" data-pref-font data-font="normal" aria-label="글자 크기: 보통 (누르면 크게)" title="글자 크기: 보통">가</button>
+    </div>
+  </div>
+</header>
+
+<nav class="jumpbar" aria-label="화면 빠른 이동">
+  <div class="wrap jumpbar__inner">
+    <span class="jumpbar__label">바로가기</span>
+    <a href="#schengen-days">이 계산기</a>
+    <a href="#guide">계산 규칙</a>
+    <a href="#countries">솅겐 29개국</a>
+    <a href="#faq">FAQ</a>
+    <a href="travel.html">여행 도구 전체</a>
+    <a href="index.html">운항 조회</a>
+  </div>
+</nav>
+
+<nav class="retention-strip" id="retention-strip" aria-label="최근 본 도구와 즐겨찾기"></nav>
+
+<main id="content" tabindex="-1">
+  <section class="page-hero">
+    <div class="wrap">
+      <div class="hero__text">
+      <h1>솅겐 90/180 체류일수 계산기</h1>
+      <p>입국·출국 날짜로 90일/180일 남은 체류일과 최대 체류일을 계산합니다.</p>
+      <button type="button" class="fav-toggle" data-fav-tool="schengen-days" aria-pressed="false"><span class="fav-toggle__icon" aria-hidden="true">☆</span><span class="fav-toggle__label">즐겨찾기 저장</span></button>
+      </div>
+    </div>
+  </section>
+
+    <div class="wrap page-body page-body--tool">
+  <section id="schengen-days" class="travel-section" aria-labelledby="scd-title">
+  <h2 id="scd-title">솅겐 90/180 체류일수 — 유럽 무비자 체류 가능일 계산</h2>
+  <p class="section-lead">기준일과 솅겐 체류 기록을 넣으면 90일 한도에서 며칠 썼고 며칠 더 머물 수 있는지 보여 줍니다.</p>
+
+  <div class="calc scd">
+    <form id="scd-form" class="calc__form scd__form" novalidate>
+      <div class="scd__row">
+        <div class="field">
+          <label class="field__label" for="scd-check">기준일 (오늘 또는 입국 예정일)</label>
+          <input id="scd-check" class="input" type="date" min="2020-01-01" max="2035-12-31" value="2026-12-28" />
+          <p class="field__hint">이 날짜에 입국한다고 보고, 그 전 180일 기록과 합쳐 판정합니다. 오늘이면 그대로 두세요.</p>
+        </div>
+        <div class="field scd__hintbox">
+          <span class="field__label">계산 기준</span>
+          <p class="scd__rule"><strong>90일 / 180일</strong> — 체류하는 각 날마다 그 날을 포함한 직전 180일을 거꾸로 세어 90일 이하인지 봅니다. 입국일과 출국일을 모두 1일로 셉니다.</p>
+        </div>
+      </div>
+
+      <div class="field">
+        <span class="field__label" id="scd-stays-label">솅겐 체류 기록 (최대 6회 — 비어 있는 줄은 계산하지 않습니다)</span>
+        <div class="scd__stays" role="group" aria-labelledby="scd-stays-label">
+          <div class="scd__stay scd__stay--head" aria-hidden="true"><span class="scd__no">#</span><span>입국일</span><span>출국일</span></div>
+          <div class="scd__stay">
+            <span class="scd__no" aria-hidden="true">1</span>
+            <input id="scd-in-1" class="input" type="date" min="2020-01-01" max="2035-12-31" aria-label="1번 체류 입국일" value="2026-09-01" />
+            <input id="scd-out-1" class="input" type="date" min="2020-01-01" max="2035-12-31" aria-label="1번 체류 출국일" value="2026-09-20" />
+          </div>
+          <div class="scd__stay">
+            <span class="scd__no" aria-hidden="true">2</span>
+            <input id="scd-in-2" class="input" type="date" min="2020-01-01" max="2035-12-31" aria-label="2번 체류 입국일" />
+            <input id="scd-out-2" class="input" type="date" min="2020-01-01" max="2035-12-31" aria-label="2번 체류 출국일" />
+          </div>
+          <div class="scd__stay">
+            <span class="scd__no" aria-hidden="true">3</span>
+            <input id="scd-in-3" class="input" type="date" min="2020-01-01" max="2035-12-31" aria-label="3번 체류 입국일" />
+            <input id="scd-out-3" class="input" type="date" min="2020-01-01" max="2035-12-31" aria-label="3번 체류 출국일" />
+          </div>
+          <div class="scd__stay">
+            <span class="scd__no" aria-hidden="true">4</span>
+            <input id="scd-in-4" class="input" type="date" min="2020-01-01" max="2035-12-31" aria-label="4번 체류 입국일" />
+            <input id="scd-out-4" class="input" type="date" min="2020-01-01" max="2035-12-31" aria-label="4번 체류 출국일" />
+          </div>
+          <div class="scd__stay">
+            <span class="scd__no" aria-hidden="true">5</span>
+            <input id="scd-in-5" class="input" type="date" min="2020-01-01" max="2035-12-31" aria-label="5번 체류 입국일" />
+            <input id="scd-out-5" class="input" type="date" min="2020-01-01" max="2035-12-31" aria-label="5번 체류 출국일" />
+          </div>
+          <div class="scd__stay">
+            <span class="scd__no" aria-hidden="true">6</span>
+            <input id="scd-in-6" class="input" type="date" min="2020-01-01" max="2035-12-31" aria-label="6번 체류 입국일" />
+            <input id="scd-out-6" class="input" type="date" min="2020-01-01" max="2035-12-31" aria-label="6번 체류 출국일" />
+          </div>
+        </div>
+        <p class="field__hint">출국일을 비워 두면 기준일까지 체류 중으로 계산합니다. 영국·아일랜드·키프로스처럼 솅겐이 아닌 나라는 넣지 마세요.</p>
+      </div>
+
+      <div id="scd-presets" class="chips scd__chips" role="group" aria-label="자주 쓰는 예시">
+        <button type="button" class="chip chip--filter" data-scd-preset="paris-20">파리 20일 · 9/1~9/20</button>
+        <button type="button" class="chip chip--filter" data-scd-preset="east-40">동유럽 40일 · 7/1~8/9</button>
+        <button type="button" class="chip chip--filter" data-scd-preset="over-95">95일 체류 (5일 초과 예시)</button>
+        <button type="button" class="chip chip--filter" data-scd-preset="business-3">출장 3번 · 3월·6월·9월 각 10일</button>
+        <button type="button" class="chip chip--filter" data-scd-preset="ninety-again">90일 꽉 채우고 6/30 재입국</button>
+        <button type="button" class="chip chip--filter" data-scd-preset="full-90">90일 가득 사용 · 9/29~12/27</button>
+      </div>
+
+      <div class="calc__actions">
+        <button type="button" id="scd-copy" class="ghost">결과 복사</button>
+        <button type="button" id="scd-share" class="ghost">결과 공유</button>
+        <button type="button" id="scd-img" class="ghost" data-share-card="scd">이미지 저장</button>
+        <button type="button" id="scd-cmp-save" class="ghost" data-compare-save="scd">비교함에 저장</button>
+        <button type="button" class="ghost" data-print-report="1">인쇄·PDF</button>
+        <button type="button" class="ghost" data-qr-share="1">QR · 공유</button>
+        <button type="button" id="scd-reset" class="ghost">입력 초기화</button>
+      </div>
+      <p class="field__hint" id="scd-copy-status" role="status" aria-live="polite"></p>
+    </form>
+
+    <aside id="scd-result" class="calc__result scd__result" aria-live="polite" aria-label="솅겐 체류일수 판정 결과"><div class="scd__top scd__top--ok"><span class="scd__badge scd__badge--ok">체류 가능 — 90일 중 70일 남음</span><p class="scd__headline">기준일 2026.12.28(월) · 최근 180일(2026.07.02 ~ 2026.12.28)에 20일 사용 — 90일 중 70일 남음. 기준일부터 최대 90일(2027.03.27(토) 출국)까지 체류 가능.</p><p class="scd__desc">솅겐 단기 체류 90/180 규칙(Regulation (EU) 2016/399 제6조)으로 계산했습니다. 입국일과 출국일을 모두 1일로 셉니다.</p><ul class="scd__numbers"><li><span>기준일 180일 창 사용</span><strong>20일</strong><em>한도 90일 · 남은 70일</em></li><li><span>기준일부터 최대 체류</span><strong>90일</strong><em>출국 가능일 2027.03.27(토)</em></li><li><span>90일 가득 입국 가능일</span><strong>2026.12.28(월)</strong><em>기준일부터 90일 체류 가능</em></li><li><span>기록 중 최대 사용</span><strong>20일</strong><em>2026.09.20(일) · 한도 이내</em></li></ul><ul class="scd__rows"><li><span class="scd__row-name">기준일 180일 창</span><strong>2026.07.02 ~ 2026.12.28</strong><em>기준일을 포함한 직전 180일 — 각 날마다 그날부터 180일을 거꾸로 셉니다</em></li><li><span class="scd__row-name">체류 기록</span><strong>1회 · 합계 20일</strong><em>입국일·출국일 모두 1일로 계산</em></li><li><span class="scd__row-name">90일 초과</span><strong>없음</strong><em>체류한 모든 날의 직전 180일 합계가 90일 이하입니다</em></li><li><span class="scd__row-name">창 완전 회복일</span><strong>2027.03.19(금)</strong><em>이날이 지나면 180일 창에 남은 체류가 0일 — 90일을 새로 쓸 수 있습니다</em></li><li><span class="scd__row-name">같은 날 입국·출국</span><strong>1일로 계산</strong><em>출국일이 체류 마지막 날(제6조 제2항) — 입국 당일 출국하면 1일</em></li><li><span class="scd__row-name">양자협정 체류</span><strong>프랑스 등 일부 국가는 솅겐 90일 뒤 추가 체류 가능</strong><em>이 계산기는 솅겐 90/180만 계산 — 프랑스는 180일까지 가능하지만 국경에서 의사를 밝혀야 EES 기록이 수정됩니다</em></li><li><span class="scd__row-name">비솅겐 지역</span><strong>영국·아일랜드·키프로스·그린란드 등은 계산 제외</strong><em>비솅겐에서 보낸 날은 입력하지 마세요 — 180일 창은 그대로 흐르지만 체류일수에는 들어가지 않습니다</em></li><li><span class="scd__row-name">주의</span><strong>거주 허가·장기비자(D) 체류는 계산에서 제외</strong><em>EES 전면 시행(2026-04-10) — 입출국 기록이 전산화되어 90/180 초과가 자동으로 적발됩니다</em></li></ul><p class="scd__src">출처: <a href="https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/short-stay-calculator_en" target="_blank" rel="noopener">EU 집행위원회 Short-stay calculator</a> · <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32016R0399" target="_blank" rel="noopener">Regulation (EU) 2016/399 (Schengen Borders Code)</a></p><p class="scd__foot">기준일 2026-12-28 · Regulation (EU) 2016/399 제6조·EU 집행위원회 Short-stay calculator 안내 기준. 이 계산기는 참고용이며 실제 입국 허용·체류 일수는 국경 심사관과 각국 당국이 결정합니다.</p></div></aside>
+  </div>
+
+  <h3 class="scd__stays-title" id="scd-stays-title">체류 기록별 계산</h3>
+  <p class="scd__stays-sum" id="scd-stays-summary">체류 1회 · 합계 20일 · 기준일 2026-12-28 창에 든 날 20일</p>
+  <div class="table-wrap">
+    <table class="travel-table scd__stays-table" aria-labelledby="scd-stays-title">
+      <caption class="sr-only">입력한 체류 기록별 입국일·출국일·체류일수와 기준일 180일 창에 든 날</caption>
+      <thead>
+        <tr><th scope="col">#</th><th scope="col">입국일</th><th scope="col">출국일</th><th scope="col">체류일수</th><th scope="col">기준일 창에 든 날</th><th scope="col">비고</th></tr>
+      </thead>
+      <tbody id="scd-stays-body"><tr><th scope="row">1</th><td>2026.09.01</td><td>2026.09.20</td><td class="scd__num">20일</td><td class="scd__num">20일</td><td>—</td></tr></tbody>
+    </table>
+  </div>
+  <p class="scroll-hint">표를 좌우로 넘기면 전체 내용이 보입니다.</p>
+
+  <aside class="shop-pick" aria-label="상황별 쿠팡 추천 상품">
+      <p class="shop-pick__head"><strong class="shop-pick__title">쿠팡 추천 상품</strong> <span class="shop-pick__sub">유럽 장기여행 — 여권 지갑·멀티 어댑터·보조배터리·캐리어</span></p>
+      <ul class="shop-pick__list">
+        <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%97%AC%EA%B6%8C%20%EC%A7%80%EA%B0%91&amp;subId=ap-schengen-days" target="_blank" rel="noopener sponsored nofollow">여권 지갑·여권 케이스</a></li>
+        <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%9C%A0%EB%9F%BD%20%EB%A9%80%ED%8B%B0%20%EC%96%B4%EB%8C%91%ED%84%B0&amp;subId=ap-schengen-days" target="_blank" rel="noopener sponsored nofollow">유럽용 멀티 어댑터</a></li>
+        <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EB%B3%B4%EC%A1%B0%EB%B0%B0%ED%84%B0%EB%A6%AC&amp;subId=ap-schengen-days" target="_blank" rel="noopener sponsored nofollow">보조배터리</a></li>
+        <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%97%AC%ED%96%89%EC%9A%A9%20%EC%BA%90%EB%A6%AC%EC%96%B4&amp;subId=ap-schengen-days" target="_blank" rel="noopener sponsored nofollow">여행용 캐리어</a></li>
+      </ul>
+      <p class="shop-pick__disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+    </aside>
+
+  <noscript>
+    <p class="notice">솅겐 90/180 체류일수 계산기는 자바스크립트로 동작합니다. 자바스크립트를 허용하면 입국·출국 날짜에 따른 남은 체류일과 최대 체류 가능일이 표시됩니다.</p>
+  </noscript>
+
+  <div class="notice">
+    <p><strong>표·판정에 쓰인 규칙은 EU 공식 원문(2026-12-28 확인)</strong>입니다 — Regulation (EU) 2016/399 제6조(어떤 180일 중 90일·입국일과 출국일 모두 포함·거주 허가·장기 비자 제외), EU 집행위원회 Short-stay calculator 안내(2025-10-27), Schengen area 29개국(2026-07-07 최신 검토), EES 전면 시행(2026-04-10) 및 ETIAS(2027년 2분기 예정) 안내.</p>
+    <p><strong>이 계산기는 참고용입니다.</strong> 실제 입국 허용과 체류 일수는 국경 심사관과 각국 당국이 결정합니다. 단기 비자(C) 소지자는 비자 스티커에 적힌 체류 허용 일수가 90일보다 짧을 수 있으니 비자 스티커를 기준으로 확인하세요.</p>
+    <p><strong>양자 사증면제협정·비솅겐 체류는 이 계산에 들어가지 않습니다.</strong> 프랑스 본토 90일 추가(주한 프랑스대사관 2026-01-15) 같은 별도 협정과 영국·아일랜드·키프로스 체류는 아래 안내를 참고하세요.</p>
+  </div>
+
+  <p class="travel-note">
+        기준일 2026-12-28 · EU 집행위원회 Short-stay calculator, Regulation (EU) 2016/399(국경법) 제6조, 유럽연합 이사회·집행위원회 Schengen area 안내, 외교부 해외안전여행(0404.go.kr) 솅겐협약 안내, 주한 프랑스대사관 EES·양자협정 안내를 정리했습니다. 같은 계산을 <a href="travel.html#schengen-days">면세·교통 페이지의 솅겐 체류일수 계산(62번)</a>에서도 실행할 수 있고, 유럽 입국서류·ETIAS는 <a href="entry-docs.html">국가별 입국서류 체크리스트</a>, 여권 유효기간은 <a href="passport-validity.html">여권 유효기간 계산기</a>에서 이어서 확인하세요.
+      </p>
+</section>
+
+<section class="travel-section prose prose--tables" id="guide" aria-labelledby="guide-title">
+      <h2 id="guide-title">솅겐 90/180 규칙 — 공식 안내로 정리한 계산 기준</h2>
+      <p>아래는 EU 국경법(Regulation (EU) 2016/399)과 EU 집행위원회 Short-stay calculator 안내를 2026-12-28 기준으로 정리한 것입니다. 계산기는 이 규칙을 그대로 적용합니다.</p>
+
+      <h3>① 계산 규칙 5가지</h3>
+      <div class="table-wrap">
+        <table class="travel-table">
+          <caption class="sr-only">솅겐 90/180 계산 규칙과 근거</caption>
+          <thead>
+            <tr><th scope="col">규칙</th><th scope="col">내용</th><th scope="col">근거</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>90일 한도</strong></td><td>최근 180일 안에 머문 날의 합계가 90일 이하여야 합니다.</td><td>국경법 제6조 제1항</td></tr>
+            <tr><td><strong>매일 거꾸로 세기</strong></td><td>체류하는 각 날마다 그 날을 포함한 직전 180일을 계산합니다(움직이는 창).</td><td>같은 조 제1항 · EU Short-stay calculator</td></tr>
+            <tr><td><strong>입국일·출국일 포함</strong></td><td>입국일이 체류 첫째 날, 출국일이 체류 마지막 날 — 두 날 모두 1일로 셉니다.</td><td>같은 조 제2항</td></tr>
+            <tr><td><strong>제외 기간</strong></td><td>거주 허가·장기 비자(D)로 머문 기간은 계산에서 제외합니다.</td><td>같은 조 제2항</td></tr>
+            <tr><td><strong>비솅겐·양자협정</strong></td><td>영국·아일랜드 등 비솅겐 체류는 합계에 넣지 않습니다. 양자협정 추가 체류는 별도 규정입니다.</td><td>EU Short-stay calculator · 외교부 안내</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="scroll-hint">표를 좌우로 넘기면 전체 내용이 보입니다.</p>
+
+      <h3 id="countries">② 솅겐 29개국 — 25개 EU 국가 + EFTA 4개국</h3>
+      <div class="table-wrap">
+        <table class="travel-table">
+          <caption class="sr-only">솅겐 지역 29개국 목록(지역·EU/EFTA·비고)</caption>
+          <thead>
+            <tr><th scope="col">국가</th><th scope="col">지역</th><th scope="col">구분</th><th scope="col">비고</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>오스트리아</td><td>중부유럽</td><td>EU</td><td>—</td></tr>
+            <tr><td>벨기에</td><td>서유럽</td><td>EU</td><td>—</td></tr>
+            <tr><td>불가리아</td><td>동유럽</td><td>EU</td><td>2025-01-01 완전 가입</td></tr>
+            <tr><td>크로아티아</td><td>남유럽</td><td>EU</td><td>2023-01-01 가입</td></tr>
+            <tr><td>체코</td><td>중부유럽</td><td>EU</td><td>—</td></tr>
+            <tr><td>덴마크</td><td>북유럽</td><td>EU</td><td>그린란드·페로제도는 제외</td></tr>
+            <tr><td>에스토니아</td><td>발트</td><td>EU</td><td>—</td></tr>
+            <tr><td>핀란드</td><td>북유럽</td><td>EU</td><td>—</td></tr>
+            <tr><td>프랑스</td><td>서유럽</td><td>EU</td><td>본토·코르시카 기준(양자협정 별도)</td></tr>
+            <tr><td>독일</td><td>중부유럽</td><td>EU</td><td>—</td></tr>
+            <tr><td>그리스</td><td>남유럽</td><td>EU</td><td>—</td></tr>
+            <tr><td>헝가리</td><td>중부유럽</td><td>EU</td><td>—</td></tr>
+            <tr><td>아이슬란드</td><td>북유럽</td><td>EFTA</td><td>—</td></tr>
+            <tr><td>이탈리아</td><td>남유럽</td><td>EU</td><td>—</td></tr>
+            <tr><td>라트비아</td><td>발트</td><td>EU</td><td>—</td></tr>
+            <tr><td>리히텐슈타인</td><td>중부유럽</td><td>EFTA</td><td>—</td></tr>
+            <tr><td>리투아니아</td><td>발트</td><td>EU</td><td>—</td></tr>
+            <tr><td>룩셈부르크</td><td>서유럽</td><td>EU</td><td>—</td></tr>
+            <tr><td>몰타</td><td>남유럽</td><td>EU</td><td>—</td></tr>
+            <tr><td>네덜란드</td><td>서유럽</td><td>EU</td><td>—</td></tr>
+            <tr><td>노르웨이</td><td>북유럽</td><td>EFTA</td><td>스발바르 제외</td></tr>
+            <tr><td>폴란드</td><td>중부유럽</td><td>EU</td><td>—</td></tr>
+            <tr><td>포르투갈</td><td>남유럽</td><td>EU</td><td>—</td></tr>
+            <tr><td>루마니아</td><td>동유럽</td><td>EU</td><td>2025-01-01 완전 가입</td></tr>
+            <tr><td>슬로바키아</td><td>중부유럽</td><td>EU</td><td>—</td></tr>
+            <tr><td>슬로베니아</td><td>남유럽</td><td>EU</td><td>—</td></tr>
+            <tr><td>스페인</td><td>남유럽</td><td>EU</td><td>—</td></tr>
+            <tr><td>스웨덴</td><td>북유럽</td><td>EU</td><td>—</td></tr>
+            <tr><td>스위스</td><td>중부유럽</td><td>EFTA</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="scroll-hint">표를 좌우로 넘기면 전체 내용이 보입니다.</p>
+      <p class="travel-note">키프로스는 EU지만 내부 국경 통제가 아직 유지되고(가입 준비 중), 아일랜드는 솅겐 옵트아웃입니다. 불가리아·루마니아는 2025-01-01부터 완전 가입했고 크로아티아는 2023-01-01 가입했습니다.</p>
+
+      <h3>③ 솅겐이 아닌 유럽 — 이 계산에 넣지 않는 나라</h3>
+      <div class="table-wrap">
+        <table class="travel-table">
+          <caption class="sr-only">솅겐이 아닌 유럽 국가와 제외 이유</caption>
+          <thead>
+            <tr><th scope="col">나라·지역</th><th scope="col">이유</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>영국</td><td>솅겐 아님 — 영국 무비자 규정 별도(한국인 6개월 이하 무비자, 영국 ETA)</td></tr>
+            <tr><td>아일랜드</td><td>솅겐 옵트아웃 — 아일랜드 규정 별도</td></tr>
+            <tr><td>키프로스</td><td>EU지만 솅겐 내부 국경 통제 유지(가입 준비 중)</td></tr>
+            <tr><td>그린란드·페로제도</td><td>덴마크령이지만 솅겐 밖</td></tr>
+            <tr><td>스발바르</td><td>노르웨이령이지만 솅겐 밖</td></tr>
+            <tr><td>알바니아·보스니아·몬테네그로·북마케도니아·세르비아·몰도바·우크라이나·튀르키예 등</td><td>솅겐 아님 — 나라별 무비자 규정 별도</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="scroll-hint">표를 좌우로 넘기면 전체 내용이 보입니다.</p>
+      <p class="travel-note">비솅겐 국가에서 보낸 날은 180일 창은 그대로 흐르지만 체류일수에는 들어가지 않습니다. 예를 들어 런던에서 10일을 보내도 그 10일은 90일 한도에 빠지지 않습니다.</p>
+
+      <h3>④ 자주 쓰는 계산 예시</h3>
+      <div class="table-wrap">
+        <table class="travel-table">
+          <caption class="sr-only">솅겐 체류일수 계산 예시 5가지</caption>
+          <thead>
+            <tr><th scope="col">상황</th><th scope="col">기준일</th><th scope="col">계산 결과</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>파리 20일 (2026-09-01~09-20)</td><td>2026-12-28</td><td>최근 180일 창(7/2~12/28)에 20일 — 70일 남음 · 기준일부터 최대 90일(2027-03-27 출국)</td></tr>
+            <tr><td>동유럽 40일 (2026-07-01~08-09)</td><td>2026-12-28</td><td>체류는 40일이지만 창에 든 날은 39일(7/1은 창 밖) — 51일 남음</td></tr>
+            <tr><td>95일 체류 (2026-06-01~09-03)</td><td>2026-12-28</td><td>기록 중 최대 95일 — 5일 초과(2026-08-30~09-03)</td></tr>
+            <tr><td>2026-01-01~03-31(90일) 뒤 2026-06-30 재입국</td><td>2026-06-30</td><td>직전 180일에 89일 — 6/30부터 90일(09-27까지) 가능. 6/29에는 입국 불가</td></tr>
+            <tr><td>90일 가득 사용 (2026-09-29~12-27)</td><td>2026-12-28</td><td>남은 0일 · 최대 0일 — 90일 가득 입국 가능일 2027-03-28, 창 완전 회복일 2027-06-25</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="scroll-hint">표를 좌우로 넘기면 전체 내용이 보입니다.</p>
+
+      <h3>⑤ 양자 사증면제협정 — 솅겐 90일과 별도로 적용될 수 있는 체류</h3>
+      <div class="table-wrap">
+        <table class="travel-table">
+          <caption class="sr-only">외교부 해외안전여행 안내 기준 양자 사증면제협정 우선 적용 현황</caption>
+          <thead>
+            <tr><th scope="col">구분</th><th scope="col">국가</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>양자 사증면제협정 우선 (13개국)</strong></td><td>네덜란드·독일·루마니아·리투아니아·벨기에·오스트리아·이탈리아·체코·몰타·노르웨이·덴마크·스웨덴·아이슬란드</td></tr>
+            <tr><td><strong>솅겐협정 우선 (16개국)</strong></td><td>그리스·룩셈부르크·라트비아·리히텐슈타인·불가리아·스위스·스페인·슬로바키아·슬로베니아·에스토니아·포르투갈·폴란드·프랑스·핀란드·크로아티아·헝가리</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="scroll-hint">표를 좌우로 넘기면 전체 내용이 보입니다.</p>
+      <p class="travel-note">한국과 양자 사증면제협정을 맺은 솅겐 국가는 많지만, 어느 협정을 우선 적용할지는 각국 재량입니다(외교부 해외안전여행 안내). 프랑스는 주한 프랑스대사관 안내(2026-01-15) 기준 솅겐 무비자 90일 뒤 프랑스 본토에서 양자협정으로 90일을 더 머물 수 있고, 프랑스 국경에서 의사를 밝혀 EES 기록을 수정해야 합니다. 양자협정 체류는 그 나라에서만 쓸 수 있어 다른 솅겐 국가로 이동·출국할 수 없습니다. 아이슬란드도 솅겐 90일 뒤 3개월 추가 체류가 가능하다고 안내합니다(island.is). <strong>이 계산기는 솅겐 90/180 규칙만 계산합니다.</strong></p>
+
+      <h3>⑥ EES·ETIAS — 2026~2027 유럽 입국 절차</h3>
+      <ul>
+        <li><strong>EES(출입국 시스템)</strong> — 2025-10-12 단계적 시행을 거쳐 2026-04-10 전면 시행(키프로스·아일랜드 제외). 여권 스탬프 대신 이름·여권 정보·지문·얼굴 사진·입출국 날짜가 전자로 기록되고, 90일 초과가 자동으로 적발됩니다.</li>
+        <li><strong>ETIAS(전자 여행 허가)</strong> — 비자면제 국민이 솅겐과 키프로스 30개국 입국 전에 온라인으로 받는 허가. 유럽연합 집행위원회 기준 2027년 2분기 시행 예정이며, 현재는 신청할 수 없습니다.</li>
+        <li><strong>여권 유효기간</strong> — 출국 예정일 기준 3개월 이상 남은 여권이 필요합니다. <a href="passport-validity.html">여권 유효기간·만료 D-day 계산기</a>에서 확인하세요.</li>
+      </ul>
+
+      <p class="travel-note">출처: <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32016R0399" target="_blank" rel="noopener">Regulation (EU) 2016/399 (Schengen Borders Code)</a> · <a href="https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/short-stay-calculator_en" target="_blank" rel="noopener">EU 집행위원회 Short-stay calculator</a> · <a href="https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en" target="_blank" rel="noopener">Schengen area</a> · <a href="https://www.consilium.europa.eu/en/policies/schengen-area/" target="_blank" rel="noopener">이사회(Consilium) Schengen area</a> · <a href="https://home-affairs.ec.europa.eu/policies/schengen/smart-borders_en" target="_blank" rel="noopener">Smart Borders(EES·ETIAS)</a> · <a href="https://www.0404.go.kr/bbs/contsPst/MST0000000000117/17/detail" target="_blank" rel="noopener">외교부 해외안전여행 솅겐협약</a> · <a href="https://kr.diplomatie.gouv.fr/ko/ees-entryexit-system-chulibgug-siseutem-jedo-dangyejeog-sihaeng" target="_blank" rel="noopener">주한 프랑스대사관 EES·양자협정 안내</a> · <a href="https://island.is/en/entry-requirements-to-iceland/bilateral-agreements-on-extended-stay" target="_blank" rel="noopener">Iceland bilateral agreements</a>. 기준일 2026-12-28.</p>
+    </section>
+
+    <section class="travel-section" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">자주 묻는 질문</h2>
+      <details class="faq">
+        <summary>솅겐 90일/180일은 어떻게 계산하나요?</summary>
+        <p>솅겐 지역에서는 최근 180일 안에 머문 날이 90일을 넘으면 안 됩니다. 체류 중인 각 날마다 그 날을 포함한 직전 180일을 거꾸로 세어 합계가 90일 이하인지 봅니다(Regulation (EU) 2016/399 제6조 제1항). 예를 들어 6월 30일에 입국해 9월 27일까지 머무는 90일이 가능한 이유는, 9월 27일 기준 직전 180일에는 그 전 체류가 빠지기 때문입니다. 이 계산기에 기준일과 입국·출국 날짜를 넣으면 자동으로 계산합니다.</p>
+      </details>
+      <details class="faq">
+        <summary>입국일과 출국일도 일수에 포함되나요?</summary>
+        <p>네. 솅겐 국경법 제6조 제2항은 입국일을 체류 첫째 날, 출국일을 체류 마지막 날로 봅니다. 두 날 모두 1일로 셉니다. 그래서 12월 1일 입국해 12월 1일 출국하면 1일, 12월 1일 입국해 12월 5일 출국하면 5일입니다. 거주 허가나 장기 비자(D)로 머문 기간은 계산에서 제외합니다.</p>
+      </details>
+      <details class="faq">
+        <summary>유럽에서 90일을 다 쓴 뒤 90일을 쉬면 다시 90일을 머물 수 있나요?</summary>
+        <p>출국 뒤 솅겐 밖에서 90일을 연속으로 지내면 새로 90일을 머물 수 있습니다. 다만 180일 창이 움직이므로 재입국 날짜에 따라 남은 일수가 달라집니다. 2026년 1월 1일~3월 31일(90일)을 머물렀다면 6월 29일에는 90일을 꽉 채워 입국할 수 없고, 6월 30일부터 다시 90일(9월 27일까지)이 가능합니다. 계산기의 '90일 가득 입국 가능일'이 이 날짜를 알려 줍니다.</p>
+      </details>
+      <details class="faq">
+        <summary>영국·아일랜드·키프로스나 불가리아·루마니아도 같은 규정인가요?</summary>
+        <p>불가리아와 루마니아는 2025년 1월 1일부터 솅겐에 완전히 가입해 같은 90/180 규칙이 적용됩니다. 반면 영국, 아일랜드(옵트아웃), 키프로스(내부 국경 통제 유지·가입 준비 중), 그린란드·페로제도, 스발바르는 솅겐이 아니므로 체류일 계산에 넣지 않습니다. 비솅겐 국가에서 보낸 날은 180일 창은 그대로 흐르지만 체류일수에는 들어가지 않습니다.</p>
+      </details>
+      <details class="faq">
+        <summary>프랑스에서는 솅겐 90일 외에 90일을 더 머물 수 있다고 들었어요.</summary>
+        <p>주한 프랑스대사관 안내(2026-01-15)에 따르면 대한민국 국민은 솅겐 무비자 90일을 채운 뒤 프랑스 본토에서 양자협정으로 90일을 더 머물 수 있습니다(최대 180일). 단, 프랑스 국경을 지날 때 양자협정 적용 의사를 밝혀야 국경 담당자가 EES 기록을 수정하고, 협정 체류 중에는 다른 솅겐 국가로 가거나 다른 솅겐 국가로 출국할 수 없습니다. 이 계산기는 솅겐 90/180 규칙만 계산하므로 프랑스 추가 체류는 별도로 확인하세요.</p>
+      </details>
+      <details class="faq">
+        <summary>EES·ETIAS가 시행되면 체류일 계산이 달라지나요?</summary>
+        <p>계산 규칙 자체는 그대로 90일/180일입니다. 다만 EES(출입국 시스템)가 2025년 10월 12일 단계적 시행을 거쳐 2026년 4월 10일 전면 시행되어 여권 도장 대신 입출국 날짜가 전자로 기록되고 90일 초과가 자동으로 적발됩니다. ETIAS(전자 여행 허가)는 유럽연합 집행위원회 기준 2027년 2분기 시행 예정이며 현재는 신청할 수 없습니다. 출국 예정일 기준 3개월 이상 남은 여권도 필요합니다.</p>
+      </details>
+    </section>
+
+<section class="promo" aria-labelledby="promo-title">
+      <div class="promo__head">
+        <h2 id="promo-title">쿠팡 추천 상품</h2>
+        <p class="promo__sub">쿠팡에서 지금 많이 찾는 상품을 모아 두었습니다.</p>
+      </div>
+      <div class="coupang-banner">
+        <iframe class="coupang-banner__frame"
+                src="https://ads-partners.coupang.com/widgets.html?id=1068092&amp;template=carousel&amp;trackingCode=AF5533407&amp;subId=ap-schengen-days&amp;width=680&amp;height=140&amp;tsource="
+                width="680" height="140" frameborder="0" scrolling="no"
+                referrerpolicy="unsafe-url" loading="lazy"
+                title="쿠팡 추천 상품 배너"></iframe>
+      </div>
+      <p class="promo__disclosure">
+        이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
+        배너로 상품을 구매하셔도 이용자에게 추가 비용은 없습니다.
+      </p>
+    </section>
+    <aside class="ad-slot ad-slot--footer" aria-label="광고 영역" hidden>
+      <!-- 광고 슬롯 (계산기·교통 안내 아래, 반응형) — AdSense 승인 후 이 자리에 정식 광고 단위 코드(data-ad-client="ca-pub-2802554156227715")를 넣고 hidden 속성을 제거합니다. -->
+    </aside>
+
+<nav class="guide-toc guide-toc--compact seo-pages" id="seo-pages" aria-labelledby="seo-pages-title">
+      <h2 id="seo-pages-title">에어픽의 다른 여행 도구</h2>
+      <ol>
+        <li><a href="lounge.html">공항 라운지 카드·PP 손익 계산기</a> <span class="muted">연회비 본전 · 인천·김포·김해 제휴 라운지 14곳</span></li>
+        <li><a href="dutyfree.html">면세 한도 $800 초과 관세·텍스리펀 계산기</a> <span class="muted">자진신고 30% · 일본·유럽·태국·싱가포르 VAT 환급</span></li>
+        <li><a href="budget.html">해외여행 일별 예산·환전·트래블카드 배분 계산기</a> <span class="muted">여행지 10곳 · 1인 1일 경비 · 현금 vs 카드</span></li>
+        <li><a href="transit.html">경유·환승 시간 안전도 &amp; 시내 나들이 판정기</a> <span class="muted">경유 공항 12곳 · 무료 환승투어 · 시내 왕복</span></li>
+        <li><a href="entry-docs.html">국가별 입국서류·전자여행허가 D-Day 체크리스트</a> <span class="muted">ESTA·Visit Japan Web·ETIAS·TDAC 15개국</span></li>
+        <li><a href="night-bus.html">심야·새벽 공항버스·공항철도 첫차·막차 찾기</a> <span class="muted">인천 T1·T2·김포 · 심야버스 14개 노선 · 택시 심야 할증</span></li>
+        <li><a href="overseas-customs.html">해외 직구·면세 합산 관세 계산기</a> <span class="muted">목록통관 $150 · 미국 $200 · 합산과세 · 영양제 6병</span></li>
+        <li><a href="congestion.html">공항 출국장·보안검색 혼잡도 예측·도착 타임라인</a> <span class="muted">인천 T1·T2·김포 · 시간대별 대기 · SES·스마트패스</span></li>
+        <li><a href="dutyfree-compare.html">면세점 주류·향수·담배 한도 &amp; 시중가 비교 체크기</a> <span class="muted">술 2L·$400 · 향수 100ml · 담배 200개비 · 세후 절약액</span></li>
+        <li><a href="roaming.html">로밍 vs eSIM vs 포켓와이파이 3종 손익 비교기</a> <span class="muted">여행지 9개국 · 1~30일 · 1~5명 · 1인/전체 비용</span></li>
+        <li><a href="checkin.html">항공사별 터미널·셀프백드랍·공항 도착 시각 계산기</a> <span class="muted">인천 T1·T2·김포 52개 항공사 · 카운터 · 집 출발 역산</span></li>
+        <li><a href="jetlag.html">시차 적응·수면 스케줄 플래너</a> <span class="muted">도착 도시 21곳 · 동향·서향 · 출발 2일 전~도착 후 3일</span></li>
+        <li><a href="emergency.html">여권 분실·질병·수하물 지연 현장 대처 5개국어 문구</a> <span class="muted">5가지 상황 · 5개국어 25문장 · 증빙 체크리스트 · 영사콜센터</span></li>
+        <li><a href="insurance.html">여행자보험 보장·항공권 취소수수료 체크기</a> <span class="muted">권역 3곳 · 동반자 4종 · 필수 특약 · 24시간 무료취소</span></li>
+        <li><a href="terminal.html">인천·김포·김해 공항 편의시설 위치 가이드</a> <span class="muted">5개 터미널 · 73개 시설 · 샤워·수유실·약국·유심·물품보관</span></li>
+        <li><a href="carryon.html">기내 수하물·보조배터리 항공사별 규격 체크기</a> <span class="muted">국내 12곳·외항사 9곳 · 세 변 합·무게 · Wh 계산 100Wh/160Wh · 1인 2개</span></li>
+        <li><a href="safety.html">해외 소매치기·분실·응급 병원/약국 대처 가이드</a> <span class="muted">여행지 16곳 · 긴급 전화·대사관 · 소매치기 수법 · 증상별 5개국어</span></li>
+        <li><a href="dcc-compare.html">해외 카드 결제 DCC vs 현지통화·트래블카드 비교기</a> <span class="muted">결제 금액·통화 12종 · DCC 3~8% · 국제브랜드 1~1.4% · 손실액 비교</span></li>
+        <li><a href="dutyfree-calc.html">면세점 적립금·쿠폰·카드할인 실구매가 계산기</a> <span class="muted">등급할인 · 제휴 적립금 30% 한도 · 카드 청구할인 · 국내 최저가·손익분기 환율</span></li>
+        <li><a href="delay-comp.html">항공 지연·결항 보상금 계산기 (국내선·국제선·EU261)</a> <span class="muted">소비자분쟁해결기준 10~30% · EU261 €250/€400/€600 · USD 200~600 · 식음료·숙박 지원</span></li>
+        <li><a href="baggage-fee.html">항공사 초과 수하물 요금·캐리어 분배 계산기</a> <span class="muted">항공사 8곳 · 무료 위탁 15~23kg · 1kg 초과 12,000~30,000원 · 무게 나누기</span></li>
+        <li><a href="mileage.html">항공 마일리지 가치·소멸 활용 계산기 (스카이패스·아시아나 공제표)</a> <span class="muted">공제표 5개 지역 · 1마일 원화 가치 · 소멸 예정 마일리지 · 아시아나 전환 1:1·0.82</span></li>
+        <li><a href="tip-calc.html">해외 식당·카페 팁·영수증 계산기 (12개국 팁·세금·서비스차지)</a> <span class="muted">미국 18%·영국 12.5% 서비스차지·싱가포르 ++ · 세전 역산 · N인 분담 · 원화 환산</span></li>
+        <li><a href="trip-split.html">여행 경비 N인 정산기 (다통화 13종·최소 송금)</a> <span class="muted">2~10명 · 엔·달러·유로 등 13통화 환율 환산 · 최소 송금 비트마스크 DP · 결과 복사·공유</span></li>
+        <li><a href="airport-access.html">공항 가는 방법 총비용 비교 (인천 T1·T2)</a> <span class="muted">자가용 주차·발렛 vs 택시 vs 공항버스 vs 공항철도 · 출발 지역 6곳 · 1~30일 · 9가지 왕복 비용</span></li>
+        <li><a href="leave-2027.html">2027 황금연휴·설 연휴 연차 조합 여행일 계산기</a> <span class="muted">공휴일 24일·대체공휴일 7일 · 연차 N일 최대 연휴 · 출국 추천일 · 예약 골든타임</span></li>
+        <li><a href="passport-validity.html">여권 유효기간·만료 D-day 체크 계산기</a> <span class="muted">여행지 14곳 규정 · 6개월 기준 · 만료 D-day · 필요 최소 만료일 · 솅겐 10년</span></li>
+        <li><a href="baggage-comp.html">수하물 파손·분실·지연 보상 한도 계산기 (SDR)</a> <span class="muted">몬트리올 협약 1,519 SDR · 상법 1,131 계산단위 · SDR 원화 환산 · 통지 기한 7일·21일</span></li>
+        <li><a href="minor-travel-docs.html">미성년자 동반 해외출국 서류 체크기</a> <span class="muted">캐나다·미국·남아공·필리핀·영국 · 부모동의서 · 영문 가족관계증명서 · WEG · UM</span></li>
+        <li><a href="liquid-carryon.html">기내 액체류 100ml·oz 환산 계산기</a> <span class="muted">용기 용량 · 1L 지퍼백 · 면세 STEB · 스프레이 위탁 · 국내선</span></li>
+        <li><a href="infant-child-fare.html">국제선 유아·소아 항공권 요금·수하물 비교기</a> <span class="muted">항공사 7곳 · 유아 10%·소아 75% · 무료 위탁 10kg · 유모차 115cm · 요람</span></li>
+        <li><a href="passport-issuance.html">여권 발급·재발급 기간·수수료 계산기</a> <span class="muted">10년 58면 52,000원 · 영업일 8일 · 온라인 재발급 · 2027 설 연휴 역산</span></li>
+        <li><a href="airfare-total.html">항공권 총액·유류할증료·공항이용료·출국납부금 계산기</a> <span class="muted">2027년 1월 유류할증료 17단계 · 12월 차액 · 인천·김포·지방 공항이용료 · 출국납부금 7,000원</span></li>
+        <li><a href="winter-weather.html">2027 신정·설 연휴 해외여행지 날씨·옷차림 체크</a> <span class="muted">도시 18곳 1~2월 평년 기온·강수 · 서울 대비 · 기온대별 옷차림·우산</span></li>
+        <li><a href="seollal-abroad.html">2027 설 연휴 해외여행 현지 명절 체크 (뗏·춘절)</a> <span class="muted">여행지 15곳 · 베트남 뗏 2/4~10 · 중국 춘절 2/5~13 · 대만·홍콩·음력설 겹침 판정</span></li>
+        <li><a href="seat-guide.html">항공사별 이코노미 좌석 간격·너비·충전 비교</a> <span class="muted">7개 항공사 37개 구성 · 간격·너비·기울기·모니터·전원 · 비행 시간별 권장 판정</span></li>
+        <li><a href="pet-flight.html">반려동물 비행기 기내 동반 체크 (강아지·고양이)</a> <span class="muted">항공사 8곳 · 기내 무게 7~9kg · 케이지 규격 · 노선별 요금 · 목적지 검역 9곳</span></li>
+        <li><a href="schengen-days.html" aria-current="page">솅겐 90/180 체류일수 계산기 (유럽 무체류 가능일)</a> <span class="muted">솅겐 29개국 · 입국일·출국일 모두 포함 · 최대 6회 체류 · 초과 판정 · 최대 체류 가능일</span></li>
+        <li><a href="travel.html">면세·교통 도구 전체</a> <span class="muted">수하물·주차·환율·로밍·보험·세관·버스</span></li>
+        <li><a href="index.html">국내공항 실시간 운항 조회</a> <span class="muted">인천·김포·김해 등 8개 공항 출발·도착</span></li>
+      </ol>
+    </nav>
+    <p><a class="back-link" href="travel.html">← 면세·교통 전체 도구로 돌아가기</a></p>
+  </div>
+</main>
+
+
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <div class="site-footer__brand">
+      <strong>에어픽 · AirPick</strong>
+      <p>국내공항 출발·도착 운항 조회</p>
+      <p class="muted">문의 <a href="mailto:ksakist4@gmail.com">ksakist4@gmail.com</a></p>
+    </div>
+    <nav class="site-footer__nav" aria-label="바닥글 메뉴">
+      <a href="index.html">운항 조회</a>
+      <a href="guide.html">이용 가이드</a>
+      <a href="travel.html">면세·교통</a>
+      <a href="lounge.html">라운지 손익</a>
+      <a href="dutyfree.html">면세·텍스리펀</a>
+      <a href="budget.html">여행 예산</a>
+      <a href="transit.html">환승 판정</a>
+      <a href="entry-docs.html">입국서류</a>
+      <a href="night-bus.html">심야버스</a>
+      <a href="overseas-customs.html">직구 관세</a>
+      <a href="congestion.html">공항 혼잡</a>
+      <a href="dutyfree-compare.html">면세 비교</a>
+      <a href="roaming.html">로밍 비교</a>
+      <a href="checkin.html">도착 계산</a>
+      <a href="jetlag.html">시차 적응</a>
+      <a href="emergency.html">현장 대처</a>
+      <a href="insurance.html">보험·취소</a>
+      <a href="terminal.html">공항 시설</a>
+      <a href="carryon.html">기내 규격</a>
+      <a href="safety.html">안전·의료</a>
+      <a href="dcc-compare.html">DCC 비교</a>
+      <a href="dutyfree-calc.html">면세 실구매가</a>
+      <a href="delay-comp.html">지연보상</a>
+      <a href="baggage-fee.html">수하물 요금</a>
+      <a href="mileage.html">마일리지 가치</a>
+      <a href="tip-calc.html">팁·영수증</a>
+      <a href="trip-split.html">여행 경비 정산</a>
+      <a href="airport-access.html">공항 교통비</a>
+      <a href="leave-2027.html">2027 연차 조합</a>
+      <a href="passport-validity.html">여권 유효기간</a>
+      <a href="baggage-comp.html">수하물 보상 한도</a>
+      <a href="minor-travel-docs.html">미성년자 출국</a>
+      <a href="liquid-carryon.html">액체류 100ml</a>
+      <a href="infant-child-fare.html">유아·소아 항공권</a>
+      <a href="passport-issuance.html">여권 발급 기간</a>
+      <a href="airfare-total.html">항공권 총액</a>
+      <a href="winter-weather.html">설 연휴 날씨</a>
+      <a href="seollal-abroad.html">설 연휴 현지 명절</a>
+      <a href="seat-guide.html">좌석 간격 비교</a>
+      <a href="pet-flight.html">반려동물 기내 동반</a>
+      <a href="schengen-days.html">솅겐 90/180 체류일수</a>
+      <a href="about.html">사이트 소개</a>
+      <a href="privacy.html">개인정보처리방침</a>
+    </nav>
+  </div>
+  <div class="wrap site-footer__bottom">
+    <p>© 2027 에어픽(AirPick). 운항정보 출처: 인천국제공항공사 · 한국공항공사 · 공공데이터포털.</p>
+    <p class="site-footer__siblings">함께 쓰는 도구 · <a href="https://moneylab-kr.github.io/" target="_blank" rel="noopener">머니랩</a> (연봉·연말정산·세금 계산기) · <a href="https://today-food-pick.github.io/" target="_blank" rel="noopener">푸드픽</a> (메뉴 추천·모임 정산·식비 계산)</p>
+  </div>
+</footer>
+
+<script src="assets/share-result.js?v=20261221a" defer></script>
+<script src="assets/share-card.js?v=20261225a" defer></script>
+<script src="assets/schengen-days.js?v=20261228a" defer></script>
+<script src="assets/promo.js?v=20261218a" defer></script>
+<script src="assets/retention.js?v=20261228a" defer></script>
+<script src="assets/recent-tools.js?v=20261226a" defer></script>
+<script src="assets/compare-box.js?v=20261227d" defer></script>
+<script src="assets/print-report.js?v=20261224b" defer></script>
+<script src="assets/qr-share.js?v=20261225b" defer></script>
+<script src="assets/url-state.js?v=20261225a" defer></script>
+<script src="assets/pwa.js?v=20261225a" defer></script>
+<script src="assets/prefs.js?v=20261227d" defer></script>
+
+</body>

@@ -31,12 +31,16 @@
      - 이스타항공: main.eastarjet.com > Passenger accompanying pet — 9kg 이내, 세 변 합
        100cm 이하(하드 가로 37·높이 23cm / 소프트 가로 43·높이 25cm), 기내만 가능,
        국내선 30,000원, 일본 120,000원, 중국·대만 150,000원, 동남아 200,000원.
-     - 에어프레미아: airpremia.com > 반려동물 동반 손님 — 개·고양이·새, 출발 48시간 전
-       예약센터 사전 예약, 항공기당 기내 7마리·위탁 2마리, 32kg 이하/33~45kg 구간,
-       동북아·동남아·미주 요금, 인천→홍콩 불가. 기내 무게(7kg)·케이지 규격(가로 38×세로 22·
-       높이 23/소프트 26cm)·요금 숫자는 공식 페이지의 요금표 탭이 동적으로 표시되어 원문
-       숫자를 직접 확인하지 못해, 항공사 안내를 정리한 2차 자료(2026년 12월) 기준이며
-       화면에 '※'로 표시합니다. 예약센터(1800-2626) 확인이 필요합니다.
+     - 에어프레미아(2026-12-28 공식 페이지 요금표 탭 3개·접힌 규정 직접 열어 원문 확인):
+       airpremia.com > 반려동물 동반 손님 — 개·고양이·새, 출발 48시간 전 예약센터(1800-2626)
+       사전 예약. 기내 7kg 이하·가로 38×세로 22×높이 23cm(하드)/26cm(소프트, 눌렀을 때 23cm),
+       생후 8주 이상, 성인 1인 1마리(6개월 미만 개·고양이 2마리, 어미와 새끼, 새 1쌍 예외).
+       위탁 45kg 이하·세 변 합 285cm·높이 84cm 하드, 생후 16주 이상, 1인 2마리, 단두종 위탁 불가.
+       한국 출발 편도 요금: 동북아시아 130,000원(33~45kg 280,000원), 동남아시아 200,000원
+       (430,000원), 미주 280,000원(580,000원). 현지 출발: 동북아 JPY 13,000·HKD 1,040·
+       CNY 880(33~45kg JPY 28,000·HKD 2,240·CNY 1,900), 동남아 THB 7,000·USD 200
+       (THB 15,100·USD 430), 미주 USD 280(580). 항공기당 기내 7마리·위탁 2마리,
+       48시간 전까지만 취소·환불(48시간 이내 자동 취소·환불 불가), 인천→홍콩 불가(홍콩→인천 가능).
    · 목적지 검역은 일본 농림수산성(MAFF)·미국 CDC·EU 집행위원회(EU 2026/131)·대만 APHIA·
      싱가포르 AVS·태국 DLD·베트남 Circular 01/2026·호주 DAFF·한국 농림축산검역본부(QIA)
      공식 안내를 2026-12-27 기준으로 정리했습니다. 규정은 예고 없이 바뀌므로 출발 전
@@ -186,10 +190,10 @@
     },
     {
       id: 'airpremia', name: '에어프레미아', code: 'YP',
-      unverified: true,
+      checked: '2026-12-28',
       cabinKg: 7, strict: false,
-      cage: { sum: null, hardW: 38, softW: 38, d: null, hardH: 23, softH: 26 },
-      cageText: '가로 38cm · 높이 23cm (소프트 26cm, 눌렀을 때 23cm) ※ 세로 기준은 공식 안내 확인 필요',
+      cage: { sum: null, hardW: 38, softW: 38, d: 22, hardH: 23, softH: 26 },
+      cageText: '가로 38 · 세로 22 · 높이 23cm (소프트 26cm, 눌렀을 때 23cm 이하)',
       perPax: 1, perFlight: 7,
       speciesIntl: ['dog', 'cat', 'bird'],
       cargo: { ok: true, scope: 'all', maxKg: 45, sum: 285, h: 84, ageWeeks: 16 },
@@ -197,10 +201,10 @@
       cargoFees: { mode: 'table',
         kg32: { dom: null, jp: 130000, cn: 130000, tw: 130000, sea: 200000, long: 280000 },
         kg45: { dom: null, jp: 280000, cn: 280000, tw: 280000, sea: 430000, long: 580000 } },
-      feesNote: '동북아시아 130,000원 · 동남아시아 200,000원 · 미주 280,000원(33~45kg는 280,000·430,000·580,000원) ※. 국내선 없음. 인천→홍콩 노선은 반려동물 동반 불가(홍콩→인천은 가능).',
+      feesNote: '동북아시아 130,000원 · 동남아시아 200,000원 · 미주 280,000원(33~45kg는 280,000·430,000·580,000원). 현지 출발은 동북아 JPY 13,000·HKD 1,040·CNY 880, 동남아 THB 7,000·USD 200, 미주 USD 280(33~45kg는 각 2배 수준). 국내선 없음. 인천→홍콩 노선은 반려동물 동반 불가(홍콩→인천은 가능).',
       apply: '항공기 출발 48시간 전까지 예약센터(1800-2626) 사전 예약 — 당일 현장 신청 시 여행이 불가할 수 있음',
-      seat: '항공기당 기내 최대 7마리·위탁 최대 2마리 — 비상구·앞좌석 불가, 공항에서 좌석 변경될 수 있음',
-      note: '※ 기내 무게(7kg)·케이지 규격·노선별 요금 숫자는 공식 페이지의 요금표 탭이 동적으로 표시되어 원문 숫자를 직접 확인하지 못해 항공사 안내를 정리한 2차 자료(2026-12) 기준입니다 — 예약센터(1800-2626)에서 확인하세요. 출발 48시간 이내에는 반려동물 요금 취소·환불이 되지 않습니다.',
+      seat: '성인 1인 기내 1마리 + 위탁 2마리 · 항공기당 기내 7마리·위탁 2마리 — 비상구·앞좌석 불가, 공항에서 좌석 변경될 수 있음',
+      note: '기내는 생후 8주 이상, 위탁은 생후 16주 이상만 가능합니다. 6개월 미만 개·고양이 2마리, 어미와 새끼, 새 1쌍은 1인 1마리 제한 예외. 기내에서는 음식물 제공 불가(외부 급수 장치로 물만). 단두종 위탁 불가·맹견 운송 불가. 반려동물 요금은 출발 48시간 전까지만 취소·환불 가능(48시간 이내 자동 취소·환불 불가).',
       src: 'https://www.airpremia.com/a/ko/support/need/pet'
     }
   ];
@@ -570,12 +574,12 @@
       tone = (j.status === 'warn') ? 'warn' : 'ok';
       badge = badgePrefix + '기내 동반 가능' + (j.status === 'warn' ? ' (무게 여유 ' + kg(j.margin) + ')' : '');
       headline = '합산 ' + kg(weight) + ' (한도 ' + kg(airline.cabinKg) + strictWord + ' · 여유 ' + kg(j.margin) + ') — 기내 동반 가능 · 편도 ' + feeText(fee) + ' (왕복 ' + feeText(fee * 2) + ')';
-      desc = airline.name + ' 공식 반려동물 운송 안내(' + UPDATED + ' 확인) 기준입니다.' + (airline.unverified ? ' ※ 기내 무게·케이지 규격은 2차 자료 기준.' : '');
+      desc = airline.name + ' 공식 반려동물 운송 안내(' + (airline.checked || UPDATED) + ' 확인) 기준입니다.';
     } else if (j.status === 'cargo') {
       tone = 'warn';
       badge = badgePrefix + '기내 불가 · 화물칸 위탁 가능';
       headline = j.reason + ' — 위탁 ' + airline.cargo.maxKg + 'kg 이하 가능 · 편도 ' + (j.cargoFeeNull ? '요금 예약센터 확인' : feeText(fee));
-      desc = airline.name + ' 화물칸 위탁 기준(' + UPDATED + ' 확인)입니다. 위탁은 ' + j.cargoTier + ' 구간 요금입니다.' + (airline.unverified ? ' ※ 요금·규격은 2차 자료 기준.' : '');
+      desc = airline.name + ' 화물칸 위탁 기준(' + (airline.checked || UPDATED) + ' 확인)입니다. 위탁은 ' + j.cargoTier + ' 구간 요금입니다.';
     } else if (j.status === 'species') {
       tone = 'info';
       badge = badgePrefix + '동반 동물 제한';
@@ -621,7 +625,7 @@
 
     pushRow('기내 동반 한도', kg(airline.cabinKg) + (airline.strict ? ' 미만' : ' 이하'), '반려동물 + 케이지(패드·담요 포함) 합산 무게 · 최소 생후 8주');
 
-    var cageTxt = airline.cageText + (airline.unverified ? '' : '');
+    var cageTxt = airline.cageText;
     pushRow('케이지 규격', cageTxt, '좌석 앞(아래)에 들어가야 합니다' + (dims.any ? '' : ' · 케이지 크기는 비워 두어 무게만으로 판정'));
 
     var cargoTxt, cargoEm = '';
@@ -665,7 +669,7 @@
     if (cargoNames.length) cmpTxt.push('위탁 가능 ' + cargoNames.length + '곳 — ' + cargoNames.join(' · '));
     pushRow('내 조건 다른 항공사', cmpTxt.join(' / '), '같은 무게·케이지·노선으로 나머지 7개 항공사를 비교한 결과');
 
-    pushRow('주의', airline.note, airline.unverified ? '※ 표시 항목은 공식 페이지 원문 숫자를 직접 확인하지 못한 2차 자료 기준' : '');
+    pushRow('주의', airline.note, '');
 
     var srcName = airline.name + ' 공식 반려동물 운송 안내';
     if (j.status === 'species' || j.status === 'noroute') srcName = airline.name + ' 공식 안내';
@@ -691,7 +695,7 @@
     if (x.status === 'ok' || x.status === 'warn') feeCell = feeText(x.fee);
     else if (x.status === 'cargo') feeCell = x.cargoFeeNull ? '요금 확인' : feeText(x.fee) + ' (위탁)';
     var mark = '<span class="pfc__pill pfc__pill--' + tone + '">' + esc(label) + '</span>';
-    return '<tr><th scope="row">' + esc(x.name) + (airlineById(x.id).unverified ? ' <span class="pfc__star" title="2차 자료 기준">※</span>' : '') +
+    return '<tr><th scope="row">' + esc(x.name) +
       '</th><td>' + mark + '</td><td class="pfc__num">' + esc(feeCell) + '</td></tr>';
   }
 
