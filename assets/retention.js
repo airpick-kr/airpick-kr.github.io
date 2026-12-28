@@ -4,7 +4,7 @@
    · 로그인 없이 이 브라우저(localStorage airpick.retention.v1)에만 저장합니다.
        { recent: [도구 id ...], favs: [도구 id ...] }
      recent 는 최근 쓴 것이 앞(최대 6개), favs 는 최근에 저장한 것이 앞입니다.
-   · 전용 페이지(38종)
+   · 전용 페이지(39종)
        - 페이지를 열면 그 도구를 recent 에 기록합니다.
        - 히어로의 .fav-toggle[data-fav-tool] 버튼으로 즐겨찾기(저장)를 켜고 끕니다.
    · travel.html
@@ -85,7 +85,8 @@
     'seollal-abroad': { name: '설 연휴 현지 명절 체크', href: 'seollal-abroad.html' },
     'seat-guide': { name: '항공사별 좌석 간격·너비 비교', href: 'seat-guide.html' },
     'pet-flight': { name: '반려동물 비행기 기내 동반', href: 'pet-flight.html' },
-    'schengen-days': { name: '솅겐 90/180 체류일수 계산', href: 'schengen-days.html' }
+    'schengen-days': { name: '솅겐 90/180 체류일수 계산', href: 'schengen-days.html' },
+    'passport-name': { name: '여권 영문 이름 변환·항공권 이름 대조', href: 'passport-name.html' }
   };
 
   var HAS = Object.prototype.hasOwnProperty;
