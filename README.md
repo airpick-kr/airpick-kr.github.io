@@ -2081,3 +2081,38 @@ AdSense(`pub-2802554156227715`)·`ads.txt`·쿠팡 배너, FAQ·출처·안내 �
 - 항공사 이름 정정 안내 중 **대한항공**(공식 FAQ를 직접 열지 못하고 2026-10~11 2차 보도 3건이 같은 내용을 전함)과 **에어부산**(공식 페이지 검색 확인)은 ※로 표시했고, 나머지 5곳(제주·진에어·트리니티·이스타·에어서울)은 2026-12-28 공식 운임·수수료 안내에서 확인했습니다. 수수료·면제 조건은 운임·노선·발권일·구매처에 따라 달라질 수 있어 결제 전 재확인이 필요합니다.
 - 여권 통계 비율은 외교부고시 제2024-10호 별표(2024-10-31)에 적힌 변경 제한 표기만 담았으므로, 비율 합이 100%가 되지 않는 칸이 있습니다(나머지는 여러 소수 표기로 흩어짐). 겹받침으로 끝나는 이름 음절은 대표음으로 변환하되 표에 ‘겹받침 — 발음 확인’을 붙입니다.
 - 대조는 문자열 기준으로, 항공사 예약 시스템이 실제로 정정을 허용하는지는 항공사·구매처 판단입니다. ‘같은 발음’ 여부(예: HYUN/HYEON)는 자동으로 판정하지 않고 구매처 확인을 안내합니다.
+
+## 66. 33차 — 신규 전용 1종(여권 사진 규격 체크·픽셀 환산기) · 후보 1·2 겹침 감사 후 대안 선정 (2026-12-28)
+
+브리프 후보 1·2가 기존 도구와 겹쳐 0% 중복 대안으로 **신규 전용 페이지 1종**을 더했습니다. 63종 → **64종**, 전용 39종 → **40종**, sitemap **45 URL**(lastmod 2026-12-28). `affiliate-config.js` `enabled: false` · `productSlots.enabled: false` · `.trip-aff` 0 · `xmas` 0 유지.
+
+**① 겹침 감사와 도구 선정 — 브리프 후보 1·2 모두 겹침, 여권 사진 규격으로 확정**
+- 후보 1 `passport-validity.html`(여권 유효기간·잔여 6개월 국가별 입국 가능 체크) = **이미 같은 이름·목적의 전용 페이지가 존재**합니다. 10차(커밋 `33749de`, 2026-12-23)에 분리된 `passport-validity.html` + `assets/passport-validity.js`(제목 "여권 유효기간 계산기 — 여권 만료 D-day·6개월 규정 판정")로 여행지 14곳의 6개월·3개월·90일 규정 판정·만료 D-day·필요 최소 만료일·솅겐 10년 규칙을 이미 다룹니다 → 100% 겹침으로 제외.
+- 후보 2 `medicine-carry.html`(해외여행 상비약·처방약 반입 국가별 체크) = 기존 **`customs-quarantine`(travel.html #customs-quarantine, 세관·검역·상비약 체크)**이 해외 출국 7개국(일본·미국·호주·대만·베트남·태국·유럽)의 `meds` 항목으로 처방약 분량(일본 1개월·미국 90일·호주 3개월분), 감기약(슈도에페리딘), 수면제·향정신성, ADHD약·마약류, 영문 처방전·원래 용기 요건을 이미 다룹니다 → 약 70~80% 겹침으로 제외. `tell_main`으로 두 겹침을 알리고 0% 중복 대안으로 진행했습니다.
+- 대안 **여권 사진 규격**은 전 사이트 grep에서 "여권 사진 규격/얼굴 길이/정수리/흰색 배경" 도구 0건 — `passport-issuance.html`은 발급 기간·수수료, `passport-name.html`은 영문 이름, `passport-validity.html`은 유효기간, `emergency.html`은 분실 대처로 목적이 겹치지 않습니다 → **`passport-photo.html`** (도구 id `passport-photo`, UI 접두어 `pph`, `assets/passport-photo.js` — API `AirPickPassportPhoto`·`PassportPhotoUI`).
+
+**② 구성 — `passport-photo.html` (여권 사진 규격 체크·픽셀 환산기)**
+- 입력: 사진 가로·세로(mm) · 머리 길이(정수리~턱 mm) · 촬영 후 경과(개월) · 온라인 제출 파일 가로·세로(px)·파일 크기(KB)·형식(JPG/PNG/HEIC/PDF)(세 칸을 비우면 인화 사진만 판정) · 예시 6종(정석·머리 짧음 30mm·머리 긺 38mm·6개월 경과 7개월·온라인 작음 380×490px·PNG 620KB).
+- 판정(외교부 여권안내 2026-12-28 확인): 사진 크기 **가로 3.5cm × 세로 4.5cm**, 머리 길이 **정수리(머리카락을 제외한 머리 최상부)부터 턱까지 3.2~3.6cm**, 여권발급 신청일 전 **6개월 이내** 촬영, 온라인 제출 파일 **413×531px 권장(가로 395~431px·세로 507~550px 이내만 업로드 가능)·500KB 이하·JPG/JPEG·300dpi 권장**. 3단계 판정 — `규격 적합` · `규격 적합 — 확인할 항목 N가지`(머리 길이 경계값 32/36mm·권장 픽셀과 다름·300dpi 미만·450KB 초과) · `반려 위험 — N가지 조정 필요`(크기·머리 길이·6개월 경과·허용 픽셀 밖·500KB 초과·JPG/JPEG 아님).
+- 숫자 4칸(사진 크기·머리 길이·촬영 후 경과·온라인 파일) + 행 10개(사진 크기 판정·머리 길이 판정·머리 길이 비율(사진 세로의 %, 413×531px이면 머리 378~425px·현재 401px)·촬영 시점·온라인 파일 픽셀·파일 크기·형식·해상도(px × 25.4 ÷ mm → 413×531=300dpi)·배경·편집·얼굴·복장·주의) + 항목별 판정표 7행(각 행 적합/경계값/확인/조정 필요/해당 없음 pill).
+- 공식 안내 표 4개: ① 여권 사진 기본 규격 11줄(크기·머리 길이·온라인 픽셀·배경·촬영 시점·사진 편집·품질·인화·얼굴 방향·표정·눈·안경·의상·장신구·영유아) ② 온라인 제출 사진 파일 규격 7줄(JPG/JPEG·500KB·413/531px·395~431/507~550px·300dpi·6개월·머리 길이) + 제출 불가 파일 6가지·유의사항 ③ 인화 해상도별 픽셀(200dpi 276×354·300dpi 413×531·350dpi 482×620·600dpi 827×1063) ④ 반려·주의 사유 7구분.
+- FAQ 6문항 = `FAQPage` JSON-LD, `BreadcrumbList`·`WebApplication`, OG 1200×630(`assets/og-passport-photo.png`), 쿠팡 `subId=ap-passport-photo`(AF5533407 · 4링크 + 배너, `.trip-aff` 0), 다크모드·글자 크기·공유/이미지 저장/비교함/인쇄/QR/입력값 링크(`?s=`)·즐겨찾기. `style.css` 블록 72(pph).
+- 연동: `travel.html` **64번 섹션**(FAQ 65·출처 66·목차 66개·'마흔 가지'·지연 로더 `passport-photo.js?v=20261228c`·`subId=ap-tr-passport-photo`), `index.html` 도구 목록(93개·chips 재계산)·바닥글, `guide.html` 심화 Y, 전용 **40페이지** `#seo-pages`(42항목)·바닥글, `sitemap.xml` 45 URL(lastmod 2026-12-28), `llms.txt` 64종·전용 40종, `home-search.js` TOOLS(`prep`, `passport-photo`), `retention.js` CATALOG(57종), `recent-tools.js` 주석.
+
+**③ 검증·배포 (커밋 `2f51763`)**
+- `python3 tests/verify_site.py`: **통과 2,956 · 실패 0**, JS 단위 **990건**(기존 975 + `passport-photo` 15). `check_round33()` 신설(블록 72·신규 페이지 구조/공식 규격·출처/FAQ 6/예시 6/subId 5·연동 40페이지·경계·버전). 기존 회차 검사의 페이지·URL·버튼 수(40페이지·45 URL·목차 66·FAQ 65·출처 66·share-card 79·비교함 81·인쇄 81·`#seo-pages` 42)와 버전 리터럴을 갱신, `tests/passport-photo.test.js` 15건·`tests/retention.test.js` 카탈로그 57종 반영.
+- 버전: `style.css?v=20261228c`(46 HTML) · `retention.js?v=20261228c` · `home-search.js?v=20261228c` · `passport-photo.js?v=20261228c` · `passport-name.js?v=20261228b`·`schengen-days.js?v=20261228a`·`pet-flight.js?v=20261228a` 유지 · `sw.js` `airpick-20261228c`.
+- 로컬 스위프 **282회**(47페이지 × 6조합: 1280/390 × 라이트·다크 + 390 125% ×2): 가로 넘침 0 · 오류 0 · 쿠팡 링크 위반 0 · `.trip-aff` 0 · `xmas` 0 · `affiliate-config` `enabled:false`/`productSlots:false` · 점프 바 페이드 일치 · h1 1. 로컬 `passport-photo.html` CLS 0.0000(6조합). 390×125% 셀렉트 잘림: `passport-photo.html` **1/1 잘림 0** · `travel.html` **71/71 잘림 0**(형식 옵션 라벨을 `JPG`로 줄여 1280에서도 잘림 0). 상호작용(예시 6종·온라인 3칸 비움 → 인화만 판정·머리>세로 오류·초기화·`?s=` 복원·비교함 저장·QR 모달·travel 지연 로더) 확인.
+- 라이브(`https://airpick-kr.github.io/`): `passport-photo.html`·`assets/passport-photo.js?v=20261228c`·`assets/og-passport-photo.png`·`style.css?v=20261228c`·`retention.js?v=20261228c`·`home-search.js?v=20261228c`·`travel.html`·`sitemap.xml`(45 URL, lastmod 2026-12-28 45건)·`llms.txt`·`sw.js`(airpick-20261228c) **HTTP 200**.
+- 라이브 스위프 5페이지(index·passport-photo·travel·guide·schengen-days) × 6조합 = **30회**: 넘침 0 · 오류 0 · 쿠팡 링크 위반 0 · `.trip-aff` 0 · `xmas` 0 · `affiliate-config` `enabled:false`. 라이브 390×125% 셀렉트: `passport-photo.html` **1/1 잘림 0**, `travel.html#passport-photo` **71/71 잘림 0**.
+- 라이브 CLS: **`passport-photo.html` 6조합 전부 0.0000**. (`index` 0.00604/0.00017/0.00853·`travel.html` 1280 0.00629 는 27~32차와 같은 기존 이동분, `guide`·`schengen-days` 0.)
+- 라이브 화면 확인: `passport-photo.html` 390에서 예시 `머리 짧음 · 30mm` → `반려 위험 — 1가지 조정 필요` · `머리 길이 30mm — 기준 32~36mm보다 2mm 짧습니다` · `머리 길이 30mm · 기준 32~36mm · 2mm 부족`; 정석 예시 → `규격 적합 — 인화 사진·온라인 파일 모두 기준 충족`. `travel.html#passport-photo` 지연 로더 → 배지·판정표 7행 표시.
+- 스크린샷(`downloads/round33-2026-12-28/`, 라이브): `airpick-new-1280.png` · `airpick-new-390.png`(+`-full`) · `airpick-new-dark-390.png` · `airpick-new-check-390.png` · `airpick-home-390.png`. 검증 로그 `verify_site-airpick-round33.txt`·`live_check33.json`·`live_results33.json`.
+- **GSC 색인 요청 대기 URL**: `https://airpick-kr.github.io/passport-photo.html` (sitemap lastmod 2026-12-28).
+
+**④ 한계**
+- 이 계산기는 숫자 규격(사진 크기·머리 길이·촬영 후 경과·온라인 파일 픽셀/용량/형식/해상도)만 판정합니다. 배경·표정·복장·안경·머리카락 등 눈으로 확인하는 항목은 공식 안내 표와 셀프 체크로만 안내하며, 최종 적합 여부는 접수처(외교부·지자체 여권민원실) 심사와 온라인 사진 품질검사가 결정합니다.
+- 머리 길이는 사진 인쇄물을 자로 재거나 이미지 편집기에서 잰 값을 입력해야 합니다. 사진 파일의 머리 길이 픽셀 안내(378~425px)는 35×45mm 인화 가정값이며, 사진 크기가 기준과 다르면 실제 인화 비율도 달라집니다.
+- 해상도 판정은 입력한 픽셀과 인화 크기로 계산한 참고값(300dpi 권장, 250dpi 미만은 흐릿함 경고)이며, 인화지 품질·조명·그림자·초점은 판정하지 못합니다.
+- 외교부 여권안내 「여권 사진」(2022.10 개정)·「온라인용 사진파일 안내」 2026-12-28 확인 기준입니다. 온라인 사진 규격·파일 용량 한도는 정부24·외교부 안내 개편으로 바뀔 수 있어 제출 전 공식 안내를 다시 확인해야 합니다.
+- 브리프 후보 1·2는 기존 도구와 겹쳐 채택하지 않았습니다(위 ①). 향후 유사 도구를 추가할 때는 이 문서의 겹침 감사 절차를 먼저 거쳐야 합니다.
