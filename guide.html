@@ -31,7 +31,7 @@
 <link rel="manifest" href="manifest.webmanifest" />
 <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin />
 <link rel="preconnect" href="https://ads-partners.coupang.com" />
-<link rel="stylesheet" href="assets/style.css?v=20261230a" />
+<link rel="stylesheet" href="assets/style.css?v=20261230b" />
 <!-- 23차: 다크모드 · 글자 크기 — 첫 페인트 전에 저장값(없으면 시스템 다크)을 즉시 적용합니다(FOUC 0). -->
 <script>
 (function () {
@@ -319,6 +319,7 @@
         <li><a href="#deep-passport-name">여권 영문 이름 — 음절 단위 음역과 항공권 이름 정정</a></li>
         <li><a href="#deep-passport-photo">여권 사진 규격 — 3.5×4.5cm·머리 길이 3.2~3.6cm·413×531px</a></li>
         <li><a href="#deep-military-travel">병역 미필 국외여행허가 — 25세·1회 1개월·27세 상한·출국 2일 전</a></li>
+        <li><a href="#deep-powerbank">보조배터리 기내 반입 — Wh 계산·1인 2개·2027년 100Wh 초과 금지</a></li>
       </ol>
       <ol start="7">
         <li><a href="#faq">자주 묻는 질문</a></li>
@@ -1914,6 +1915,36 @@
     </p>
     <p><a href="military-travel.html">→ 병역 미필 국외여행허가 계산기 (25세·1회 1개월·27세 상한·입영일 5일 전·출국 2일 전 신청 판정)</a></p>
 
+    <h3 id="deep-powerbank">심화 AA. 보조배터리 기내 반입 — Wh 계산·1인 2개·2027년 100Wh 초과 금지</h3>
+    <p>
+      보조배터리 반입 기준은 <strong>Wh(와트시)</strong>로 정합니다. Wh = mAh × 전압(V) ÷ 1,000이고,
+      20,000mAh × 3.7V = 74Wh, 30,000mAh × 3.7V = 111Wh입니다. 제품에 Wh가 적혀 있으면 그 값이 우선이고,
+      전압별 mAh가 함께 적혀 있으면 최대 전압으로 계산합니다(제주항공 안내). 3.7V 기준으로 100Wh는 약 27,000mAh, 160Wh는 약 43,000mAh입니다.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <caption class="sr-only">보조배터리 기내 반입 핵심 기준</caption>
+        <thead>
+          <tr><th scope="col">항목</th><th scope="col">2026-12-31 탑승까지</th><th scope="col">2027-01-01 탑승부터</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>100Wh 이하</td><td>승인 없이 1인 2개 (2026-04-20 시행 — 2026-04-19까지는 5개)</td><td>1인 2개 (동일)</td></tr>
+          <tr><td>100Wh 초과~160Wh 이하</td><td>항공사 승인 시 1인 2개</td><td>반입 불가 (휴대·위탁 모두) — IATA DGR 68판</td></tr>
+          <tr><td>160Wh 초과</td><td>반입 불가</td><td>반입 불가</td></tr>
+          <tr><td>위탁 수하물</td><td>용량과 관계없이 위탁 금지</td><td>동일</td></tr>
+          <tr><td>단락 방지</td><td>절연테이프·보호캡·보호 파우치·비닐봉투에 1개씩</td><td>동일</td></tr>
+          <tr><td>보관·사용</td><td>기내 선반 보관 금지(몸·좌석 앞 주머니) · 기내 사용·충전 전면 금지</td><td>동일</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      국토교통부 고시 「항공위험물운송기술기준」(제2026-783호, 2026-12-17 시행)은 100Wh 초과~160Wh를 항공사 승인 조건으로 두고 있지만,
+      항공사가 더 엄격한 기준을 채택할 수 있습니다. 대한항공(아시아나 통합)·제주항공·진에어·트리니티항공·에어부산·이스타항공·에어서울·에어로케이·파라타항공은
+      2026년 12월 공지에서 2027년 1월 1일부터 100Wh 초과 보조배터리 운송을 금지한다고 밝혔습니다. 에어프레미아는 2026-12-30 기준 2027년 기준 공지가 확인되지 않았습니다.
+      12월에 출국해 1월에 귀국한다면 귀국편 탑승일 기준으로 새 규정이 적용됩니다.
+    </p>
+    <p><a href="powerbank-carryon.html">→ 보조배터리 Wh 계산기·기내 반입 판정 (mAh·V→Wh 계산 · 100Wh·160Wh 구간 · 1인 2개 · 항공사 8곳 비교)</a></p>
+
     <h2 id="faq">7. 자주 묻는 질문</h2>
     <details class="faq">
       <summary>인천공항 국제선은 몇 시간 전에 도착해야 하나요?</summary>
@@ -2048,6 +2079,7 @@
       <a href="passport-name.html">여권 영문 이름 변환</a>
       <a href="passport-photo.html">여권 사진 규격</a>
       <a href="military-travel.html">국외여행허가</a>
+      <a href="powerbank-carryon.html">보조배터리 Wh</a>
       <a href="about.html">사이트 소개</a>
       <a href="privacy.html">개인정보처리방침</a>
     </nav>
