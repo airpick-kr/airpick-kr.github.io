@@ -2181,6 +2181,7 @@ AdSense(`pub-2802554156227715`)·`ads.txt`·쿠팡 배너, FAQ·출처·안내 �
 - 라이브 스위프 5페이지(index·powerbank-carryon·carryon·travel·guide) × 6조합 = **30회**: 넘침 0 · 오류 0 · 쿠팡 링크 위반 0 · `.trip-aff` 0 · `xmas` 0 · `affiliate-config` `enabled:false`. 라이브 CLS: `powerbank-carryon.html` 390 4조합 0 · 1280 0.00001, `carryon.html` 6조합 0. (`index` 0.00483/0.00013/0.00853·`travel.html` 1280 0.00629 는 27~34차와 같은 기존 이동분.)
 - 스크린샷(`downloads/round35-2026-12-30/`, 라이브): `ap-powerbank-1280.png` · `ap-powerbank-390.png`(+`-full`) · `ap-powerbank-dark-390.png` · `ap-carryon-link-390.png`(carryon 본문 문맥 링크) · `ap-carryon-seopages-390.png`. 검증 로그 `verify4.txt`·`live_check35.json`·`live_results35.json`·`local_sweep34.json`→`local_sweep`(tmp35).
 - **GSC 색인 요청 대기 URL**: `https://airpick-kr.github.io/powerbank-carryon.html` (sitemap lastmod 2026-12-30).
+- **CTR 보강(`downloads/seo-audit-2026-12-29/SUMMARY.md` 참고)**: 노출은 적지만 잠재 페이지 2곳의 Title/Meta를 60/160자 이내로 다듬었습니다 — `lounge.html`(연회비 본전·Priority Pass 라운지 14곳), `tip-calc.html`(미국 18%·영국 12.5% 서비스차지·12개국). `e0d5ae6`의 홈·여권 유효기간·환승·연차 김포·김해 실시간 키워드는 그대로 유지했습니다.
 
 **④ 한계**
 - 이 계산기는 국토교통부 2026-04-20 시행 기준과 국적사 8곳의 2026-12-15~24 공지, IATA DGR 68판을 2026-12-30 기준으로 반영한 참고 도구입니다. 최종 반입 여부는 이용 항공사 공식 안내와 공항 보안검색·카운터 판단이 우선합니다.
