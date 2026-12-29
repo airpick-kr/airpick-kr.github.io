@@ -1,5 +1,5 @@
 /* =========================================================================
-   에어픽(AirPick) · 시차 적응·수면 스케줄 플래너 (JetLag)
+   이륙보드 · 시차 적응·수면 스케줄 플래너 (JetLag)
    -------------------------------------------------------------------------
    · 순수 계산 로직(JetLag)과 화면 연결(JetLagUI)을 나눠 둡니다.
      계산 로직은 tests/jetlag-planner.test.js 에서 검증합니다.
@@ -523,7 +523,7 @@
   function summaryText(plan) {
     if (!plan || !plan.ok) return '';
     var lines = [];
-    lines.push('[에어픽 시차 적응 플래너] ' + plan.origin.label.split(' · ')[0] + '(' + plan.origin.code + ') → ' + plan.dest.city + '(' + plan.dest.code + ')');
+    lines.push('[이륙보드 시차 적응 플래너] ' + plan.origin.label.split(' · ')[0] + '(' + plan.origin.code + ') → ' + plan.dest.city + '(' + plan.dest.code + ')');
     lines.push('출발 ' + plan.dep.y + '-' + pad2(plan.dep.m) + '-' + pad2(plan.dep.d) + ' ' + plan.dep.time + ' (KST) · 도착 ' +
       plan.arr.m + '/' + plan.arr.d + ' ' + pad2(plan.arr.hh) + ':' + pad2(plan.arr.mm) + ' 현지 · 비행 ' + plan.flightText);
     lines.push('시차: ' + plan.diffText + ' / ' + plan.directionLabel);
@@ -539,7 +539,7 @@
     }
     lines.push('');
     lines.push(plan.directionText);
-    lines.push('기준일 ' + UPDATED + ' · 에어픽 여행 도구 travel.html#jetlag-planner');
+    lines.push('기준일 ' + UPDATED + ' · 이륙보드 여행 도구 travel.html#jetlag-planner');
     return lines.join('\n');
   }
 
@@ -760,7 +760,7 @@
         : '복사하지 못했습니다. 스케줄을 길게 눌러 직접 복사해 주세요.');
     }
     if (g.AirPickShare && g.AirPickShare.shareResult) {
-      g.AirPickShare.shareResult({ title: '에어픽 시차 적응·수면 스케줄', text: text }, done);
+      g.AirPickShare.shareResult({ title: '이륙보드 시차 적응·수면 스케줄', text: text }, done);
     } else if (g.AirPickShare && g.AirPickShare.copyText) {
       g.AirPickShare.copyText(text, function (ok) { done(ok ? 'copied' : 'failed'); });
     } else if (navigator && navigator.clipboard && navigator.clipboard.writeText) {

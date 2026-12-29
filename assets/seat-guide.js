@@ -1,5 +1,5 @@
 /* =========================================================================
-   에어픽(AirPick) · 항공사별 이코노미 좌석 간격·너비·충전 비교 (SeatGuide)
+   이륙보드 · 항공사별 이코노미 좌석 간격·너비·충전 비교 (SeatGuide)
    -------------------------------------------------------------------------
    · 순수 계산 로직(AirPickSeatGuide)과 화면 연결(SeatGuideUI)을 나눠 둡니다.
      계산 로직·좌석 데이터는 tests/seat-guide.test.js 에서 검증합니다.
@@ -16,8 +16,8 @@
      - ANA: ana.co.jp > 国際線 > エコノミークラス シート詳細 (B787-10·B777-300ER 新212석·
        A380·B787-9 215석·B787-8·B767-300ER 202석)
      - JAL: jal.co.jp > 国際線 エコノミークラス シート (A350-1000, JAL SKY WIDER 3종)
-   · '에어픽 권장 기준'(비행 시간별 최소 좌석 간격)과 '넓은 편/보통/좁은 편' 너비 구분은
-     항공사 공식 기준이 아니라 에어픽이 비교를 돕기 위해 정한 참고 기준입니다.
+   · '이륙보드 권장 기준'(비행 시간별 최소 좌석 간격)과 '넓은 편/보통/좁은 편' 너비 구분은
+     항공사 공식 기준이 아니라 이륙보드가 비교를 돕기 위해 정한 참고 기준입니다.
    ========================================================================= */
 (function (g) {
   'use strict';
@@ -231,7 +231,7 @@
       note: '', src: 'https://www.jal.co.jp/jp/ja/inter/service/economy/seat/skywider.html' }
   ];
 
-  /* 에어픽 참고 기준 — 항공사 공식 기준이 아닙니다. 비행 시간이 길수록 넉넉한 간격이 편합니다. */
+  /* 이륙보드 참고 기준 — 항공사 공식 기준이 아닙니다. 비행 시간이 길수록 넉넉한 간격이 편합니다. */
   var RECOMMEND = [
     { maxHours: 3, inches: 29, label: '3시간 이하 · 29인치 이상' },
     { maxHours: 6, inches: 31, label: '3~6시간 · 31인치 이상' },
@@ -312,7 +312,7 @@
   function pitchText(seat) { return rangeText(seat.pitchIn ? seat.pitchIn[0] : null, seat.pitchIn ? seat.pitchIn[1] : null, seat.pitchCm ? seat.pitchCm[0] : null, seat.pitchCm ? seat.pitchCm[1] : null); }
   function widthText(seat) { return rangeText(seat.widthIn ? seat.widthIn[0] : null, seat.widthIn ? seat.widthIn[1] : null, seat.widthCm ? seat.widthCm[0] : null, seat.widthCm ? seat.widthCm[1] : null); }
 
-  /* 너비 참고 구분 — 에어픽 자체 기준 */
+  /* 너비 참고 구분 — 이륙보드 자체 기준 */
   function widthLabel(seat) {
     if (!seat.widthIn) return { tone: 'info', text: '항공사 미표기' };
     var w = seat.widthIn[0];
@@ -411,7 +411,7 @@
     if (seat.seats && !/[석명]$/.test(seat.config)) compTxt += ' (' + seat.seats + '석)';
     pushRow('좌석 배열·구성', compTxt);
 
-    pushRow('에어픽 권장 기준', rec.label, '항공사 공식 기준이 아닌 참고 기준입니다');
+    pushRow('이륙보드 권장 기준', rec.label, '항공사 공식 기준이 아닌 참고 기준입니다');
 
     if (hasPitch) {
       var minDiff = Math.round((seat.pitchIn[0] - rec.inches) * 10) / 10;
@@ -449,7 +449,7 @@
     }
 
     var srcName = airline.name + ' 공식 좌석 안내';
-    var foot = '기준일 ' + UPDATED + ' · 각 항공사 공식 홈페이지의 좌석 안내에 적힌 값만 옮겼습니다. 같은 기종도 구성·개조·기재 변경에 따라 달라질 수 있으니 예약·탑승 전 좌석 배치도에서 한 번 더 확인하세요. 권장 기준·너비 구분은 에어픽 자체 참고 기준입니다.';
+    var foot = '기준일 ' + UPDATED + ' · 각 항공사 공식 홈페이지의 좌석 안내에 적힌 값만 옮겼습니다. 같은 기종도 구성·개조·기재 변경에 따라 달라질 수 있으니 예약·탑승 전 좌석 배치도에서 한 번 더 확인하세요. 권장 기준·너비 구분은 이륙보드 자체 참고 기준입니다.';
 
     return {
       valid: true, status: 'ok', tone: verdict.tone, level: verdict.level,
@@ -491,9 +491,9 @@
 
   function summaryText(r) {
     if (!r) return '';
-    if (!r.valid) return '[에어픽 항공사별 좌석 간격·너비 체크]\n' + r.headline;
+    if (!r.valid) return '[이륙보드 항공사별 좌석 간격·너비 체크]\n' + r.headline;
     var lines = [];
-    lines.push('[에어픽 항공사별 이코노미 좌석 간격·너비 체크]');
+    lines.push('[이륙보드 항공사별 이코노미 좌석 간격·너비 체크]');
     lines.push(r.airline.name + ' ' + r.seat.aircraft + ' (' + r.seat.config + ') · 비행 ' + hoursShort(r.hours));
     lines.push('판정: ' + r.badge);
     lines.push(r.headline);
@@ -576,7 +576,7 @@
       else if (result === 'copied') setStatus('공유 기능이 없는 브라우저라 결과를 복사했습니다.');
       else setStatus('공유하지 못했습니다. 결과 영역을 길게 눌러 복사하세요.');
     }
-    if (g.AirPickShare && g.AirPickShare.shareResult) g.AirPickShare.shareResult({ title: '에어픽 항공사별 이코노미 좌석 간격·너비 비교', text: text }, done);
+    if (g.AirPickShare && g.AirPickShare.shareResult) g.AirPickShare.shareResult({ title: '이륙보드 항공사별 이코노미 좌석 간격·너비 비교', text: text }, done);
     else copySummary();
   }
   function init() {

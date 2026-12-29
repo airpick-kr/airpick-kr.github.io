@@ -1,5 +1,5 @@
 /* =========================================================================
-   에어픽(AirPick) · 국가별 입국서류·비자 빠른 체크리스트
+   이륙보드 · 국가별 입국서류·비자 빠른 체크리스트
    -------------------------------------------------------------------------
    · 순수 데이터·계산 로직(EntryDocs)과 화면 연결(EntryDocsUI)을 나눠 둡니다.
      데이터와 계산은 tests/entry-docs.test.js 에서 검증합니다.
@@ -701,7 +701,7 @@
     var map = done || {};
     var steps = stepsFor(c);
     var prog = progress(c, map);
-    var lines = ['[에어픽 입국서류 체크리스트] ' + c.full];
+    var lines = ['[이륙보드 입국서류 체크리스트] ' + c.full];
     lines.push('비자·체류: ' + c.visa + (c.visaNote ? ' — ' + c.visaNote : ''));
     lines.push('여권 유효기간: ' + c.passport + (c.passportNote ? ' — ' + c.passportNote : ''));
     lines.push('전자 허가·입국신고: ' + c.entryName + ' · ' + c.entryCost + ' · ' + c.entryWhen);
@@ -984,7 +984,7 @@
         : '복사가 막혔습니다. 결과를 길게 눌러 직접 복사하세요.');
     }
     if (g.AirPickShare && g.AirPickShare.shareResult) {
-      g.AirPickShare.shareResult({ title: '에어픽 입국서류 체크리스트', text: text }, finish);
+      g.AirPickShare.shareResult({ title: '이륙보드 입국서류 체크리스트', text: text }, finish);
     } else {
       var ok = legacyCopy(text);
       finish(ok ? 'copied' : 'failed');

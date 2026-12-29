@@ -1,5 +1,5 @@
 /* =========================================================================
-   에어픽(AirPick) · 해외 식당·카페 영수증 계산기 (팁·세금·서비스차지·N인 분담·원화 환산)
+   이륙보드 · 해외 식당·카페 영수증 계산기 (팁·세금·서비스차지·N인 분담·원화 환산)
    -------------------------------------------------------------------------
    · 순수 계산 로직(TipReceiptCalc)과 화면 연결(TipReceiptCalcUI)을 나눕니다.
      계산은 tests/tip-receipt-calc.test.js 에서 검증합니다.
@@ -324,10 +324,10 @@
 
   /* ------------------------------------------------------------ 요약 문구 */
   function summaryText(r) {
-    if (!r || !r.valid) return '에어픽 해외 영수증 계산 — ' + ((r && r.reason) || '입력값을 확인해 주세요.');
+    if (!r || !r.valid) return '이륙보드 해외 영수증 계산 — ' + ((r && r.reason) || '입력값을 확인해 주세요.');
     var cur = r.currency;
     var lines = [];
-    lines.push('[에어픽] 해외 식당·카페 영수증 계산 · ' + r.countryName);
+    lines.push('[이륙보드] 해외 식당·카페 영수증 계산 · ' + r.countryName);
     lines.push('총 결제액 ' + formatMoney(cur, r.total) + ' (' + formatKrw(r.totalKrw) + ')');
     lines.push('세전 ' + formatMoney(cur, r.subtotal) + ' + 세금 ' + r.taxPct + '% ' + formatMoney(cur, r.tax) +
       ' + 서비스차지 ' + r.servicePct + '% ' + formatMoney(cur, r.service) +
@@ -336,7 +336,7 @@
       lines.push(r.people + '명 분담 → 1인당 ' + formatMoney(cur, r.perPerson) + ' (' + formatKrw(r.perPersonKrw) + ') · 현금이면 ' + formatMoney(cur, r.perPersonCash));
     }
     lines.push('환율 1 ' + cur + ' = ' + formatNumber(Math.round(r.rate * 100) / 100) + '원 기준 참고값');
-    lines.push('기준일 ' + UPDATED + ' · 참고용 · 에어픽');
+    lines.push('기준일 ' + UPDATED + ' · 참고용 · 이륙보드');
     return lines.join('\n');
   }
 
@@ -421,7 +421,7 @@
   function ratesLabel() {
     var ui = g.FxUI && g.FxUI.state;
     if (ui && ui.live) return '실시간 환율' + (ui.rates && ui.rates.date ? ' ' + ui.rates.date + ' 기준' : '') + ' (open.er-api.com)';
-    return '에어픽 기준 환율 2026-12-17 확인값';
+    return '이륙보드 기준 환율 2026-12-17 확인값';
   }
 
   function renderCountryOptions() {
@@ -583,7 +583,7 @@
       else setStatus('공유하지 못했습니다. 결과 영역을 길게 눌러 복사하세요.');
     }
     if (g.AirPickShare && g.AirPickShare.shareResult) {
-      g.AirPickShare.shareResult({ title: '에어픽 해외 식당·카페 영수증 계산', text: text }, done);
+      g.AirPickShare.shareResult({ title: '이륙보드 해외 식당·카페 영수증 계산', text: text }, done);
     } else {
       copySummary();
     }

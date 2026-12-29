@@ -1,5 +1,5 @@
 /* =========================================================================
-   에어픽(AirPick) · 여행자보험 보장·항공권 취소수수료 체크기 (InsuranceCheck)
+   이륙보드 · 여행자보험 보장·항공권 취소수수료 체크기 (InsuranceCheck)
    -------------------------------------------------------------------------
    · 순수 데이터·로직(InsuranceCheck)과 화면 연결(InsuranceCheckUI)을 분리합니다.
      추천 로직·문구는 tests/insurance-check.test.js 에서 검증합니다.
@@ -338,7 +338,7 @@
   function summaryText(result) {
     var r = result && result.coverages ? result : recommend({});
     var lines = [];
-    lines.push('[에어픽 여행자보험 체크] ' + r.regionLabel + ' · ' + r.days + '일 · ' + r.partyLabels.join(' + '));
+    lines.push('[이륙보드 여행자보험 체크] ' + r.regionLabel + ' · ' + r.days + '일 · ' + r.partyLabels.join(' + '));
     lines.push('꼭 챙길 특약 ' + r.counts.must + '개 · 전체 ' + r.counts.total + '개');
     for (var i = 0; i < r.coverages.length; i++) {
       var c = r.coverages[i];
@@ -569,7 +569,7 @@
         : '복사가 막혔습니다. 화면의 내용을 길게 눌러 직접 복사하세요.');
     }
     if (g.AirPickShare && g.AirPickShare.shareResult) {
-      g.AirPickShare.shareResult({ title: '에어픽 여행자보험·취소수수료 체크', text: text }, done);
+      g.AirPickShare.shareResult({ title: '이륙보드 여행자보험·취소수수료 체크', text: text }, done);
     } else if (g.AirPickShare && g.AirPickShare.copyText) {
       g.AirPickShare.copyText(text, function (ok) { done(ok ? 'copied' : 'failed'); });
     } else if (navigator && navigator.clipboard && navigator.clipboard.writeText) {

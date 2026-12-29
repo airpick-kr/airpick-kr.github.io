@@ -1,5 +1,5 @@
 /* =========================================================================
-   에어픽(AirPick) · 미성년자 동반 해외출국 서류 체크기
+   이륙보드 · 미성년자 동반 해외출국 서류 체크기
    -------------------------------------------------------------------------
    · 순수 판정 로직(AirPickMinorTravelDocs)과 화면 연결(MinorTravelDocsUI)을 나눕니다.
      판정은 tests/minor-travel-docs.test.js 에서 검증합니다.
@@ -348,9 +348,9 @@
 
   /* ------------------------------------------------------------ 결과 HTML */
   function summaryText(r) {
-    if (!r || !r.valid) return '에어픽 미성년자 동반 출국 서류 체크 — 나이를 입력하세요.\nairpick-kr.github.io/minor-travel-docs.html';
+    if (!r || !r.valid) return '이륙보드 미성년자 동반 출국 서류 체크 — 나이를 입력하세요.\nairpick-kr.github.io/minor-travel-docs.html';
     var lines = [];
-    lines.push('[에어픽 미성년자 동반 출국 서류 체크]');
+    lines.push('[이륙보드 미성년자 동반 출국 서류 체크]');
     lines.push('- 자녀: ' + r.ageLabel + ' · ' + r.whoLabel + ' · ' + r.destLabel + ' · ' + r.custodyLabel);
     lines.push('- 판정: ' + r.badge);
     lines.push('- ' + r.headline);
@@ -482,7 +482,7 @@
       else setStatus('공유하지 못했습니다. 결과 영역을 길게 눌러 복사하세요.');
     }
     if (g.AirPickShare && g.AirPickShare.shareResult) {
-      g.AirPickShare.shareResult({ title: '에어픽 미성년자 동반 출국 서류 체크', text: text }, done);
+      g.AirPickShare.shareResult({ title: '이륙보드 미성년자 동반 출국 서류 체크', text: text }, done);
     } else {
       copySummary();
     }

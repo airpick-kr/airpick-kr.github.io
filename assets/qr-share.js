@@ -1,5 +1,5 @@
 /* =========================================================
-   에어픽(AirPick) — QR · 링크 공유 (20차)
+   이륙보드 — QR · 링크 공유 (20차)
    ---------------------------------------------------------
    · 외부 QR API를 전혀 쓰지 않습니다. QR 행렬·오류정정(Reed–Solomon)·
      마스크 선택·렌더(SVG/Canvas)를 모두 이 파일 안에서 계산합니다(외부 전송 0).
@@ -614,7 +614,7 @@
   function webShare() {
     if (!currentUrl || !g.navigator || typeof g.navigator.share !== 'function') return;
     try {
-      var p = g.navigator.share({ title: document.title || '에어픽', url: currentUrl });
+      var p = g.navigator.share({ title: document.title || '이륙보드', url: currentUrl });
       if (p && p.then) p.then(function () { setStatus('공유 창을 열었습니다.'); }, function () {});
     } catch (e) { /* 사용자가 취소하거나 미지원 */ }
   }
@@ -629,7 +629,7 @@
     var qrBox = q('[data-qr-code]', modal);
     var matrix = encode(currentUrl);
     if (qrBox) {
-      qrBox.innerHTML = matrix ? toSvg(matrix, { quiet: QUIET, px: 240, label: (title || '에어픽') + ' QR 코드' }) : '';
+      qrBox.innerHTML = matrix ? toSvg(matrix, { quiet: QUIET, px: 240, label: (title || '이륙보드') + ' QR 코드' }) : '';
     }
     var shareBtn = q('[data-qr-web-share]', modal);
     if (shareBtn) {
@@ -661,8 +661,8 @@
       var d = (btn && btn.ownerDocument) || document;
       var multi = d.querySelectorAll('[' + BTN_ATTR + ']').length > 1;
       var h = multi && btn.closest ? (btn.closest('section') || {}).querySelector && btn.closest('section').querySelector('h2, h1') : null;
-      title = h ? String(h.textContent || '').replace(/\s+/g, ' ').trim() : (d.title || '에어픽');
-    } catch (e) { title = '에어픽'; }
+      title = h ? String(h.textContent || '').replace(/\s+/g, ' ').trim() : (d.title || '이륙보드');
+    } catch (e) { title = '이륙보드'; }
     openModal(url, title);
   }
 

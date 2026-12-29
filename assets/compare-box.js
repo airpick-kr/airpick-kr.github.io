@@ -1,5 +1,5 @@
 /* =========================================================
-   에어픽(AirPick) — 비교함 (결과 저장 · 나란히 비교)
+   이륙보드 — 비교함 (결과 저장 · 나란히 비교)
    ---------------------------------------------------------
    순수 클라이언트(localStorage)만 사용합니다. 외부 전송 0.
      · 키: airpick_saved_results_v1 (최대 20건, 오래된 것부터 자동 정리)
@@ -217,7 +217,7 @@
   /* ---------- 스냅샷 만들기 (결과 공유 카드 데이터 재사용) ---------- */
   function snapshotFromData(prefix, data, url) {
     if (!data || typeof data !== 'object') return null;
-    var title = clean(data.tool) || '에어픽 여행 도구';
+    var title = clean(data.tool) || '이륙보드 여행 도구';
     var badge = clean(data.badge);
     var headline = clean(data.headline);
     var rows = rowsFromLines(prefix, data.lines);

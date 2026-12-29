@@ -1,5 +1,5 @@
 /* =========================================================================
-   에어픽(AirPick) · 공항 가는 방법 총비용 비교기 (인천공항)
+   이륙보드 · 공항 가는 방법 총비용 비교기 (인천공항)
    -------------------------------------------------------------------------
    · 순수 계산 로직(AirportAccessCompare)과 화면 연결(AirportAccessCompareUI)을
      나눕니다. 계산은 tests/airport-access-compare.test.js 에서 검증합니다.
@@ -256,9 +256,9 @@
 
   function summaryText(result) {
     var r = result;
-    if (!r || !r.valid) return '에어픽 공항 가는 방법 총비용 비교 — 조건을 고르면 결과가 나옵니다.';
+    if (!r || !r.valid) return '이륙보드 공항 가는 방법 총비용 비교 — 조건을 고르면 결과가 나옵니다.';
     var lines = [];
-    lines.push('에어픽 인천공항 가는 방법 총비용 비교');
+    lines.push('이륙보드 인천공항 가는 방법 총비용 비교');
     lines.push(conditionText(r));
     lines.push('');
     for (var i = 0; i < r.options.length; i++) {
@@ -425,7 +425,7 @@
       else setStatus('공유하지 못했습니다. 결과 영역을 길게 눌러 복사하세요.');
     }
     if (g.AirPickShare && g.AirPickShare.shareResult) {
-      g.AirPickShare.shareResult({ title: '에어픽 공항 가는 방법 총비용 비교', text: text }, done);
+      g.AirPickShare.shareResult({ title: '이륙보드 공항 가는 방법 총비용 비교', text: text }, done);
     } else {
       copySummary();
     }

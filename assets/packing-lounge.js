@@ -1,5 +1,5 @@
 /* =========================================================================
-   에어픽(AirPick) · 스마트 패킹 & 공항 라운지·편의시설 가이드
+   이륙보드 · 스마트 패킹 & 공항 라운지·편의시설 가이드
    -------------------------------------------------------------------------
    · 순수 데이터·로직(PackingLounge)과 화면 연결(PackingLoungeUI)을 분리합니다.
      데이터와 계산은 tests/packing-lounge.test.js 에서 검증합니다.
@@ -790,7 +790,7 @@
     var total = items.length;
     var n = countDone(items, map);
     var pct = percent(items, map);
-    var lines = ['[에어픽 스마트 패킹 체크리스트]'];
+    var lines = ['[이륙보드 스마트 패킹 체크리스트]'];
     lines.push(p.label + ' · ' + d + '일 · ' + n + ' / ' + total + ' 완료 (' + pct + '%)');
     var groups = groupChecklist(items);
     for (var i = 0; i < groups.length; i++) {
@@ -1040,7 +1040,7 @@
         : '복사가 막혔습니다. 체크리스트를 길게 눌러 직접 복사하세요.');
     }
     if (g.AirPickShare && g.AirPickShare.shareResult) {
-      g.AirPickShare.shareResult({ title: '에어픽 스마트 패킹 체크리스트', text: text }, done);
+      g.AirPickShare.shareResult({ title: '이륙보드 스마트 패킹 체크리스트', text: text }, done);
     } else {
       var ok = legacyCopy(text);
       done(ok ? 'copied' : 'failed');

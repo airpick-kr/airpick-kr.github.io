@@ -1,5 +1,5 @@
 /* =========================================================================
-   에어픽(AirPick) — Service Worker (22차 PWA · 24차 · 12/27 시즌 원복 · 25차 2027 전환 · 26차 신규 2종 · 27차 CLS 예약 · 28차 현지 명절 체크 · 29차 좌석 간격 비교 · 30차 반려동물 기내 동반 · 31차 솅겐 체류일수 · 32차 여권 영문 이름 변환 · 33차 여권 사진 규격 체크 · 34차 병역 미필 국외여행허가 체크 CACHE_VERSION 갱신)
+   이륙보드 — Service Worker (22차 PWA · 24차 · 12/27 시즌 원복 · 25차 2027 전환 · 26차 신규 2종 · 27차 CLS 예약 · 28차 현지 명절 체크 · 29차 좌석 간격 비교 · 30차 반려동물 기내 동반 · 31차 솅겐 체류일수 · 32차 여권 영문 이름 변환 · 33차 여권 사진 규격 체크 · 34차 병역 미필 국외여행허가 체크 CACHE_VERSION 갱신)
    -------------------------------------------------------------------------
    · HTML 문서: network-first — 배포 즉시 새 내용을 받고, 오프라인일 때만
      offline.html 을 대신 보여 줍니다(HTML 자체는 캐시하지 않아 낡은 문서가 남지 않음).
@@ -8,7 +8,7 @@
      않습니다. 같은 출처라도 /api/ 경로와 sw.js·manifest 는 캐시하지 않습니다.
    · CACHE_VERSION 을 올리면 activate 단계에서 예전 캐시를 모두 지웁니다.
    ========================================================================= */
-var CACHE_VERSION = 'airpick-20261228d';
+var CACHE_VERSION = 'airpick-20261230a';
 var CACHE_NAME = 'airpick-static-' + CACHE_VERSION;
 var OFFLINE_URL = './offline.html';
 
@@ -66,7 +66,7 @@ self.addEventListener('fetch', function (event) {
     event.respondWith(
       fetch(req).catch(function () {
         return caches.match(OFFLINE_URL, { ignoreSearch: true }).then(function (res) {
-          return res || new Response('<!doctype html><html lang="ko"><meta charset="utf-8"><title>오프라인 — 에어픽</title><p>오프라인 상태입니다. 인터넷에 연결된 뒤 다시 열어 주세요.</p></html>', {
+          return res || new Response('<!doctype html><html lang="ko"><meta charset="utf-8"><title>오프라인 — 이륙보드</title><p>오프라인 상태입니다. 인터넷에 연결된 뒤 다시 열어 주세요.</p></html>', {
             status: 200,
             headers: { 'Content-Type': 'text/html; charset=utf-8' }
           });

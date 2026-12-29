@@ -1,5 +1,5 @@
 /* =========================================================================
-   에어픽(AirPick) · 면세점·백화점 적립금·쿠폰·카드할인 실구매가 계산기
+   이륙보드 · 면세점·백화점 적립금·쿠폰·카드할인 실구매가 계산기
    -------------------------------------------------------------------------
    · 순수 계산 로직(DutyfreeDiscountCalc)과 화면 연결(DutyfreeDiscountCalcUI)을
      분리합니다. 계산은 tests/dutyfree-discount-calc.test.js 에서 검증합니다.
@@ -219,9 +219,9 @@
 
   /* ------------------------------------------------------------- 요약·HTML */
   function summaryText(result) {
-    if (!result || !result.valid) return '에어픽 면세점 실구매가 — 입력값을 확인해 주세요.';
+    if (!result || !result.valid) return '이륙보드 면세점 실구매가 — 입력값을 확인해 주세요.';
     var lines = [];
-    lines.push('[에어픽] 면세점·백화점 실구매가 비교');
+    lines.push('[이륙보드] 면세점·백화점 실구매가 비교');
     lines.push('면세 정가 ' + formatUsd(result.priceUsd, 2).replace('.00', '') + ' × ' + formatFx(result.fx) +
       ' = ' + formatKrw(result.listPriceKrw));
     lines.push('· 등급할인 ' + formatPct(result.gradePct) + ': −' + formatUsd(result.gradeSaveUsd));
@@ -241,7 +241,7 @@
     if (result.breakEvenFx > 0) {
       lines.push('· 손익분기 환율: ' + formatFx(result.breakEvenFx) + ' — 이보다 환율이 낮으면 면세점, 높으면 국내가 유리');
     }
-    lines.push('기준일 ' + UPDATED + ' · 참고용 추정 · 에어픽');
+    lines.push('기준일 ' + UPDATED + ' · 참고용 추정 · 이륙보드');
     return lines.join('\n');
   }
 
@@ -412,7 +412,7 @@
       else setStatus('공유하지 못했습니다. 결과 영역을 길게 눌러 복사하세요.');
     }
     if (g.AirPickShare && g.AirPickShare.shareResult) {
-      g.AirPickShare.shareResult({ title: '에어픽 면세점 실구매가 vs 국내 최저가', text: text }, done);
+      g.AirPickShare.shareResult({ title: '이륙보드 면세점 실구매가 vs 국내 최저가', text: text }, done);
     } else {
       copySummary();
     }

@@ -1,5 +1,5 @@
 /* =========================================================================
-   에어픽(AirPick) · 공항 출국장·보안검색 혼잡 시간대 예측 & 최소 도착 타임라인
+   이륙보드 · 공항 출국장·보안검색 혼잡 시간대 예측 & 최소 도착 타임라인
    -------------------------------------------------------------------------
    · 인천 T1·T2, 김포공항 국제선 기준.
      출발 시각 · 요일 · 성수기(주말·공휴일/연말·크리스마스/명절 연휴/여름
@@ -455,9 +455,9 @@
 
   function summaryText(result) {
     var r = result;
-    if (!r || !r.ok) return '[에어픽] 공항 혼잡도 예측 — 출발 시각을 넣으면 시간대별 예상 대기와 최소 도착 타임라인을 계산합니다.\nairpick-kr.github.io/travel.html#congestion-forecast';
+    if (!r || !r.ok) return '[이륙보드] 공항 혼잡도 예측 — 출발 시각을 넣으면 시간대별 예상 대기와 최소 도착 타임라인을 계산합니다.\nairpick-kr.github.io/travel.html#congestion-forecast';
     var lines = [];
-    lines.push('[에어픽] 공항 혼잡도 예측 · 최소 도착 타임라인');
+    lines.push('[이륙보드] 공항 혼잡도 예측 · 최소 도착 타임라인');
     lines.push('· ' + r.airport.label + ' · ' + r.departClock + ' 출발 · ' + r.weekdayLabel + ' · ' + r.seasonLabel +
       ' · ' + (r.baggage ? '위탁 수하물 있음' : '기내 수하물만') + ' · SES ' + (r.ses ? '사용' : '미사용') + ' · 스마트패스 ' + (r.smartpass ? '사용' : '미사용'));
     lines.push('· 예상 대기: 보안검색 ' + r.waits.security + '분 · 출국심사 ' + r.waits.immigration + '분' + (r.baggage ? ' · 체크인 ' + r.waits.checkin + '분' : ''));
@@ -543,7 +543,7 @@
       status.textContent = result === 'shared' ? '공유 창을 열었습니다.' : (result === 'copied' ? '결과를 복사했습니다.' : (result === 'cancel' ? '' : '공유하지 못했습니다.'));
     }
     if (g.AirPickShare && g.AirPickShare.shareResult) {
-      g.AirPickShare.shareResult({ title: '에어픽 공항 혼잡도·도착 타임라인', text: text }, done);
+      g.AirPickShare.shareResult({ title: '이륙보드 공항 혼잡도·도착 타임라인', text: text }, done);
     } else {
       copySummary();
     }

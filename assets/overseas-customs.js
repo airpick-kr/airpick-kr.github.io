@@ -1,5 +1,5 @@
 /* =========================================================================
-   에어픽(AirPick) · 해외 직구·면세 합산 관세 계산기 (목록통관 $150 / 미국 $200)
+   이륙보드 · 해외 직구·면세 합산 관세 계산기 (목록통관 $150 / 미국 $200)
    -------------------------------------------------------------------------
    · 해외 직구(특송) 물품의 주문(물품)을 줄별로 넣으면
      1) 목록통관 면세 한도 — 원칙 미화 150달러 이하, 한미 FTA 특송
@@ -437,9 +437,9 @@
 
   function summaryText(result) {
     var r = result || evaluate({});
-    if (r.empty) return '[에어픽] 해외 직구 관세 계산 — 주문(물품)을 넣으면 면세 여부와 예상 세액을 계산합니다.\nairpick-kr.github.io/travel.html#overseas-customs';
+    if (r.empty) return '[이륙보드] 해외 직구 관세 계산 — 주문(물품)을 넣으면 면세 여부와 예상 세액을 계산합니다.\nairpick-kr.github.io/travel.html#overseas-customs';
     var lines = [];
-    lines.push('[에어픽] 해외 직구 관세 계산 (목록통관 $150 / 미국 $200)');
+    lines.push('[이륙보드] 해외 직구 관세 계산 (목록통관 $150 / 미국 $200)');
     lines.push('· 예상 세액 ' + formatKrw(r.totalTax) + ' (관세 ' + formatKrw(r.totalDuty) + ' · 부가세 ' + formatKrw(r.totalVat) + ') — 면세 ' + r.exemptCount + '건 · 과세 ' + r.taxableCount + '건');
     for (var i = 0; i < r.rows.length; i++) {
       var row = r.rows[i];
@@ -626,7 +626,7 @@
       status.textContent = result === 'shared' ? '공유 창을 열었습니다.' : (result === 'copied' ? '결과를 복사했습니다.' : (result === 'cancel' ? '' : '공유하지 못했습니다.'));
     }
     if (g.AirPickShare && g.AirPickShare.shareResult) {
-      g.AirPickShare.shareResult({ title: '에어픽 해외 직구 관세 계산 결과', text: text }, done);
+      g.AirPickShare.shareResult({ title: '이륙보드 해외 직구 관세 계산 결과', text: text }, done);
     } else {
       copySummary();
     }

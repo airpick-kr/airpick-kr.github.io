@@ -1,5 +1,5 @@
 /* =========================================================================
-   에어픽(AirPick) · 여행 경비 N인 정산기 (다통화 · 최소 송금)
+   이륙보드 · 여행 경비 N인 정산기 (다통화 · 최소 송금)
    -------------------------------------------------------------------------
    · 순수 계산 로직(TripSplitCalc)과 화면 연결(TripSplitCalcUI)을 나눕니다.
      계산은 tests/trip-split-calc.test.js 에서 검증합니다.
@@ -439,9 +439,9 @@
   /* ----------------------------------------------------------- 요약·화면 HTML */
   function summaryText(result) {
     var r = result;
-    if (!r || !r.valid) return '에어픽 여행 경비 정산 — 지출을 1건 이상 추가하면 정산 결과가 나옵니다.';
+    if (!r || !r.valid) return '이륙보드 여행 경비 정산 — 지출을 1건 이상 추가하면 정산 결과가 나옵니다.';
     var lines = [];
-    lines.push('에어픽 여행 경비 정산 (' + r.members.length + '명 · 지출 ' + r.expenses.length + '건)');
+    lines.push('이륙보드 여행 경비 정산 (' + r.members.length + '명 · 지출 ' + r.expenses.length + '건)');
     lines.push('총 경비 ' + formatWon(r.totalKrw) + ' · 1인 부담 ' + formatWon(r.shareBase) +
       (r.shareRemainder ? ' (나머지 ' + r.shareRemainder + '원은 앞선 인원이 1원씩 더)' : ''));
     lines.push('');
@@ -565,7 +565,7 @@
   function ratesLabel() {
     var ui = g.FxUI && g.FxUI.state;
     if (ui && ui.live) return '실시간 환율' + (ui.rates && ui.rates.date ? ' ' + ui.rates.date + ' 기준' : '') + ' (open.er-api.com)';
-    return '에어픽 기준 환율 2026-12-17 09:02 KST 확인값';
+    return '이륙보드 기준 환율 2026-12-17 09:02 KST 확인값';
   }
 
   function fillSelect(sel, items, valueKey, labelKey) {
@@ -745,7 +745,7 @@
       else setStatus('공유하지 못했습니다. 결과 영역을 길게 눌러 복사하세요.');
     }
     if (g.AirPickShare && g.AirPickShare.shareResult) {
-      g.AirPickShare.shareResult({ title: '에어픽 여행 경비 N인 정산', text: text }, done);
+      g.AirPickShare.shareResult({ title: '이륙보드 여행 경비 N인 정산', text: text }, done);
     } else {
       copySummary();
     }

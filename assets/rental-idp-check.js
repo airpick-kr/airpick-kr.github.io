@@ -1,5 +1,5 @@
 /* =========================================================================
-   에어픽(AirPick) · 해외 렌터카·국제운전면허·국가별 운전 규칙 체크기
+   이륙보드 · 해외 렌터카·국제운전면허·국가별 운전 규칙 체크기
    -------------------------------------------------------------------------
    · 여행 국가 13곳(일본·미국·괌/사이판·프랑스·이탈리아·스페인·독일·영국·
      호주·뉴질랜드·캐나다·태국·대만), 운전자 나이(만 21세 미만 / 21~24세 /
@@ -567,7 +567,7 @@
   function summaryText(result) {
     var r = result || evaluate({});
     var lines = [];
-    lines.push('[에어픽] 해외 렌터카·국제운전면허 체크 — ' + r.country.label + ' · ' + r.age.label + ' · ' + r.exp.short);
+    lines.push('[이륙보드] 해외 렌터카·국제운전면허 체크 — ' + r.country.label + ' · ' + r.age.label + ' · ' + r.exp.short);
     lines.push('판정: ' + r.verdict.headline + ' — ' + r.verdict.text);
     lines.push('통행 방향: ' + r.side);
     lines.push('국제운전면허증: ' + r.idp.label + ' — ' + r.idp.note + ' (운전 가능 기간: ' + r.idp.stay + ')');

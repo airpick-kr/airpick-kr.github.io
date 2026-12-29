@@ -1,5 +1,5 @@
 /* =========================================================================
-   에어픽(AirPick) · 항공 마일리지 가치 계산기 & 소멸 예정 마일리지 활용
+   이륙보드 · 항공 마일리지 가치 계산기 & 소멸 예정 마일리지 활용
    -------------------------------------------------------------------------
    · 순수 계산 로직(MileageValueCalc)과 화면 연결(MileageValueCalcUI)을 나눕니다.
      계산은 tests/mileage-value-calc.test.js 에서 검증합니다.
@@ -512,9 +512,9 @@
 
   /* ------------------------------------------------------------ 요약 문구 */
   function summaryText(r) {
-    if (!r || !r.valid) return '에어픽 마일리지 가치 계산 — ' + ((r && r.reason) || '입력값을 확인해 주세요.');
+    if (!r || !r.valid) return '이륙보드 마일리지 가치 계산 — ' + ((r && r.reason) || '입력값을 확인해 주세요.');
     var lines = [];
-    lines.push('[에어픽] 항공 마일리지 가치 계산');
+    lines.push('[이륙보드] 항공 마일리지 가치 계산');
     lines.push(r.programLabel + ' · ' + r.regionLabel);
     lines.push(r.headline + ' → 필요 ' + formatMiles(r.miles));
     lines.push('1마일 가치 ' + (Math.round(r.wonPerMile * 10) / 10) + '원 (' + r.grade.label + ')');
@@ -531,7 +531,7 @@
     if (r.asiana && r.asiana.miles > 0) {
       lines.push('아시아나 마일리지 ' + formatMiles(r.asiana.miles) + ' → 스카이패스 전환 시 ' + formatMiles(r.asiana.converted));
     }
-    lines.push('기준일 ' + UPDATED + ' · 참고용(1마일 15원은 비공식 참고치) · 에어픽');
+    lines.push('기준일 ' + UPDATED + ' · 참고용(1마일 15원은 비공식 참고치) · 이륙보드');
     return lines.join('\n');
   }
 
@@ -799,7 +799,7 @@
       else setStatus('공유하지 못했습니다. 결과 영역을 길게 눌러 복사하세요.');
     }
     if (g.AirPickShare && g.AirPickShare.shareResult) {
-      g.AirPickShare.shareResult({ title: '에어픽 항공 마일리지 가치 계산', text: text }, done);
+      g.AirPickShare.shareResult({ title: '이륙보드 항공 마일리지 가치 계산', text: text }, done);
     } else {
       copySummary();
     }

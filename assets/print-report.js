@@ -1,11 +1,11 @@
 /* =========================================================
-   에어픽(AirPick) — 인쇄 / PDF 리포트 (20차)
+   이륙보드 — 인쇄 / PDF 리포트 (20차)
    ---------------------------------------------------------
    · [data-print-report] 버튼을 누르면 브라우저 인쇄 창을 엽니다.
      - 전용 페이지(도구 1개): <main> 전체를 인쇄합니다.
      - travel.html·dutyfree.html 처럼 도구가 여러 개인 페이지:
        누른 버튼이 속한 <section>만 인쇄합니다(나머지는 인쇄 중에만 숨김).
-   · 인쇄 전용 리포트 헤더(에어픽 · 도구명 · 출력 날짜 · 현재 URL)와
+   · 인쇄 전용 리포트 헤더(이륙보드 · 도구명 · 출력 날짜 · 현재 URL)와
      하단 안내(.print-report__foot)를 화면에서는 display:none 으로 두고
      @media print 에서만 보여 줍니다 — 화면 레이아웃·CLS 변화 0.
    · 순수 클라이언트. 외부 전송 0.
@@ -19,8 +19,8 @@
   var BTN_ATTR = 'data-print-report';
   var HEAD_CLASS = 'print-report';
   var FOOT_CLASS = 'print-report__foot';
-  var BRAND_TEXT = '에어픽 · AirPick — 여행 도구 리포트';
-  var FOOT_TEXT = '이 리포트는 에어픽(airpick-kr.github.io)이 정리한 참고 자료입니다. 공항·항공사·정부 기관의 공식 안내가 우선이며, 출국 전 최신 기준을 다시 확인하세요.';
+  var BRAND_TEXT = '이륙보드 — 여행 도구 리포트';
+  var FOOT_TEXT = '이 리포트는 이륙보드(airpick-kr.github.io)가 정리한 참고 자료입니다. 공항·항공사·정부 기관의 공식 안내가 우선이며, 출국 전 최신 기준을 다시 확인하세요.';
 
   var hidden = [];
   var restoreBound = false;
@@ -51,16 +51,16 @@
 
   function pageTitle(doc) {
     var d = doc || curDoc || (g.document || null);
-    if (!d) return '에어픽';
+    if (!d) return '이륙보드';
     var h = d.querySelector ? d.querySelector('h1') : null;
     if (h) return clean(h.textContent);
-    return clean(d.title || '에어픽');
+    return clean(d.title || '이륙보드');
   }
 
   /* 도구명 — 여러 도구가 있는 페이지에서는 버튼이 속한 섹션 제목을 씁니다. */
   function toolTitle(btn, doc) {
     var d = doc || curDoc || (g.document || null);
-    if (!d) return '에어픽';
+    if (!d) return '이륙보드';
     var btns = d.querySelectorAll ? d.querySelectorAll('[' + BTN_ATTR + ']') : [];
     if (btn && btns && btns.length > 1 && btn.closest) {
       var sec = btn.closest('section');

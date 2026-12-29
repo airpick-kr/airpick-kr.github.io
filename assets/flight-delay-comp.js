@@ -1,5 +1,5 @@
 /* =========================================================================
-   에어픽(AirPick) · 항공 지연·결항 보상금·대응 계산기
+   이륙보드 · 항공 지연·결항 보상금·대응 계산기
    -------------------------------------------------------------------------
    · 순수 계산 로직(FlightDelayComp)과 화면 연결(FlightDelayCompUI)을 나눕니다.
      계산은 tests/flight-delay-comp.test.js 에서 검증합니다.
@@ -33,7 +33,7 @@
            한국 출발 항공권 30분 이상 지연·결항 시 문자·이메일 등 지체 없는 안내 의무
            이동지역(기내) 대기: 30분마다 사유·진행 상황 안내, 2시간 초과 시 적절한 음식물 제공,
              국내선 3시간·국제선 4시간 초과 대기 금지
-   · 통화 환산(EUR·USD → 원)은 open.er-api.com 2026-12-17 09:02 KST 조회값(에어픽
+   · 통화 환산(EUR·USD → 원)은 open.er-api.com 2026-12-17 09:02 KST 조회값(이륙보드
      assets/fx.js 내장 기준 환율과 동일)을 참고용으로만 보여 줍니다.
    ========================================================================= */
 (function (g) {
@@ -679,16 +679,16 @@
 
   /* ------------------------------------------------------------ 요약 문구 */
   function summaryText(r) {
-    if (!r || !r.valid) return '에어픽 항공 지연·결항 보상 계산 — 입력값을 확인해 주세요.';
+    if (!r || !r.valid) return '이륙보드 항공 지연·결항 보상 계산 — 입력값을 확인해 주세요.';
     var lines = [];
-    lines.push('[에어픽] 항공 지연·결항 보상 계산');
+    lines.push('[이륙보드] 항공 지연·결항 보상 계산');
     lines.push(r.subline);
     lines.push('→ ' + r.badge.text + ' · ' + r.amountText);
     if (r.amountNote) lines.push('· ' + r.amountNote);
     lines.push('· 근거: ' + r.basisText);
     lines.push('· 식음료·숙박: ' + r.careText);
     lines.push('· 준비 증빙: 탑승권·지연(결항) 확인서·항공사 안내 캡처·식비·숙박 영수증');
-    lines.push('기준일 ' + UPDATED + ' · 참고용 · 에어픽');
+    lines.push('기준일 ' + UPDATED + ' · 참고용 · 이륙보드');
     return lines.join('\n');
   }
 
@@ -910,7 +910,7 @@
       else setStatus('공유하지 못했습니다. 결과 영역을 길게 눌러 복사하세요.');
     }
     if (g.AirPickShare && g.AirPickShare.shareResult) {
-      g.AirPickShare.shareResult({ title: '에어픽 항공 지연·결항 보상 계산', text: text }, done);
+      g.AirPickShare.shareResult({ title: '이륙보드 항공 지연·결항 보상 계산', text: text }, done);
     } else {
       copySummary();
     }

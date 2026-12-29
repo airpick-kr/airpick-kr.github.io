@@ -1,5 +1,5 @@
 /* =========================================================================
-   에어픽(AirPick) · 반려동물 비행기 기내 동반 체크 (PetFlight)
+   이륙보드 · 반려동물 비행기 기내 동반 체크 (PetFlight)
    -------------------------------------------------------------------------
    · 순수 계산 로직(AirPickPetFlight)과 화면 연결(PetFlightUI)을 나눠 둡니다.
      계산 로직·항공사 데이터·목적지 검역 데이터는 tests/pet-flight.test.js 에서 검증합니다.
@@ -739,9 +739,9 @@
 
   function summaryText(r) {
     if (!r) return '';
-    if (!r.valid) return '[에어픽 반려동물 비행기 기내 동반 체크]\n' + r.headline;
+    if (!r.valid) return '[이륙보드 반려동물 비행기 기내 동반 체크]\n' + r.headline;
     var lines = [];
-    lines.push('[에어픽 반려동물 비행기 기내 동반 체크]');
+    lines.push('[이륙보드 반려동물 비행기 기내 동반 체크]');
     lines.push(r.airline.name + ' · ' + r.route.label + ' · ' + r.species.label + ' · 합산 ' + kg(r.weight) + ' · ' + (r.cageType === 'soft' ? '소프트' : '하드') + ' 케이지' + (r.dims.hasAll ? ' ' + cm(r.dims.w) + '×' + cm(r.dims.d) + '×' + cm(r.dims.h) : ''));
     lines.push('판정: ' + r.badge);
     lines.push(r.headline);
@@ -837,7 +837,7 @@
       else if (result === 'copied') setStatus('공유 기능이 없는 브라우저라 결과를 복사했습니다.');
       else setStatus('공유하지 못했습니다. 결과 영역을 길게 눌러 복사하세요.');
     }
-    if (g.AirPickShare && g.AirPickShare.shareResult) g.AirPickShare.shareResult({ title: '에어픽 반려동물 비행기 기내 동반 체크', text: text }, done);
+    if (g.AirPickShare && g.AirPickShare.shareResult) g.AirPickShare.shareResult({ title: '이륙보드 반려동물 비행기 기내 동반 체크', text: text }, done);
     else copySummary();
   }
   function init() {

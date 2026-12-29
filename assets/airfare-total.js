@@ -1,5 +1,5 @@
 /* =========================================================================
-   에어픽(AirPick) · 항공권 총액(유류할증료·공항이용료·출국납부금) 계산기
+   이륙보드 · 항공권 총액(유류할증료·공항이용료·출국납부금) 계산기
    -------------------------------------------------------------------------
    · 순수 계산 로직(AirPickAirfareTotal)과 화면 연결(AirfareTotalUI)을 나눕니다.
      계산은 tests/airfare-total.test.js 에서 검증합니다.
@@ -260,9 +260,9 @@
 
   /* ------------------------------------------------------------ 결과 HTML */
   function summaryText(r) {
-    if (!r || !r.valid) return '에어픽 항공권 총액 계산기 — 인원과 운임을 입력하세요.\nairpick-kr.github.io/airfare-total.html';
+    if (!r || !r.valid) return '이륙보드 항공권 총액 계산기 — 인원과 운임을 입력하세요.\nairpick-kr.github.io/airfare-total.html';
     var lines = [];
-    lines.push('[에어픽 항공권 총액 계산기]');
+    lines.push('[이륙보드 항공권 총액 계산기]');
     lines.push('- 조건: ' + (r.trip === 'dom' ? '국내선' : '국제선') + ' ' + airportById(r.airportId).short + ' 출발 · ' + (r.trip === 'dom' ? domAirlineById(r.airlineId).label : '대한항공 통합 ' + bandById(r.bandId).label) + ' · ' + monthById(r.monthId).short + ' 발권 · ' + legsById(r.legsId).label);
     lines.push('- 판정: ' + r.badge);
     lines.push('- ' + r.headline);
@@ -388,7 +388,7 @@
       else if (result === 'copied') setStatus('공유 기능이 없는 브라우저라 결과를 복사했습니다.');
       else setStatus('공유하지 못했습니다. 결과 영역을 길게 눌러 복사하세요.');
     }
-    if (g.AirPickShare && g.AirPickShare.shareResult) g.AirPickShare.shareResult({ title: '에어픽 항공권 총액 계산기', text: text }, done);
+    if (g.AirPickShare && g.AirPickShare.shareResult) g.AirPickShare.shareResult({ title: '이륙보드 항공권 총액 계산기', text: text }, done);
     else copySummary();
   }
   function init() {

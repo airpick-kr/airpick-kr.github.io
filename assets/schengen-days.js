@@ -1,5 +1,5 @@
 /* =========================================================================
-   에어픽(AirPick) · 솅겐 90/180 체류일수 계산기 (SchengenDays)
+   이륙보드 · 솅겐 90/180 체류일수 계산기 (SchengenDays)
    -------------------------------------------------------------------------
    · 순수 계산 로직(AirPickSchengenDays)과 화면 연결(SchengenDaysUI)을 나눠 둡니다.
      계산 로직·국가 목록·규정 상수는 tests/schengen-days.test.js 에서 검증합니다.
@@ -475,9 +475,9 @@
 
   function summaryText(r) {
     if (!r) return '';
-    if (!r.valid) return '[에어픽 솅겐 90/180 체류일수 계산기]\n' + r.headline;
+    if (!r.valid) return '[이륙보드 솅겐 90/180 체류일수 계산기]\n' + r.headline;
     var lines = [];
-    lines.push('[에어픽 솅겐 90/180 체류일수 계산기]');
+    lines.push('[이륙보드 솅겐 90/180 체류일수 계산기]');
     lines.push('기준일 ' + r.check.iso + ' · 최근 180일 창 ' + r.check.windowStart + ' ~ ' + r.check.windowEnd);
     lines.push('판정: ' + r.badge);
     lines.push(r.headline);
@@ -563,7 +563,7 @@
       else if (result === 'copied') setStatus('공유 기능이 없는 브라우저라 결과를 복사했습니다.');
       else setStatus('공유하지 못했습니다. 결과 영역을 길게 눌러 복사하세요.');
     }
-    if (g.AirPickShare && g.AirPickShare.shareResult) g.AirPickShare.shareResult({ title: '에어픽 솅겐 90/180 체류일수 계산기', text: text }, done);
+    if (g.AirPickShare && g.AirPickShare.shareResult) g.AirPickShare.shareResult({ title: '이륙보드 솅겐 90/180 체류일수 계산기', text: text }, done);
     else copySummary();
   }
 

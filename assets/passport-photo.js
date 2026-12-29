@@ -1,5 +1,5 @@
 /* =========================================================================
-   에어픽(AirPick) · 여권 사진 규격 체크·픽셀 환산기 (PassportPhoto)
+   이륙보드 · 여권 사진 규격 체크·픽셀 환산기 (PassportPhoto)
    -------------------------------------------------------------------------
    · 순수 계산 로직(AirPickPassportPhoto)과 화면 연결(PassportPhotoUI)을 나눠 둡니다.
      규격 상수·판정은 tests/passport-photo.test.js 에서 검증합니다.
@@ -374,9 +374,9 @@
 
   function summaryText(r) {
     if (!r) return '';
-    if (!r.valid) return '[에어픽 여권 사진 규격 체크]\n' + r.headline;
+    if (!r.valid) return '[이륙보드 여권 사진 규격 체크]\n' + r.headline;
     var lines = [];
-    lines.push('[에어픽 여권 사진 규격 체크]');
+    lines.push('[이륙보드 여권 사진 규격 체크]');
     lines.push('판정: ' + r.badge);
     lines.push(r.headline);
     for (var i = 0; i < r.numbers.length; i++) lines.push('- ' + r.numbers[i].label + ': ' + r.numbers[i].strong + (r.numbers[i].em ? ' · ' + r.numbers[i].em : ''));
@@ -443,7 +443,7 @@
       else if (result === 'copied') setStatus('공유 기능이 없는 브라우저라 결과를 복사했습니다.');
       else setStatus('공유하지 못했습니다. 결과 영역을 길게 눌러 복사하세요.');
     }
-    if (g.AirPickShare && g.AirPickShare.shareResult) g.AirPickShare.shareResult({ title: '에어픽 여권 사진 규격 체크', text: text }, done);
+    if (g.AirPickShare && g.AirPickShare.shareResult) g.AirPickShare.shareResult({ title: '이륙보드 여권 사진 규격 체크', text: text }, done);
     else copySummary();
   }
 

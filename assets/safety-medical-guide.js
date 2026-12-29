@@ -1,5 +1,5 @@
 /* =========================================================================
-   에어픽(AirPick) · 해외 소매치기·분실·응급 병원/약국 대처 가이드 (SafetyMedicalGuide)
+   이륙보드 · 해외 소매치기·분실·응급 병원/약국 대처 가이드 (SafetyMedicalGuide)
    -------------------------------------------------------------------------
    · 순수 데이터·로직(SafetyMedicalGuide)과 화면 연결(SafetyMedicalGuideUI)을
      분리합니다. 데이터·조회는 tests/safety-medical-guide.test.js 에서 검증합니다.
@@ -731,7 +731,7 @@
     var lang = r.lang;
     var level = THEFT_LEVELS[c.theft] || THEFT_LEVELS.mid;
     var lines = [];
-    lines.push('[에어픽 해외 안전·의료 대처 가이드] ' + c.name + ' (' + c.region + ')');
+    lines.push('[이륙보드 해외 안전·의료 대처 가이드] ' + c.name + ' (' + c.region + ')');
     lines.push('· 긴급 전화: ' + c.emergency.map(function (e) { return e.label.replace(/\s*\(.*\)/, '') + ' ' + e.num; }).join(' / '));
     lines.push('· ' + c.embassy.name + ' 대표 ' + c.embassy.tel + (c.embassy.urgent ? ' · 긴급 ' + c.embassy.urgent : ''));
     lines.push('· 외교부 영사안전콜센터 ' + CONSULAR.display + ' (24시간)');
@@ -879,7 +879,7 @@
       else setStatus('공유하지 못했습니다. 화면을 길게 눌러 복사하세요.');
     }
     if (g.AirPickShare && g.AirPickShare.shareResult) {
-      g.AirPickShare.shareResult({ title: '에어픽 해외 안전·의료 대처 가이드', text: text }, done);
+      g.AirPickShare.shareResult({ title: '이륙보드 해외 안전·의료 대처 가이드', text: text }, done);
     } else {
       copySummary();
     }

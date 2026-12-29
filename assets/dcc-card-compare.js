@@ -1,5 +1,5 @@
 /* =========================================================================
-   에어픽(AirPick) · 해외 카드 결제 DCC(원화결제) vs 현지통화·트래블카드 비교기
+   이륙보드 · 해외 카드 결제 DCC(원화결제) vs 현지통화·트래블카드 비교기
    -------------------------------------------------------------------------
    · 순수 계산 로직(DccCardCompare)과 화면 연결(DccCardCompareUI)을 분리합니다.
      계산은 tests/dcc-card-compare.test.js 에서 검증합니다.
@@ -15,7 +15,7 @@
      DCC 환율에는 국제브랜드 수수료가 포함되는 경우가 많아 DCC 쪽에는 따로 더하지 않습니다.
    · 기준일 2026-12-21. 출처: 금융감독원 소비자 유의사항(2024-08-01, DCC 수수료 약 3~8%),
      KB국민카드·하나카드 해외이용 안내(국제브랜드·해외서비스 수수료율), IM뱅크 원화결제서비스 안내.
-     기준 환율은 에어픽 내장 환율(open.er-api.com 2026-12-17 09:02 KST 조회값)입니다.
+     기준 환율은 이륙보드 내장 환율(open.er-api.com 2026-12-17 09:02 KST 조회값)입니다.
    ========================================================================= */
 (function (g) {
   'use strict';
@@ -313,10 +313,10 @@
 
   /* ------------------------------------------------------------- 요약·HTML */
   function summaryText(result) {
-    if (!result || !result.valid) return '에어픽 DCC 비교 — 입력값을 확인해 주세요.';
+    if (!result || !result.valid) return '이륙보드 DCC 비교 — 입력값을 확인해 주세요.';
     var cur = result.currency;
     var lines = [];
-    lines.push('[에어픽] 해외 카드 결제 DCC vs 현지통화 vs 트래블카드 비교');
+    lines.push('[이륙보드] 해외 카드 결제 DCC vs 현지통화 vs 트래블카드 비교');
     lines.push('결제: ' + formatForeign(result.amount, cur.code) + ' · 기준 환율 ' + formatRate(cur.code, result.rate) +
       ' (기준 ' + formatKrw(result.baseKrw) + ')');
     var order = [result.local, result.dcc, result.travel];
@@ -335,7 +335,7 @@
       lines.push('→ DCC 원화결제와 현지통화 결제의 청구액이 같습니다.');
     }
     if (result.quoteUsed) lines.push('※ 단말기에 찍힌 원화 금액(' + formatKrw(result.dccQuote) + ')을 그대로 DCC 청구액으로 계산했습니다.');
-    lines.push('기준일 ' + UPDATED + ' · 참고용 추정 · 에어픽');
+    lines.push('기준일 ' + UPDATED + ' · 참고용 추정 · 이륙보드');
     return lines.join('\n');
   }
 
@@ -589,7 +589,7 @@
       else setStatus('공유하지 못했습니다. 결과 영역을 길게 눌러 복사하세요.');
     }
     if (g.AirPickShare && g.AirPickShare.shareResult) {
-      g.AirPickShare.shareResult({ title: '에어픽 DCC vs 현지통화·트래블카드 결제 비교', text: text }, done);
+      g.AirPickShare.shareResult({ title: '이륙보드 DCC vs 현지통화·트래블카드 결제 비교', text: text }, done);
     } else {
       copySummary();
     }

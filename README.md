@@ -1,4 +1,4 @@
-# 에어픽(AirPick) · 국내공항 운항조회
+# 이륙보드 · 국내공항 운항조회
 
 인천국제공항(제1·제2여객터미널), 김포, 김해·부산, 제주, 청주, 대구, 광주, 무안공항의
 **출발·도착 시간과 편명**을 한 화면에서 조회하는 모바일 우선 정적 웹사이트입니다.
@@ -282,7 +282,7 @@ PROXY_URL: 'https://airpick-api.<계정>.workers.dev',
 ```bash
 # 1) 저장소에 올리기 (예: gh CLI)
 cd airport-flight-site
-git init && git add . && git commit -m "feat: 에어픽 국내공항 운항조회"
+git init && git add . && git commit -m "feat: 이륙보드 국내공항 운항조회"
 gh repo create <저장소> --public --source=. --push
 
 # 2) Settings → Pages → Branch: main / (root)
@@ -338,7 +338,7 @@ GitHub Pages → Settings → Custom domain 에 도메인을 넣고, DNS 에 `CN
 ## 11. 개인정보·브랜드 원칙
 
 - 사이트 파일 어디에도 **운영자 실명·개인 핸들·기존 브랜드명이 들어가지 않습니다** (`tests/verify_site.py` 가 검사).
-- 브랜드는 **에어픽(AirPick)**, 문의는 `ksakist4@gmail.com` 만 사용합니다.
+- 브랜드는 **이륙보드**, 문의는 `ksakist4@gmail.com` 만 사용합니다.
 - 회원가입·결제·개인정보 입력 기능이 없습니다.
 - 서비스키는 Worker Secret 에만 보관하며 브라우저로 전달되지 않습니다.
 - 공공데이터 출처(인천국제공항공사·한국공항공사·공공데이터포털)를 모든 페이지 하단에 표시합니다.
@@ -465,7 +465,7 @@ python3 tests/verify_site.py
 | 여행자보험·항공권 취소수수료 체크기 | `travel.html#insurance-check`, `assets/insurance-check.js` (`REGIONS` 3 · `PARTIES` 4) | 공정거래위원회 소비자분쟁해결기준(고시 제2025-14호), 외교부 해외안전여행, 금감원 보도자료, 국내 보험사·카드사 안내, 항공사 운임 규정, 미국 DOT 14 CFR Part 260, 2026-12-20 확인 | `tests/insurance-check.test.js` |
 | 세관·검역·상비약 체크 | `travel.html#customs-quarantine`, `assets/customs-quarantine.js` (`COUNTRIES` 7 · 방향 2 · `MED_KIT` 5) | 관세청 여행자 휴대품 통관, 농림축산검역본부·인천공항 동식물 검역, 질병관리청 Q-CODE(2026년 4분기), 법제처 생활법령, 일본 MAFF·후생노동성·NCD, 미국 CBP·APHIS·FDA, 호주 DAFF·ODC·TGA, 대만 관무서·APHI, 베트남·태국·EU 공식 안내, 2026-12-20 확인. 체크 상태는 `airpick.customs.v1` 에만 저장 | `tests/customs-quarantine.test.js` |
 | 항공사별 터미널·셀프백드랍·공항 도착 시각 계산기 | `travel.html#checkin-guide`, `assets/checkin-guide.js` (`TERMINALS` 3 · `AIRLINES` 52) | 인천국제공항공사 셀프체크인/백드랍(891)·체크인(894)·T2 카운터 개편(2026-12-17 시행), guide.html 출국 시간표, 항공사 온라인 체크인 안내, 한국공항공사 스마트공항서비스, 2026-12-20 확인. 입력값은 `airpick.checkin.v1` 에만 저장 | `tests/checkin-guide.test.js` |
-| 해외여행 일별 예산·환전·트래블카드 배분 계산기 | `travel.html#trip-budget`, `assets/trip-budget.js` (`DESTINATIONS` 10곳 · `STYLES` 3종) | 공개 여행경비 시세를 참고한 참고용 추정치, 나라별 현금 사용 관행, 에어픽 환율(open.er-api.com / 2026-12-17 기준값), 2026-12-20 | `tests/trip-budget.test.js` |
+| 해외여행 일별 예산·환전·트래블카드 배분 계산기 | `travel.html#trip-budget`, `assets/trip-budget.js` (`DESTINATIONS` 10곳 · `STYLES` 3종) | 공개 여행경비 시세를 참고한 참고용 추정치, 나라별 현금 사용 관행, 이륙보드 환율(open.er-api.com / 2026-12-17 기준값), 2026-12-20 | `tests/trip-budget.test.js` |
 | 면세 한도 초과 관세·텍스리펀(VAT 환급) 계산기 | `travel.html#dutyfree-taxrefund`, `assets/dutyfree-taxrefund.js` (`REFUND_COUNTRIES` 9곳 · `IMPORT_RULES`) | 관세청 여행자 휴대품 통관·관세청고시 제2026-16호·관세법 시행규칙 제48조, 일본(2026-11-01 환급 전환)·프랑스·이탈리아·스페인·독일·태국·싱가포르·호주·대만 공식 안내, 2026-12-20 확인 | `tests/dutyfree-taxrefund.test.js` |
 | 해외 카드 결제 DCC vs 현지통화·트래블카드 비교기 | `travel.html#dcc-card-compare`, `assets/dcc-card-compare.js` (`RULES` · `CURRENCIES` 12종 · `PRESETS` 6종) | 금융감독원 소비자 유의사항(2024-08-01, DCC 3~8%), KB국민카드·하나카드 해외이용 수수료 안내(비자 1.0~1.1%·마스터 1.0%·아멕스 1.4%·해외서비스 0.25%), IM뱅크 원화결제서비스 안내, open.er-api.com 2026-12-17 기준 환율, 2026-12-21 | `tests/dcc-card-compare.test.js` |
 | 면세점·백화점 적립금·쿠폰·카드할인 실구매가 계산기 | `travel.html#dutyfree-discount-calc`, `assets/dutyfree-discount-calc.js` (`RULES` · `PRESETS` 4종) | 신라면세점·롯데면세점·신세계면세점 이용 안내(적립금 총 주문금액의 30% 이하 사용, 일부 브랜드 제한), 카드사 청구할인 프로모션 일반 조건, 관세청 고시환율 1,317.78원/USD(2026-12-13~12-19), 2026-12-21 | `tests/dutyfree-discount-calc.test.js` |
@@ -474,7 +474,7 @@ python3 tests/verify_site.py
 | 시차 적응·수면 스케줄 플래너 | `travel.html#jetlag-planner`, `assets/jetlag-planner.js` (`ORIGINS` 5곳 · `DESTINATIONS` 21곳) | IANA 시간대(Intl.DateTimeFormat, 서머타임 자동 반영), 국적 항공사 2026년 12월 직항 대표 비행시간, 수면의학 일반 권고(동향 앞당김·서향 늦춤, 아침/저녁 빛 노출, 카페인 반감기 5~6시간) — 일반 참고용, 2026-12-20. 출발지·도착지 선택은 `airpick.jetlag.*` 에만 저장 | `tests/jetlag-planner.test.js` |
 | 현장 대처·보상 청구 문구 생성기 | `travel.html#emergency-phrase`, `assets/emergency-phrase.js` (`SITUATIONS` 5종 × 문장 25개 · `LANGUAGES` 5개국어) | 외교부 영사콜센터(+82-2-3210-0404)·각국 대사관 영사 안내, 몬트리올협약 제31조(파손 7일·지연 21일), EU 규정(EC) 261/2004, 소비자분쟁해결기준, 각국 긴급번호, 2026-12-20 확인. 상황·언어 선택은 `airpick.emergency.*` 에만 저장 | `tests/emergency-phrase.test.js` |
 | 경유·환승 시간 안전도 & 시내 나들이 판정기 | `travel.html#transit-layover`, `assets/transit-layover.js` (`AIRPORTS` 12곳 · `mct`·`terminalChange`·`cityOneWayMin`·`transitTour`) | 인천국제공항·대한항공·아시아나항공·나리타공항·JAL·ANA 환승 안내, 창이공항 Free Singapore Tour(5.5~24시간), 타이베이 Free Half-Day Tour(7~24시간), Touristanbul(6~24시간), 인천공항 환승투어(체류 24시간 이하), 각 도시 공항철도 시각표, 2026-12-20 확인. 수하물 재위탁 +90분·입국 45분·출국 90분 기준의 참고용 추정, 선택은 `airpick.transit.*` 에만 저장 | `tests/transit-layover.test.js` |
-| 공항 라운지 카드·PP 손익 계산기 & 제휴 라운지 안내 | `travel.html#airport-lounge-card`, `assets/lounge-card.js` (`LOUNGES` 14곳 · `MODES` 4종 · `PARTIES` 3종) | 인천국제공항공사 편의·공공시설 안내, 워커힐 마티나·마티나 골드, 풀무원푸드앤컬처 스카이허브, 한국공항공사 김포·김해 안내, Priority Pass, 더라운지, 2026-12-20 확인. 현장 정가 US$39~55, PP 동반 US$35, SPC 라운지는 2023-12-31 종료(스카이허브 T2 동편으로 교체). 환율 기본값은 에어픽 내장 2026-12-17 기준(1,353.18원), 입력은 `airpick.loungecard.v1` 에만 저장 | `tests/lounge-card.test.js` |
+| 공항 라운지 카드·PP 손익 계산기 & 제휴 라운지 안내 | `travel.html#airport-lounge-card`, `assets/lounge-card.js` (`LOUNGES` 14곳 · `MODES` 4종 · `PARTIES` 3종) | 인천국제공항공사 편의·공공시설 안내, 워커힐 마티나·마티나 골드, 풀무원푸드앤컬처 스카이허브, 한국공항공사 김포·김해 안내, Priority Pass, 더라운지, 2026-12-20 확인. 현장 정가 US$39~55, PP 동반 US$35, SPC 라운지는 2023-12-31 종료(스카이허브 T2 동편으로 교체). 환율 기본값은 이륙보드 내장 2026-12-17 기준(1,353.18원), 입력은 `airpick.loungecard.v1` 에만 저장 | `tests/lounge-card.test.js` |
 | 공항 주차비 계산기 | `travel.html#parking`, `assets/parking.js` (`LOTS`) | 인천국제공항공사 주차요금, 한국공항공사 주차요금(김포·김해), 2026-12-17 확인 | `tests/parking.test.js` |
 | 취항지 환율·원화 환산기 | `travel.html#fx`, `index.html` 환율 띠, `assets/fx.js` | open.er-api.com(무료·CORS 허용), 실패 시 2026-12-17 내장 기준환율 | `tests/fx.test.js` |
 | 항공사별 무료 수하물·초과 요금 비교 | `travel.html#airline-baggage`, `assets/airline-baggage.js` (`AIRLINES` 7곳) | 각 항공사 공식 수하물 안내, 2026-12-18 확인. 대한항공·진에어·트리니티(TW)·제주항공·에어부산·에어서울·이스타항공 | `tests/airline-baggage.test.js` |
@@ -558,7 +558,7 @@ python3 tests/verify_site.py
 | --- | --- |
 | 원본 | 기상청 **단기예보 조회서비스** `VilageFcstInfoService_2.0/getVilageFcst` — 공공데이터포털 `15084084` |
 | 라이선스 | **공공저작물 출처표시(제1유형)** — 상업적 이용·변형 허용(출처: 기상청·공공데이터포털). 카드 하단에 출처를 표시합니다. |
-| 호출 경로 | 브라우저 → 에어픽 Cloudflare Worker `GET /forecast?airport=ICN` → 기상청 API. 서비스키는 Worker Secret(`DATA_GO_KR_SERVICE_KEY`, 운항정보와 같은 키)에만 있습니다. |
+| 호출 경로 | 브라우저 → 이륙보드 Cloudflare Worker `GET /forecast?airport=ICN` → 기상청 API. 서비스키는 Worker Secret(`DATA_GO_KR_SERVICE_KEY`, 운항정보와 같은 키)에만 있습니다. |
 | 격자(nx, ny) | ICN 51·124 · GMP 57·127 · PUS 95·76 · CJU 52·38 · CJJ 69·108 · TAE 90·91 · KWJ 57·74 · MWX 50·71 (기상청 격자 변환 공식) |
 | 발표 시각 | 02·05·08·11·14·17·20·23시(3시간 간격). Worker가 KST 기준으로 가장 최근 발표 시각을 고르고(발표 15분 뒤 조회), 비어 있으면 3시간 전 발표로 한 번 더 조회합니다. |
 | 캐시 | Worker 10분(`FORECAST_CACHE_TTL=600`) · 브라우저 30분(localStorage `airpick.wxf.v1`, 공항별 최근 8개) |
@@ -648,7 +648,7 @@ AdSense(`ca-pub-2802554156227715`)와 `ads.txt`, 소유확인 메타·파일은 
 | 위치 | 이전 | 지금 |
 | --- | --- | --- |
 | 핵심 바로가기 1줄 바 (`nav.jumpbar`) | 히어로 아래 | **헤더 바로 아래(최상단)** · index · travel 모두 |
-| 히어로 설명·바로가기 칩 13개 (`ul.hero__points`) | 히어로 안 | 운항표 아래 `section.features`("에어픽에서 할 수 있는 것")로 이동 (검색·링크 문구 그대로) |
+| 히어로 설명·바로가기 칩 13개 (`ul.hero__points`) | 히어로 안 | 운항표 아래 `section.features`("이륙보드에서 할 수 있는 것")로 이동 (검색·링크 문구 그대로) |
 | ⛽ 유류할증료 띠 | 히어로 위 | **운항표 카드 바로 아래** (전체 폭 띠) |
 | 오늘의 취항지 환율 (`#fx-strip`) | 운항표 위 | 운항표 아래 |
 | 공항 날씨 카드 (`#wx`) | 공항 탭과 운항 요약 사이 | **운항표 목록 아래**(출처 안내 앞) — 목록이 먼저 보이도록 |
@@ -716,7 +716,7 @@ AdSense(`pub-2802554156227715`)·`ads.txt`·쿠팡 배너, FAQ·출처·안내 �
 - 고유 `<title>`·`<meta name="description">`·`<link rel="canonical">`·Open Graph/Twitter 메타, JSON-LD(`WebApplication` + `BreadcrumbList` + `FAQPage` 6문항).
 - 히어로 아래에 **이 도구만의 안내 글(prose)**, **실사용 팁 목록**, **자주 묻는 질문 6개**(`details.faq`, JSON-LD와 질문·답변 글자까지 일치)를 두었습니다. 기준일·출처를 각 글 끝에 표시합니다.
 - 2026-12-21 보강: 전용 페이지 5종에 실사용 팁과 FAQ 2문항씩을 더하고, `index.html`(17문항)·`travel.html`(42문항)·`guide.html`(10문항)·`about.html`(4문항, FAQPage 신규)의 JSON-LD를 화면 FAQ와 글자까지 같게 맞췄습니다. `about.html`·`privacy.html`에도 OG 이미지 크기·alt와 Twitter 메타를 채웠습니다.
-- 상단 헤더 아래 `nav.jumpbar`와 바닥글 `nav.site-footer__nav`에서 홈(`index.html`), `travel.html`, 나머지 전용 페이지 4개로 서로 이동합니다. 본문 아래 "에어픽의 다른 여행 도구" 목록도 같은 역할을 합니다.
+- 상단 헤더 아래 `nav.jumpbar`와 바닥글 `nav.site-footer__nav`에서 홈(`index.html`), `travel.html`, 나머지 전용 페이지 4개로 서로 이동합니다. 본문 아래 "이륙보드의 다른 여행 도구" 목록도 같은 역할을 합니다.
 - `index.html` 기능 목록·바닥글, `travel.html` 목차·바닥글에서도 다섯 페이지로 연결합니다.
 - 크리스마스·연말 시즌 배지·가랜드·산타 장면(2026-12-27 00:00 KST 자동 원복), 쿠팡 파트너스 배너(`AF5533407`, "쿠팡 추천 상품"), AdSense(`ca-pub-2802554156227715`) 스크립트를 다른 페이지와 같은 형태로 넣었습니다.
 
@@ -776,7 +776,7 @@ AdSense(`pub-2802554156227715`)·`ads.txt`·쿠팡 배너, FAQ·출처·안내 �
 
 ## 26. 검색 전용 페이지 2차 6종 (2026-12-21)
 
-22장의 전용 페이지 5종에 이어, 7~9차에 `travel.html` 해시 탭으로만 있던 도구 6종을 각각 독립된 검색용 URL(`.html`)로 분리했습니다. 기존 5종과 같은 골격(공통 머리말·산타 히어로·점프 바·가이드 글·실사용 팁·FAQ 6문항·쿠팡 배너·'에어픽의 다른 여행 도구' 목록·바닥글)을 따르며, 2차 6종을 포함해 **전용 페이지 11종**이 `nav.jumpbar`와 `nav.site-footer__nav`에서 서로 연결됩니다.
+22장의 전용 페이지 5종에 이어, 7~9차에 `travel.html` 해시 탭으로만 있던 도구 6종을 각각 독립된 검색용 URL(`.html`)로 분리했습니다. 기존 5종과 같은 골격(공통 머리말·산타 히어로·점프 바·가이드 글·실사용 팁·FAQ 6문항·쿠팡 배너·'이륙보드의 다른 여행 도구' 목록·바닥글)을 따르며, 2차 6종을 포함해 **전용 페이지 11종**이 `nav.jumpbar`와 `nav.site-footer__nav`에서 서로 연결됩니다.
 
 | 페이지 | 도구 | 섹션 id | 스크립트 |
 | --- | --- | --- | --- |
@@ -799,7 +799,7 @@ AdSense(`pub-2802554156227715`)·`ads.txt`·쿠팡 배너, FAQ·출처·안내 �
 
 ## 27. 검색 전용 페이지 3차 4종 (2026-12-21)
 
-2차 6종에 이어, `travel.html` 섹션으로만 있던 도구 4종을 각각 독립된 검색용 URL(`.html`)로 분리했습니다. 기존과 같은 골격(공통 머리말·산타 히어로·점프 바·도구 바로 동작·가이드 글·실사용 팁·FAQ 6문항·쿠팡 배너·'에어픽의 다른 여행 도구' 목록·바닥글)을 따르며, 3차 4종을 포함해 **전용 페이지 15종**이 `nav.jumpbar`와 `nav.site-footer__nav`에서 서로 연결됩니다.
+2차 6종에 이어, `travel.html` 섹션으로만 있던 도구 4종을 각각 독립된 검색용 URL(`.html`)로 분리했습니다. 기존과 같은 골격(공통 머리말·산타 히어로·점프 바·도구 바로 동작·가이드 글·실사용 팁·FAQ 6문항·쿠팡 배너·'이륙보드의 다른 여행 도구' 목록·바닥글)을 따르며, 3차 4종을 포함해 **전용 페이지 15종**이 `nav.jumpbar`와 `nav.site-footer__nav`에서 서로 연결됩니다.
 
 | 페이지 | 도구 | 섹션 id | 스크립트 |
 | --- | --- | --- | --- |
@@ -835,7 +835,7 @@ AdSense(`pub-2802554156227715`)·`ads.txt`·쿠팡 배너, FAQ·출처·안내 �
 
 ## 29. 검색 전용 페이지 4차 2종 (2026-12-21)
 
-10차 도구 2종을 각각 독립된 검색용 URL(`.html`)로 분리했습니다. 기존과 같은 골격(공통 머리말·산타 히어로·점프 바·도구 바로 동작·가이드 글·실사용 팁·FAQ 6문항·쿠팡 배너·'에어픽의 다른 여행 도구' 목록·바닥글)을 따르며, 4차 2종을 포함해 **전용 페이지 17종**이 `nav.jumpbar`와 `nav.site-footer__nav`에서 서로 연결됩니다.
+10차 도구 2종을 각각 독립된 검색용 URL(`.html`)로 분리했습니다. 기존과 같은 골격(공통 머리말·산타 히어로·점프 바·도구 바로 동작·가이드 글·실사용 팁·FAQ 6문항·쿠팡 배너·'이륙보드의 다른 여행 도구' 목록·바닥글)을 따르며, 4차 2종을 포함해 **전용 페이지 17종**이 `nav.jumpbar`와 `nav.site-footer__nav`에서 서로 연결됩니다.
 
 | 페이지 | 도구 | 섹션 id | 스크립트 |
 | --- | --- | --- | --- |
@@ -868,7 +868,7 @@ AdSense(`pub-2802554156227715`)·`ads.txt`·쿠팡 배너, FAQ·출처·안내 �
 
 ## 31. 검색 전용 페이지 5차 2종 (2026-12-22)
 
-11차 도구 2종을 각각 독립된 검색용 URL(`.html`)로 분리했습니다. 기존과 같은 골격(공통 머리말·산타 히어로·점프 바·도구 바로 동작·가이드 글·실사용 팁·FAQ 6문항·쿠팡 배너·'에어픽의 다른 여행 도구' 목록·바닥글)을 따르며, 5차 2종을 포함해 **전용 페이지 19종**이 `nav.jumpbar`와 `nav.site-footer__nav`에서 서로 연결됩니다.
+11차 도구 2종을 각각 독립된 검색용 URL(`.html`)로 분리했습니다. 기존과 같은 골격(공통 머리말·산타 히어로·점프 바·도구 바로 동작·가이드 글·실사용 팁·FAQ 6문항·쿠팡 배너·'이륙보드의 다른 여행 도구' 목록·바닥글)을 따르며, 5차 2종을 포함해 **전용 페이지 19종**이 `nav.jumpbar`와 `nav.site-footer__nav`에서 서로 연결됩니다.
 
 | 페이지 | 도구 | 섹션 id | 스크립트 |
 | --- | --- | --- | --- |
@@ -903,7 +903,7 @@ AdSense(`pub-2802554156227715`)·`ads.txt`·쿠팡 배너, FAQ·출처·안내 �
 
 ## 33. 검색 전용 페이지 6차 2종 (2026-12-22)
 
-12차 도구 2종을 각각 독립된 검색용 URL(`.html`)로 분리했습니다. 기존과 같은 골격(공통 머리말·산타 히어로·점프 바·도구 바로 동작·가이드 글·실사용 팁·FAQ 6문항·쿠팡 배너·'에어픽의 다른 여행 도구' 목록·바닥글)을 따르며, 6차 2종을 포함해 **전용 페이지 21종**이 `nav.jumpbar`와 `nav.site-footer__nav`에서 서로 연결됩니다.
+12차 도구 2종을 각각 독립된 검색용 URL(`.html`)로 분리했습니다. 기존과 같은 골격(공통 머리말·산타 히어로·점프 바·도구 바로 동작·가이드 글·실사용 팁·FAQ 6문항·쿠팡 배너·'이륙보드의 다른 여행 도구' 목록·바닥글)을 따르며, 6차 2종을 포함해 **전용 페이지 21종**이 `nav.jumpbar`와 `nav.site-footer__nav`에서 서로 연결됩니다.
 
 | 페이지 | 도구 | 섹션 id | 스크립트 |
 | --- | --- | --- | --- |
@@ -946,7 +946,7 @@ AdSense(`pub-2802554156227715`)·`ads.txt`·쿠팡 배너, FAQ·출처·안내 �
 
 ## 35. 검색 전용 페이지 7차 2종 (2026-12-22)
 
-13차 도구 2종을 각각 독립된 검색용 URL(`.html`)로 분리했습니다. 기존과 같은 골격(공통 머리말·산타 히어로·점프 바 7링크·도구 바로 동작·가이드 글·실사용 팁·FAQ 6문항·쿠팡 배너·'에어픽의 다른 여행 도구' 목록·바닥글)을 따르며, 7차 2종을 포함해 **전용 페이지 23종**이 `nav.site-footer__nav`와 `#seo-pages` 목록에서 서로 연결됩니다.
+13차 도구 2종을 각각 독립된 검색용 URL(`.html`)로 분리했습니다. 기존과 같은 골격(공통 머리말·산타 히어로·점프 바 7링크·도구 바로 동작·가이드 글·실사용 팁·FAQ 6문항·쿠팡 배너·'이륙보드의 다른 여행 도구' 목록·바닥글)을 따르며, 7차 2종을 포함해 **전용 페이지 23종**이 `nav.site-footer__nav`와 `#seo-pages` 목록에서 서로 연결됩니다.
 
 | 페이지 | 도구 | 섹션 id | 스크립트 |
 | --- | --- | --- | --- |
@@ -1069,12 +1069,12 @@ AdSense(`pub-2802554156227715`)·`ads.txt`·쿠팡 배너, FAQ·출처·안내 �
 
 | 페이지 | 도구·모듈 | 가이드 비교표(실데이터) | 전용 OG |
 | --- | --- | --- | --- |
-| `trip-split.html` | 여행 경비 N인 정산기 · `assets/trip-split-calc.js?v=20261223a` (+ `assets/fx.js?v=20261219a` 실시간 환율) | ① 통화 13종 에어픽 기준 환율표(2026-12-17 09:02 KST, 1단위 원) ② 예시 5종 총 경비·1인 부담·송금 건수(310,162원·103,387원·2건 / 1,114,833원·278,708원·3건 / 183,598원·91,799원·1건 / 750,000원·187,500원·3건 / 1,089,000원·181,500원·5건) | `assets/og-trip-split.png` |
+| `trip-split.html` | 여행 경비 N인 정산기 · `assets/trip-split-calc.js?v=20261223a` (+ `assets/fx.js?v=20261219a` 실시간 환율) | ① 통화 13종 이륙보드 기준 환율표(2026-12-17 09:02 KST, 1단위 원) ② 예시 5종 총 경비·1인 부담·송금 건수(310,162원·103,387원·2건 / 1,114,833원·278,708원·3건 / 183,598원·91,799원·1건 / 750,000원·187,500원·3건 / 1,089,000원·181,500원·5건) | `assets/og-trip-split.png` |
 | `airport-access.html` | 공항 가는 방법 총비용 비교 · `assets/airport-access-compare.js?v=20261223a` | ① 9가지 방법 요금 기준표(주차 9,000/24,000원·발렛 20,000원+9,000원/일·택시 기본 4,800원+131m당 100원+통행료 3,200원·심야 40%·인터내셔널택시 A 70,000~E 95,000원·리무진 9,200~17,000원·공항철도 4,750/5,350·13,000원) ② 출발 지역 6곳 T1·2명·4일 왕복 비교표 ③ 예시 5종 1위·차순위·최고가 | `assets/og-airport-access.png` |
 
 - **6·7차 표준 그대로**: 자기 도구 JS만 `defer` 즉시 로드(지연 로딩 매니페스트·다른 도구 모듈 없음) + 슬림 상단(점프 바 `travel.html` 5~7개) + 히어로 즐겨찾기 토글(`data-fav-tool="trip-split-calc"` / `"airport-access-compare"`) + FAQ 6문항↔`FAQPage` JSON-LD 질문·답변 글자까지 일치 + `BreadcrumbList` 3단계 + 기준일 2026-12-23·참고용 고지 + 크리스마스 시즌 배너/`Date.UTC(2026, 11, 26, 15, 0, 0)` 자동 원복 유지.
 - **맞춤 쿠팡 추천**: 결과 아래 `.shop-pick` 3개 링크 + 대가성 고지, `subId=ap-trip-split` / `ap-airport-access` (배너 iframe 포함). 공유·복사·초기화 버튼(`tsc-copy/share/reset/copy-status`, `aac-*`)과 `share-result.js`·`promo.js`·`retention.js?v=20261223b` 연결.
-- **내부 교차 링크**: 기존 전용 페이지 23종의 '에어픽의 다른 여행 도구' 목록과 바닥글에 새 2종을 추가(목록 25종+전체+운항, 바닥글 30링크). `index.html` 기능 목록·바닥글, `travel.html` 접힌 목차 문단("스물세 가지"→"스물다섯 가지")·14차 두 섹션 안내문 링크·바닥글, `guide.html` 심화 I(여행 경비 정산)·J(공항 가는 방법) 섹션과 목차 항목을 추가했습니다.
+- **내부 교차 링크**: 기존 전용 페이지 23종의 '이륙보드의 다른 여행 도구' 목록과 바닥글에 새 2종을 추가(목록 25종+전체+운항, 바닥글 30링크). `index.html` 기능 목록·바닥글, `travel.html` 접힌 목차 문단("스물세 가지"→"스물다섯 가지")·14차 두 섹션 안내문 링크·바닥글, `guide.html` 심화 I(여행 경비 정산)·J(공항 가는 방법) 섹션과 목차 항목을 추가했습니다.
 - **재방문 카탈로그**: `assets/retention.js`의 `CATALOG`에서 `trip-split-calc`→`trip-split.html`, `airport-access-compare`→`airport-access.html`로 변경하고 캐시 버전을 `retention.js?v=20261223b`로 올렸습니다. `tests/retention.test.js`의 주소 기대값 2건도 함께 갱신했습니다.
 - **검증 도구**: `tests/verify_site.py`에 `SEO_PAGES_8`·`check_seo_pages8()`을 추가(도구→가이드→FAQ 순서, 요소·모듈 즉시 로드, 비교표 2개 이상, 전용 OG 1200×630, FAQ 6문항, 기준일·참고용, 상호 링크·바닥글, sitemap 30 URL 전부 lastmod 2026-12-23, retention CATALOG 주소). `check_seo_pages` 사양에 2종을 더하고 lastmod 조건을 2026-12-23으로, `check_promo` 추천 블록 2종·`check_share_ux` 2종·`check_guide` 심화 I·J를 추가했습니다.
 - **검증**: `python3 tests/verify_site.py` 통과 **2326** · 실패 0(직전 2242 + 신규 84), JS 단위 테스트 **726**건 모두 통과.
@@ -1085,7 +1085,7 @@ AdSense(`pub-2802554156227715`)·`ads.txt`·쿠팡 배너, FAQ·출처·안내 �
 
 ## 40. 50번째 도구 — 2027 황금연휴·설 연휴 연차 조합 여행일 계산기 · 2027 설·겨울 여행 준비 허브 (2026-12-23)
 
-기존 49개 도구와 전수 대조해 겹치지 않는 15차 도구 1종을 `travel.html`에 추가해 **에어픽 50도구**를 채웠습니다. 전용 페이지 25종은 그대로이고, 섹션 번호는 **50**(FAQ 51·출처 52), 목차는 52항목, FAQ는 57→**59문항**(화면↔`FAQPage` JSON-LD 글자까지 일치)입니다.
+기존 49개 도구와 전수 대조해 겹치지 않는 15차 도구 1종을 `travel.html`에 추가해 **이륙보드 50도구**를 채웠습니다. 전용 페이지 25종은 그대로이고, 섹션 번호는 **50**(FAQ 51·출처 52), 목차는 52항목, FAQ는 57→**59문항**(화면↔`FAQPage` JSON-LD 글자까지 일치)입니다.
 
 **후보 중복 점검과 선정 이유**
 - ① **2027 황금연휴·설 연휴 연차 조합 여행일 계산기 → 선정.** 49개 도구 전체에 '연차'·'공휴일 달력'을 다루는 도구가 없었습니다. 6번 출국 D-Day 캘린더(.ics)는 한 항공편의 여권 D-7·모바일 체크인 D-24h·공항 도착 D-3h 일정을 만드는 도구이고, 23번 여행 예산·48번 경비 정산·49번 공항 교통비 비교는 비용 도구라 "2027년 공휴일 달력에서 연차 N일을 어디에 붙일지"를 계산하는 도구는 겹치지 않습니다.
@@ -1120,7 +1120,7 @@ AdSense(`pub-2802554156227715`)·`ads.txt`·쿠팡 배너, FAQ·출처·안내 �
 - **FAQ 6문항 ↔ `FAQPage` JSON-LD 글자까지 일치**: 설 연휴(2/6~2/9 4일), 연차 3일 최대 10일, 골든타임 계산, 연차 1~2일 최적, 임시공휴일·대체공휴일 7일 반영, 장거리 골든타임·결과 공유(복사 문구 끝 `airpick-kr.github.io/leave-2027.html`).
 - **OG·메타**: 전용 OG `assets/og-leave-2027.png`(1200×630, `tmp/make_airpick_seo9_og.py`), title/description/keywords·canonical·og:url·twitter 메타, `WebApplication`+`BreadcrumbList`(3단계)+`FAQPage` JSON-LD, 슬림 상단(점프 바 6링크: 이 계산기·공항 교통비·기내 수하물·여행 예산·여행 도구 전체·운항 조회, 히어로 소개 49자·리드 54자), 히어로 즐겨찾기 토글(`data-fav-tool="leave-2027"`), 시즌 배너·산타 장면은 기존 시즌 규칙 그대로(12/27 00:10 자동 원복과 호환).
 - **맞춤 쿠팡**: 도구별 추천 블록 1개 + 배너 모두 **`subId=ap-leave-2027`** + 공정위 고지. (사이트 전용 페이지 26종 공통 규칙인 `ap-<페이지명>`을 따랐고, `verify_site.py`의 subId 검사도 이 규칙을 강제합니다. 지시서에 적힌 `ap-seo-leave-2027` 표기를 쓰려면 `check_retention` 규칙과 함께 바꾸면 됩니다.)
-- **연결**: `index.html` `#winter-hub` "설 연휴 연차 계산" 링크를 `travel.html#leave-2027` → **`leave-2027.html`**로 바꾸고, 기능 목록 전용 페이지 목록·바닥글에 새 페이지를 추가했습니다. `travel.html`은 접힌 목차 문단("스물다섯 가지"→"스물여섯 가지")·바닥글·`#leave-2027` 안내문에 전용 페이지 링크를 넣고, 지연 로딩 매니페스트를 `assets/leave-2027.js?v=20261223b`로 올렸습니다. 기존 전용 페이지 25종의 '에어픽의 다른 여행 도구' 목록·바닥글, `guide.html` 심화 K(2027 연차 조합)와 목차에 추가. `assets/retention.js` CATALOG `leave-2027 → leave-2027.html`(`retention.js?v=20261223d`, 28페이지). `assets/leave-2027.js`의 결과 복사 문구 끝 링크도 `https://airpick-kr.github.io/leave-2027.html`로 바꿨습니다(`tests/leave-2027.test.js`·`tests/retention.test.js` 기대값 갱신).
+- **연결**: `index.html` `#winter-hub` "설 연휴 연차 계산" 링크를 `travel.html#leave-2027` → **`leave-2027.html`**로 바꾸고, 기능 목록 전용 페이지 목록·바닥글에 새 페이지를 추가했습니다. `travel.html`은 접힌 목차 문단("스물다섯 가지"→"스물여섯 가지")·바닥글·`#leave-2027` 안내문에 전용 페이지 링크를 넣고, 지연 로딩 매니페스트를 `assets/leave-2027.js?v=20261223b`로 올렸습니다. 기존 전용 페이지 25종의 '이륙보드의 다른 여행 도구' 목록·바닥글, `guide.html` 심화 K(2027 연차 조합)와 목차에 추가. `assets/retention.js` CATALOG `leave-2027 → leave-2027.html`(`retention.js?v=20261223d`, 28페이지). `assets/leave-2027.js`의 결과 복사 문구 끝 링크도 `https://airpick-kr.github.io/leave-2027.html`로 바꿨습니다(`tests/leave-2027.test.js`·`tests/retention.test.js` 기대값 갱신).
 
 **연말·설 쿠팡 전환 튜닝**
 - 겨울·설 연휴 출국 수요(기내 보온·멀티어댑터·여행용 파우치·압축팩·캐리어)에 맞춰 `travel.html` 11개 섹션과 전용 17개 페이지의 쿠팡 추천 문구·상품을 다듬었습니다(예: leave-2027 "설·겨울 연휴 출국 준비 — 기내 보온·충전·압축" / 기내용 무릎 담요·글로벌 멀티어댑터·여행용 압축 파우치·여행용 캐리어, carryon "겨울·설 연휴 기내 반입 — 보온·배터리·압축", airport-access "설·겨울 출국 — 공항 이동·캐리어 준비", trip-split "설·겨울 연휴 경비·현금 준비", roaming "겨울·설 해외여행 데이터·충전 준비", delay-comp "겨울·설 성수기 지연·결항 대비", safety "겨울·설 해외여행 소매치기·분실 대비", mileage "설·겨울 마일리지 항공권 준비" 등).
@@ -1236,7 +1236,7 @@ AdSense(`pub-2802554156227715`)·`ads.txt`·쿠팡 배너, FAQ·출처·안내 �
 
 ## 44. 51·52번째 도구 — 여권 유효기간·만료 D-day 체크 계산기 · 수하물 파손·분실·지연 보상 한도 계산기(SDR) (2026-12-23)
 
-기존 50개 도구와 전수 대조해 겹치지 않는 16차 도구 2종을 `travel.html`에 추가해 **에어픽 52도구**를 채웠습니다. 전용 페이지는 26종 그대로이고, 섹션 번호는 **51·52**(FAQ 53·출처 54), 목차는 54항목, FAQ는 59→**61문항**(도구별 1문항씩 추가, 화면↔`FAQPage` JSON-LD 글자까지 일치)입니다.
+기존 50개 도구와 전수 대조해 겹치지 않는 16차 도구 2종을 `travel.html`에 추가해 **이륙보드 52도구**를 채웠습니다. 전용 페이지는 26종 그대로이고, 섹션 번호는 **51·52**(FAQ 53·출처 54), 목차는 54항목, FAQ는 59→**61문항**(도구별 1문항씩 추가, 화면↔`FAQPage` JSON-LD 글자까지 일치)입니다.
 
 **후보 중복 점검과 선정 이유 (지시서 예시 4종 대조)**
 - ① **여권 유효기간·만료 D-day 체크 계산기 → 선정.** 16번 입국서류 체크리스트·`entry-docs.html`은 국가별 '여권 유효기간 확인' 항목을 나열할 뿐 날짜를 넣어 계산하지 않으며, 6번 출국 D-Day 캘린더는 한 항공편의 여권 D-7 일정을 만드는 도구입니다. 여권 만료일·출국·귀국일로 **여행지별 규정(6개월·90일·3개월 등) 대비 필요 최소 만료일과 여유/부족 일수, 만료 D-day**를 계산하는 도구는 없었습니다(고검색량 키워드 '여권 유효기간 계산기·여권 만료일·여권 6개월').
@@ -1249,8 +1249,8 @@ AdSense(`pub-2802554156227715`)·`ads.txt`·쿠팡 배너, FAQ·출처·안내 �
 **데이터 — ICAO 몬트리올 협약 2024년 개정 · IMF SDR 바스켓 · 상법 항공운송편 · 외교부/각국 여권 안내**
 - ICAO 「2024 Revised Limits of Liability Under the Montreal Convention 1999」 (2024-12-28 시행): 사망·부상 **151,880 SDR** / 여객 지연 **6,303 SDR** / 수하물 **1,519 SDR** / 화물 **26 SDR/kg** (2019년 개정 128,821·5,346·1,288·22, 최초 100,000·4,150·1,000·17).
 - 상법 항공운송편(시행 2026-09-10, 법률 제21044호): 제905조 **113,100 계산단위** / 제907조 여객 연착 **4,694**(전부 국내 1,000) / 제910조 수하물 **1,131**(예정가액 신고 시 신고액) / 제915조 화물 **19 계산단위/kg**(국내 15) / 제911조 통지 기한 파손 즉시·7일, 연착 21일. 1 계산단위 = 1 SDR(제770조).
-- IMF SDR 평가 바스켓(Rule O-1, 2022-08-01~2027-07-31): 0.57813 USD + 0.37379 EUR + 1.0993 CNY + 13.452 JPY + 0.080870 GBP. 에어픽 환율 2026-12-17 09:02 KST 내장값으로 **1 SDR = 1,796.50원**(1,519 SDR ≈ 2,728,883원, 1,131 ≈ 2,031,841원). 실시간 환율이 들어오면 자동으로 다시 계산합니다(`AirpickOnFxRates` 래핑).
-- 여권 규정 14곳(13개국+기타)은 에어픽 취항지 데이터(`assets/destinations.js`, 2026-12-18 확인) 그대로: 일본·미국·영국·호주 '체류 기간 동안 유효', 대만·태국·베트남·필리핀·싱가포르·인도네시아 '입국일 기준 6개월 이상', 홍콩 '체류 기간 외 1개월', 마카오 '체류 종료 후 90일', 프랑스(솅겐) '출국일 기준 3개월 + 발급 10년 이내', 기타 '귀국일 기준 6개월(안전 기준)'.
+- IMF SDR 평가 바스켓(Rule O-1, 2022-08-01~2027-07-31): 0.57813 USD + 0.37379 EUR + 1.0993 CNY + 13.452 JPY + 0.080870 GBP. 이륙보드 환율 2026-12-17 09:02 KST 내장값으로 **1 SDR = 1,796.50원**(1,519 SDR ≈ 2,728,883원, 1,131 ≈ 2,031,841원). 실시간 환율이 들어오면 자동으로 다시 계산합니다(`AirpickOnFxRates` 래핑).
+- 여권 규정 14곳(13개국+기타)은 이륙보드 취항지 데이터(`assets/destinations.js`, 2026-12-18 확인) 그대로: 일본·미국·영국·호주 '체류 기간 동안 유효', 대만·태국·베트남·필리핀·싱가포르·인도네시아 '입국일 기준 6개월 이상', 홍콩 '체류 기간 외 1개월', 마카오 '체류 종료 후 90일', 프랑스(솅겐) '출국일 기준 3개월 + 발급 10년 이내', 기타 '귀국일 기준 6개월(안전 기준)'.
 
 | 도구 | 섹션·모듈 | 주요 내용 | 검증 |
 | --- | --- | --- | --- |
@@ -1318,21 +1318,21 @@ AdSense(`pub-2802554156227715`)·`ads.txt`·쿠팡 배너, FAQ·출처·안내 �
 - **대표 라이브 스크린샷**: `downloads/airpick-seo10-2026-12-23/live-1280-passport.png`, `live-1280-baggage-comp.png`, `live-390-passport.png` + `live-390-baggage-comp.png`·CLS 4종 `live-1280/390-*.png` 8장·`live_report.json`.
 - **구글 서치 콘솔 17:15 색인 대기열 추가 대상(신규 URL 2개)**: `https://airpick-kr.github.io/passport-validity.html`, `https://airpick-kr.github.io/baggage-comp.html` (`scheduled-actions/` 파일은 수정하지 않음).
 
-## 47. 교차 유입 — 머니랩·푸드픽 연결 + 12/27 크리스마스 원복 사전 점검 (2026-12-24)
+## 47. 교차 유입 — 세후지갑·오늘수저 연결 + 12/27 크리스마스 원복 사전 점검 (2026-12-24)
 
-§46까지의 10차 전용 2종·미세 CLS 마감 이후, 세 사이트(에어픽·머니랩·푸드픽) 사이의 자연스러운 교차 유입을 정비하고 12/27 00:10 크리스마스 시즌 원복을 미리 점검했습니다. 시즌 중(12/26까지)이라 장식은 하나도 지우지 않았습니다.
+§46까지의 10차 전용 2종·미세 CLS 마감 이후, 세 사이트(이륙보드·세후지갑·오늘수저) 사이의 자연스러운 교차 유입을 정비하고 12/27 00:10 크리스마스 시즌 원복을 미리 점검했습니다. 시즌 중(12/26까지)이라 장식은 하나도 지우지 않았습니다.
 
-**교차 링크 현황 조사**: 기존 에어픽 HTML·JS·CSS에 `moneylab-kr.github.io`·`today-food-pick.github.io`를 가리키는 링크는 **0건**이었습니다. 짧고 담백한 정적 HTML 링크만 신규로 추가했습니다(배너·이모지·카드 나열 없음).
+**교차 링크 현황 조사**: 기존 이륙보드 HTML·JS·CSS에 `moneylab-kr.github.io`·`today-food-pick.github.io`를 가리키는 링크는 **0건**이었습니다. 짧고 담백한 정적 HTML 링크만 신규로 추가했습니다(배너·이모지·카드 나열 없음).
 
 | 위치 | 범위 | 링크 |
 | --- | --- | --- |
-| 바닥글 `.site-footer__siblings` | 33페이지(404 제외 전부: 홈·guide·travel·전용 28·about·privacy) | 머니랩 `https://moneylab-kr.github.io/`(연봉·연말정산·세금 계산기 52종) · 푸드픽 `https://today-food-pick.github.io/`(메뉴 추천·모임 정산·식비 계산). 새 창 `target="_blank" rel="noopener"` |
-| 전용 페이지 `.see-also`("이어서 보기") | `leave-2027.html` | 머니랩 연차수당(`annual-leave-pay.html`) · 푸드픽 설 명절 상차림 장보기·예산(`seollal.html`) |
-| 〃 | `trip-split.html` | 푸드픽 회식·술자리 차등 정산기(`splitbill.html`) · 모임·홈파티 주문량·N빵(`party.html`) |
-| 〃 | `budget.html` | 푸드픽 월 식비 페이스(`monthbudget.html`) · 머니랩 예·적금 이자(`savings.html`) |
-| 〃 | `tip-calc.html` | 푸드픽 회식·술자리 차등 정산기(`splitbill.html`) |
-| 〃 | `dutyfree-compare.html` | 푸드픽 술 깨는 시간(`alcohol.html`) |
-| 〃 | `dutyfree-calc.html` | 머니랩 카드 할부 vs 일시불(`installment-vs-cash.html`) |
+| 바닥글 `.site-footer__siblings` | 33페이지(404 제외 전부: 홈·guide·travel·전용 28·about·privacy) | 세후지갑 `https://moneylab-kr.github.io/`(연봉·연말정산·세금 계산기 52종) · 오늘수저 `https://today-food-pick.github.io/`(메뉴 추천·모임 정산·식비 계산). 새 창 `target="_blank" rel="noopener"` |
+| 전용 페이지 `.see-also`("이어서 보기") | `leave-2027.html` | 세후지갑 연차수당(`annual-leave-pay.html`) · 오늘수저 설 명절 상차림 장보기·예산(`seollal.html`) |
+| 〃 | `trip-split.html` | 오늘수저 회식·술자리 차등 정산기(`splitbill.html`) · 모임·홈파티 주문량·N빵(`party.html`) |
+| 〃 | `budget.html` | 오늘수저 월 식비 페이스(`monthbudget.html`) · 세후지갑 예·적금 이자(`savings.html`) |
+| 〃 | `tip-calc.html` | 오늘수저 회식·술자리 차등 정산기(`splitbill.html`) |
+| 〃 | `dutyfree-compare.html` | 오늘수저 술 깨는 시간(`alcohol.html`) |
+| 〃 | `dutyfree-calc.html` | 세후지갑 카드 할부 vs 일시불(`installment-vs-cash.html`) |
 
 - 교차 링크 대상 URL **10종**(바닥글 2 + 이어서 보기 8, `splitbill` 중복 포함 8링크 인스턴스) 모두 라이브 HTTP 200 확인. 위치는 `#seo-pages` 목록 바로 아래·`back-link` 위이며 바닥글은 저작권 줄 아래 1줄입니다. 상단 점프 바·히어로·첫 화면은 손대지 않았습니다.
 - CSS: `assets/style.css` 끝에 `53. 교차 링크` 규칙(`.site-footer__bottom .site-footer__siblings`·`.see-also`, 4757–4770행)을 추가하고 `style.css?v=20261224a`로 33페이지 통일. 바닥글 줄 높이 19px(1280)·38px(390), `.see-also` 41px(1280)·41~63px(390), 가로 넘침 0.
@@ -1425,7 +1425,7 @@ AdSense(`pub-2802554156227715`)·`ads.txt`·쿠팡 배너, FAQ·출처·안내 �
 
 **① 결과 공유 이미지 카드 — `assets/share-card.js?v=20261224a` (37,847 B)**
 - 외부 전송·외부 이미지 없는 **순수 Canvas 2D**(둥근 사각형·원·점선·비행기 폴리곤·텍스트). `fetch`/`XMLHttpRequest`/`new Image`/`drawImage`/`<img>` 0 → tainted canvas 불가.
-- **1080×1080 PNG**. 딥네이비 `#0b1a2b` 배경 · 클린 화이트 보딩패스 카드(좌우 펀치 노치 + 점선) · 항공 블루 `#0284c7` 마크/도구명 · 판정 톤 배지(ok `#15803d`·warn `#b45309`·need `#b91c1c`·info `#075985`). 카드 내용: 에어픽 브랜드 헤더 → 도구명 → **판정 배지** → **요약 결과(최대 2줄)** → **세부 항목 3~6줄** → `기준일 YYYY-MM-DD · 참고용 판정…` → 하단 **URL**(`airpick-kr.github.io/…`).
+- **1080×1080 PNG**. 딥네이비 `#0b1a2b` 배경 · 클린 화이트 보딩패스 카드(좌우 펀치 노치 + 점선) · 항공 블루 `#0284c7` 마크/도구명 · 판정 톤 배지(ok `#15803d`·warn `#b45309`·need `#b91c1c`·info `#075985`). 카드 내용: 이륙보드 브랜드 헤더 → 도구명 → **판정 배지** → **요약 결과(최대 2줄)** → **세부 항목 3~6줄** → `기준일 YYYY-MM-DD · 참고용 판정…` → 하단 **URL**(`airpick-kr.github.io/…`).
 - 데이터: **정밀 provider 5종**(`mtd` 미성년자 동반 출국 서류·`liq` 기내 액체류·`pv` 여권 유효기간·`bcs` 수하물 보상 한도·`lp` 2027 연차 — 각 모듈의 `currentResult()` 사용, 도구 모듈 수정 0) + **공용 패널 DOM 추출**(`ed`·`ic`·`ep`·`tg`·`cg`·`rwc`·`nb`·`cl`·`pack` 전용 추출기 + 나머지 도구 `__badge/__headline/__numbers/__rows/__lines/__foot` 공통 선택자, 배지 클래스 톤 추정).
 - 저장·공유: `navigator.canShare({files})` 참이면 `navigator.share({files…})` **이미지 파일 공유**, 미지원/실패 시 **`<a download>` PNG 저장**, 완료 후 하단 고정 **토스트**(`.share-card-toast`, JS 주입 CSS → style.css 무변경) + 기존 `#<prefix>-copy-status` 상태 문구.
 - 버튼: 기존 액션 줄의 '결과 공유' 바로 뒤에 `<button type="button" id="<prefix>-img" class="ghost" data-share-card="<prefix>">이미지 저장</button>` — **전용 29페이지**(dutyfree.html 제외) + `entry-docs.html` + `travel.html` 30패널 = **59개**. HTML 정적 삽입이라 **CLS 변화 0**. `entry-docs.js` 카드 템플릿에 `#ed-img` 추가(`?v=20261221c → 20261224d`). `share-card.js` 는 공유 패널 30페이지에만 연결(style.css·다른 모듈 버전 변경 없음).
@@ -1488,7 +1488,7 @@ AdSense(`pub-2802554156227715`)·`ads.txt`·쿠팡 배너, FAQ·출처·안내 �
 
 **② 인쇄 / PDF 리포트 — `assets/print-report.js?v=20261224b` + `style.css` 블록 60**
 - 버튼: 기존 액션 줄 `비교함에 저장` 바로 옆에 `<button type="button" class="ghost" data-print-report="1">인쇄·PDF</button>` **정적 삽입 61개**(전용 29페이지 1개 + `dutyfree.html` 2개 + `travel.html` 30패널, CLS 0). `entry-docs.js` 동적 카드 템플릿에도 같이 넣어 재렌더 후에도 유지(`entry-docs.js?v=20261224e`, `compare-save` 버튼도 함께 복원).
-- 리포트 헤더(인쇄에서만 표시, 화면 `display:none` → CLS 0): `에어픽 · AirPick — 여행 도구 리포트` · 도구명(`h1`, 여러 도구 페이지는 섹션 `h2`) · `출력 YYYY-MM-DD HH:MM` · 현재 URL(`origin+pathname+hash`, `?v=·?cb=` 쿼리 제외). 하단 `.print-report__foot`에 면책·기준 안내.
+- 리포트 헤더(인쇄에서만 표시, 화면 `display:none` → CLS 0): `이륙보드 — 여행 도구 리포트` · 도구명(`h1`, 여러 도구 페이지는 섹션 `h2`) · `출력 YYYY-MM-DD HH:MM` · 현재 URL(`origin+pathname+hash`, `?v=·?cb=` 쿼리 제외). 하단 `.print-report__foot`에 면책·기준 안내.
 - 범위 인쇄: 전용 페이지=버튼 1개 → `<main>` 전체. `travel.html`·`dutyfree.html`처럼 버튼이 여러 개면 누른 버튼이 속한 `<section>`만 인쇄(`collectSiblings`로 경로 밖 형제에 `print-hide`, 인쇄 후 `afterprint`/`matchMedia('print')`로 복원). `travel.html#섹션`에서 브라우저 인쇄를 바로 눌러도 그 섹션만 인쇄.
 - `@media print` + `@page { size: A4 portrait; margin: 13mm 12mm 14mm; }`: 숨김 — 내비·점프바·크리스마스 장식(`xmas-lights`·`xmas-scene`·`xmas-badge`·`xmas-hat`)·배너/애드센스/쿠팡·여행 제휴(`trip-aff`·`see-also`)·푸터(자매 링크 포함)·검색/필터(`tool-finder`·`tool-search`)·비교함 칩/드로어(`cmp-chip`·`cmp-overlay`·`cmp-drawer`)·QR 모달·토스트·입력 폼/액션 버튼/칩·목차(`guide-toc`·`seo-pages`)·히어로·FAQ. 표시 — 리포트 헤더, 판정/결과/세부 항목, 표(`break-inside: avoid`), 기준일·면책, 하단 안내.
 
@@ -1532,7 +1532,7 @@ AdSense(`pub-2802554156227715`)·`ads.txt`·쿠팡 배너, FAQ·출처·안내 �
 
 **③ 터치 타깃 390px 실측 — 비인라인 34px 미만 1,652곳 → 0(31개는 큰 라벨 안 체크박스)**
 - CSS 블록 61(`/* ===== 61. 21차 ... */`, 시즌 블록 밖 · 블록 60 앞): `.chip`·`.tcard__btn`·`.ghost`·`.seg__btn`·`.ed__link`·`.fxstrip__more`·`.tocfold>summary`·`.retention-chip`·`.cmp-pick/-del/-open-link` ≥36px, 지우기 `×`·줄 삭제·`.fcopy` 36×36, `.tsc__name` 36px, `.ffr24` 36px.
-- 바닥글 내비 32링크 `padding: 8px 0`(37.6px), 자매 사이트(머니랩·푸드픽) `padding-block: 9px`, 점프 바 36px, 2027 설·겨울 허브 40px, `#seo-pages`/목차 링크 `padding-block: 9px`(36px, 모바일 간격 0), 가이드 목차 37px, 즐겨찾기 `×` 36×36.
+- 바닥글 내비 32링크 `padding: 8px 0`(37.6px), 자매 사이트(세후지갑·오늘수저) `padding-block: 9px`, 점프 바 36px, 2027 설·겨울 허브 40px, `#seo-pages`/목차 링크 `padding-block: 9px`(36px, 모바일 간격 0), 가이드 목차 37px, 즐겨찾기 `×` 36×36.
 - 하늘길 지도 마커: `.sky-hit`(투명 원) 추가 — 390px에서 지름 34px 상당(`r: 34px`), 761px 이상은 기존 크기 유지.
 - 체크박스 31개(`swich`·`ic__checklabel`·`ed__step-label`)는 실제 터치 대상인 `<label>`이 39~80px라 그대로 두었습니다.
 
@@ -1547,10 +1547,10 @@ AdSense(`pub-2802554156227715`)·`ads.txt`·쿠팡 배너, FAQ·출처·안내 �
 
 ## 54. 22차 — 2027 1월·설 신규 2종(유아·소아 항공권 비교기 · 여권 발급 기간·수수료) · 바닥글 '52종' 수정 · 공유/QR 입력값 복원(?s=) · PWA (2026-12-25)
 
-22차는 2027년 1월·설 연휴 여행 수요를 겨냥한 **전용 도구 2종**을 더하고(54→56 도구, 전용 30→32), 21차에 남은 **바닥글 `머니랩 … 52종` 하드코딩**을 없애고, **공유·QR 링크에 계산기 입력값을 담아 열면 그대로 복원**되게 만들고, **홈 화면에 추가(PWA)·오프라인 안내**를 붙인 회차입니다. 크리스마스 장식(xmas 블록·헤드 스크립트)은 건드리지 않았습니다.
+22차는 2027년 1월·설 연휴 여행 수요를 겨냥한 **전용 도구 2종**을 더하고(54→56 도구, 전용 30→32), 21차에 남은 **바닥글 `세후지갑 … 52종` 하드코딩**을 없애고, **공유·QR 링크에 계산기 입력값을 담아 열면 그대로 복원**되게 만들고, **홈 화면에 추가(PWA)·오프라인 안내**를 붙인 회차입니다. 크리스마스 장식(xmas 블록·헤드 스크립트)은 건드리지 않았습니다.
 
 **① 바닥글 수정 — `52종` → 숫자 없는 문구**
-- 전 HTML(37페이지)의 `.site-footer__siblings`에서 `머니랩 (연봉·연말정산·세금 계산기 52종)` → **`머니랩 (연봉·연말정산·세금 계산기)`**. 머니랩 계산기 수가 늘어도 낡지 않게 숫자를 뺐습니다. `verify_site.py` `check_round22_new_tools`가 전 페이지 `52종` 0을 확인합니다.
+- 전 HTML(37페이지)의 `.site-footer__siblings`에서 `세후지갑 (연봉·연말정산·세금 계산기 52종)` → **`세후지갑 (연봉·연말정산·세금 계산기)`**. 세후지갑 계산기 수가 늘어도 낡지 않게 숫자를 뺐습니다. `verify_site.py` `check_round22_new_tools`가 전 페이지 `52종` 0을 확인합니다.
 
 **② 2027 1월·설 신규 전용 2종 (중복 0 — 기존 54도구·전용 30종에 없는 주제)**
 - **`infant-child-fare.html` — 국제선 유아·소아(INF/CHD) 항공권 요금·무료 수하물·유모차 비교기** (travel 55번, 섹션 `#infant-child-fare`, 모듈 `assets/infant-child-fare.js`, prefix `icf`, OG `assets/og-infant-child-fare.png`)
@@ -1572,7 +1572,7 @@ AdSense(`pub-2802554156227715`)·`ads.txt`·쿠팡 배너, FAQ·출처·안내 �
 - **한계**: `overseas-customs` 2번째 주문 줄·`trip-split` 추가 인원처럼 사용자가 버튼으로 새로 추가한 행은 링크에 담겨도 복원 시 새로 만들지 못함(기본 1행만 복원). 체크리스트(localStorage 저장)는 링크 값으로 체크는 복원되지만 그 페이지의 로컬 저장 목록을 덮어쓰지는 않습니다(열면 그 브라우저 기록에 저장됨).
 
 **④ PWA(홈 화면에 추가·오프라인 안내)**
-- `manifest.webmanifest`: name `에어픽 — 공항 운항 조회·여행 도구`, short_name `에어픽`, `start_url: "./"`, `scope: "./"`, `display: standalone`, `theme_color #0b1a2b`, `background_color #f4f6fb`, 아이콘 `assets/icon-192.png`·`icon-512.png`(any, 둥근 모서리) · `icon-maskable-512.png`(maskable, 안전 영역), `assets/favicon.svg` 색·비행기 모양 그대로 새로 생성(PIL).
+- `manifest.webmanifest`: name `이륙보드 — 공항 운항 조회·여행 도구`, short_name `이륙보드`, `start_url: "./"`, `scope: "./"`, `display: standalone`, `theme_color #0b1a2b`, `background_color #f4f6fb`, 아이콘 `assets/icon-192.png`·`icon-512.png`(any, 둥근 모서리) · `icon-maskable-512.png`(maskable, 안전 영역), `assets/favicon.svg` 색·비행기 모양 그대로 새로 생성(PIL).
 - `sw.js`: `CACHE_VERSION = 'airpick-20261225a'`. install에서 offline.html·manifest·style.css·아이콘 8개 프리캐시, activate에서 `airpick-` 구버전 캐시 삭제+`clients.claim`. **HTML 문서는 network-first**(실패 시 `offline.html`), 같은 출처 정적 자산만 cache-first+뒤에서 갱신(stale-while-revalidate). **다른 출처(광고·애드센스·쿠팡·환율/운항 API)는 `if (url.origin !== self.location.origin) return;`로 절대 캐시하지 않고**, `/api/`·`sw.js`·`manifest.webmanifest`도 캐시 제외. `cache.put` 호출은 same-origin `basic` 응답 한 곳뿐.
 - `offline.html`(noindex, 스킵링크·본문 타깃·홈/여행 도구 링크·다시 시도 버튼, 광고·xmas 없음, `style.css?v=20261225b`), `assets/pwa.js`(load 뒤 https/localhost에서만 `./sw.js` 등록, CLS 영향 0).
 - 전 HTML 37페이지 `<head>`에 `<link rel="manifest" href="manifest.webmanifest" />` + `pwa.js` 추가. `privacy.html`에 서비스 워커 캐시·외부 캐시 금지·공유 링크 `?s=` 입력값 안내 추가.
@@ -1607,7 +1607,7 @@ AdSense(`pub-2802554156227715`)·`ads.txt`·쿠팡 배너, FAQ·출처·안내 �
 - **`sw.js`**: `CACHE_VERSION 'airpick-20261225c'`, 프리캐시에 `./assets/prefs.js` 추가(9개). HTML network-first·같은 출처 정적 자산만 캐시·외부 출처 캐시 0 규칙 유지.
 
 **② 검색·AI 유입 + 제휴 준비 슬롯**
-- **`llms.txt` 신설(루트)**: llmstxt.org 규격 — `# 에어픽 (AirPick)` H1, `>` 요약, 핵심 페이지(홈·travel·guide·about·privacy·sitemap), **전용 도구 페이지 32종 전체 URL + 한 줄 설명**, 출처·면책(운항 공공데이터·환율/날씨 API·법령·공식 기관 안내 기준, 참고용 고지, 광고·제휴 현황).
+- **`llms.txt` 신설(루트)**: llmstxt.org 규격 — `# 이륙보드` H1, `>` 요약, 핵심 페이지(홈·travel·guide·about·privacy·sitemap), **전용 도구 페이지 32종 전체 URL + 한 줄 설명**, 출처·면책(운항 공공데이터·환율/날씨 API·법령·공식 기관 안내 기준, 참고용 고지, 광고·제휴 현황).
 - **`robots.txt`**: 전체 허용(`Allow: /`)·AI 크롤러 차단 규칙 없음 확인, `llms.txt` 위치 주석과 `Sitemap` 줄 유지.
 - **고아 페이지 0**: 전용 32종 모두 다른 페이지(또는 `llms.txt`)에서 내부 링크 ≥1. 22차 신규 2종(`infant-child-fare.html`·`passport-issuance.html`)은 index 허브·travel 목차·바닥글·전용 상호 링크 유지.
 - **제휴 준비 슬롯(꺼짐 유지)**: `assets/affiliate-config.js`에 `productSlots` 블록 추가 — `enabled: false`, 신규 2종 준비물 데이터(유아·소아: `stroller` 유아 휴대용 유모차(기내 반입 115cm 이하) · `carseat` 카시트 · `earplug` 유아 귀마개 / 여권 발급: `passport-case` 여권 케이스 · `photo-pouch` 여권 사진 보관 파우치 · `passport-holder` 여권·탑승권 지갑), 모든 `url: ''`. `assets/travel-affiliate.js`에 `productSlot()`·`productDisclosure()`·`renderProducts()` 추가 — `enabled === true && productSlots.enabled === true`이고 `https://` url 이 있는 항목만 `section.promo` 앞 `.trip-aff.trip-aff--products`로 렌더(공정위 고지문·`rel="sponsored noopener"`·`target="_blank"`), 기본 상태에서는 DOM 삽입 0. 두 신규 페이지에 `affiliate-config.js?v=20261225c`·`travel-affiliate.js?v=20261225c` 연결(제휴 스크립트 페이지 6→8). **`enabled: false`는 그대로.**
@@ -1744,7 +1744,7 @@ AdSense(`pub-2802554156227715`)·`ads.txt`·쿠팡 배너, FAQ·출처·안내 �
 | 공항철도·리무진 | 직통 13,000원, 일반 서울역 T1 4,750원·T2 5,350원, 서울 리무진 17,000원(6003·6014 16,000원) | 공항철도 공식 안내(2026-11)·공항리무진 2026-12 요금과 일치 | 변경 없음 |
 
 **② 2026→2027 문구 전환(낡은 문구만)**
-- 바닥글 `© 2026` → `© 2027 에어픽(AirPick)` **39개 HTML**(`.html` 전부, 잔존 0).
+- 바닥글 `© 2026` → `© 2027 이륙보드` **39개 HTML**(`.html` 전부, 잔존 0).
 - `about.html` 데이터 출처 점검일·최종 개정일 2026-12-22 → **2026-12-27**, `guide.html` `dateModified` 2026-12-24 → **2026-12-27** 및 기준일 문구 2026-12-23 → **2026-12-27**, `sitemap.xml` 37개 URL `lastmod` → **2026-12-27**.
 - `checkin.html` FAQ 질문 "2026년 12월 대한항공 터미널과 카운터는 어디인가요?" → **"통합 대한항공은 인천공항 어느 터미널·카운터를 쓰나요?"**(화면·FAQPage JSON-LD 동시 수정).
 - `travel.html` 로밍표 "2026년 12월 31일까지 증량 프로모션" → **"한시 증량 프로모션(종료 후 요금·용량은 통신사 공지 확인)"**.
@@ -1760,7 +1760,7 @@ AdSense(`pub-2802554156227715`)·`ads.txt`·쿠팡 배너, FAQ·출처·안내 �
 
 **④ 모바일 표·외부링크**
 - 로컬 38페이지 × {라이트,다크} × {1280,390} + 390 125%×2 = **228회**: 가로 넘침 0 · 표·`<select>`·카드 뷰포트 밖 요소(스크롤 컨테이너 밖) 0 · 콘솔/페이지 오류 0 · `shop-pick` 링크 `AF5533407`+`rel="noopener sponsored nofollow"`+`subId` 위반 0 · `.trip-aff` 0 · `AFFILIATE_CONFIG.enabled=false`·`productSlots.enabled=false` · h1 1개. 390px 히어로 여백 **11px**(125% 14px, 1280 14px) 유지.
-- 외부 링크 전수(HTML·JS에서 추출한 고유 URL **207개**): HTTP 200 138 · 302 28(airport.kr·airinfo.airport.kr → 브라우저 200 확인) · **봇 차단 403 20**(대한항공·진에어·에어부산·이스타·클룩·LG유플러스·ICAO·IMF·oneskypass·map.kakao) · 503 3(제주항공) · 401/400 2(data.go.kr API 키 필요) · 422 2(IEM API 파라미터 없음) · 타임아웃 8(아시아나·호주 정부 4곳·터키항공 등 네트워크) · 404 4. **404 4건은 브라우저(UA 기반 차단)로 재확인해 모두 200**(주타이베이 대표부 국제운전면허 안내 · 주베트남 대사관 출입국 FAQ · law.go.kr 항공교통이용자 보호기준)이거나 `config.js` 주석 예시(`airpick-api.your-name.workers.dev`)라 **실제 깨진 링크 0건**(수정 없음). 머니랩·푸드픽 교차 링크 200.
+- 외부 링크 전수(HTML·JS에서 추출한 고유 URL **207개**): HTTP 200 138 · 302 28(airport.kr·airinfo.airport.kr → 브라우저 200 확인) · **봇 차단 403 20**(대한항공·진에어·에어부산·이스타·클룩·LG유플러스·ICAO·IMF·oneskypass·map.kakao) · 503 3(제주항공) · 401/400 2(data.go.kr API 키 필요) · 422 2(IEM API 파라미터 없음) · 타임아웃 8(아시아나·호주 정부 4곳·터키항공 등 네트워크) · 404 4. **404 4건은 브라우저(UA 기반 차단)로 재확인해 모두 200**(주타이베이 대표부 국제운전면허 안내 · 주베트남 대사관 출입국 FAQ · law.go.kr 항공교통이용자 보호기준)이거나 `config.js` 주석 예시(`airpick-api.your-name.workers.dev`)라 **실제 깨진 링크 0건**(수정 없음). 세후지갑·오늘수저 교차 링크 200.
 - `llms.txt`: 56종·전용 32종·2027 공휴일 24일·여권 52,000원·2026년 12월~2027년 1월 기준 표기가 현 사이트와 일치(수정 없음). `xmas` 0건.
 
 **⑤ 검증·배포(커밋 `49f1415`)**
@@ -1938,7 +1938,7 @@ AdSense(`pub-2802554156227715`)·`ads.txt`·쿠팡 배너, FAQ·출처·안내 �
 - 브리프 후보 3종 중 겹침 대조 결과: ① `fx-dcc`(해외결제 DCC vs 현지통화 vs 환전 수수료) = 기존 `dcc-compare.html`(DCC vs 현지통화·트래블카드, 12 통화)과 100% 겹침 → 제외, ② `japan-taxfree`(일본 면세·리펀드) = `dutyfree.html`·travel #24 `dutyfree-taxrefund.js`(일본 10% 부가세 환급·¥5,000·2026-11-01 전환)와 겹침 → 제외, ③ **항공사별 이코노미 좌석 간격·너비·기내 콘센트** = 기존 59도구·35전용 페이지에 좌석 피치·너비·전원 커버리지 0 확인 → 선정.
 - 구성(`assets/seat-guide.js`, API `AirPickSeatGuide`·`SeatGuideUI`): **7개 항공사 37개 기종 구성** — 대한항공 11(B787-10·B787-9·B777-300ER·A380-800·A350-900·A330-300·B737-8·B737-800·B737-900·A321neo·A220-300), 트리니티항공 6, 제주항공 2(737-8 7E·737-800 NG), 에어프레미아 4(B787-9 309·320·326·344석), 에어부산 4(A321neo LR·A321neo·A321-200·A320-200), ANA 6, JAL 4. 항공사 → 기종(구성) → 비행 시간(0.5~20h) 입력, 예시 6종.
 - 데이터 원칙: **각 항공사 공식 홈페이지 좌석 안내(2026-12-27 확인)에 적힌 값만** 옮기고 없는 값은 지어내지 않고 `미표기`(null). 예: 대한항공 B787-10 32인치(81cm)·17.2인치(44cm), B777-300ER 33~34인치(84~86cm)·18.1인치(46cm), B737-900 30~31인치(76~79cm)·전원 미설치, 트리니티항공 B737-8 29~30인치(74~76cm)·16.8~17.2인치·96.44°, 제주항공 7E 29인치(73cm), 에어프레미아 309석 35인치(88cm)↔344석 31인치(78cm), 에어부산 A321neo LR 평균 30·최대 35인치·너비 18.3인치, ANA B787-10 34인치(86cm)·폭 미표기, JAL A350-1000 약 84~86cm·46cm·13인치 4K 모니터.
-- 판정: 비행 시간별 **에어픽 자체 참고 기준**(3시간 이하 29 · 3~6시간 31 · 6~10시간 32 · 10시간 초과 33인치 — 항공사 공식 기준 아님을 화면·표·FAQ에 명시) 대비 5단계(`권장 이상` · `일부 좌석만 권장 충족` · `권장보다 1인치 이내 부족` · `권장보다 N인치 좁음` · `간격 미표기`), 너비 참고 구분(17.5인치 이상 넓은 편 · 17~17.5 보통 · 17 미만 좁은 편), **같은 기종 항공사별 간격**(9개 기종 패밀리), **같은 항공사 더 넓은 기종**, 원문 출처 링크.
+- 판정: 비행 시간별 **이륙보드 자체 참고 기준**(3시간 이하 29 · 3~6시간 31 · 6~10시간 32 · 10시간 초과 33인치 — 항공사 공식 기준 아님을 화면·표·FAQ에 명시) 대비 5단계(`권장 이상` · `일부 좌석만 권장 충족` · `권장보다 1인치 이내 부족` · `권장보다 N인치 좁음` · `간격 미표기`), 너비 참고 구분(17.5인치 이상 넓은 편 · 17~17.5 보통 · 17 미만 좁은 편), **같은 기종 항공사별 간격**(9개 기종 패밀리), **같은 항공사 더 넓은 기종**, 원문 출처 링크.
 - 가이드 표 3개(① 37개 구성 전체 표 · ② 같은 기종 항공사별 비교 9행 · ③ 시간별 권장 기준 4행), FAQ 6문항 = `FAQPage` JSON-LD, `BreadcrumbList`·`WebApplication`, OG 1200×630(`assets/og-seat-guide.png`), 쿠팡 `subId=ap-seat-guide`(AF5533407 · 4링크 + 배너, `.trip-aff` 0), 다크모드·글자 크기·공유/이미지 저장/비교함/인쇄/QR/입력값 링크(`?s=`)·즐겨찾기.
 - 연동: `travel.html` **60번 섹션**(FAQ 61·출처 62·목차 62개·'서른여섯 가지'·지연 로더 `seat-guide.js`·같은 기종 표·출처 1줄·`subId=ap-tr-seat-guide`), `index.html` 도구 목록(89개·chips 재계산)·바닥글, `guide.html` 심화 U, 전용 **36페이지** `#seo-pages`(38항목)·바닥글, `sitemap.xml` 41 URL(lastmod 2026-12-27), `llms.txt` 60종·전용 36종, `home-search.js` TOOLS(`prep`)·`retention.js` CATALOG(53종)·`recent-tools.js` 주석.
 
@@ -1954,7 +1954,7 @@ AdSense(`pub-2802554156227715`)·`ads.txt`·쿠팡 배너, FAQ·출처·안내 �
 
 **④ 한계**
 - 좌석 치수는 2026-12-27 각 항공사 공식 좌석 안내 기준입니다. 같은 기종도 구성·개조·기재 변경에 따라 달라질 수 있어 화면에 “예약·탑승 전 좌석 배치도 재확인”을 명시했습니다. 공식 페이지에 없는 값(에어부산 3기종 간격, ANA 4기종 폭, 진에어·에어서울·이스타 등 공식 좌석 페이지 미확인 항공사)은 `미표기` 또는 미포함입니다.
-- 비행 시간별 권장 기준·너비 구분은 에어픽 자체 참고 기준이며 항공사 공식 기준이 아닙니다.
+- 비행 시간별 권장 기준·너비 구분은 이륙보드 자체 참고 기준이며 항공사 공식 기준이 아닙니다.
 - 360px×125% 에서는 기존 셀렉트 14개가 여전히 잘립니다(이번 대상은 390px 125%·1280).
 
 

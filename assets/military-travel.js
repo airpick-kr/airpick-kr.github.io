@@ -1,5 +1,5 @@
 /* =========================================================================
-   에어픽(AirPick) · 병역 미필 국외여행허가 체크·계산기 (MilitaryTravel)
+   이륙보드 · 병역 미필 국외여행허가 체크·계산기 (MilitaryTravel)
    -------------------------------------------------------------------------
    · 순수 계산 로직(AirPickMilitaryTravel)과 화면 연결(MilitaryTravelUI)을 나눠 둡니다.
      상수·판정은 tests/military-travel.test.js 에서 검증합니다.
@@ -556,9 +556,9 @@
 
   function summaryText(r) {
     if (!r) return '';
-    if (!r.valid) return '[에어픽 병역 미필 국외여행허가 체크]\n' + r.headline;
+    if (!r.valid) return '[이륙보드 병역 미필 국외여행허가 체크]\n' + r.headline;
     var lines = [];
-    lines.push('[에어픽 병역 미필 국외여행허가 체크]');
+    lines.push('[이륙보드 병역 미필 국외여행허가 체크]');
     lines.push('판정: ' + r.badge);
     lines.push(r.headline);
     for (var i = 0; i < r.numbers.length; i++) lines.push('- ' + r.numbers[i].label + ': ' + r.numbers[i].strong + (r.numbers[i].em ? ' · ' + r.numbers[i].em : ''));
@@ -625,7 +625,7 @@
       else if (result === 'copied') setStatus('공유 기능이 없는 브라우저라 결과를 복사했습니다.');
       else setStatus('공유하지 못했습니다. 결과 영역을 길게 눌러 복사하세요.');
     }
-    if (g.AirPickShare && g.AirPickShare.shareResult) g.AirPickShare.shareResult({ title: '에어픽 병역 미필 국외여행허가 체크', text: text }, done);
+    if (g.AirPickShare && g.AirPickShare.shareResult) g.AirPickShare.shareResult({ title: '이륙보드 병역 미필 국외여행허가 체크', text: text }, done);
     else copySummary();
   }
 

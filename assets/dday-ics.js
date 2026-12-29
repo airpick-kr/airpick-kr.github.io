@@ -1,5 +1,5 @@
 /* =========================================================================
-   에어픽(AirPick) · 출국 D-Day 캘린더(.ics) 저장기
+   이륙보드 · 출국 D-Day 캘린더(.ics) 저장기
    -------------------------------------------------------------------------
    · 순수 계산 로직(DdayCalendar)과 화면 연결(DdayUI)을 나눠 둡니다.
      계산 로직만 tests/dday-ics.test.js 에서 그대로 검증합니다.
@@ -376,7 +376,7 @@
     var uidBase = 'airpick-dday-' + pad4(date.y) + pad2(date.m) + pad2(date.d) + '-' +
       pad2(time.hh) + pad2(time.mm) + (flight ? '-' + uidToken(flight) : '');
     var dtstamp = utcStampFromEpoch(options.now !== undefined ? options.now : Date.now());
-    var calendarName = '에어픽 출국 D-Day' + (flight ? ' ' + flight : '') + ' — ' + built.dest;
+    var calendarName = '이륙보드 출국 D-Day' + (flight ? ' ' + flight : '') + ' — ' + built.dest;
 
     var lines = [
       'BEGIN:VCALENDAR',

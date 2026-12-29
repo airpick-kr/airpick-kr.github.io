@@ -1,5 +1,5 @@
 /* =========================================================================
-   에어픽(AirPick) · 여권 발급·재발급 기간·수수료 계산기
+   이륙보드 · 여권 발급·재발급 기간·수수료 계산기
    -------------------------------------------------------------------------
    · 순수 계산 로직(AirPickPassportIssuance)과 화면 연결(PassportIssuanceUI)을 나눕니다.
      계산은 tests/passport-issuance.test.js 에서 검증합니다.
@@ -386,10 +386,10 @@
 
   /* ------------------------------------------------------------ 결과 HTML */
   function summaryText(r) {
-    if (!r || !r.valid) return '에어픽 여권 발급 기간·수수료 계산기 — 날짜와 나이를 입력하세요.\nairpick-kr.github.io/passport-issuance.html';
+    if (!r || !r.valid) return '이륙보드 여권 발급 기간·수수료 계산기 — 날짜와 나이를 입력하세요.\nairpick-kr.github.io/passport-issuance.html';
     var reason = reasonById(r.reasonId), way = wayById(r.wayId);
     var lines = [];
-    lines.push('[에어픽 여권 발급 기간·수수료 계산]');
+    lines.push('[이륙보드 여권 발급 기간·수수료 계산]');
     lines.push('- 입력: 만 ' + r.age + '세 · ' + (reason ? reason.label : '') + ' · ' + (way ? way.label : '') + ' · 접수 ' + r.date + ' · 출발 ' + (r.depart || '미정'));
     lines.push('- 판정: ' + r.badge);
     lines.push('- ' + r.headline);
@@ -495,7 +495,7 @@
       else if (result === 'copied') setStatus('공유 기능이 없는 브라우저라 결과를 복사했습니다.');
       else setStatus('공유하지 못했습니다. 결과 영역을 길게 눌러 복사하세요.');
     }
-    if (g.AirPickShare && g.AirPickShare.shareResult) g.AirPickShare.shareResult({ title: '에어픽 여권 발급 기간·수수료 계산', text: text }, done);
+    if (g.AirPickShare && g.AirPickShare.shareResult) g.AirPickShare.shareResult({ title: '이륙보드 여권 발급 기간·수수료 계산', text: text }, done);
     else copySummary();
   }
   function init() {

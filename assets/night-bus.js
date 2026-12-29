@@ -1,5 +1,5 @@
 /* =========================================================================
-   에어픽(AirPick) · 심야·새벽 공항버스 & 공항철도 첫차·막차 찾기
+   이륙보드 · 심야·새벽 공항버스 & 공항철도 첫차·막차 찾기
    -------------------------------------------------------------------------
    · 인천공항 T1·T2(서울 심야버스 4개 + 경기 심야버스 10개 + 공항철도)와
      김포공항(철도 5개 노선) 기준으로, 심야·새벽 도착/출발 시각에 맞는
@@ -951,7 +951,7 @@
   function summaryText(result) {
     var r = result || evaluate({});
     var lines = [];
-    lines.push('[에어픽] 심야·새벽 공항버스·공항철도 찾기 — ' + r.terminalLabel + ' · ' + (r.mode === 'arrive' ? '도착' : '출국') + ' ' + r.time + ' · ' + r.bufferLabel);
+    lines.push('[이륙보드] 심야·새벽 공항버스·공항철도 찾기 — ' + r.terminalLabel + ' · ' + (r.mode === 'arrive' ? '도착' : '출국') + ' ' + r.time + ' · ' + r.bufferLabel);
     lines.push((r.mode === 'arrive' ? '탑승 기준: ' : '공항 도착 마감: ') + r.readyTime);
     lines.push(r.badge + ' — ' + r.desc);
     if (r.rail && r.rail.items && r.rail.items.length) {
@@ -1263,7 +1263,7 @@
         : '복사가 막혔습니다. 결과를 길게 눌러 직접 복사하세요.';
     }
     if (g.AirPickShare && g.AirPickShare.shareResult) {
-      g.AirPickShare.shareResult({ title: '에어픽 심야버스·공항철도 검색 결과', text: text }, done);
+      g.AirPickShare.shareResult({ title: '이륙보드 심야버스·공항철도 검색 결과', text: text }, done);
     } else if (g.navigator && g.navigator.clipboard && g.navigator.clipboard.writeText) {
       g.navigator.clipboard.writeText(text).then(function () { done('copied'); }, function () { done(legacyCopy(text) ? 'copied' : 'failed'); });
     } else {

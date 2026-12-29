@@ -1,5 +1,5 @@
 /* =========================================================================
-   에어픽(AirPick) · 기내 액체류 100ml·oz 환산·지퍼백 계산기
+   이륙보드 · 기내 액체류 100ml·oz 환산·지퍼백 계산기
    -------------------------------------------------------------------------
    · 순수 계산 로직(AirPickLiquidCarryon)과 화면 연결(LiquidCarryonUI)을 나눕니다.
      계산은 tests/liquid-carryon.test.js 에서 검증합니다.
@@ -288,10 +288,10 @@
 
   /* ------------------------------------------------------------ 결과 HTML */
   function summaryText(r) {
-    if (!r || !r.valid) return '에어픽 기내 액체류 계산기 — 용기를 입력하세요.\nairpick-kr.github.io/liquid-carryon.html';
+    if (!r || !r.valid) return '이륙보드 기내 액체류 계산기 — 용기를 입력하세요.\nairpick-kr.github.io/liquid-carryon.html';
     var type = typeById(r.typeId), route = routeById(r.routeId);
     var lines = [];
-    lines.push('[에어픽 기내 액체류 100ml·oz 계산]');
+    lines.push('[이륙보드 기내 액체류 100ml·oz 계산]');
     lines.push('- 입력: ' + fmt(r.ml) + 'ml(' + r.oz + ' fl oz) × ' + r.count + '개 · ' + (type ? type.label : '') + ' · ' + (route ? route.label : ''));
     lines.push('- 판정: ' + r.badge);
     lines.push('- ' + r.headline);
@@ -424,7 +424,7 @@
       else setStatus('공유하지 못했습니다. 결과 영역을 길게 눌러 복사하세요.');
     }
     if (g.AirPickShare && g.AirPickShare.shareResult) {
-      g.AirPickShare.shareResult({ title: '에어픽 기내 액체류 100ml 계산', text: text }, done);
+      g.AirPickShare.shareResult({ title: '이륙보드 기내 액체류 100ml 계산', text: text }, done);
     } else {
       copySummary();
     }

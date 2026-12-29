@@ -1,5 +1,5 @@
 /* =========================================================================
-   에어픽(AirPick) · 경유·환승 시간 안전도 & 공항 밖 시내 나들이 판정기 (TransitLayover)
+   이륙보드 · 경유·환승 시간 안전도 & 공항 밖 시내 나들이 판정기 (TransitLayover)
    -------------------------------------------------------------------------
    · 순수 계산 로직(TransitLayover)과 화면 연결(TransitLayoverUI)을 나눠 둡니다.
      계산 로직은 tests/transit-layover.test.js 에서 검증합니다.
@@ -294,7 +294,7 @@
     if (!r || !r.ok) return '';
     var a = r.airport;
     var lines = [];
-    lines.push('[에어픽 환승 판정] ' + a.name + '(' + a.code + ')');
+    lines.push('[이륙보드 환승 판정] ' + a.name + '(' + a.code + ')');
     lines.push('환승 대기 ' + minutesText(r.layoverMin) + ' · 수하물 ' + (r.baggage === 'recheck' ? '찾아서 재위탁' : '자동 연결') + ' · ' + (r.terminalChange ? '다른 터미널로 이동' : '같은 터미널'));
     lines.push('→ 판정: ' + r.badge.label + ' (최소 권장 ' + minutesText(r.requiredMin) + ' 대비 ' + signedMinutes(r.slackMin) + ')');
     var reqParts = ['기본 ' + minutesText(r.mct) + '(' + a.mctRange + ')'];
@@ -315,7 +315,7 @@
       lines.push('· 무료 환승투어: 없음(공항 안에서 대기)');
     }
     lines.push('· 공항 안: ' + a.inAirport);
-    lines.push('※ 참고용 추정입니다. 항공사 최소 환승 시간(MCT)과 입국 가능 여부(비자·무비자)를 출발 전 확인하세요. (에어픽 ' + UPDATED + ' 기준)');
+    lines.push('※ 참고용 추정입니다. 항공사 최소 환승 시간(MCT)과 입국 가능 여부(비자·무비자)를 출발 전 확인하세요. (이륙보드 ' + UPDATED + ' 기준)');
     return lines.join('\n');
   }
 
@@ -556,7 +556,7 @@
         : '복사가 막혔습니다. 결과를 길게 눌러 직접 복사하세요.');
     }
     if (g.AirPickShare && g.AirPickShare.shareResult) {
-      g.AirPickShare.shareResult({ title: '에어픽 환승 시간 판정 결과', text: text }, done);
+      g.AirPickShare.shareResult({ title: '이륙보드 환승 시간 판정 결과', text: text }, done);
     } else if (g.navigator && g.navigator.clipboard && g.navigator.clipboard.writeText) {
       g.navigator.clipboard.writeText(text).then(function () { done('copied'); }, function () { done(legacyCopy(text) ? 'copied' : 'failed'); });
     } else {

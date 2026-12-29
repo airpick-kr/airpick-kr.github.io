@@ -1,5 +1,5 @@
 /* =========================================================================
-   에어픽(AirPick) · 2027 신정·설 연휴 해외여행지 날씨·옷차림 체크
+   이륙보드 · 2027 신정·설 연휴 해외여행지 날씨·옷차림 체크
    -------------------------------------------------------------------------
    · 순수 계산 로직(AirPickWinterWeather)과 화면 연결(WinterWeatherUI)을 나눕니다.
      계산은 tests/winter-weather.test.js 에서 검증합니다.
@@ -230,9 +230,9 @@
   }
 
   function summaryText(r) {
-    if (!r || !r.valid) return '에어픽 겨울 해외여행 날씨·옷차림 체크 — 여행지와 달을 골라 주세요.\nairpick-kr.github.io/winter-weather.html';
+    if (!r || !r.valid) return '이륙보드 겨울 해외여행 날씨·옷차림 체크 — 여행지와 달을 골라 주세요.\nairpick-kr.github.io/winter-weather.html';
     var lines = [];
-    lines.push('[에어픽 겨울 해외여행 날씨·옷차림 체크]');
+    lines.push('[이륙보드 겨울 해외여행 날씨·옷차림 체크]');
     lines.push('- 조건: ' + r.destName + ' · ' + monthById(r.monthId).short + ' · ' + r.days + '일');
     lines.push('- 판정: ' + r.badge);
     lines.push('- ' + r.headline);
@@ -323,7 +323,7 @@
       else if (result === 'copied') setStatus('공유 기능이 없는 브라우저라 결과를 복사했습니다.');
       else setStatus('공유하지 못했습니다. 결과 영역을 길게 눌러 복사하세요.');
     }
-    if (g.AirPickShare && g.AirPickShare.shareResult) g.AirPickShare.shareResult({ title: '에어픽 겨울 해외여행 날씨·옷차림 체크', text: text }, done);
+    if (g.AirPickShare && g.AirPickShare.shareResult) g.AirPickShare.shareResult({ title: '이륙보드 겨울 해외여행 날씨·옷차림 체크', text: text }, done);
     else copySummary();
   }
   function init() {

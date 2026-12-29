@@ -1,5 +1,5 @@
 /* =========================================================================
-   에어픽(AirPick) · 해외여행 일별 예산·환전·트래블카드 배분 계산기 (TripBudget)
+   이륙보드 · 해외여행 일별 예산·환전·트래블카드 배분 계산기 (TripBudget)
    -------------------------------------------------------------------------
    · 순수 계산 로직(TripBudget)과 화면 연결(TripBudgetUI)을 나눠 둡니다.
      계산 로직은 tests/trip-budget.test.js 에서 검증합니다.
@@ -334,7 +334,7 @@
     if (!result) return '';
     var cur = result.currency;
     var lines = [];
-    lines.push('[에어픽 여행 예산] ' + result.destLabel + ' · ' + result.nights + '박 ' + result.days + '일 · ' + result.people + '명 · ' + result.styleLabel);
+    lines.push('[이륙보드 여행 예산] ' + result.destLabel + ' · ' + result.nights + '박 ' + result.days + '일 · ' + result.people + '명 · ' + result.styleLabel);
     lines.push('· 1인 1일: ' + formatKrw(result.dailyPerPersonKrw) + ' (≈ ' + formatLocal(result.local.dailyPerPerson, cur) + ')');
     lines.push('· 1인 총: ' + formatKrw(result.perPersonKrw) + ' (≈ ' + formatLocal(result.local.perPerson, cur) + ')');
     lines.push('· ' + result.people + '명 전체: ' + formatKrw(result.totalKrw) + ' (≈ ' + formatLocal(result.local.total, cur) + ')');
@@ -394,7 +394,7 @@
   function ratesLabel() {
     var ui = g.FxUI && g.FxUI.state;
     if (ui && ui.live) return '실시간 환율' + (ui.rates && ui.rates.date ? ' ' + ui.rates.date + ' 기준' : '') + ' (open.er-api.com)';
-    return '에어픽 기준 환율 2026-12-17 확인값';
+    return '이륙보드 기준 환율 2026-12-17 확인값';
   }
 
   function renderDestOptions() {
@@ -588,7 +588,7 @@
         : '복사가 안 되면 결과의 금액을 직접 선택해 복사하세요.';
     }
     if (g.AirPickShare && g.AirPickShare.shareResult) {
-      g.AirPickShare.shareResult({ title: '에어픽 여행 예산 요약', text: text }, done);
+      g.AirPickShare.shareResult({ title: '이륙보드 여행 예산 요약', text: text }, done);
     } else {
       copySummary();
     }

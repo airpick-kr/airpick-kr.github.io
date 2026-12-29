@@ -1,5 +1,5 @@
 /* =========================================================================
-   에어픽(AirPick) · 항공사 초과 수하물 요금 & 캐리어 분배 계산기
+   이륙보드 · 항공사 초과 수하물 요금 & 캐리어 분배 계산기
    -------------------------------------------------------------------------
    · 순수 계산 로직(BaggageFeeCalc)과 화면 연결(BaggageFeeCalcUI)을 나눕니다.
      계산은 tests/baggage-fee-calc.test.js 에서 검증합니다.
@@ -584,9 +584,9 @@
 
   /* ------------------------------------------------------------ 요약 문구 */
   function summaryText(r) {
-    if (!r || !r.valid) return '에어픽 초과 수하물 요금 계산 — 입력값을 확인해 주세요.';
+    if (!r || !r.valid) return '이륙보드 초과 수하물 요금 계산 — 입력값을 확인해 주세요.';
     var lines = [];
-    lines.push('[에어픽] 초과 수하물 요금 · 캐리어 분배 계산');
+    lines.push('[이륙보드] 초과 수하물 요금 · 캐리어 분배 계산');
     lines.push(r.subline);
     lines.push('· 전체 ' + formatKg(r.totalKg) + ' · 무료 허용 ' + r.allowanceText);
     lines.push('· 지금 그대로: ' + formatWon(r.baseline.fee) + (r.baseline.excessKg > 0 ? ' (초과 ' + formatKg(r.baseline.excessKg) + ')' : ''));
@@ -601,7 +601,7 @@
       }
     }
     lines.push('· 결과 배분: ' + (r.optimized.target || r.bags).map(function (w, i) { return '가방 ' + (i + 1) + ' ' + formatKg(w); }).join(' · '));
-    lines.push('기준일 ' + UPDATED + ' · 참고 기준(항공사 공식 확인 필요) · 에어픽');
+    lines.push('기준일 ' + UPDATED + ' · 참고 기준(항공사 공식 확인 필요) · 이륙보드');
     return lines.join('\n');
   }
 
@@ -849,7 +849,7 @@
       else setStatus('공유하지 못했습니다. 결과 영역을 길게 눌러 복사하세요.');
     }
     if (g.AirPickShare && g.AirPickShare.shareResult) {
-      g.AirPickShare.shareResult({ title: '에어픽 초과 수하물 요금 계산', text: text }, done);
+      g.AirPickShare.shareResult({ title: '이륙보드 초과 수하물 요금 계산', text: text }, done);
     } else {
       copySummary();
     }

@@ -1,5 +1,5 @@
 /* =========================================================================
-   에어픽(AirPick) · 현장 대처 & 보상 청구 문구 생성기 (EmergencyPhrase)
+   이륙보드 · 현장 대처 & 보상 청구 문구 생성기 (EmergencyPhrase)
    -------------------------------------------------------------------------
    · 순수 데이터·조회 로직(EmergencyPhrase)과 화면 연결(EmergencyPhraseUI)을 나눠 둡니다.
      데이터·조회는 tests/emergency-phrase.test.js 에서 검증합니다.
@@ -411,7 +411,7 @@
     var lang = langById(langId);
     if (!sit || !lang) return '';
     var lines = [];
-    lines.push('[에어픽 현장 대처 문구] ' + sit.label + ' · ' + lang.label + ' (' + lang.native + ')');
+    lines.push('[이륙보드 현장 대처 문구] ' + sit.label + ' · ' + lang.label + ' (' + lang.native + ')');
     lines.push(sit.summary);
     lines.push('');
     lines.push('■ 현장에서 보여 주거나 따라 읽기');
@@ -431,7 +431,7 @@
     lines.push('');
     lines.push('■ 외교부 영사콜센터 (24시간, 한국어): ' + CONSULAR_PHONE);
     lines.push('현지 긴급번호: ' + (lang.emergencyNote || ''));
-    lines.push('기준일 ' + UPDATED + ' · 에어픽 여행 도구 travel.html#emergency-phrase');
+    lines.push('기준일 ' + UPDATED + ' · 이륙보드 여행 도구 travel.html#emergency-phrase');
     return lines.join('\n');
   }
 
@@ -695,7 +695,7 @@
         : '복사하지 못했습니다. 문장을 길게 눌러 직접 복사해 주세요.');
     }
     if (g.AirPickShare && g.AirPickShare.shareResult) {
-      g.AirPickShare.shareResult({ title: '에어픽 해외 현장 대처 문구', text: text }, done);
+      g.AirPickShare.shareResult({ title: '이륙보드 해외 현장 대처 문구', text: text }, done);
     } else if (g.AirPickShare && g.AirPickShare.copyText) {
       g.AirPickShare.copyText(text, function (ok) { done(ok ? 'copied' : 'failed'); });
     } else if (navigator && navigator.clipboard && navigator.clipboard.writeText) {

@@ -1,9 +1,9 @@
 /* =========================================================================
-   에어픽(AirPick) · 여권 유효기간·만료 D-day 체크 계산기
+   이륙보드 · 여권 유효기간·만료 D-day 체크 계산기
    -------------------------------------------------------------------------
    · 순수 계산 로직(AirPickPassportValidity)과 화면 연결(PassportValidityUI)을 나눕니다.
      계산은 tests/passport-validity.test.js 에서 검증합니다.
-   · 여행지별 여권 잔여 유효기간 규정은 에어픽 「취항지 시차·입국서류」
+   · 여행지별 여권 잔여 유효기간 규정은 이륙보드 「취항지 시차·입국서류」
      (assets/destinations.js, 2026-12-18 공식 안내 확인)의 20개 취항지 기준을 따릅니다.
      일본·미국·영국·호주는 '체류 기간 동안 유효'(6개월 권장), 대만·태국·베트남·필리핀·
      싱가포르·인도네시아는 '입국일 기준 6개월 이상', 홍콩은 '체류 기간 외 1개월 이상',
@@ -263,9 +263,9 @@
   /* ------------------------------------------------------------ 요약·결과 HTML */
   function summaryText(result) {
     var r = result;
-    if (!r || !r.ok) return '에어픽 여권 유효기간 체크 — 여권 만료일과 출국·귀국일을 넣으면 여행지 규정에 맞는지 판정합니다.';
+    if (!r || !r.ok) return '이륙보드 여권 유효기간 체크 — 여권 만료일과 출국·귀국일을 넣으면 여행지 규정에 맞는지 판정합니다.';
     var lines = [];
-    lines.push('에어픽 여권 유효기간 체크 (' + r.today + ' 기준)');
+    lines.push('이륙보드 여권 유효기간 체크 (' + r.today + ' 기준)');
     lines.push(r.dest.label + ' · ' + r.dest.rule + (r.dest.note ? ' (' + r.dest.note + ')' : ''));
     lines.push('판정: ' + r.statusLabel + ' — ' + r.headline);
     lines.push('여권 만료일 ' + formatDot(r.expiry) + ' · 만료까지 ' + (r.dday >= 0 ? 'D-' + r.dday : 'D+' + (-r.dday)) + '일');
@@ -276,7 +276,7 @@
     if (r.destId === 'france' && r.issued10yDate) {
       lines.push('솅겐 발급 10년 규칙: 발급 10년 되는 날 ' + formatDot(r.issued10yDate) + (r.issueTooOld ? ' — 귀국일보다 이릅니다(요건 미달)' : ' — 귀국일보다 늦어 충족'));
     }
-    lines.push('출처: 외교부 해외안전여행·각국 대사관 안내(에어픽 2026-12-18 확인) · 참고용 판정');
+    lines.push('출처: 외교부 해외안전여행·각국 대사관 안내(이륙보드 2026-12-18 확인) · 참고용 판정');
     lines.push('airpick-kr.github.io/passport-validity.html');
     return lines.join('\n');
   }
@@ -438,7 +438,7 @@
       else setStatus('공유하지 못했습니다. 결과 영역을 길게 눌러 복사하세요.');
     }
     if (g.AirPickShare && g.AirPickShare.shareResult) {
-      g.AirPickShare.shareResult({ title: '에어픽 여권 유효기간 체크', text: text }, done);
+      g.AirPickShare.shareResult({ title: '이륙보드 여권 유효기간 체크', text: text }, done);
     } else {
       copySummary();
     }

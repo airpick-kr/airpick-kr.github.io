@@ -1,5 +1,5 @@
 /* =========================================================================
-   에어픽(AirPick) · 출국 D-day 체크리스트
+   이륙보드 · 출국 D-day 체크리스트
    -------------------------------------------------------------------------
    · 항목 데이터와 계산 로직(Checklist)은 화면과 분리해 tests/checklist.test.js 에서 검증합니다.
    · 체크 상태는 브라우저 로컬 저장소(airpick.checklist.v1)에만 저장되고 서버로 보내지 않습니다.
@@ -41,7 +41,7 @@
     { id: 'boarding-pass', group: 'day', text: '탑승권·e-티켓을 휴대폰에 저장하고 오프라인에서 열리는지 확인', hint: '공항 와이파이가 느릴 때를 대비해 화면 캡처나 PDF로도 보관하세요.' },
     { id: 'transport', group: 'day', text: '공항 가는 첫차·막차 시각과 소요 시간 확인', hint: '공항철도 첫차는 서울역 기준 05:20(일반), 직통 06:00입니다.' },
     { id: 'arrival', group: 'day', text: '공항 도착 시각 정하기 (국제선 출발 2시간 30분~3시간 전, 국내선 1시간 전)', hint: '성수기·연휴·유아 동반·서류 확인이 필요하면 3시간 전보다 여유 있게 도착하세요.' },
-    { id: 'weather', group: 'day', text: '출발일 날씨와 지연·결항 여부 확인', hint: '에어픽 운항표와 공항 날씨에서 같은 날 상황을 볼 수 있습니다.' },
+    { id: 'weather', group: 'day', text: '출발일 날씨와 지연·결항 여부 확인', hint: '이륙보드 운항표와 공항 날씨에서 같은 날 상황을 볼 수 있습니다.' },
     { id: 'documents', group: 'day', text: '여권·탑승권·지갑을 한 곳에 챙기기', hint: '여권은 유효기간과 이름 표기를 탑승권과 대조하세요.' },
     { id: 'bags-check', group: 'day', text: '위탁 가방에 보조배터리·라이터가 없는지 마지막 확인', hint: '카운터에서 적발되면 다시 꺼내야 하고, 항공사에 따라 추가 확인이 필요합니다.' },
     { id: 'security', group: 'day', text: '액체류 지퍼백과 노트북을 꺼내기 쉽게 정리', hint: '보안검색대에서 노트북·태블릿은 꺼내는 공항이 많습니다.' },
@@ -120,7 +120,7 @@
     var total = ITEMS.length;
     var n = countDone(map);
     var pct = percent(map);
-    var lines = ['[에어픽 출국 D-day 체크리스트]'];
+    var lines = ['[이륙보드 출국 D-day 체크리스트]'];
     lines.push(n + ' / ' + total + ' 완료 (' + pct + '%)');
     for (var g = 0; g < GROUPS.length; g++) {
       var items = itemsOf(GROUPS[g].id);
@@ -280,7 +280,7 @@
         : '복사가 막혔습니다. 체크리스트를 길게 눌러 직접 복사하세요.');
     }
     if (g.AirPickShare && g.AirPickShare.shareResult) {
-      g.AirPickShare.shareResult({ title: '에어픽 출국 D-day 체크리스트', text: text }, done);
+      g.AirPickShare.shareResult({ title: '이륙보드 출국 D-day 체크리스트', text: text }, done);
     } else {
       var ok = legacyCopy(text);
       done(ok ? 'copied' : 'failed');

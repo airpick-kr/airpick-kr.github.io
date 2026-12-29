@@ -1,5 +1,5 @@
 /* =========================================================================
-   에어픽(AirPick) · 인천·김포·김해 공항 편의시설 위치 가이드(TerminalFacilities)
+   이륙보드 · 인천·김포·김해 공항 편의시설 위치 가이드(TerminalFacilities)
    -------------------------------------------------------------------------
    · 순수 데이터·로직(TerminalFacilities)과 화면 연결(TerminalGuideUI)을 분리합니다.
      데이터와 검색·집계는 tests/terminal-guide.test.js 에서 검증합니다.
@@ -589,7 +589,7 @@
     var t = terminalById(terminal);
     var found = search({ terminal: terminal, cat: cat, query: query });
     var lines = [];
-    lines.push('[에어픽 공항 편의시설] ' + (t ? t.label : terminal) + ' · ' + (cat === 'all' ? '전체 시설' : catLabel(cat)) +
+    lines.push('[이륙보드 공항 편의시설] ' + (t ? t.label : terminal) + ' · ' + (cat === 'all' ? '전체 시설' : catLabel(cat)) +
       (query ? ' · 검색어 “' + query + '”' : '') + ' ' + found.length + '곳');
     for (var i = 0; i < found.length && i < 10; i++) {
       var it = found[i];
@@ -765,7 +765,7 @@
         : '복사가 막혔습니다. 화면의 시설을 길게 눌러 직접 복사하세요.');
     }
     if (g.AirPickShare && g.AirPickShare.shareResult) {
-      g.AirPickShare.shareResult({ title: '에어픽 공항 편의시설 위치', text: text }, done);
+      g.AirPickShare.shareResult({ title: '이륙보드 공항 편의시설 위치', text: text }, done);
     } else if (g.AirPickShare && g.AirPickShare.copyText) {
       g.AirPickShare.copyText(text, function (ok) { done(ok ? 'copied' : 'failed'); });
     } else if (navigator && navigator.clipboard && navigator.clipboard.writeText) {

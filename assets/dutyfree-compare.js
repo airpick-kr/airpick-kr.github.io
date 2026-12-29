@@ -1,5 +1,5 @@
 /* =========================================================================
-   에어픽(AirPick) · 공항 면세점 주류·향수·담배 한도 & 시중가 비교 체크기
+   이륙보드 · 공항 면세점 주류·향수·담배 한도 & 시중가 비교 체크기
    -------------------------------------------------------------------------
    · 면세점에서 살 주류·향수·담배(와 기타 물품)를 줄별로 넣으면
      1) 별도 면세 한도 — 술: 합계 2L 이하 & 총 가격 $400 이하(2025-03-21
@@ -584,7 +584,7 @@
   function summaryText(result) {
     var r = result || evaluate({});
     var lines = [];
-    lines.push('[에어픽] 면세점 주류·향수·담배 한도 & 시중가 비교 — ' + r.badge);
+    lines.push('[이륙보드] 면세점 주류·향수·담배 한도 & 시중가 비교 — ' + r.badge);
     lines.push('환율 1 USD = ' + formatRate(r.fx) + '원 (' + r.fxPeriod + ' 고시환율) · ' + (r.declare ? '자진신고 반영' : '미신고 적발 기준'));
     if (r.empty) {
       lines.push('담은 품목이 없습니다.');
@@ -974,7 +974,7 @@
         : '복사가 막혔습니다. 결과를 길게 눌러 직접 복사하세요.';
     }
     if (g.AirPickShare && g.AirPickShare.shareResult) {
-      g.AirPickShare.shareResult({ title: '에어픽 면세 한도·절약액 비교 결과', text: text }, done);
+      g.AirPickShare.shareResult({ title: '이륙보드 면세 한도·절약액 비교 결과', text: text }, done);
     } else if (g.navigator && g.navigator.clipboard && g.navigator.clipboard.writeText) {
       g.navigator.clipboard.writeText(text).then(function () { done('copied'); }, function () { done(legacyCopy(text) ? 'copied' : 'failed'); });
     } else {

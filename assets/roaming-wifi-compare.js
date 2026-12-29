@@ -1,5 +1,5 @@
 /* =========================================================================
-   에어픽(AirPick) · 통신사 로밍 vs 해외 eSIM vs 포켓와이파이 3종 손익 비교기
+   이륙보드 · 통신사 로밍 vs 해외 eSIM vs 포켓와이파이 3종 손익 비교기
    -------------------------------------------------------------------------
    · 여행지 9개국 · 여행 일수 1~30일 · 함께 쓰는 인원 1~5명 ·
      하루 데이터 사용량(가벼움 1GB / 보통 2~3GB / 넉넉 5GB 이상·무제한) ·
@@ -588,7 +588,7 @@
   function summaryText(result) {
     var r = result || computeRwc({});
     var lines = [];
-    lines.push('[에어픽] 통신 3방식 비교 — ' + comboHeadline({ days: r.days, people: r.people }, r.country, r.tier) +
+    lines.push('[이륙보드] 통신 3방식 비교 — ' + comboHeadline({ days: r.days, people: r.people }, r.country, r.tier) +
       ' · 한국 번호 인증 ' + (r.needKorean ? '필요' : '필요 없음'));
     lines.push('1순위 추천: ' + r.best.label + (r.best.product ? ' (' + r.best.product + ')' : '') +
       ' — 총 ' + formatWon(r.best.total) + ' · 1인 ' + formatWon(r.best.perPerson));
@@ -798,7 +798,7 @@
         : '복사가 막혔습니다. 결과를 길게 눌러 직접 복사하세요.';
     }
     if (g.AirPickShare && g.AirPickShare.shareResult) {
-      g.AirPickShare.shareResult({ title: '에어픽 로밍·eSIM·포켓와이파이 3종 비교 결과', text: text }, done);
+      g.AirPickShare.shareResult({ title: '이륙보드 로밍·eSIM·포켓와이파이 3종 비교 결과', text: text }, done);
     } else if (g.navigator && g.navigator.clipboard && g.navigator.clipboard.writeText) {
       g.navigator.clipboard.writeText(text).then(function () { done('copied'); }, function () { done(legacyCopy(text) ? 'copied' : 'failed'); });
     } else {

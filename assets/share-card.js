@@ -1,9 +1,9 @@
 /* =========================================================================
-   에어픽(AirPick) — 결과 공유 이미지 카드(1080×1080 PNG) 생성기
+   이륙보드 — 결과 공유 이미지 카드(1080×1080 PNG) 생성기
    -------------------------------------------------------------------------
    · 외부 서버 전송·외부 이미지 없이 브라우저 Canvas API(도형·텍스트·인라인
      벡터)만으로 카드를 그립니다. tainted canvas 가 생길 요소가 없습니다.
-   · 카드 내용: 사이트명(에어픽)·도구명, 핵심 판정 배지, 요약 결과,
+   · 카드 내용: 사이트명(이륙보드)·도구명, 핵심 판정 배지, 요약 결과,
      세부 항목 3~6줄, 기준일·참고용 안내, 하단 URL(airpick-kr.github.io/...).
    · 모바일 Web Share API(files)를 지원하면 이미지 파일로 공유하고,
      지원하지 않으면 <a download>로 PNG 저장 + 토스트 안내를 띄웁니다.
@@ -134,7 +134,7 @@
       lines.push(line);
     }
     var tone = String(d.tone || 'info').toLowerCase();
-    var tool = clean(d.tool) || '에어픽 여행 도구';
+    var tool = clean(d.tool) || '이륙보드 여행 도구';
     var badge = clean(d.badge);
     var headline = clean(d.headline);
     var url = clean(d.url) || 'airpick-kr.github.io';
@@ -143,7 +143,7 @@
     var filename = clean(d.filename) || 'airpick-card.png';
     if (!/\.png$/i.test(filename)) filename += '.png';
     return {
-      site: clean(d.site) || '에어픽 AirPick',
+      site: clean(d.site) || '이륙보드',
       tagline: clean(d.tagline) || '공항·여행 도구 · 무료 계산기',
       tool: tool,
       tone: tone,
@@ -173,7 +173,7 @@
     /* 헤더 — 브랜드 마크(벡터 비행기) + 사이트명 */
     ops.push({ op: 'rect', x: 64, y: 52, w: 68, h: 68, r: 18, fill: P.accent });
     ops.push({ op: 'poly', pts: [[82, 93], [118, 72], [104, 108], [96, 94]], fill: '#ffffff' });
-    ops.push({ op: 'text', x: 152, y: 84, text: '에어픽 AirPick', size: 36, weight: 800, color: '#ffffff' });
+    ops.push({ op: 'text', x: 152, y: 84, text: '이륙보드', size: 36, weight: 800, color: '#ffffff' });
     ops.push({ op: 'text', x: 152, y: 118, text: d.tagline, size: 20, weight: 500, color: P.skySoft });
 
     /* 카드(클린 화이트) — 보딩패스 감성의 펀치 노치 + 점선 */
@@ -341,7 +341,7 @@
       }
       if (canShareFiles) {
         try {
-          var p = nav.share({ files: [file], title: '에어픽 — ' + d.tool, text: d.headline + ' · ' + d.url });
+          var p = nav.share({ files: [file], title: '이륙보드 — ' + d.tool, text: d.headline + ' · ' + d.url });
           if (p && typeof p.then === 'function') {
             p.then(function () { finish('shared'); }, function (err) {
               if (err && err.name === 'AbortError') { finish('cancel'); return; }
@@ -599,10 +599,10 @@
   }
 
   function toolNameFor(btn, root) {
-    if (typeof document === 'undefined') return '에어픽 여행 도구';
+    if (typeof document === 'undefined') return '이륙보드 여행 도구';
     var h1s = document.querySelectorAll('h1');
     var rows = document.querySelectorAll('.calc__actions, .cl__actions, .pk__actions, .ed__actions, .ep__actions');
-    if (rows.length <= 1 && h1s.length === 1) return cleanHeading(h1s[0].textContent) || '에어픽 여행 도구';
+    if (rows.length <= 1 && h1s.length === 1) return cleanHeading(h1s[0].textContent) || '이륙보드 여행 도구';
     var hs = document.querySelectorAll('h1, h2, h3');
     var best = '';
     for (var i = 0; i < hs.length; i++) {
@@ -611,7 +611,7 @@
       if (h === btn || (h.compareDocumentPosition && (h.compareDocumentPosition(btn) & 4))) best = textOf(h);
     }
     if (best) return cleanHeading(best);
-    return h1s.length ? cleanHeading(h1s[0].textContent) : '에어픽 여행 도구';
+    return h1s.length ? cleanHeading(h1s[0].textContent) : '이륙보드 여행 도구';
   }
 
   function urlLabelFor() {

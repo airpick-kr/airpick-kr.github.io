@@ -1,5 +1,5 @@
 /* =========================================================================
-   에어픽(AirPick) · 항공사별 터미널·셀프백드랍·공항 도착 시각 계산기 (CheckinGuide)
+   이륙보드 · 항공사별 터미널·셀프백드랍·공항 도착 시각 계산기 (CheckinGuide)
    -------------------------------------------------------------------------
    · 순수 데이터·로직(CheckinGuide)과 화면 연결(CheckinGuideUI)을 분리합니다.
      데이터·계산은 tests/checkin-guide.test.js 에서 검증합니다.
@@ -788,10 +788,10 @@
 
   function summaryText(plan, airline) {
     if (!plan || !plan.ok) {
-      return '[에어픽] 항공사별 터미널·공항 도착 시각 계산기 — 출발 시각을 넣으면 공항 도착·집 출발 시각을 계산합니다.\nairpick-kr.github.io/travel.html#checkin-guide';
+      return '[이륙보드] 항공사별 터미널·공항 도착 시각 계산기 — 출발 시각을 넣으면 공항 도착·집 출발 시각을 계산합니다.\nairpick-kr.github.io/travel.html#checkin-guide';
     }
     var lines = [];
-    lines.push('[에어픽] 공항 도착·집 출발 시각 — ' + (airline ? airline.name + ' (' + airline.code + ') · ' : '') +
+    lines.push('[이륙보드] 공항 도착·집 출발 시각 — ' + (airline ? airline.name + ' (' + airline.code + ') · ' : '') +
       plan.departClock + ' ' + plan.lineLabel + ' 출발');
     lines.push('공항 도착 권장: ' + dayOffsetText(plan.airportArriveDayOffset) + plan.airportArriveClock +
       ' (출발 ' + plan.totalLeadText + ' 전)');
@@ -883,7 +883,7 @@
         : '복사가 막혔습니다. 결과를 길게 눌러 직접 복사하세요.';
     }
     if (g.AirPickShare && g.AirPickShare.shareResult) {
-      g.AirPickShare.shareResult({ title: '에어픽 공항 도착·집 출발 시각', text: text }, done);
+      g.AirPickShare.shareResult({ title: '이륙보드 공항 도착·집 출발 시각', text: text }, done);
     } else if (g.navigator && g.navigator.clipboard && g.navigator.clipboard.writeText) {
       g.navigator.clipboard.writeText(text).then(function () { done('copied'); }, function () { done(legacyCopy(text) ? 'copied' : 'failed'); });
     } else {

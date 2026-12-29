@@ -1,5 +1,5 @@
 /* =========================================================================
-   에어픽(AirPick) · 기내 수하물·보조배터리 항공사별 규격 체크기 (CarryOnBatteryCheck)
+   이륙보드 · 기내 수하물·보조배터리 항공사별 규격 체크기 (CarryOnBatteryCheck)
    -------------------------------------------------------------------------
    · 순수 데이터·판정 로직(CarryOnBatteryCheck)과 화면 연결(CarryOnBatteryCheckUI)을
      분리합니다. 데이터·계산은 tests/carryon-battery-check.test.js 에서 검증합니다.
@@ -428,7 +428,7 @@
     var r = result || evaluate({});
     var a = r.airline;
     var lines = [];
-    lines.push('[에어픽 기내 수하물·보조배터리 판정] ' + a.name + (a.code ? '(' + a.code + ')' : ''));
+    lines.push('[이륙보드 기내 수하물·보조배터리 판정] ' + a.name + (a.code ? '(' + a.code + ')' : ''));
     if (r.size) {
       lines.push('· 캐리어 ' + r.size.sorted.map(formatNumber).join('×') + 'cm · 세 변 합 ' + formatNumber(r.size.sum) + 'cm → ' +
         (r.size.ok ? '기준 이내' : '기준 초과 +' + formatNumber(r.size.overCm) + 'cm'));
@@ -625,7 +625,7 @@
       else setStatus('공유하지 못했습니다. 결과 영역을 길게 눌러 복사하세요.');
     }
     if (g.AirPickShare && g.AirPickShare.shareResult) {
-      g.AirPickShare.shareResult({ title: '에어픽 기내 수하물·보조배터리 판정', text: text }, done);
+      g.AirPickShare.shareResult({ title: '이륙보드 기내 수하물·보조배터리 판정', text: text }, done);
     } else {
       copySummary();
     }

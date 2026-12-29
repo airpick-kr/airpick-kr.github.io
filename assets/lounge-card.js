@@ -1,5 +1,5 @@
 /* =========================================================================
-   에어픽(AirPick) · 공항 라운지 카드·PP 손익 계산기 & 국내 공항 제휴 라운지 안내 (LoungeCard)
+   이륙보드 · 공항 라운지 카드·PP 손익 계산기 & 국내 공항 제휴 라운지 안내 (LoungeCard)
    -------------------------------------------------------------------------
    · 순수 계산 로직(LoungeCard)과 화면 연결(LoungeCardUI)을 나눠 둡니다.
      계산 로직은 tests/lounge-card.test.js 에서 검증합니다.
@@ -14,7 +14,7 @@
    · 모델: 왕복 1회 = 출국·귀국 출발 2편 = 라운지 이용 기회 2회.
      카드 무료 혜택은 카드 소지자 본인 1명에만 적용된다고 보고, 동반자는 보수적으로
      1인 1회 정가 결제로 계산합니다(카드별로 동반 1인 무료·할인 조건이 다를 수 있음).
-     환율 기본값은 에어픽 내장 기준 환율(2026-12-17, open.er-api.com)입니다.
+     환율 기본값은 이륙보드 내장 기준 환율(2026-12-17, open.er-api.com)입니다.
      기준일 2026-12-20.
    ========================================================================= */
 (function (g) {
@@ -316,7 +316,7 @@
     if (!r || !r.ok) return '';
     var mode = modeById(r.mode);
     var lines = [];
-    lines.push('[에어픽 라운지 카드 손익] 왕복 ' + r.trips + '회 · 라운지 이용 기회 ' + r.visits + '회 · 1회 ' + r.partyN + '명');
+    lines.push('[이륙보드 라운지 카드 손익] 왕복 ' + r.trips + '회 · 라운지 이용 기회 ' + r.visits + '회 · 1회 ' + r.partyN + '명');
     lines.push('· 방식: ' + mode.label + (r.mode === 'free' || r.mode === 'spend' ? ' (연 ' + r.freeVisits + '회)' : ''));
     if (r.mode === 'spend') lines.push('· 전월실적 조건: ' + (r.spendMet ? '충족' : '미충족(무료 혜택 없음)'));
     lines.push('· 판정: ' + r.verdictLabel + ' (' + signedWon(r.savings) + ')');
@@ -328,7 +328,7 @@
     lines.push('· 정가 결제 시 연간 총 지출: ' + won(r.cashTotal));
     if (r.fee > 0) lines.push('· 본전 기준: 무료 ' + r.breakEvenVisits + '회(' + won(r.breakEvenValue) + ')면 연회비 회수' + (r.shortBy > 0 ? ' — 현재 ' + r.shortBy + '회 부족' : ' — 충분'));
     lines.push('· 4가지 방식 비교: ' + r.modes.map(function (m) { return m.label + ' ' + won(m.totalCost) + ' (' + m.verdictLabel + ')'; }).join(' / '));
-    lines.push('※ 참고용 추정입니다. 무료 횟수·전월실적·동반자 조건은 카드사 약관에 따라 다릅니다. 환율 US$1 = ' + numText(r.fx) + '원(에어픽 ' + FX_DATE + ' 기준값).');
+    lines.push('※ 참고용 추정입니다. 무료 횟수·전월실적·동반자 조건은 카드사 약관에 따라 다릅니다. 환율 US$1 = ' + numText(r.fx) + '원(이륙보드 ' + FX_DATE + ' 기준값).');
     return lines.join('\n');
   }
 
@@ -676,7 +676,7 @@
         : '복사가 막혔습니다. 결과를 길게 눌러 직접 복사하세요.');
     }
     if (g.AirPickShare && g.AirPickShare.shareResult) {
-      g.AirPickShare.shareResult({ title: '에어픽 라운지 카드·PP 손익 계산 결과', text: text }, done);
+      g.AirPickShare.shareResult({ title: '이륙보드 라운지 카드·PP 손익 계산 결과', text: text }, done);
     } else if (g.navigator && g.navigator.clipboard && g.navigator.clipboard.writeText) {
       g.navigator.clipboard.writeText(text).then(function () { done('copied'); }, function () { done(legacyCopy(text) ? 'copied' : 'failed'); });
     } else {

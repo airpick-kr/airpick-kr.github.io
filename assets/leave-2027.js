@@ -1,5 +1,5 @@
 /* =========================================================================
-   에어픽(AirPick) · 2027 황금연휴·설 연휴 연차 조합 여행일 계산기
+   이륙보드 · 2027 황금연휴·설 연휴 연차 조합 여행일 계산기
    -------------------------------------------------------------------------
    · 순수 계산 로직(AirPickLeave2027)과 화면 연결(Leave2027UI)을 나눕니다.
      계산은 tests/leave-2027.test.js 에서 검증합니다.
@@ -373,11 +373,11 @@
 
   function summaryText(result) {
     var r = result;
-    if (!r || !r.best) return '에어픽 2027 연차 조합 — 연차 일수를 고르면 최대 연휴와 예약 골든타임이 나옵니다.';
+    if (!r || !r.best) return '이륙보드 2027 연차 조합 — 연차 일수를 고르면 최대 연휴와 예약 골든타임이 나옵니다.';
     var b = r.best;
     var bk = b.booking;
     var lines = [];
-    lines.push('에어픽 2027 황금연휴 연차 조합 (연차 ' + r.leaveDays + '일 · ' + r.routeLabel + ' · ' + r.today + ' 기준)');
+    lines.push('이륙보드 2027 황금연휴 연차 조합 (연차 ' + r.leaveDays + '일 · ' + r.routeLabel + ' · ' + r.today + ' 기준)');
     lines.push('최대 ' + b.days + '일 — ' + formatDot(b.start) + ' ~ ' + formatDot(b.end) + ' · ' + b.label);
     lines.push('연차 사용일: ' + leaveListText(b.leaveDates) + ' (' + b.leaveDays + '일)');
     lines.push('출국 추천일 ' + formatShort(b.start) + ' · 예약 골든타임 ' + formatDot(bk.goldDate) + ' (' + (bk.status === 'wait' ? 'D-' + bk.goldDday + ' 남음' : bk.status === 'passed' ? '지남' : '지난 일정') + ', ' + bk.routeLabel + ' ' + bk.windowDays + '일 전)');
@@ -556,7 +556,7 @@
       else setStatus('공유하지 못했습니다. 결과 영역을 길게 눌러 복사하세요.');
     }
     if (g.AirPickShare && g.AirPickShare.shareResult) {
-      g.AirPickShare.shareResult({ title: '에어픽 2027 황금연휴 연차 조합', text: text }, done);
+      g.AirPickShare.shareResult({ title: '이륙보드 2027 황금연휴 연차 조합', text: text }, done);
     } else {
       copySummary();
     }

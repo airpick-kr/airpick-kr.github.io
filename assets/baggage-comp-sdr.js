@@ -1,5 +1,5 @@
 /* =========================================================================
-   에어픽(AirPick) · 수하물 파손·분실·지연 보상 한도 계산기 (SDR)
+   이륙보드 · 수하물 파손·분실·지연 보상 한도 계산기 (SDR)
    -------------------------------------------------------------------------
    · 순수 계산 로직(AirPickBaggageCompSDR)과 화면 연결(BaggageCompSDRUI)을 나눕니다.
      계산은 tests/baggage-comp-sdr.test.js 에서 검증합니다.
@@ -10,7 +10,7 @@
      1 SDR). 제911조 통지 기한 — 파손 즉시(발견 어려우면 7일), 연착 21일.
    · 1 SDR 원화 환산: IMF SDR 평가 바스켓(Rule O-1, 2022-08-01~2027-07-31)의
      0.57813 USD + 0.37379 EUR + 1.0993 CNY + 13.452 JPY + 0.080870 GBP를
-     에어픽 환율(open.er-api.com, 실패 시 2026-12-17 09:02 KST 내장값)로 합산합니다.
+     이륙보드 환율(open.er-api.com, 실패 시 2026-12-17 09:02 KST 내장값)로 합산합니다.
    · 기준일 2026-12-23. 한도는 배상 상한이며, 입증한 실제 손해액 범위에서 인정됩니다.
      항공사 약관·개별 사안에 따라 달라질 수 있어 참고용으로만 쓰세요.
    ========================================================================= */
@@ -240,9 +240,9 @@
 
   function summaryText(result) {
     var r = result;
-    if (!r || !r.ok) return '에어픽 수하물 보상 한도 계산기 — 노선과 손해액을 넣으면 몬트리올 협약·상법 한도를 계산합니다.';
+    if (!r || !r.ok) return '이륙보드 수하물 보상 한도 계산기 — 노선과 손해액을 넣으면 몬트리올 협약·상법 한도를 계산합니다.';
     var lines = [];
-    lines.push('에어픽 수하물 파손·분실·지연 보상 한도 (' + r.today + ' 기준)');
+    lines.push('이륙보드 수하물 파손·분실·지연 보상 한도 (' + r.today + ' 기준)');
     lines.push(r.routeLabel + ' · ' + r.kindLabel);
     lines.push('적용 한도: ' + formatWon(r.limitKrw) + ' (' + groupDigits(r.limitSdr) + ' SDR · 1 SDR = ' + groupDigits(Math.round(r.sdrKrw * 100) / 100) + '원)');
     if (r.usingDeclared) lines.push('예정가액 신고액 ' + formatWon(r.declared) + ' 적용 → 배상 한도 ' + formatWon(r.effectiveLimit));
@@ -281,7 +281,7 @@
 
     html += '<ul class="bcs__rows">';
     html += '<li><span class="bcs__row-name">SDR 환산</span><strong>1 SDR = ' + esc(groupDigits(Math.round(r.sdrKrw * 100) / 100)) + '원</strong>' +
-      '<em>IMF SDR 바스켓(0.57813 USD + 0.37379 EUR + 1.0993 CNY + 13.452 JPY + 0.080870 GBP) × 에어픽 환율</em></li>';
+      '<em>IMF SDR 바스켓(0.57813 USD + 0.37379 EUR + 1.0993 CNY + 13.452 JPY + 0.080870 GBP) × 이륙보드 환율</em></li>';
     html += '<li><span class="bcs__row-name">적용 근거</span><strong>' + esc(r.basis) + '</strong><em>' + (r.route === 'intl' ? '출발지·도착지가 모두 협약 당사국인 국제선' : '출발지·도착지·중간 착륙지가 모두 국내인 운송') + '</em></li>';
     html += '<li class="bcs__row--' + (r.noticeStatus === 'passed' ? 'passed' : 'open') + '"><span class="bcs__row-name">통지 기한</span><strong>' + esc(noticeLine(r)) + '</strong>' +
       '<em>수령일 ' + esc(formatDot(r.received)) + (r.receivedGiven ? '' : ' (오늘 기준)') + ' · ' + esc(r.noticeRule) + '</em></li>';
@@ -400,7 +400,7 @@
       else setStatus('공유하지 못했습니다. 결과 영역을 길게 눌러 복사하세요.');
     }
     if (g.AirPickShare && g.AirPickShare.shareResult) {
-      g.AirPickShare.shareResult({ title: '에어픽 수하물 보상 한도 계산', text: text }, done);
+      g.AirPickShare.shareResult({ title: '이륙보드 수하물 보상 한도 계산', text: text }, done);
     } else {
       copySummary();
     }

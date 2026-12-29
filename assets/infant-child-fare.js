@@ -1,5 +1,5 @@
 /* =========================================================================
-   에어픽(AirPick) · 국제선 유아·소아 항공권 요금·무료 수하물·유모차 비교기
+   이륙보드 · 국제선 유아·소아 항공권 요금·무료 수하물·유모차 비교기
    -------------------------------------------------------------------------
    · 순수 계산 로직(AirPickInfantChildFare)과 화면 연결(InfantChildFareUI)을 나눕니다.
      계산은 tests/infant-child-fare.test.js 에서 검증합니다.
@@ -345,10 +345,10 @@
 
   /* ------------------------------------------------------------ 결과 HTML */
   function summaryText(r) {
-    if (!r || !r.valid) return '에어픽 유아·소아 항공권 체크 — 아이 나이를 입력하세요.\nairpick-kr.github.io/infant-child-fare.html';
+    if (!r || !r.valid) return '이륙보드 유아·소아 항공권 체크 — 아이 나이를 입력하세요.\nairpick-kr.github.io/infant-child-fare.html';
     var airline = airlineById(r.airlineId), route = routeById(r.routeId);
     var lines = [];
-    lines.push('[에어픽 유아·소아 항공권 요금·수하물 체크]');
+    lines.push('[이륙보드 유아·소아 항공권 요금·수하물 체크]');
     lines.push('- 입력: ' + ageLabel(r.age) + ' · ' + (airline ? airline.name : '') + ' · ' + (route ? route.label : '') + ' · 성인 정상운임 ' + fmtWon(r.adultFare));
     lines.push('- 구분: ' + r.badge);
     lines.push('- ' + r.headline);
@@ -467,7 +467,7 @@
       else setStatus('공유하지 못했습니다. 결과 영역을 길게 눌러 복사하세요.');
     }
     if (g.AirPickShare && g.AirPickShare.shareResult) {
-      g.AirPickShare.shareResult({ title: '에어픽 유아·소아 항공권 체크', text: text }, done);
+      g.AirPickShare.shareResult({ title: '이륙보드 유아·소아 항공권 체크', text: text }, done);
     } else {
       copySummary();
     }

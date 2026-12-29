@@ -1,5 +1,5 @@
 /* =========================================================================
-   에어픽(AirPick) · 여권 영문 이름 로마자 변환·항공권 이름 불일치 체크 (PassportName)
+   이륙보드 · 여권 영문 이름 로마자 변환·항공권 이름 불일치 체크 (PassportName)
    -------------------------------------------------------------------------
    · 순수 계산 로직(AirPickPassportName)과 화면 연결(PassportNameUI)을 나눠 둡니다.
      표기 규칙·통계·항공사 안내는 tests/passport-name.test.js 에서 검증합니다.
@@ -734,9 +734,9 @@
 
   function summaryText(r) {
     if (!r) return '';
-    if (!r.valid) return '[에어픽 여권 영문 이름 변환·항공권 이름 대조]\n' + r.headline;
+    if (!r.valid) return '[이륙보드 여권 영문 이름 변환·항공권 이름 대조]\n' + r.headline;
     var lines = [];
-    lines.push('[에어픽 여권 영문 이름 변환·항공권 이름 대조]');
+    lines.push('[이륙보드 여권 영문 이름 변환·항공권 이름 대조]');
     lines.push('여권 영문 이름: ' + r.primary.display + ' (' + (r.primary.basis === 'rule' ? '국어의 로마자 표기법 원칙' : '많이 쓰는 여권 표기(2024 통계)') + ')');
     lines.push('국어의 로마자 표기법 원칙: ' + r.primary.ruleDisplay + ' · 여권 통계 다수 표기: ' + r.primary.statsDisplay);
     lines.push('판정: ' + r.badge);
@@ -839,7 +839,7 @@
       else if (result === 'copied') setStatus('공유 기능이 없는 브라우저라 결과를 복사했습니다.');
       else setStatus('공유하지 못했습니다. 결과 영역을 길게 눌러 복사하세요.');
     }
-    if (g.AirPickShare && g.AirPickShare.shareResult) g.AirPickShare.shareResult({ title: '에어픽 여권 영문 이름 변환·항공권 이름 대조', text: text }, done);
+    if (g.AirPickShare && g.AirPickShare.shareResult) g.AirPickShare.shareResult({ title: '이륙보드 여권 영문 이름 변환·항공권 이름 대조', text: text }, done);
     else copySummary();
   }
 
