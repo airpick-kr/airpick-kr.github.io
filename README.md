@@ -2188,3 +2188,37 @@ AdSense(`pub-2802554156227715`)·`ads.txt`·쿠팡 배너, FAQ·출처·안내 �
 - 에어프레미아는 2027년 기준 공지가 확인되지 않아 '항공사 확인 필요'로 표시했습니다(반입 불가로 단정하지 않음). 해외 출발·환승 편, 외국 항공사는 해당 항공사 규정이 적용될 수 있으며, 에어서울·에어로케이·파라타항공도 2027-01-01 100Wh 초과 금지를 공지했지만 비교표 8곳에는 넣지 않고 표 아래 안내로만 적었습니다.
 - 교체용 배터리(카메라·노트북용), 기기 내장 배터리, 전동휠·전기자전거 배터리는 이 계산기 범위가 아닙니다(교체용 배터리는 2027년 이후에도 100Wh 초과~160Wh 항공사 승인 2개 기준이 유지).
 - 탑승일을 넣지 않으면 오늘 날짜로 계산하며, 국토교통부 고시(제2026-783호)가 100Wh 상한으로 개정되거나 항공사 공지가 바뀌면 갱신이 필요합니다(에어프레미아 2027년 공지 확인 시 표·판정 상수 갱신).
+
+## 69. 36차 — 신규 전용 1종(해외여행 짐 싸기·준비물 체크리스트) · 기내·위탁·몸에 소지 배지 (2026-12-30)
+
+신규 전용 페이지 **`packing-list.html`(해외여행 짐 싸기·준비물 체크리스트)** 을 더했습니다 — 도구 66→**67종**·전용 페이지 42→**43종**, sitemap **48 URL**(lastmod 2026-12-30), `llms.txt` 67종·전용 43종. 직전 커밋 `836383e` 위에서 작업했습니다.
+
+**① 겹침 확인**
+- 기존 `travel.html` 5번 출국 D-day 체크리스트(`checklist.js`, `airpick.checklist.v1`)는 D-7~당일 '할 일'이고, 7번 스마트 패킹(`packing-lounge.js`, `airpick.packing.v1`)은 여행 성격 5종·일수 6종의 간단 체크리스트라, **지역 6곳·계절 4종·1~14박 자동 수량·동반자 4종 + 항목별 기내·위탁·몸에 소지 배지**를 갖춘 통합 짐 싸기 체크리스트는 없었습니다. 새 페이지는 별도 저장 키 **`airpick.packlist.v1`** 을 써 기존 키 29종(스마트 패킹 `airpick.packing.v1` 포함)을 그대로 보존합니다.
+
+**② 구성 — `packing-list.html` (해외여행 짐 싸기·준비물 체크리스트)**
+- 입력: 여행 지역 6곳(일본·동남아·유럽·미주·캐나다·대만·홍콩·호주·뉴질랜드) · 계절·기온 4종(한겨울 -5~5°C · 봄/가을 10~20°C · 더위 28°C 이상 · 장마/우기) · 박 수 1~14박(셀렉트 14개) · 동반자 4종(혼자·커플·2인·아이 동반·부모님 동반) + 직접 추가(이름 60자·기내/위탁/몸에 소지·최대 20개·중복 금지).
+- 자동 수량: 속옷·양말·티셔츠 = (박 수 + 1)벌 × 성인 인원(1박 2벌~14박 15벌), 바지 1~3박 2벌·4~7박 3벌·8~10박 4벌·11~14박 5벌, 잠옷 5박 이상 2벌, 세제·세탁망(5박↑)·압축팩(4박↑). 성인 인원 = 혼자 1·커플 2·아이 동반 1·부모님 동반 3. 5박 이상은 '세탁 시 절반' 팁.
+- 카테고리 6종(필수 서류·전자기기·기내 필수·의류·계절·세면·상비약·현지 편의) + '직접 추가한 항목' 그룹. 항목마다 **기내(cabin) / 위탁(checked) / 몸에 소지(body)** 배지. 기본 조건(일본·봄/가을·3박·혼자) 프리렌더 **50항목**(기내 23·위탁 19·몸에 소지 8) — 조건을 바꾸면 목록·수량·배지·요약이 다시 계산됩니다.
+- 공식 기준(2026-12-30, `powerbank-carryon.html`·`liquid-carryon.html`과 동일): 보조배터리 `100Wh 이하 · 1인 최대 2개 · 위탁 불가`, 100~160Wh 항공사 승인(2026-12-31 탑승분까지), 2027-01-01부터 100Wh 초과 반입 불가(IATA DGR 68판), 절연테이프·보호 파우치, 기내 선반 보관·충전 금지. 기내 액체류 100ml 이하 용기·1L 투명 지퍼백 1개·면세 STEB. 여권 도착일 기준 6개월. 지역별 변환 플러그·전압(일본 A·B 2구 100V, 유럽 C·F 원형 2핀 230V, 호주 I 역삼각 3핀 230V 등)과 지역·계절·동반자 전용 항목(모기 기피제·방수팩·우비·접이식 유모차 115cm·아동용 해열제·공항 휠체어·부모님 처방약 목록 등).
+- 진행률 바(`role=progressbar`), 체크 초기화(체크만 지우고 조건·직접 추가는 유지), `localStorage`(`airpick.packlist.v1`) 자동 저장, 결과 요약(숫자 4칸·분류 6~7행), 복사·공유·이미지 저장·비교함·인쇄·QR·`?s=`·즐겨찾기, 다크모드·글자 크기.
+- FAQ 6문항 = `FAQPage` JSON-LD 1:1, `WebApplication`·`BreadcrumbList`, OG 1200×630(`assets/og-packing-list.png`), 쿠팡 `subId=ap-packing-list`(링크 4+배너 1, AF5533407). `style.css` 블록 75(pkl).
+- 연동: `index.html` 도구 목록(96개·'준비·안전' 41)·바닥글, `travel.html` '마흔세 가지' 전용 페이지 목록(110항목·hs-seo-item 43)·7번 packing 섹션 문맥 링크·바닥글, `guide.html` 심화 AB + 목차, `about.html` 데이터 출처 행, 전용 43페이지 `#seo-pages`·바닥글(`짐 싸기 체크`), `assets/home-search.js` TOOLS(`prep`), `assets/retention.js` CATALOG(60종), `assets/recent-tools.js` 주석, `sitemap.xml` 48 URL.
+- CTR·문맥 링크 3페이지: `carryon.html`(description '짐 싸기 체크리스트까지' + 본문 문맥 링크), `entry-docs.html`(description '짐 싸기 준비물까지' + 링크), `winter-weather.html`(description '짐 싸기 체크리스트까지' + 링크). 세 페이지 모두 Title/Meta 60/160자 이내(117·157·154자).
+
+**③ 검증·배포 (커밋 `6e8ac06`)**
+- `python3 tests/verify_site.py`: **통과 3,037 · 실패 0**, JS 단위 **1,040건**(기존 1,024 + `packing-list` 16). `check_round36()` 신설(블록 75·신규 페이지 구조/옵션 31/프리렌더 50항목/공식 사실·출처/FAQ 6=JSON-LD/직접 추가/subId 5·연동 43페이지·경계·버전). 기존 회차 검사의 페이지·URL·버튼 수(42→43페이지·47→48 URL·index 95→96·travel 109→110·hs-seo-item 42→43·share-card 82→83·비교함 84→85·인쇄 84→85·QR 84→85·`#seo-pages` 44→45·llms 66/42→67/43·'마흔두→마흔세 가지')와 버전 리터럴(b→c)을 갱신, `tests/retention.test.js` 카탈로그 60종 반영.
+- 버전: `style.css?v=20261230c`(48 HTML) · `retention.js?v=20261230c` · `home-search.js?v=20261230c` · `packing-list.js?v=20261230c` · `powerbank-carryon.js?v=20261230b` 유지 · `sw.js` `airpick-20261230c`.
+- 로컬 스위프 **100회**(50페이지 × 390·1280 라이트): 가로 넘침 0 · 오류 0 · 쿠팡 링크 위반 0 · `.trip-aff` 0 · `xmas` 0 · h1 1. 로컬 `packing-list.html` 6조합(1280/390 × 라이트·다크 + 390 125% ×2) **CLS 0.0000 · 넘침 0 · 오류 0**.
+- 로컬 상호작용: 유럽·한겨울·7박·커플 → 54항목(속옷 ×16·바지 ×6·잠옷 ×4·패딩·세탁망), 체크 1개 → `1 / 54 (2%)`·`localStorage airpick.packlist.v1` 저장 → 새로고침 유지, 직접 추가 '여분 렌즈(몸에 소지)' → 7그룹 55항목·빈 이름 오류 메시지·삭제 → 54항목, 체크 초기화 → `0 / 54`, 복사 → 클립보드에 `[이륙보드 해외여행 짐 싸기 체크리스트]` 전문.
+- 라이브(`https://airpick-kr.github.io/`): `packing-list.html`·`assets/packing-list.js?v=20261230c`·`assets/og-packing-list.png`·`style.css?v=20261230c`·`retention.js?v=20261230c`·`home-search.js?v=20261230c`·`carryon.html`·`entry-docs.html`·`winter-weather.html`·`powerbank-carryon.html`·`liquid-carryon.html`·`travel.html`·`index.html`·`guide.html`·`sitemap.xml`(48 URL·lastmod 2026-12-28/2026-12-30)·`llms.txt`(67종·43종)·`sw.js`(airpick-20261230c) **HTTP 200**.
+- 라이브 스위프 5페이지(index·packing-list·carryon·travel·guide) × 6조합 = **30회**: 넘침 0 · 오류 0 · 쿠팡 링크 위반 0 · `.trip-aff` 0 · `xmas` 0 · `affiliate-config` `enabled:false`/`productSlots:false`. 라이브 CLS: **`packing-list.html` 6조합 전부 0.0000**. (`index` 0.00483/0.00013/0.00853·`travel.html` 1280 0.00629 는 27~35차와 같은 기존 이동분, `carryon`·`guide` 0.)
+- 라이브 상호작용(390): 동남아·장마·5박·아이 동반 → 61항목(속옷 ×6·바지 ×3·변환 플러그 `A·B·C·G · 220~230V`·유모차 115cm·아동 해열제·모기 기피제·우비·자외선 차단제), 여권·보조배터리 체크 → `2 / 61 (3%)` → 새로고침 후 조건·체크 유지, '여분 돋보기(몸에 소지)' 추가 → 7그룹 62항목 → 삭제 → 61항목, 체크 초기화 → `0 / 61` → 새로고침 후에도 초기화 유지.
+- 스크린샷(`downloads/round36-2026-12-30/`, 라이브): `ap-packing-1280.png` · `ap-packing-390.png`(+`-full`) · `ap-packing-dark-390.png` · `ap-packing-interact-390.png` · `ap-carryon-link-390.png`(carryon 본문 문맥 링크). 검증 로그 `verify_site-airpick-round36.txt`·`live_check36.json`·`live_results36.json`·`local_sweep36.json`·`local_check36.json`.
+- **GSC 색인 요청 대기 URL**: `https://airpick-kr.github.io/packing-list.html` (sitemap lastmod 2026-12-30).
+
+**④ 한계**
+- 수량 공식(속옷·양말·티셔츠 = 박 수 + 1, 바지 1~3박 2벌~11~14박 5벌)과 성인 인원(부모님 동반 3인)은 일반적인 짐 싸기 기준입니다. 항공사 무료 위탁 수하물 개수·무게는 반영하지 않으므로 `carryon.html`·`baggage-fee.html`에서 함께 확인해야 합니다.
+- 계절 구분은 기온대 4종(한겨울·봄/가을·더위·장마/우기)이라 도시별 실제 기온·강수는 `winter-weather.html` 등 날씨 도구가 우선합니다.
+- 보조배터리·액체류 기준은 2026-12-30 확인 기준이며 2027-01-01 IATA DGR 68판 시행과 항공사 공지 변경(에어프레미아 등)에 따라 갱신이 필요합니다. 지역별 플러그·전압은 대표값으로 숙소·기기별로 다를 수 있습니다.
+- 체크 상태는 이 브라우저(`airpick.packlist.v1`)에만 저장되어 다른 기기와 자동 동기화되지 않으므로, 같이 가는 사람과는 복사·공유 텍스트로 나눠야 합니다.
