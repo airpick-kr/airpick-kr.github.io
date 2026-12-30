@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>전국 공항 주차요금 계산기 — 인천·김포·김해·제주·청주·대구 | 이륙보드</title>
+<meta name="description" content="인천 T1·T2·김포·김해·제주·청주·대구 6개 공항의 2026년 공식 주차요금표로 단기·장기·예약 주차요금을 입차·출차 일시 기준으로 계산합니다. 경차·저공해·다자녀·장애인 50% 감면 전/후와 공식 주차대행 요금까지 비교." />
+<meta name="keywords" content="공항 주차요금, 인천공항 주차비, 김포공항 주차요금, 김해공항 주차요금, 제주공항 주차요금, 청주공항 주차요금, 대구공항 주차요금, 공항 장기주차, 공항 단기주차, 예약주차장, 공항 주차요금 계산기, 주차요금 감면, 경차 50% 감면, 저공해 3종 20%, 다자녀 감면, 장애인 유공자 감면, 공항 주차대행, 발렛파킹 요금, 인천공항 예약주차, 김포 예약주차, 김해 P3, 제주 P2 장기주차장, 24시간 주차 상한, 법정공휴일 주차요금" />
+<meta name="author" content="이륙보드" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="theme-color" content="#0b1a2b" />
+<link rel="canonical" href="https://airpick-kr.github.io/airport-parking.html" />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="이륙보드" />
+<meta property="og:locale" content="ko_KR" />
+<meta property="og:title" content="전국 공항 주차요금 계산기 — 인천·김포·김해·제주·청주·대구 | 이륙보드" />
+<meta property="og:description" content="인천 T1·T2·김포·김해·제주·청주·대구 6개 공항의 2026년 공식 주차요금표로 단기·장기·예약 주차요금을 입차·출차 일시 기준으로 계산합니다. 경차·저공해·다자녀·장애인 50% 감면 전/후와 공식 주차대행 요금까지 비교." />
+<meta property="og:url" content="https://airpick-kr.github.io/airport-parking.html" />
+<meta property="og:image" content="https://airpick-kr.github.io/assets/og-airport-parking.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="전국 공항 주차요금 계산기 — 이륙보드" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="전국 공항 주차요금 계산기 — 인천·김포·김해·제주·청주·대구 | 이륙보드" />
+<meta name="twitter:description" content="인천 T1·T2·김포·김해·제주·청주·대구 6개 공항의 2026년 공식 주차요금표로 단기·장기·예약 주차요금을 입차·출차 일시 기준으로 계산합니다. 경차·저공해·다자녀·장애인 50% 감면 전/후와 공식 주차대행 요금까지 비교." />
+<meta name="twitter:image" content="https://airpick-kr.github.io/assets/og-airport-parking.png" />
+
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin />
+<link rel="preconnect" href="https://ads-partners.coupang.com" />
+<link rel="stylesheet" href="assets/style.css?v=20261230d" />
+<!-- 23차: 다크모드 · 글자 크기 — 첫 페인트 전에 저장값(없으면 시스템 다크)을 즉시 적용합니다(FOUC 0). -->
+<script>
+(function () {
+  try {
+    var d = document.documentElement;
+    var t = localStorage.getItem('theme');
+    if (t !== 'light' && t !== 'dark') t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+    d.setAttribute('data-theme', t);
+    var f = localStorage.getItem('fontScale');
+    if (f === 'large' || f === 'xlarge') d.setAttribute('data-font', f);
+  } catch (e) {}
+})();
+</script>
+<!-- 27차: 재방문 스트립(최근 본 도구·즐겨찾기) 표시 여부를 첫 페인트 전에 정합니다 — 지금 이 도구를 뺀 다른 최근 도구나 즐겨찾기가 있을 때만 보이고, 없으면 숨김(높이 0px · CLS 0). -->
+<script>
+(function () {
+  try {
+    var s = JSON.parse(localStorage.getItem('airpick.retention.v1') || 'null');
+    var r = (s && s.recent && s.recent.length) ? s.recent.filter(function (x) { return x !== 'airport-parking'; }) : [];
+    if (r.length || (s && s.favs && s.favs.length)) document.documentElement.classList.add('has-airpick-history');
+  } catch (e) {}
+})();
+</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2802554156227715" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "이륙보드 전국 공항 주차요금 계산기",
+      "url": "https://airpick-kr.github.io/airport-parking.html",
+      "applicationCategory": "TravelApplication",
+      "operatingSystem": "All",
+      "inLanguage": "ko",
+      "isAccessibleForFree": true,
+      "description": "인천 T1·T2·김포·김해·제주·청주·대구 6개 공항의 공식 주차요금표로 입차·출차 일시에 따른 주차요금을 계산합니다. 입차 시각부터 24시간 단위로 끊어 구간이 시작한 요일·법정공휴일에 따라 월~목과 금~일·공휴일 24시간 상한을 적용하고, 경차·저공해 1·2종·다자녀·장애인·유공자 50% (저공해 3종 20%) 감면 전/후와 같은 공항 주차장별 비교, 공식 주차대행 요금을 함께 보여 줍니다.",
+      "featureList": [
+        "공항 6곳(인천 T1·T2·김포·김해·제주·청주·대구) × 주차장 18곳(단기·장기·예약·여객) 선택",
+        "입차·출차 일시로 24시간 단위 구간별 요금 계산 — 평일(월~목)·성수기(금~일·법정공휴일) 자동 판별",
+        "소형·대형 차량 구분 요금",
+        "감면 6종(경차·저공해 1·2종·저공해 3종 20%·다자녀·장애인·유공자) — 가장 유리한 1개만 적용",
+        "같은 공항의 다른 주차장과 총액 비교, 감면 전/후 비교",
+        "공식 주차대행(발렛) 요금 안내(인천·김포·김해·청주), 제주·대구는 공식 대행 없음",
+        "입력값을 브라우저 localStorage(airpick.parkingcalc.v1)에만 저장, 복사·공유·이미지 저장·인쇄·QR"
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "이륙보드",
+        "email": "ksakist4@gmail.com"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "이륙보드 운항 조회",
+          "item": "https://airpick-kr.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "면세·교통",
+          "item": "https://airpick-kr.github.io/travel.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "전국 공항 주차요금 계산기",
+          "item": "https://airpick-kr.github.io/airport-parking.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "공항 주차요금은 평일과 주말이 어떻게 다른가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "김포·김해·제주·대구는 월~목(평일)과 금~일·법정공휴일(성수기)로 24시간 상한이 다르고, 인천공항과 청주공항은 요일과 관계없이 같은 요금입니다. 요금은 입차 시각부터 24시간마다 끊어 그 24시간이 시작한 요일·공휴일 기준으로 계산합니다. 예를 들어 목요일 10시에 넣고 일요일 10시에 찾으면 목(평일)·금(성수기)·토(성수기) 세 구간으로 나뉩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "하루 이상 주차하면 어디에 대는 게 가장 싸나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "인천은 T1·T2 장기주차장(24시간 9,000원), 제주는 P2 장기주차장(월~목 9,000원·금~일 13,500원), 김해는 P3(7,000원·10,000원), 청주는 제3·4주차장(6,000원), 김포는 국내선·국제선 주차장(20,000원·30,000원)이 기준입니다. 인천 단기주차장은 24시간 24,000원으로 하루 이상 세우면 장기주차장보다 훨씬 비쌉니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "경차·저공해·다자녀·장애인 감면은 얼마나 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "6개 공항 모두 경차 50%, 저공해 1·2종 50%, 저공해 3종 20%, 장애인·국가유공자 등 50%, 다자녀 50%입니다. 감면 사유가 여러 개여도 가장 유리한 1개만 적용됩니다. 다자녀 감면은 2자녀 이상·막내 만 18세 이하 가구가 다자녀 할인 등록 홈페이지에서 사전 승인을 받아야 현장 할인이 되고, 경차·저공해·장애인·유공자는 행정정보 조회로 자동 확인됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "인천공항 예약주차장은 장기주차장과 뭐가 다른가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "요금은 시간당 1,000원·1일 최대 9,000원으로 장기주차장과 같습니다. 다만 예약제이고 예약보증금 10,000원(정상 출차 후 카드 승인 취소), 실제 입·출차 기준 정산, 카드 전용입니다. 2026-10-21 공지된 개정 약관은 2026-12-01 시행 예정으로 입차 48시간 전 마감·최소 72시간(3일분 27,000원)을 안내하지만 예약 홈페이지 이용안내에는 아직 4시간 전·최소 1일로 적혀 있어 예약 화면에서 확인해야 합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "공항 공식 주차대행(발렛) 요금은 얼마인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "인천 T1·T2는 일반 20,000원(경차·장애인·국가유공자 10,000원)에 주차요금(장기주차장 요금)이 별도로 붙고 예약이 필수입니다. 김해·청주는 아마노코리아 20,000원/회(김해는 주차요금 별도·할인 미적용), 김포는 투루발렛(하이파킹) 20,000원 안내로 공항 홈페이지에는 금액이 표시되어 있지 않아 운영사 예약 화면에서 확인하세요. 제주공항과 대구공항은 공식 주차대행이 없습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "계산한 주차요금은 실제 정산 금액과 똑같나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "공항공사 공식 요금표를 2026-12-30 기준으로 반영한 예상 금액으로, 실제 요금은 출구 정산 금액이 우선합니다. 공휴일·임시공휴일·요금 개정·성수기 운영(임시주차장 등)에 따라 달라질 수 있고, 대구공항은 장기주차 불가 안내가 있어 3일 이상 주차 전에는 주차장관리소(053-980-5254)에 확인하세요."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#content">본문으로 바로 가기</a>
+
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="index.html" aria-label="이륙보드 홈">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="26" height="26" fill="none" aria-hidden="true">
+          <path d="M4 19.2 15.1 15 8.4 6.2l3.1-1.1 11 7.1 5.9-1.9a2.4 2.4 0 0 1 1.5 4.6l-5.6 1.8-2.6 12-3 1 .4-9.8-8.2 2.7z" fill="currentColor"/>
+        </svg>
+      </span>
+      <span class="brand__text">
+        <strong class="brand__name">이륙보드</strong>
+        <span class="brand__tag">국내공항 운항조회</span>
+      </span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="index.html">운항 조회</a>
+      <a href="guide.html">이용 가이드</a>
+      <a href="travel.html">면세·교통</a>
+      <a href="about.html">소개</a>
+      <a href="privacy.html">개인정보</a>
+    </nav>
+    <div class="prefs" role="group" aria-label="화면 설정">
+      <button type="button" class="prefs__btn prefs__theme" data-pref-theme aria-label="다크 모드로 전환" aria-pressed="false" title="다크 모드로 전환">🌙</button>
+      <button type="button" class="prefs__btn prefs__font" data-pref-font data-font="normal" aria-label="글자 크기: 보통 (누르면 크게)" title="글자 크기: 보통">가</button>
+    </div>
+  </div>
+</header>
+<nav class="jumpbar" aria-label="화면 빠른 이동">
+  <div class="wrap jumpbar__inner">
+    <span class="jumpbar__label">바로가기</span>
+    <a href="#airport-parking">이 계산기</a>
+    <a href="#fees">공항별 요금표</a>
+    <a href="#discounts">감면</a>
+    <a href="#valet">주차대행</a>
+    <a href="#guide">공식 기준</a>
+    <a href="#faq">FAQ</a>
+    <a href="travel.html">여행 도구 전체</a>
+    <a href="index.html">운항 조회</a>
+  </div>
+</nav>
+<nav class="retention-strip" id="retention-strip" aria-label="최근 본 도구와 즐겨찾기"></nav>
+
+<main id="content" tabindex="-1">
+  <section class="page-hero">
+    <div class="wrap">
+      <div class="hero__text">
+      <h1>전국 공항 주차요금 계산기</h1>
+      <p>입차·출차 일시만 넣으면 6개 공항 주차요금을 계산합니다.</p>
+      <button type="button" class="fav-toggle" data-fav-tool="airport-parking" aria-pressed="false"><span class="fav-toggle__icon" aria-hidden="true">☆</span><span class="fav-toggle__label">즐겨찾기 저장</span></button>
+      </div>
+    </div>
+  </section>
+
+    <div class="wrap page-body page-body--tool">
+  <section id="airport-parking" class="travel-section" aria-labelledby="aprk-title">
+  <h2 id="aprk-title">전국 공항 주차요금 계산기 — 입차·출차 일시로 24시간 단위 정산</h2>
+  <p class="section-lead">공항·주차장을 고르면 평일·주말·공휴일 요금과 감면 후 금액을 계산합니다.</p>
+
+  <form id="aprk-form" class="calc__form aprk__form" novalidate>
+    <div class="aprk__row aprk__row--4">
+      <div class="field">
+        <label class="field__label" for="aprk-airport">공항</label>
+        <select id="aprk-airport" class="input">
+          <option value="ICN" selected>인천국제공항 (T1·T2)</option>
+          <option value="GMP">김포국제공항</option>
+          <option value="PUS">김해국제공항</option>
+          <option value="CJU">제주국제공항</option>
+          <option value="CJJ">청주국제공항</option>
+          <option value="TAE">대구국제공항</option>
+        </select>
+        <p class="field__hint">2026-12-30 공항공사 공식 요금표 기준입니다.</p>
+      </div>
+      <div class="field" id="aprk-terminal-field">
+        <label class="field__label" for="aprk-terminal">터미널 (인천)</label>
+        <select id="aprk-terminal" class="input" data-airport="ICN">
+          <option value="T1" selected>제1여객터미널 (T1)</option>
+          <option value="T2">제2여객터미널 (T2)</option>
+        </select>
+        <p class="field__hint">인천공항만 터미널별로 주차장이 나뉩니다.</p>
+      </div>
+      <div class="field">
+        <label class="field__label" for="aprk-lot">주차장</label>
+        <select id="aprk-lot" class="input">
+          <option value="ICN:T1:short">인천 T1 단기주차장</option>
+          <option value="ICN:T1:long" selected>인천 T1 장기주차장 (제1 여객터미널 주차타워 포함)</option>
+          <option value="ICN:T1:reserve">인천 T1 예약주차장 (P5)</option>
+        </select>
+        <p class="field__hint" id="aprk-lot-hint">공항 01번 무료 셔틀로 터미널로 이동합니다. 1시간 단위 올림 계산이고 24시간마다 9,000원이 상한입니다. 대형(승합·화물 중대형)은 약관 별표1 기준(30분 1,200원·1일 12,000원)이며 일반 요금안내표에는 대형이 “-”로 표시되어 현장 확인이 필요합니다.</p>
+      </div>
+      <div class="field">
+        <label class="field__label" for="aprk-size">차량 구분</label>
+        <select id="aprk-size" class="input">
+          <option value="small" selected>소형 (승용차·15인승 이하)</option>
+          <option value="large">대형 (16인승 이상 승합·화물)</option>
+        </select>
+        <p class="field__hint">승용차는 크기와 관계없이 모두 소형 요금입니다.</p>
+      </div>
+    </div>
+
+    <div class="aprk__row aprk__row--2">
+      <div class="field">
+        <label class="field__label" for="aprk-entry">입차 일시</label>
+        <input id="aprk-entry" class="input" type="datetime-local" value="2026-12-31T10:00" step="600" />
+        <p class="field__hint">입차 시각부터 24시간마다 요금 구간을 새로 계산합니다.</p>
+      </div>
+      <div class="field">
+        <label class="field__label" for="aprk-exit">출차 일시</label>
+        <input id="aprk-exit" class="input" type="datetime-local" value="2027-01-03T18:00" step="600" />
+        <p class="field__hint">출차 일시는 입차 일시보다 늦어야 하고 30일 이하로 입력합니다.</p>
+      </div>
+    </div>
+
+    <div class="aprk__quick" role="group" aria-label="주차 기간 빠른 선택 (입차 10:00 → 마지막 날 18:00)">
+      <span class="aprk__quick-label">기간 빠르게</span>
+      <button type="button" class="chip" data-aprk-quick="1" aria-pressed="false">1박 2일</button>
+      <button type="button" class="chip" data-aprk-quick="2" aria-pressed="false">2박 3일</button>
+      <button type="button" class="chip" data-aprk-quick="3" aria-pressed="true">3박 4일</button>
+      <button type="button" class="chip" data-aprk-quick="5" aria-pressed="false">5박 6일</button>
+      <button type="button" class="chip" data-aprk-quick="7" aria-pressed="false">7박 8일</button>
+    </div>
+
+    <div class="field">
+      <label class="field__label" for="aprk-discount">감면 대상 (중복 불가 — 가장 유리한 1개만 적용)</label>
+      <select id="aprk-discount" class="input">
+        <option value="none" selected>해당 없음</option>
+        <option value="compact">경차 50%</option>
+        <option value="eco12">저공해 1·2종 50%</option>
+        <option value="eco3">저공해 3종 20%</option>
+        <option value="family">다자녀 50% (사전 등록 필수)</option>
+        <option value="disabled">장애인·유공자 50%</option>
+      </select>
+      <p class="field__hint">경차·저공해·장애인·유공자는 행정정보로 자동 감면되고, 다자녀는 2자녀 이상·막내 만 18세 이하 가구가 사전 등록(승인)을 받아야 현장 할인이 됩니다.</p>
+    </div>
+
+    <div class="calc__actions">
+      <button type="button" id="aprk-copy" class="ghost">계산 요약 복사</button>
+      <button type="button" id="aprk-share" class="ghost">공유</button>
+      <button type="button" id="aprk-img" class="ghost" data-share-card="aprk">이미지 저장</button>
+      <button type="button" id="aprk-cmp-save" class="ghost" data-compare-save="aprk">비교함에 저장</button>
+      <button type="button" class="ghost" data-print-report="1">인쇄·PDF</button>
+      <button type="button" class="ghost" data-qr-share="1">QR · 공유</button>
+      <button type="button" id="aprk-reset" class="ghost">입력 초기화</button>
+    </div>
+    <p class="field__hint" id="aprk-copy-status" role="status" aria-live="polite"></p>
+  </form>
+
+  <aside id="aprk-result" class="calc__result aprk__result" aria-live="polite" aria-label="공항 주차요금 계산 결과"><div class="aprk__top aprk__top--ok"><span class="aprk__badge aprk__badge--ok">가장 저렴 — T1 장기 35,000원</span><p class="aprk__headline">인천 T1 장기주차장 (제1 여객터미널 주차타워 포함) · 3일 8시간 · 소형 → 35,000원</p><p class="aprk__desc">12-31(목) 10:00 입차 → 01-03(일) 18:00 출차 · 24시간 구간 4개 · 입력값은 이 브라우저에만 저장됩니다.</p><ul class="aprk__numbers"><li><span>주차 시간</span><strong>3일 8시간</strong><em>12-31(목) 10:00 → 01-03(일) 18:00</em></li><li><span>감면 전 요금</span><strong>35,000원</strong><em>24시간 구간 4개 합계</em></li><li><span>감면</span><strong>없음</strong><em>감면 대상 선택 시 반영</em></li><li><span>예상 주차요금</span><strong>35,000원</strong><em>출구 정산 금액이 우선</em></li></ul><p class="aprk__sub">24시간 구간별 계산 — 입차 시각부터 24시간씩, 구간이 시작한 요일·공휴일 기준</p><ul class="aprk__blocks"><li><span class="aprk__row-name">1일차 12-31(목) 월~목 평일</span><strong>9,000원</strong><em>시간요금 24,000원 → 24시간 상한 9,000원 적용 · 1일</em></li><li><span class="aprk__row-name">2일차 01-01(금) 공휴일 신정</span><strong>9,000원</strong><em>시간요금 24,000원 → 24시간 상한 9,000원 적용 · 1일</em></li><li><span class="aprk__row-name">3일차 01-02(토) 금~일 성수기</span><strong>9,000원</strong><em>시간요금 24,000원 → 24시간 상한 9,000원 적용 · 1일</em></li><li><span class="aprk__row-name">4일차 01-03(일) 금~일 성수기</span><strong>8,000원</strong><em>시간요금 8,000원 (상한 9,000원 이내) · 8시간</em></li></ul><p class="aprk__sub">같은 공항 주차장 비교 — 같은 일시·소형·감면 기준</p><ul class="aprk__rows"><li class="is-best"><span class="aprk__row-name">T1 장기</span><strong>35,000원</strong><em>현재 선택 · 가장 저렴 · 장기</em></li><li class="is-best"><span class="aprk__row-name">T1 예약</span><strong>35,000원</strong><em>가장 저렴 · 예약</em></li><li><span class="aprk__row-name">T1 단기</span><strong>91,200원</strong><em>최저보다 +56,200원 · 단기</em></li></ul><p class="aprk__sub">감면 전/후 비교 — 이 주차장 기준(감면은 가장 유리한 1개만)</p><ul class="aprk__disc"><li><span class="aprk__row-name">경차</span><strong>17,500원</strong><em>-17,500원</em></li><li><span class="aprk__row-name">저공해 1·2종</span><strong>17,500원</strong><em>-17,500원</em></li><li><span class="aprk__row-name">저공해 3종</span><strong>28,000원</strong><em>-7,000원</em></li><li><span class="aprk__row-name">다자녀</span><strong>17,500원</strong><em>-17,500원</em></li><li><span class="aprk__row-name">장애인·유공자</span><strong>17,500원</strong><em>-17,500원</em></li></ul><p class="aprk__foot">기준일 2026-12-30 · 인천국제공항 공식 주차요금 안내를 기준으로 한 예상 금액입니다. 실제 정산 금액이 우선하며 공휴일·요금 개정에 따라 달라질 수 있습니다.</p></div></aside>
+
+  <p class="aprk__note">입력한 공항·주차장·일시·감면은 서버로 보내지 않고 이 브라우저(airpick.parkingcalc.v1)에만 저장합니다. 주차요금은 입차 시각부터 24시간 단위로 끊어 그 구간이 시작한 요일·법정공휴일의 24시간 상한을 적용합니다. 법정공휴일은 2027년 관공서 공휴일·대체공휴일(우주항공청 월력요항) 기준이며 임시공휴일은 반영하지 않습니다.</p>
+
+  <aside class="shop-pick" aria-label="상황별 쿠팡 추천 상품">
+      <p class="shop-pick__head"><strong class="shop-pick__title">쿠팡 추천 상품</strong> <span class="shop-pick__sub">장거리 주차 전 차량 점검 — 워셔액·타이어 공기압·블랙박스</span></p>
+      <ul class="shop-pick__list">
+        <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%9E%90%EB%8F%99%EC%B0%A8%20%EC%9B%8C%EC%85%94%EC%95%A1&amp;subId=ap-airport-parking" target="_blank" rel="noopener sponsored nofollow">자동차 워셔액</a></li>
+        <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EB%94%94%EC%A7%80%ED%84%B8%20%ED%83%80%EC%9D%B4%EC%96%B4%20%EA%B3%B5%EA%B8%B0%EC%95%95%20%EC%B8%A1%EC%A0%95%EA%B8%B0&amp;subId=ap-airport-parking" target="_blank" rel="noopener sponsored nofollow">디지털 타이어 공기압 측정기</a></li>
+        <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EB%B3%B4%EC%A1%B0%EB%B0%B0%ED%84%B0%EB%A6%AC&amp;subId=ap-airport-parking" target="_blank" rel="noopener sponsored nofollow">보조배터리</a></li>
+        <li><a class="shop-pick__link" href="https://link.coupang.com/re/AFFSRP?lptag=AF5533407&amp;pageKey=%EC%B0%A8%EB%9F%89%EC%9A%A9%20%ED%9C%B4%EB%8C%80%ED%8F%B0%20%EA%B1%B0%EC%B9%98%EB%8C%80&amp;subId=ap-airport-parking" target="_blank" rel="noopener sponsored nofollow">차량용 휴대폰 거치대</a></li>
+      </ul>
+      <p class="shop-pick__disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+    </aside>
+
+  <noscript>
+    <p class="notice">공항 주차요금 계산기는 자바스크립트로 동작합니다. 자바스크립트를 허용하면 공항·주차장·입차·출차 일시에 따른 24시간 구간별 요금과 감면 후 금액이 표시됩니다.</p>
+  </noscript>
+
+  <div class="notice">
+    <p><strong>표·계산에 쓰인 규칙은 공식 요금표(2026-12-30 확인)</strong>입니다 — 인천국제공항공사 「주차요금」·「주차대행(발레파킹)」, 한국공항공사 김포·김해·제주·청주·대구 공항별 「주차요금」·「발렛주차」 안내를 그대로 옮겼습니다.</p>
+    <p><strong>이 계산기는 참고용입니다.</strong> 실제 요금은 출구 정산 금액이 우선하며, 임시공휴일·성수기 운영(임시주차장)·요금 개정에 따라 달라질 수 있습니다. 대구공항은 장기주차 불가 안내가 있어 3일 이상 주차 전에는 주차장관리소(053-980-5254)에 확인하세요.</p>
+  </div>
+
+  <p class="travel-note">
+        기준일 2026-12-30 · 공항 가는 방법과 주차·택시·공항버스·공항철도 총비용 비교는 <a href="airport-access.html">공항 가는 방법 총비용 비교 (인천 T1·T2)</a>, 출국장 혼잡도는 <a href="congestion.html">공항 출국장·보안검색 혼잡도 예측</a>, 터미널 편의시설은 <a href="terminal.html">인천·김포·김해 공항 편의시설 위치 가이드</a>, 짐 준비는 <a href="packing-list.html">해외여행 짐 싸기·준비물 체크리스트</a>에서 이어서 확인하세요.
+      </p>
+</section>
+
+<section class="travel-section" id="fees" aria-labelledby="fees-title">
+  <h2 id="fees-title">6개 공항 주차요금 공식 기준 비교표 (2026-12-30 확인)</h2>
+  <p class="section-lead">소형(승용차) 기준입니다. 24시간 상한은 입차 시각부터 24시간마다 반복 적용됩니다.</p>
+
+  <div class="table-wrap">
+    <table class="travel-table travel-table--wide">
+      <caption class="sr-only">전국 6개 공항 주차장별 소형·대형 24시간 주차요금(월~목·금~일·법정공휴일)</caption>
+      <thead>
+        <tr><th scope="col">공항·주차장</th><th scope="col">최초 무료</th><th scope="col">기본·추가 요금 (소형)</th><th scope="col">24시간 상한 월~목</th><th scope="col">24시간 상한 금~일·공휴일</th><th scope="col">대형 24시간</th><th scope="col">비고</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">인천 T1·T2 단기주차장</th><td>10분</td><td>기본 30분 1,200원 · 15분마다 600원 (시간당 2,400원)</td><td>24,000원</td><td>24,000원</td><td>—</td><td>승용차 전용(높이 2.1m 이하) · 터미널 바로 앞</td></tr>
+        <tr><th scope="row">인천 T1·T2 장기주차장<br /><span class="muted">제1 여객터미널 주차타워 포함</span></th><td>10분</td><td>시간당 1,000원 (1시간 단위 올림)</td><td>9,000원</td><td>9,000원</td><td>12,000원<br /><span class="muted">약관 별표1 (일반표 “-”)</span></td><td>공항 01·02번 무료 셔틀 · 1일 이상 권장</td></tr>
+        <tr><th scope="row">인천 T1 예약주차장(P5)·T2 예약주차장</th><td>10분</td><td>시간당 1,000원</td><td>9,000원</td><td>9,000원</td><td>—</td><td>예약제 · 보증금 10,000원 · 카드 전용 · 2.8m 이상 불가(T2 3.8m)</td></tr>
+        <tr><th scope="row">김포 국내선 제1·2주차장</th><td>10분</td><td>기본 30분 1,000원 · 15분마다 500원</td><td>20,000원</td><td>30,000원</td><td>40,000원</td><td>국내선 청사 앞 · 제2주차장 주차타워에 예약존(342면)</td></tr>
+        <tr><th scope="row">김포 국제선 지하주차장·주차빌딩</th><td>10분</td><td>기본 30분 1,000원 · 15분마다 500원</td><td>20,000원</td><td>30,000원</td><td>40,000원</td><td>국제선 청사 지하·주차빌딩 · 예약 대상 아님</td></tr>
+        <tr><th scope="row">김포 화물청사 주차장</th><td>10분</td><td>기본 30분 1,000원 · 15분마다 500원</td><td>12,000원<br /><span class="muted">6시간 이후</span></td><td>18,000원<br /><span class="muted">9시간 이후</span></td><td>40,000원</td><td>여객터미널과 떨어져 있음</td></tr>
+        <tr><th scope="row">김해 P1·P2 여객주차장</th><td>10분</td><td>기본 30분 900원 · 10분마다 300원</td><td>10,000원</td><td>15,000원</td><td>9,000원 / 13,000원<br /><span class="muted">공식 요금표 값</span></td><td>여객청사 앞 · 2026-01-01부터 예약주차제 종료</td></tr>
+        <tr><th scope="row">김해 P3 여객(화물)주차장</th><td>20분</td><td>기본 30분 900원 · 10분마다 300원</td><td>7,000원</td><td>10,000원</td><td>5,000원 / 7,000원<br /><span class="muted">공식 요금표 값</span></td><td>무료 순환버스(05:00~22:50) · 주말 만차 잦음</td></tr>
+        <tr><th scope="row">제주 P1 주차장<br /><span class="muted">국내화물주차장 포함</span></th><td>10분</td><td>기본 30분 600원 · 10분마다 200원</td><td>10,000원</td><td>15,000원</td><td>16,000원 / 24,000원</td><td>여객터미널 앞(도보 1~3분) · 예약·대행 없음</td></tr>
+        <tr><th scope="row">제주 P2 장기주차장<br /><span class="muted">2025-09-01부터 10% 할인</span></th><td>10분</td><td>기본 30분 600원 · 10분마다 200원</td><td>9,000원</td><td>13,500원</td><td>14,400원 / 21,600원</td><td>터미널 서쪽 도보 약 5분 · 현장 선착순</td></tr>
+        <tr><th scope="row">청주 제1·2주차장</th><td>10분</td><td>기본 30분 500원 · 30분마다 500원 (시간당 1,000원)</td><td>10,000원<br /><span class="muted">10시간 이후 정액</span></td><td>10,000원</td><td>—</td><td>2025-04-18부터 대형차 입차 금지 · 요일 구분 없음</td></tr>
+        <tr><th scope="row">청주 제3·4주차장</th><td>10분</td><td>기본 30분 500원 · 30분마다 500원</td><td>6,000원<br /><span class="muted">6시간 이후 정액</span></td><td>6,000원</td><td>—</td><td>요일 구분 없음 · 여러 날 주차에 유리</td></tr>
+        <tr><th scope="row">청주 제5주차장 (대형 전용)</th><td>10분</td><td>기본 30분 500원 · 30분마다 500원</td><td>—</td><td>—</td><td>10,000원</td><td>대형차(16인승 이상 승합·3.5톤 초과 화물) 전용</td></tr>
+        <tr><th scope="row">대구 여객주차장</th><td>없음<br /><span class="muted">30분 미만도 800원</span></td><td>30분 미만 800원 · 15분마다 400원</td><td>13,000원<br /><span class="muted">8시간 15분 초과</span></td><td>15,000원<br /><span class="muted">9시간 15분 초과</span></td><td>14,000원<br /><span class="muted">요일 무관</span></td><td>예약주차·주차대행 없음 · 장기주차 불가 안내</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="scroll-hint">표를 좌우로 넘기면 전체 내용이 보입니다.</p>
+  <p class="aprk__table-note">대형은 16인승 이상 승합차·최대적재량 1톤(총중량 3.5톤) 초과 화물차 등입니다. 인천 단기주차장은 승용차 전용이고, 인천 예약주차장은 미니버스·화물차 등 대형차량 이용이 불가합니다. 김해 P1·P2·P3 대형 24시간 상한은 공식 요금표에 소형보다 낮게 적혀 있어 그대로 옮겼으며 현장 확인이 필요합니다.</p>
+</section>
+
+<section class="travel-section" id="discounts" aria-labelledby="discounts-title">
+  <h2 id="discounts-title">감면 기준과 감면 전/후 비교 — 경차·저공해·다자녀·장애인·유공자 50%, 저공해 3종 20%</h2>
+  <p class="section-lead">감면 사유가 여러 개여도 가장 유리한 1개만 적용됩니다. 다자녀는 사전 등록이 필요합니다.</p>
+
+  <h3 id="discount-rule">① 감면 대상과 감면율 (6개 공항 공통)</h3>
+  <div class="table-wrap">
+    <table class="travel-table">
+      <caption class="sr-only">공항 주차요금 감면 대상·비율·확인 방법</caption>
+      <thead>
+        <tr><th scope="col">대상</th><th scope="col">감면율</th><th scope="col">조건·확인 방법</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">경차</th><td>50%</td><td>자동차관리법 시행규칙 제2조 별표1에 따른 경형자동차 · 행정정보 조회로 자동 감면(서류 없음)</td></tr>
+        <tr><th scope="row">저공해 1·2종</th><td>50%</td><td>무공해차 통합누리집에서 저공해자동차로 확인된 차량 · 2020-04-03부터 경유차는 저공해 대상에서 제외</td></tr>
+        <tr><th scope="row">저공해 3종</th><td>20%</td><td>저공해 3종은 20%만 감면됩니다</td></tr>
+        <tr><th scope="row">다자녀 가구</th><td>50%</td><td>2자녀 이상·막내 만 18세 이하(태아 포함) · 다자녀 할인 등록 홈페이지 사전 승인(등록) 차량만 현장 할인 · 미등록 시 출차 후 30일 이내 사후감면 신청(영수증 첨부)</td></tr>
+        <tr><th scope="row">장애인·국가유공자 등</th><td>50%</td><td>장애인 등록차량, 상이등급 국가유공자, 5·18 민주유공자, 고엽제 후유의증 등록차량, 장애인 협회·단체 차량 · 행정정보 자동 확인 · 장애인 대리인 차량은 사후할인만</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="scroll-hint">표를 좌우로 넘기면 전체 내용이 보입니다.</p>
+
+  <h3 id="discount-table">② 3일(월~목 72시간) 기준 감면 전/후 비교 (소형·감면 없음 → 50% → 저공해 3종 20%)</h3>
+  <div class="table-wrap">
+    <table class="travel-table travel-table--wide">
+      <caption class="sr-only">공항 주차장별 3일 주차요금의 감면 전·50% 감면 후·저공해 3종 20% 감면 후 금액</caption>
+      <thead>
+        <tr><th scope="col">공항·주차장</th><th scope="col">감면 전 (3일·월~목)</th><th scope="col">50% 감면 후<br /><span class="muted">경차·저공해 1·2종·다자녀·장애인·유공자</span></th><th scope="col">20% 감면 후<br /><span class="muted">저공해 3종</span></th><th scope="col">50% 감면액</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">인천 T1·T2 단기</th><td>72,000원</td><td>36,000원</td><td>57,600원</td><td>-36,000원</td></tr>
+        <tr><th scope="row">인천 T1·T2 장기·예약</th><td>27,000원</td><td>13,500원</td><td>21,600원</td><td>-13,500원</td></tr>
+        <tr><th scope="row">김포 국내선·국제선</th><td>60,000원</td><td>30,000원</td><td>48,000원</td><td>-30,000원</td></tr>
+        <tr><th scope="row">김해 P1·P2</th><td>30,000원</td><td>15,000원</td><td>24,000원</td><td>-15,000원</td></tr>
+        <tr><th scope="row">김해 P3</th><td>21,000원</td><td>10,500원</td><td>16,800원</td><td>-10,500원</td></tr>
+        <tr><th scope="row">제주 P1</th><td>30,000원</td><td>15,000원</td><td>24,000원</td><td>-15,000원</td></tr>
+        <tr><th scope="row">제주 P2 장기</th><td>27,000원</td><td>13,500원</td><td>21,600원</td><td>-13,500원</td></tr>
+        <tr><th scope="row">청주 제1·2</th><td>30,000원</td><td>15,000원</td><td>24,000원</td><td>-15,000원</td></tr>
+        <tr><th scope="row">청주 제3·4</th><td>18,000원</td><td>9,000원</td><td>14,400원</td><td>-9,000원</td></tr>
+        <tr><th scope="row">대구 여객</th><td>39,000원</td><td>19,500원</td><td>31,200원</td><td>-19,500원</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="scroll-hint">표를 좌우로 넘기면 전체 내용이 보입니다.</p>
+  <p class="aprk__table-note">월요일 10:00 입차 → 목요일 10:00 출차(72시간)처럼 24시간 구간이 모두 월~목에 걸리는 경우입니다. 금~일·공휴일이 끼면 상한이 높은 공항(김포·김해·제주·대구)은 금액이 달라지므로 위 계산기에 입차·출차 일시를 넣어 확인하세요. 감면액은 원 단위에서 10원 미만을 버립니다.</p>
+</section>
+
+<section class="travel-section" id="valet" aria-labelledby="valet-title">
+  <h2 id="valet-title">공식 주차대행(발렛) 요금과 추가 비용 — 리무진·택시와 비교</h2>
+  <p class="section-lead">대행료와 주차요금은 별도입니다. 공식 주차대행이 없는 공항도 있습니다.</p>
+
+  <div class="table-wrap">
+    <table class="travel-table travel-table--wide">
+      <caption class="sr-only">공항별 공식 주차대행(발렛) 운영사·대행료·주차요금·3일 예시 합계</caption>
+      <thead>
+        <tr><th scope="col">공항</th><th scope="col">공식 운영사·접수</th><th scope="col">대행료</th><th scope="col">주차요금(별도)</th><th scope="col">3일(월~목) 예시 합계</th><th scope="col">비고</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">인천 T1·T2</th><td>T1 맥서브 · T2 아마노코리아<br /><span class="muted">단기주차장 지하 1층 접수</span></td><td>20,000원<br /><span class="muted">경차·장애인·국가유공자 10,000원</span></td><td>장기주차장 요금 (24시간 9,000원)</td><td>47,000원<br /><span class="muted">20,000 + 27,000</span></td><td>예약 필수(현장 접수 불가, T1 장애인 차량만 현장 접수) · 프리미엄 실내 보관은 단기요금 24,000원/일</td></tr>
+        <tr><th scope="row">김포</th><td>투루발렛(하이파킹)<br /><span class="muted">국내선 청사 2층 접수장</span></td><td>20,000원<br /><span class="muted">운영사 예약 화면 기준 · 공항 홈페이지 금액 미표기</span></td><td>김포 일반 주차요금</td><td>80,000원<br /><span class="muted">20,000 + 60,000 (국내선)</span></td><td>국내선 이용객 대상 · 홈페이지 사전예약만 접수 · 접수 04:30~21:00</td></tr>
+        <tr><th scope="row">김해</th><td>아마노코리아<br /><span class="muted">국내선·국제선 청사 사이 접수장</span></td><td>20,000원/회</td><td>평일 10,000원 / 주말·공휴일 15,000원 · 할인제도 미적용</td><td>50,000원<br /><span class="muted">20,000 + 30,000</span></td><td>차량 보관은 공항 외부 민간주차장 · 국제선 GATE5 인근 정산소에서 인도</td></tr>
+        <tr><th scope="row">청주</th><td>아마노코리아<br /><span class="muted">여객청사 3번 게이트 앞</span></td><td>20,000원/회</td><td>청주 일반 주차요금 (만차 시 공식 발렛 이용 안내 · 주차요금 25% 할인)</td><td>38,000원<br /><span class="muted">20,000 + 18,000 (제3·4 기준)</span></td><td>043-241-8001</td></tr>
+        <tr><th scope="row">제주</th><td colspan="5">공식 주차대행(발렛)을 운영하지 않습니다. 검색에 보이는 제주공항 발렛은 공항 밖 사설 업체입니다.</td></tr>
+        <tr><th scope="row">대구</th><td colspan="5">공식 안내에 예약주차장 및 주차대행(발렛) 서비스가 운영되지 않는다고 적혀 있습니다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="scroll-hint">표를 좌우로 넘기면 전체 내용이 보입니다.</p>
+  <p class="aprk__table-note">3일 예시는 월요일 10:00 입차 → 목요일 10:00 출차 기준의 대행료 + 주차요금 단순 합계입니다. 실제로는 일정·공휴일·차량 높이·할인 적용 여부에 따라 달라지므로 예약 전 운영사 화면의 최종 금액을 확인하세요.</p>
+
+  <h3 id="valet-tips">실사용 팁 — 주차대행·대중교통·택시와 비교</h3>
+  <ul class="aprk__tips">
+    <li><strong>3일 이하라면 대중교통이 더 쌀 수 있습니다.</strong> 인천공항 기준 3일 주차(장기 27,000원)와 공식 주차대행 합계(47,000원)를 공항버스·공항철도·택시 왕복 비용과 나란히 비교해 보세요 — <a href="airport-access.html">공항 가는 방법 총비용 비교 (인천 T1·T2)</a>에서 출발 지역·인원·일수만 넣으면 9가지 왕복 비용을 계산합니다.</li>
+    <li><strong>성수기에는 장기주차장이 먼저 만차됩니다.</strong> 인천은 예약주차장(보증금 10,000원), 김포는 국내선 제2주차장 예약존(342면)으로 자리를 미리 잡을 수 있습니다. 김해·제주·청주·대구는 예약제가 없습니다.</li>
+    <li><strong>다자녀 감면은 출국 전에 등록해야 합니다.</strong> 사전 승인 없이 출차하면 현장 할인이 되지 않아 출차 후 30일 이내에 영수증을 첨부해 사후감면을 신청해야 합니다.</li>
+    <li><strong>공항 밖 사설 발렛과 구분하세요.</strong> 인천공항은 공식 주차대행 유니폼과 접수장 위치를 확인하고, 김포공항은 주황색 복장의 투루발렛(하이파킹)만 공식이며 그 외는 공사가 책임지지 않는다고 안내합니다.</li>
+  </ul>
+</section>
+
+<section class="travel-section prose prose--tables" id="guide" aria-labelledby="guide-title">
+  <h2 id="guide-title">공식 요금 기준과 출처 — 2026-12-30 확인</h2>
+  <p>아래 요금은 인천국제공항공사와 한국공항공사 공항별 공식 「주차요금」·「주차대행(발레파킹)」 안내를 2026-12-30에 직접 확인해 정리한 것입니다. 요금표의 문장 그대로를 기준으로 계산했습니다.</p>
+
+  <h3 id="rule-table">① 계산 규칙 — 24시간 구간과 요일·공휴일</h3>
+  <div class="table-wrap">
+    <table class="travel-table">
+      <caption class="sr-only">공항 주차요금 계산 규칙</caption>
+      <thead>
+        <tr><th scope="col">항목</th><th scope="col">기준</th><th scope="col">근거·비고</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>24시간 구간</strong></td><td>입차 시각부터 24시간마다 구간을 새로 계산하고, 그 구간이 시작한 요일의 상한을 적용</td><td>인천·김해·제주·대구 공식 안내 “입차시간 기준 24시간마다 반복 적용”</td></tr>
+        <tr><td><strong>평일 / 성수기</strong></td><td>월~목은 평일, 금·토·일·법정공휴일은 성수기 상한</td><td>인천공항·청주공항은 요일 구분 없음 · 2027년 관공서 공휴일 24일(우주항공청 월력요항) 반영 · 임시공휴일 미반영</td></tr>
+        <tr><td><strong>무료 회차</strong></td><td>인천 10분, 김포·김해 P1·P2·제주·청주 10분, 김해 P3 20분, 대구 없음</td><td>대구는 “기본요금(30분 미만) 800원”이라 30분 미만도 기본요금이 붙습니다</td></tr>
+        <tr><td><strong>감면</strong></td><td>경차·저공해 1·2종·다자녀·장애인·유공자 50%, 저공해 3종 20% — 가장 유리한 1개만</td><td>6개 공항 공통 · 다자녀는 사전 등록(승인) 필수</td></tr>
+        <tr><td><strong>인천 예약주차장</strong></td><td>장기주차장과 같은 요금(시간당 1,000원·1일 9,000원), 실제 입·출차 기준 정산, 보증금 10,000원, 카드 전용</td><td>2026-10-21 공지 개정 약관(2026-12-01 시행 예정): 신청 마감 48시간 전·최소 72시간·72시간 미만도 3일분(27,000원) 기본요금 — 예약 홈페이지 이용안내에는 아직 4시간 전·최소 1일로 적혀 있어 예약 화면 확인 필요</td></tr>
+        <tr><td><strong>김포 예약존</strong></td><td>국내선 제2주차장 주차타워 2·3층 342면 · 45일 전부터 2시간 이상~30일 이하 예약 · 입차 예정 앞뒤 2시간 · 보증금 10,000원</td><td>요금은 국내선 주차장과 동일 · 국제선 주차장은 예약 대상 아님</td></tr>
+        <tr><td><strong>김해</strong></td><td>2026-01-01 0시부터 예약주차제 종료 — P1·P2·P3 모두 선착순</td><td>한국공항공사 전국공항 주차 홈페이지 공지</td></tr>
+        <tr><td><strong>공식 주차대행</strong></td><td>대행료와 주차요금은 별도 정산 · 인천 일반 20,000원(경차·장애·유공자 10,000원)</td><td>인천 T1 맥서브 · T2 아마노코리아 · 예약 필수</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="scroll-hint">표를 좌우로 넘기면 전체 내용이 보입니다.</p>
+
+  <h3 id="sources">② 출처</h3>
+  <ul class="aprk__src">
+    <li><a href="https://www.airport.kr/ap_ko/969/subview.do?gubun=m" target="_blank" rel="noopener">인천국제공항공사 — 주차요금</a> (단기·장기·예약·화물터미널 요금, 요금감면, 차량 구분)</li>
+    <li><a href="https://www.airport.kr/ap_ko/960/subview.do" target="_blank" rel="noopener">인천국제공항 — 제1 여객터미널 주차대행(발레파킹) 서비스 이용요금</a> · <a href="https://www.airport.kr/ap_ko/961/subview.do" target="_blank" rel="noopener">제2 여객터미널 주차대행</a></li>
+    <li><a href="https://parking.airport.kr/reserve/6330_01" target="_blank" rel="noopener">인천국제공항 주차 예약 — 이용안내</a> · <a href="https://parking.airport.kr/reserve/6310_01" target="_blank" rel="noopener">예약주차장 공지사항(2026-10-21 이용약관 개정 사전 안내)</a></li>
+    <li><a href="https://www.airport.co.kr/gimpo/cms/frCon/index.do?MENU_ID=1360&amp;CONTENTS_NO=2" target="_blank" rel="noopener">한국공항공사 김포국제공항 — 주차요금</a> · <a href="https://www.airport.co.kr/gimpo/cms/frCon/index.do?MENU_ID=1360&amp;CONTENTS_NO=3" target="_blank" rel="noopener">주차대행(발레파킹)</a></li>
+    <li><a href="https://www.airport.co.kr/gimhae/cms/frCon/index.do?MENU_ID=190&amp;CONTENTS_NO=2" target="_blank" rel="noopener">한국공항공사 김해국제공항 — 주차요금</a> · <a href="https://www.airport.co.kr/gimhae/cms/frCon/index.do?MENU_ID=190&amp;CONTENTS_NO=3" target="_blank" rel="noopener">발렛주차</a></li>
+    <li><a href="https://www.airport.co.kr/jeju/cms/frCon/index.do?MENU_ID=120&amp;CONTENTS_NO=2" target="_blank" rel="noopener">한국공항공사 제주국제공항 — 주차요금</a></li>
+    <li><a href="https://www.airport.co.kr/cheongju/cms/frCon/index.do?MENU_ID=170&amp;CONTENTS_NO=2" target="_blank" rel="noopener">한국공항공사 청주국제공항 — 주차요금</a> · <a href="https://www.airport.co.kr/cheongju/cms/frCon/index.do?MENU_ID=170&amp;CONTENTS_NO=4" target="_blank" rel="noopener">발렛주차</a></li>
+    <li><a href="https://www.airport.co.kr/daegu/cms/frCon/index.do?MENU_ID=170&amp;CONTENTS_NO=2" target="_blank" rel="noopener">한국공항공사 대구국제공항 — 주차요금</a></li>
+    <li><a href="https://park.airport.co.kr/" target="_blank" rel="noopener">한국공항공사 전국공항 주차 홈페이지</a> (예약 가능 공항: 김포)</li>
+    <li><a href="https://valet.amanopark.co.kr/" target="_blank" rel="noopener">아마노코리아 주차대행(인천 T2 공식) — 요금 안내</a> (김포 대행료는 운영사 예약 화면 기준)</li>
+  </ul>
+  <p class="travel-note">기준일 2026-12-30. 공식 안내가 바뀌면 이 페이지의 표와 계산기도 함께 갱신해야 합니다. 임시공휴일·성수기 임시주차장 운영은 별도 고지될 수 있습니다.</p>
+</section>
+
+    <section class="travel-section" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">자주 묻는 질문</h2>
+      <details class="faq">
+        <summary>공항 주차요금은 평일과 주말이 어떻게 다른가요?</summary>
+        <p>김포·김해·제주·대구는 월~목(평일)과 금~일·법정공휴일(성수기)로 24시간 상한이 다르고, 인천공항과 청주공항은 요일과 관계없이 같은 요금입니다. 요금은 입차 시각부터 24시간마다 끊어 그 24시간이 시작한 요일·공휴일 기준으로 계산합니다. 예를 들어 목요일 10시에 넣고 일요일 10시에 찾으면 목(평일)·금(성수기)·토(성수기) 세 구간으로 나뉩니다.</p>
+      </details>
+      <details class="faq">
+        <summary>하루 이상 주차하면 어디에 대는 게 가장 싸나요?</summary>
+        <p>인천은 T1·T2 장기주차장(24시간 9,000원), 제주는 P2 장기주차장(월~목 9,000원·금~일 13,500원), 김해는 P3(7,000원·10,000원), 청주는 제3·4주차장(6,000원), 김포는 국내선·국제선 주차장(20,000원·30,000원)이 기준입니다. 인천 단기주차장은 24시간 24,000원으로 하루 이상 세우면 장기주차장보다 훨씬 비쌉니다.</p>
+      </details>
+      <details class="faq">
+        <summary>경차·저공해·다자녀·장애인 감면은 얼마나 되나요?</summary>
+        <p>6개 공항 모두 경차 50%, 저공해 1·2종 50%, 저공해 3종 20%, 장애인·국가유공자 등 50%, 다자녀 50%입니다. 감면 사유가 여러 개여도 가장 유리한 1개만 적용됩니다. 다자녀 감면은 2자녀 이상·막내 만 18세 이하 가구가 다자녀 할인 등록 홈페이지에서 사전 승인을 받아야 현장 할인이 되고, 경차·저공해·장애인·유공자는 행정정보 조회로 자동 확인됩니다.</p>
+      </details>
+      <details class="faq">
+        <summary>인천공항 예약주차장은 장기주차장과 뭐가 다른가요?</summary>
+        <p>요금은 시간당 1,000원·1일 최대 9,000원으로 장기주차장과 같습니다. 다만 예약제이고 예약보증금 10,000원(정상 출차 후 카드 승인 취소), 실제 입·출차 기준 정산, 카드 전용입니다. 2026-10-21 공지된 개정 약관은 2026-12-01 시행 예정으로 입차 48시간 전 마감·최소 72시간(3일분 27,000원)을 안내하지만 예약 홈페이지 이용안내에는 아직 4시간 전·최소 1일로 적혀 있어 예약 화면에서 확인해야 합니다.</p>
+      </details>
+      <details class="faq">
+        <summary>공항 공식 주차대행(발렛) 요금은 얼마인가요?</summary>
+        <p>인천 T1·T2는 일반 20,000원(경차·장애인·국가유공자 10,000원)에 주차요금(장기주차장 요금)이 별도로 붙고 예약이 필수입니다. 김해·청주는 아마노코리아 20,000원/회(김해는 주차요금 별도·할인 미적용), 김포는 투루발렛(하이파킹) 20,000원 안내로 공항 홈페이지에는 금액이 표시되어 있지 않아 운영사 예약 화면에서 확인하세요. 제주공항과 대구공항은 공식 주차대행이 없습니다.</p>
+      </details>
+      <details class="faq">
+        <summary>계산한 주차요금은 실제 정산 금액과 똑같나요?</summary>
+        <p>공항공사 공식 요금표를 2026-12-30 기준으로 반영한 예상 금액으로, 실제 요금은 출구 정산 금액이 우선합니다. 공휴일·임시공휴일·요금 개정·성수기 운영(임시주차장 등)에 따라 달라질 수 있고, 대구공항은 장기주차 불가 안내가 있어 3일 이상 주차 전에는 주차장관리소(053-980-5254)에 확인하세요.</p>
+      </details>
+
+    </section>
+
+<section class="promo" aria-labelledby="promo-title">
+      <div class="promo__head">
+        <h2 id="promo-title">쿠팡 추천 상품</h2>
+        <p class="promo__sub">쿠팡에서 지금 많이 찾는 상품을 모아 두었습니다.</p>
+      </div>
+      <div class="coupang-banner">
+        <iframe class="coupang-banner__frame"
+                src="https://ads-partners.coupang.com/widgets.html?id=1068092&amp;template=carousel&amp;trackingCode=AF5533407&amp;subId=ap-airport-parking&amp;width=680&amp;height=140&amp;tsource="
+                width="680" height="140" frameborder="0" scrolling="no"
+                referrerpolicy="unsafe-url" loading="lazy"
+                title="쿠팡 추천 상품 배너"></iframe>
+      </div>
+      <p class="promo__disclosure">
+        이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
+        배너로 상품을 구매하셔도 이용자에게 추가 비용은 없습니다.
+      </p>
+    </section>
+    <aside class="ad-slot ad-slot--footer" aria-label="광고 영역" hidden>
+      <!-- 광고 슬롯 (계산기·교통 안내 아래, 반응형) — AdSense 승인 후 이 자리에 정식 광고 단위 코드(data-ad-client="ca-pub-2802554156227715")를 넣고 hidden 속성을 제거합니다. -->
+    </aside>
+
+<nav class="guide-toc guide-toc--compact seo-pages" id="seo-pages" aria-labelledby="seo-pages-title">
+      <h2 id="seo-pages-title">이륙보드의 다른 여행 도구</h2>
+      <ol>
+        <li><a href="lounge.html">공항 라운지 카드·PP 손익 계산기</a> <span class="muted">연회비 본전 · 인천·김포·김해 제휴 라운지 14곳</span></li>
+        <li><a href="dutyfree.html">면세 한도 $800 초과 관세·텍스리펀 계산기</a> <span class="muted">자진신고 30% · 일본·유럽·태국·싱가포르 VAT 환급</span></li>
+        <li><a href="budget.html">해외여행 일별 예산·환전·트래블카드 배분 계산기</a> <span class="muted">여행지 10곳 · 1인 1일 경비 · 현금 vs 카드</span></li>
+        <li><a href="transit.html">경유·환승 시간 안전도 &amp; 시내 나들이 판정기</a> <span class="muted">경유 공항 12곳 · 무료 환승투어 · 시내 왕복</span></li>
+        <li><a href="entry-docs.html">국가별 입국서류·전자여행허가 D-Day 체크리스트</a> <span class="muted">ESTA·Visit Japan Web·ETIAS·TDAC 15개국</span></li>
+        <li><a href="night-bus.html">심야·새벽 공항버스·공항철도 첫차·막차 찾기</a> <span class="muted">인천 T1·T2·김포 · 심야버스 14개 노선 · 택시 심야 할증</span></li>
+        <li><a href="overseas-customs.html">해외 직구·면세 합산 관세 계산기</a> <span class="muted">목록통관 $150 · 미국 $200 · 합산과세 · 영양제 6병</span></li>
+        <li><a href="congestion.html">공항 출국장·보안검색 혼잡도 예측·도착 타임라인</a> <span class="muted">인천 T1·T2·김포 · 시간대별 대기 · SES·스마트패스</span></li>
+        <li><a href="dutyfree-compare.html">면세점 주류·향수·담배 한도 &amp; 시중가 비교 체크기</a> <span class="muted">술 2L·$400 · 향수 100ml · 담배 200개비 · 세후 절약액</span></li>
+        <li><a href="roaming.html">로밍 vs eSIM vs 포켓와이파이 3종 손익 비교기</a> <span class="muted">여행지 9개국 · 1~30일 · 1~5명 · 1인/전체 비용</span></li>
+        <li><a href="checkin.html">항공사별 터미널·셀프백드랍·공항 도착 시각 계산기</a> <span class="muted">인천 T1·T2·김포 52개 항공사 · 카운터 · 집 출발 역산</span></li>
+        <li><a href="jetlag.html">시차 적응·수면 스케줄 플래너</a> <span class="muted">도착 도시 21곳 · 동향·서향 · 출발 2일 전~도착 후 3일</span></li>
+        <li><a href="emergency.html">여권 분실·질병·수하물 지연 현장 대처 5개국어 문구</a> <span class="muted">5가지 상황 · 5개국어 25문장 · 증빙 체크리스트 · 영사콜센터</span></li>
+        <li><a href="insurance.html">여행자보험 보장·항공권 취소수수료 체크기</a> <span class="muted">권역 3곳 · 동반자 4종 · 필수 특약 · 24시간 무료취소</span></li>
+        <li><a href="terminal.html">인천·김포·김해 공항 편의시설 위치 가이드</a> <span class="muted">5개 터미널 · 73개 시설 · 샤워·수유실·약국·유심·물품보관</span></li>
+        <li><a href="carryon.html">기내 수하물·보조배터리 항공사별 규격 체크기</a> <span class="muted">국내 12곳·외항사 9곳 · 세 변 합·무게 · Wh 계산 100Wh/160Wh · 1인 2개</span></li>
+        <li><a href="safety.html">해외 소매치기·분실·응급 병원/약국 대처 가이드</a> <span class="muted">여행지 16곳 · 긴급 전화·대사관 · 소매치기 수법 · 증상별 5개국어</span></li>
+        <li><a href="dcc-compare.html">해외 카드 결제 DCC vs 현지통화·트래블카드 비교기</a> <span class="muted">결제 금액·통화 12종 · DCC 3~8% · 국제브랜드 1~1.4% · 손실액 비교</span></li>
+        <li><a href="dutyfree-calc.html">면세점 적립금·쿠폰·카드할인 실구매가 계산기</a> <span class="muted">등급할인 · 제휴 적립금 30% 한도 · 카드 청구할인 · 국내 최저가·손익분기 환율</span></li>
+        <li><a href="delay-comp.html">항공 지연·결항 보상금 계산기 (국내선·국제선·EU261)</a> <span class="muted">소비자분쟁해결기준 10~30% · EU261 €250/€400/€600 · USD 200~600 · 식음료·숙박 지원</span></li>
+        <li><a href="baggage-fee.html">항공사 초과 수하물 요금·캐리어 분배 계산기</a> <span class="muted">항공사 8곳 · 무료 위탁 15~23kg · 1kg 초과 12,000~30,000원 · 무게 나누기</span></li>
+        <li><a href="mileage.html">항공 마일리지 가치·소멸 활용 계산기 (스카이패스·아시아나 공제표)</a> <span class="muted">공제표 5개 지역 · 1마일 원화 가치 · 소멸 예정 마일리지 · 아시아나 전환 1:1·0.82</span></li>
+        <li><a href="tip-calc.html">해외 식당·카페 팁·영수증 계산기 (12개국 팁·세금·서비스차지)</a> <span class="muted">미국 18%·영국 12.5% 서비스차지·싱가포르 ++ · 세전 역산 · N인 분담 · 원화 환산</span></li>
+        <li><a href="trip-split.html">여행 경비 N인 정산기 (다통화 13종·최소 송금)</a> <span class="muted">2~10명 · 엔·달러·유로 등 13통화 환율 환산 · 최소 송금 비트마스크 DP · 결과 복사·공유</span></li>
+        <li><a href="airport-access.html">공항 가는 방법 총비용 비교 (인천 T1·T2)</a> <span class="muted">자가용 주차·발렛 vs 택시 vs 공항버스 vs 공항철도 · 출발 지역 6곳 · 1~30일 · 9가지 왕복 비용</span></li>
+        <li><a href="leave-2027.html">2027 황금연휴·설 연휴 연차 조합 여행일 계산기</a> <span class="muted">공휴일 24일·대체공휴일 7일 · 연차 N일 최대 연휴 · 출국 추천일 · 예약 골든타임</span></li>
+        <li><a href="passport-validity.html">여권 유효기간·만료 D-day 체크 계산기</a> <span class="muted">여행지 14곳 규정 · 6개월 기준 · 만료 D-day · 필요 최소 만료일 · 솅겐 10년</span></li>
+        <li><a href="baggage-comp.html">수하물 파손·분실·지연 보상 한도 계산기 (SDR)</a> <span class="muted">몬트리올 협약 1,519 SDR · 상법 1,131 계산단위 · SDR 원화 환산 · 통지 기한 7일·21일</span></li>
+        <li><a href="minor-travel-docs.html">미성년자 동반 해외출국 서류 체크기</a> <span class="muted">캐나다·미국·남아공·필리핀·영국 · 부모동의서 · 영문 가족관계증명서 · WEG · UM</span></li>
+        <li><a href="liquid-carryon.html">기내 액체류 100ml·oz 환산 계산기</a> <span class="muted">용기 용량 · 1L 지퍼백 · 면세 STEB · 스프레이 위탁 · 국내선</span></li>
+        <li><a href="infant-child-fare.html">국제선 유아·소아 항공권 요금·수하물 비교기</a> <span class="muted">항공사 7곳 · 유아 10%·소아 75% · 무료 위탁 10kg · 유모차 115cm · 요람</span></li>
+        <li><a href="passport-issuance.html">여권 발급·재발급 기간·수수료 계산기</a> <span class="muted">10년 58면 52,000원 · 영업일 8일 · 온라인 재발급 · 2027 설 연휴 역산</span></li>
+        <li><a href="airfare-total.html">항공권 총액·유류할증료·공항이용료·출국납부금 계산기</a> <span class="muted">2027년 1월 유류할증료 17단계 · 12월 차액 · 인천·김포·지방 공항이용료 · 출국납부금 7,000원</span></li>
+        <li><a href="winter-weather.html">2027 신정·설 연휴 해외여행지 날씨·옷차림 체크</a> <span class="muted">도시 18곳 1~2월 평년 기온·강수 · 서울 대비 · 기온대별 옷차림·우산</span></li>
+        <li><a href="seollal-abroad.html">2027 설 연휴 해외여행 현지 명절 체크 (뗏·춘절)</a> <span class="muted">여행지 15곳 · 베트남 뗏 2/4~10 · 중국 춘절 2/5~13 · 대만·홍콩·음력설 겹침 판정</span></li>
+        <li><a href="seat-guide.html">항공사별 이코노미 좌석 간격·너비·충전 비교</a> <span class="muted">7개 항공사 37개 구성 · 간격·너비·기울기·모니터·전원 · 비행 시간별 권장 판정</span></li>
+        <li><a href="pet-flight.html">반려동물 비행기 기내 동반 체크 (강아지·고양이)</a> <span class="muted">항공사 8곳 · 기내 무게 7~9kg · 케이지 규격 · 노선별 요금 · 목적지 검역 9곳</span></li>
+        <li><a href="schengen-days.html">솅겐 90/180 체류일수 계산기 (유럽 무체류 가능일)</a> <span class="muted">솅겐 29개국 · 입국일·출국일 모두 포함 · 최대 6회 체류 · 초과 판정 · 최대 체류 가능일</span></li>
+        <li><a href="passport-name.html">여권 영문 이름 변환·항공권 이름 불일치 체크</a> <span class="muted">성씨 20개·이름 음절 100개 2024 여권 통계 · 로마자 원칙 · 예약명 한 글자씩 대조 · 항공사 정정 수수료 7곳</span></li>
+        <li><a href="passport-photo.html">여권 사진 규격 체크·픽셀 환산기 (3.5×4.5cm·머리 3.2~3.6cm)</a> <span class="muted">사진 크기·머리 길이·6개월·413×531px·500KB·JPG 판정 · 해상도별 픽셀 환산</span></li>
+        <li><a href="military-travel.html">병역 미필 국외여행허가 계산기 (25세·1회 1개월·출국 2일 전)</a> <span class="muted">25세 기준일·1회 1개월·27세 상한·입영일 5일 전·신청 마감 판정</span></li>
+        <li><a href="powerbank-carryon.html">보조배터리 Wh 계산기·기내 반입 판정 (100Wh·1인 2개)</a> <span class="muted">mAh·V→Wh · 2026 국토부 2개·160Wh · 2027-01-01 100Wh 초과 금지 · 국적사 8곳 · 단락방지·선반 금지</span></li>
+        <li><a href="packing-list.html">해외여행 짐 싸기·준비물 체크리스트</a> <span class="muted">지역·계절·박 수·동반자 자동 수량 · 기내·위탁·몸에 소지 배지 · 보조배터리 100Wh·액체류 100ml</span></li>
+        <li><a href="airport-parking.html" aria-current="page">전국 공항 주차요금 계산기 (6개 공항·감면·주차대행)</a> <span class="muted">인천 T1·T2·김포·김해·제주·청주·대구 · 단기·장기·예약 · 평일/주말·공휴일 · 50% 감면 전/후 · 주차대행</span></li>
+        <li><a href="travel.html">면세·교통 도구 전체</a> <span class="muted">수하물·주차·환율·로밍·보험·세관·버스</span></li>
+        <li><a href="index.html">국내공항 실시간 운항 조회</a> <span class="muted">인천·김포·김해 등 8개 공항 출발·도착</span></li>
+      </ol>
+    </nav>
+    <p><a class="back-link" href="travel.html">← 면세·교통 전체 도구로 돌아가기</a></p>
+  </div>
+</main>
+
+
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <div class="site-footer__brand">
+      <strong>이륙보드</strong>
+      <p>국내공항 출발·도착 운항 조회</p>
+      <p class="muted">문의 <a href="mailto:ksakist4@gmail.com">ksakist4@gmail.com</a></p>
+    </div>
+    <nav class="site-footer__nav" aria-label="바닥글 메뉴">
+      <a href="index.html">운항 조회</a>
+      <a href="guide.html">이용 가이드</a>
+      <a href="travel.html">면세·교통</a>
+      <a href="lounge.html">라운지 손익</a>
+      <a href="dutyfree.html">면세·텍스리펀</a>
+      <a href="budget.html">여행 예산</a>
+      <a href="transit.html">환승 판정</a>
+      <a href="entry-docs.html">입국서류</a>
+      <a href="night-bus.html">심야버스</a>
+      <a href="overseas-customs.html">직구 관세</a>
+      <a href="congestion.html">공항 혼잡</a>
+      <a href="dutyfree-compare.html">면세 비교</a>
+      <a href="roaming.html">로밍 비교</a>
+      <a href="checkin.html">도착 계산</a>
+      <a href="jetlag.html">시차 적응</a>
+      <a href="emergency.html">현장 대처</a>
+      <a href="insurance.html">보험·취소</a>
+      <a href="terminal.html">공항 시설</a>
+      <a href="carryon.html">기내 규격</a>
+      <a href="safety.html">안전·의료</a>
+      <a href="dcc-compare.html">DCC 비교</a>
+      <a href="dutyfree-calc.html">면세 실구매가</a>
+      <a href="delay-comp.html">지연보상</a>
+      <a href="baggage-fee.html">수하물 요금</a>
+      <a href="mileage.html">마일리지 가치</a>
+      <a href="tip-calc.html">팁·영수증</a>
+      <a href="trip-split.html">여행 경비 정산</a>
+      <a href="airport-access.html">공항 교통비</a>
+      <a href="leave-2027.html">2027 연차 조합</a>
+      <a href="passport-validity.html">여권 유효기간</a>
+      <a href="baggage-comp.html">수하물 보상 한도</a>
+      <a href="minor-travel-docs.html">미성년자 출국</a>
+      <a href="liquid-carryon.html">액체류 100ml</a>
+      <a href="infant-child-fare.html">유아·소아 항공권</a>
+      <a href="passport-issuance.html">여권 발급 기간</a>
+      <a href="airfare-total.html">항공권 총액</a>
+      <a href="winter-weather.html">설 연휴 날씨</a>
+      <a href="seollal-abroad.html">설 연휴 현지 명절</a>
+      <a href="seat-guide.html">좌석 간격 비교</a>
+      <a href="pet-flight.html">반려동물 기내 동반</a>
+      <a href="schengen-days.html">솅겐 90/180 체류일수</a>
+      <a href="passport-name.html">여권 영문 이름 변환</a>
+      <a href="passport-photo.html">여권 사진 규격</a>
+      <a href="military-travel.html">국외여행허가</a>
+      <a href="powerbank-carryon.html">보조배터리 Wh</a>
+      <a href="packing-list.html">짐 싸기 체크</a>
+      <a href="airport-parking.html">공항 주차요금</a>
+      <a href="about.html">사이트 소개</a>
+      <a href="privacy.html">개인정보처리방침</a>
+    </nav>
+  </div>
+  <div class="wrap site-footer__bottom">
+    <p>© 2027 이륙보드. 운항정보 출처: 인천국제공항공사 · 한국공항공사 · 공공데이터포털.</p>
+    <p class="site-footer__siblings">함께 쓰는 도구 · <a href="https://moneylab-kr.github.io/" target="_blank" rel="noopener">세후지갑</a> (연봉·연말정산·세금 계산기) · <a href="https://today-food-pick.github.io/" target="_blank" rel="noopener">오늘수저</a> (메뉴 추천·모임 정산·식비 계산)</p>
+  </div>
+</footer>
+
+
+<script src="assets/share-result.js?v=20261230a" defer></script>
+<script src="assets/share-card.js?v=20261230a" defer></script>
+<script src="assets/airport-parking.js?v=20261230d" defer></script>
+<script src="assets/promo.js?v=20261230a" defer></script>
+<script src="assets/retention.js?v=20261230d" defer></script>
+<script src="assets/recent-tools.js?v=20261230a" defer></script>
+<script src="assets/compare-box.js?v=20261230a" defer></script>
+<script src="assets/print-report.js?v=20261230a" defer></script>
+<script src="assets/qr-share.js?v=20261230a" defer></script>
+<script src="assets/url-state.js?v=20261230a" defer></script>
+<script src="assets/pwa.js?v=20261230a" defer></script>
+<script src="assets/prefs.js?v=20261230a" defer></script>
+
+</body>
+</html>

@@ -6703,3 +6703,74 @@ html[data-theme="dark"] .pkl__badge--need { background: #3a1a1c; color: #fca5a5;
 html[data-theme="dark"] .pkl__numbers li { background: #102233; }
 html[data-theme="dark"] .pkl__rows li { background: #102233; }
 html[data-theme="dark"] .pkl__headline { color: #e2e8f0; }
+
+
+/* ===== 76. 37차: 신규 전용 1종(전국 공항 주차요금 계산기) (시즌 블록 밖) ===== */
+
+/* --- 37차: 공항 주차요금 계산기(aprk) 입력 폼·빠른 기간·결과(구간·비교·감면) --- */
+.aprk__form { display: grid; gap: 14px; }
+.aprk__row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.aprk__row .field { min-width: 0; }
+.aprk__form .input { min-width: 0; width: 100%; }
+.aprk__quick { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.aprk__quick-label { margin-right: 2px; font-size: 12px; font-weight: 800; color: var(--ink-2); }
+.aprk__quick .chip { padding: 7px 11px; border-radius: 999px; font-size: 12px; font-weight: 700; border: 1px solid var(--line-2); background: #fff; color: var(--ink-2); cursor: pointer; }
+.aprk__quick .chip[aria-pressed="true"] { border-color: #bae6fd; background: var(--accent-soft); color: var(--accent-ink); }
+@media (min-width: 700px) {
+  .aprk__row--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+  .aprk__row--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+}
+.aprk__note { margin: 10px 0 0; font-size: 11px; line-height: 1.6; color: var(--muted); word-break: keep-all; overflow-wrap: anywhere; }
+.aprk__table-note { margin: 6px 0 0; font-size: 11px; line-height: 1.6; color: var(--muted); word-break: keep-all; overflow-wrap: anywhere; }
+.aprk__tips { margin: 8px 0 0; padding-left: 18px; font-size: 12.5px; line-height: 1.7; color: var(--ink-2); word-break: keep-all; overflow-wrap: anywhere; }
+.aprk__tips li { margin: 0 0 7px; }
+.aprk__tips a { color: var(--accent-ink); font-weight: 700; }
+.aprk__src { margin: 8px 0 0; padding-left: 18px; font-size: 12px; line-height: 1.7; color: var(--ink-2); word-break: keep-all; overflow-wrap: anywhere; }
+.aprk__src li { margin: 0 0 5px; }
+.aprk__src a { color: var(--accent-ink); }
+.aprk__result { margin-top: 14px; }
+.aprk__top { padding: 12px 13px; border-radius: 13px; border: 1px solid var(--line); background: #f8fafc; }
+.aprk__top--ok { border-color: #bbf7d0; background: #f6fdf9; }
+.aprk__top--info { border-color: #bae6fd; background: #f0f9ff; }
+.aprk__top--need { border-color: #fecaca; background: #fef2f2; }
+.aprk__badge { display: inline-block; padding: 4px 11px; border-radius: 999px; font-size: 12px; font-weight: 800; border: 1px solid transparent; word-break: keep-all; overflow-wrap: anywhere; }
+.aprk__badge--ok { background: var(--green-soft); color: var(--green); border-color: #bbf7d0; }
+.aprk__badge--info { background: var(--accent-soft); color: var(--accent-ink); border-color: #bae6fd; }
+.aprk__badge--need { background: #fee2e2; color: #b91c1c; border-color: #fecaca; }
+.aprk__headline { margin: 8px 0 0; font-size: 15px; font-weight: 800; color: var(--ink); word-break: keep-all; overflow-wrap: anywhere; }
+.aprk__desc { margin: 4px 0 0; font-size: 11.5px; line-height: 1.55; color: var(--muted); word-break: keep-all; overflow-wrap: anywhere; }
+.aprk__numbers { list-style: none; margin: 10px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.aprk__numbers li { border: 1px solid var(--line-2); border-radius: 11px; padding: 8px 10px; background: #fff; min-width: 0; }
+.aprk__numbers span { display: block; font-size: 10.5px; font-weight: 800; color: var(--muted); word-break: keep-all; }
+.aprk__numbers strong { display: block; margin-top: 2px; font-size: 14px; color: var(--ink); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; word-break: keep-all; }
+.aprk__numbers em { display: block; margin-top: 1px; font-style: normal; font-size: 10.5px; color: var(--muted); overflow-wrap: anywhere; word-break: keep-all; }
+.aprk__sub { margin: 12px 0 0; font-size: 11.5px; font-weight: 800; color: var(--ink-2); word-break: keep-all; overflow-wrap: anywhere; }
+.aprk__blocks, .aprk__rows, .aprk__disc { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 5px; }
+.aprk__blocks li, .aprk__rows li, .aprk__disc li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; border: 1px solid var(--line-2); border-radius: 10px; padding: 7px 9px; background: #fff; font-size: 12px; }
+.aprk__rows li.is-best { border-color: #bbf7d0; background: #f6fdf9; }
+.aprk__disc li.is-on { border-color: #bae6fd; background: #f0f9ff; }
+.aprk__row-name { flex: none; font-weight: 800; color: var(--ink); word-break: keep-all; }
+.aprk__blocks strong, .aprk__rows strong, .aprk__disc strong { flex: 1 1 auto; min-width: 0; text-align: right; font-variant-numeric: tabular-nums; color: var(--ink); overflow-wrap: anywhere; word-break: keep-all; }
+.aprk__blocks em, .aprk__rows em, .aprk__disc em { flex: 1 1 100%; font-style: normal; font-size: 10.5px; color: var(--muted); overflow-wrap: anywhere; word-break: keep-all; }
+.aprk__foot { margin: 12px 0 0; font-size: 10.5px; line-height: 1.6; color: var(--muted); word-break: keep-all; overflow-wrap: anywhere; }
+@media (max-width: 400px) { .aprk__numbers { gap: 6px; } .aprk__quick .chip { padding: 6px 9px; font-size: 11.5px; } }
+
+html[data-theme="dark"] .aprk__quick .chip { background: #102233; border-color: #1e3a52; color: #cbd5e1; }
+html[data-theme="dark"] .aprk__quick .chip[aria-pressed="true"] { background: #12324a; color: #7dd3fc; border-color: #1d5673; }
+html[data-theme="dark"] .aprk__quick-label { color: #cbd5e1; }
+html[data-theme="dark"] .aprk__top { background: #15283b; }
+html[data-theme="dark"] .aprk__top--ok { border-color: #1f5c3d; background: #0f2a22; }
+html[data-theme="dark"] .aprk__top--info { border-color: #1d5673; background: #102a3d; }
+html[data-theme="dark"] .aprk__top--need { border-color: #7a2c2c; background: #2e181a; }
+html[data-theme="dark"] .aprk__badge--ok { border-color: #1f5c3d; }
+html[data-theme="dark"] .aprk__badge--info { background: #12324a; color: #7dd3fc; border-color: #1d5673; }
+html[data-theme="dark"] .aprk__badge--need { background: #3a1a1c; color: #fca5a5; border-color: #7a2c2c; }
+html[data-theme="dark"] .aprk__headline { color: #e2e8f0; }
+html[data-theme="dark"] .aprk__numbers li, html[data-theme="dark"] .aprk__blocks li, html[data-theme="dark"] .aprk__rows li, html[data-theme="dark"] .aprk__disc li { background: #102233; border-color: #1e3a52; }
+html[data-theme="dark"] .aprk__rows li.is-best { background: #0f2a22; border-color: #1f5c3d; }
+html[data-theme="dark"] .aprk__disc li.is-on { background: #102a3d; border-color: #1d5673; }
+html[data-theme="dark"] .aprk__numbers strong, html[data-theme="dark"] .aprk__blocks strong, html[data-theme="dark"] .aprk__rows strong, html[data-theme="dark"] .aprk__disc strong { color: #e2e8f0; }
+html[data-theme="dark"] .aprk__row-name { color: #e2e8f0; }
+html[data-theme="dark"] .aprk__sub { color: #cbd5e1; }
+html[data-theme="dark"] .aprk__tips, html[data-theme="dark"] .aprk__src { color: #cbd5e1; }
+html[data-theme="dark"] .aprk__tips a, html[data-theme="dark"] .aprk__src a { color: #7dd3fc; }
