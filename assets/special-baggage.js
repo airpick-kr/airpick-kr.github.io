@@ -715,6 +715,7 @@
   function resetCond() {
     state.cond = normalizeCond(DEFAULTS);
     syncDomCond();
+    filterEquip(state.cond.equip);
     save();
     render();
     setStatus('기본 조건(대한항공 · 골프백 · 국제선 일본·중국·동북아 · 14kg + 12kg)으로 되돌렸습니다.');

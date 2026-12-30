@@ -2378,7 +2378,7 @@ AdSense(`pub-2802554156227715`)·`ads.txt`·쿠팡 배너, FAQ·출처·안내 �
 
 **④ 검증·배포**
 - `python3 tests/verify_site.py`: **통과 3,151 · 실패 0**, JS 단위 **1,105건**(기존 1,088 + `special-baggage` 17). `check_round40()` 신설(블록 79·신규 페이지 구조/옵션 17/FAQ 6=FAQPage·프리렌더 일치·공식 사실 40여 항목·항공사 8·장비 4·전용 47페이지 연동·경계·버전).
-- 버전: `style.css?v=20261230g`(53 HTML) · `retention.js?v=20261230g` · `home-search.js?v=20261230g` · `special-baggage.js?v=20261230g` · `regional-airport-bus.js?v=20261230f` 유지 · `travel-vaccine.js?v=20261230e` 유지 · `airport-parking.js?v=20261230d` 유지 · `packing-list.js?v=20261230c` 유지 · `powerbank-carryon.js?v=20261230b` 유지 · `sw.js airpick-20261230g`.
+- 버전: `style.css?v=20261230g`(53 HTML) · `retention.js?v=20261230g` · `home-search.js?v=20261230g` · `special-baggage.js?v=20261230h` · `regional-airport-bus.js?v=20261230f` 유지 · `travel-vaccine.js?v=20261230e` 유지 · `airport-parking.js?v=20261230d` 유지 · `packing-list.js?v=20261230c` 유지 · `powerbank-carryon.js?v=20261230b` 유지 · `sw.js airpick-20261230g`.
 - 로컬 Playwright(`special-baggage.html`, ko-KR): 1280·390 **CLS 0 · 가로 넘침 0 · JS 오류 0**, 프리렌더 일치, 상호작용(대한항공→제주항공+스키 → 155,000원(온라인 병기)·0kg 운임 체크 470,000원·에어프레미아 노선 4개(국내선 없음)·장비 필터 자전거 카드만 표시·'이 장비로 계산' 16kg 반영·비교함 1·초기화·저장 키 `airpick.specialBag.v1` 복원).
 - 스크린샷(`downloads/round40-2026-12-30/`, 라이브): `ap-specbag-1280.png` · `ap-specbag-390.png` · `ap-checkin-link-390.png`.
 - **GSC 색인 요청 대기 URL**: `https://airpick-kr.github.io/special-baggage.html` (sitemap lastmod 2026-12-30).
