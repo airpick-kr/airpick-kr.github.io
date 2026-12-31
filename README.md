@@ -2388,3 +2388,26 @@ AdSense(`pub-2802554156227715`)·`ads.txt`·쿠팡 배너, FAQ·출처·안내 �
 - 대한항공은 2026-12-17 통합 대한항공(아시아나 KE 통합) 기준으로 안내하며, 통합 전 아시아나 규정·악기 규정·일부 항공사 악기·유모차는 확인 필요입니다.
 - 계산은 편도 1명·장비 1개 기준이며, 운임 등급·노선·발권일·합산 여부·현장 계산에 따라 달라질 수 있습니다. 제주항공 온라인 15,000원은 출발 24시간 전까지 사전 결제한 경우입니다.
 - 표는 980px 최소 너비로 390px 화면에서는 좌우 스크롤(안내 문구 표시)입니다.
+
+## 74. 41차 — 홈 첫 화면 다이어트 · 시즌 허브 접기(점프 바 칩) · 모바일 필터 ▾ 접기 · 가로 스크롤 페이드 마스크 (2026-12-31)
+
+**① 무엇을 줄였나 (SEO·링크·AdSense·운항표 데이터는 그대로, 접기·정돈만)**
+- **상단 3단 → 2단**: `2027 설·겨울 여행 준비` 시즌 허브 14링크 한 줄을 점프 바 안의 **`2027 설·겨울 ▾` 칩**(`#winter-toggle`) 뒤로 기본 접힘. 칩을 누르면 허브가 점프 바 바로 아래 **오버레이**(fixed, 높이 41px)로 펼쳐지고 링크 14개는 DOM 에 그대로 남습니다. JS 가 없으면(html.js 없음) 칩은 숨고 허브는 예전처럼 그대로 보입니다.
+- **데스크톱(≥860px)**: 출발/도착 → 터미널 → 검색을 한 줄(`.board__bar` 그리드 190px·auto·1fr)로 묶고, 상태 칩 / 시간대·공동운항 / 인기 취항지 줄은 `.board__filters` flex-wrap 으로 정돈(펼침 유지). 줄 나눔을 데이터 유·무와 무관하게 고정(상태 칩 100%·인기 취항지 100%, 취항지 행 최소 36px)해 CLS 0.
+- **모바일(≤640px)**: `시간대`·`공동운항`·`인기 취항지` 세부 필터를 **`필터 ▾`**(`#filter-toggle`, 상태 칩 줄 오른쪽) 안 `#board-more` 로 기본 접힘. 기본값이 아닌 선택만 요약 배지(`#filter-badge`, 예: `하루 전체`, `제1여객터미널 +1`)로 표시. 공항 선택·출발/도착·터미널·검색창·상태 칩은 그대로 바로 보이고, 히어로 1줄(h1 `<br class="br-sm">` 숨김)·공항 칩 2단 컴팩트(이름+코드, T1·T2 각주 숨김)·요약 줄 1줄·업데이트 줄 1줄(모바일에서 `#updated-at` 숨김)·카드 간격 6px 로 높이를 줄였습니다.
+- **가로 스크롤 페이드 마스크**: 기존 점프 바(`is-jb-scroll`/`is-jb-end`, prefs.js) 판정을 `.winter-hub__inner`·`.airports`·`.chips`(상태 칩·인기 취항지 포함)·`.retention-strip__inner` 로 확장. 넘치는 동안에만 오른쪽 22px 페이드, 끝까지 넘기면 해제. 칩이 다시 그려질 때마다 app.js `render()` 끝에서 `AirPickPrefs.refreshJumpbars()` 재계산.
+- **다크 모드**: 시즌 칩·필터 토글·배지 다크 팔레트 추가(블록 80 ⑤). 글자 크게(`가`, zoom 1.12/1.25)에서도 가로 넘침 0.
+
+**② 손댄 파일**
+- `index.html`(head `js` 클래스 스크립트·점프 바 시즌 칩·`.board__bar`/`.board__filters`/`#board-more`/`#filter-toggle`/`#filter-badge` 구조) · `assets/style.css`(블록 80) · `assets/prefs.js`(SCROLLERS·FOLD_PAIRS·toggleFold·setFold·closeFolds·placeWinterPanel·bindFolds) · `assets/app.js`(renderFilterBadge + refreshJumpbars 호출) · `sw.js`(CACHE_VERSION).
+- 버전: `style.css?v=20261231b`(53 HTML + offline) · `retention.js`/`home-search.js ?v=20261231b` · `prefs.js?v=20261231b`(53 HTML + offline) · `app.js?v=20261231b` · `sw.js airpick-20261231b`. `tests/verify_site.py` 버전 리터럴 동기화 + `check_round41_home_diet()` 신설, `tests/prefs.test.js` 에 toggleFold 테스트 1건 추가.
+
+**③ 검증 (2026-12-31 라이브 `https://airpick-kr.github.io` 실측)**
+- `python3 tests/verify_site.py`: **통과 3,156 · 실패 0 · 건너뜀 0**, JS 단위 **1,106건**(기존 1,105 + 1).
+- 첫 화면 운항표 리스트 시작 y(뷰포트 상단 기준): **390×844 812 → 458 (−354px)**, **1280×800 819 → 606 (−213px)**.
+- 첫 화면(스크롤 0)에 보이는 항공편 카드: **390 완전 0 → 2개**(3번째 일부 노출, partly 1 → 3) · **1280 완전 0 → 2개**(3번째 일부, 0 → 3).
+- 라이브 CLS: 390 **0** · 1280 **0.0002**(변경 전과 동일) · 가로 넘침 `scrollWidth-clientWidth` 0(390·1280) · 라이브 콘솔 error 0 · pageerror 0 · 실패 요청 0 · HTTP 200.
+- 라이브 동작: `필터 ▾` 클릭 → `#board-more` 펼침(높이 178px, 토글 `aria-expanded=true`, 칩 클릭 후에도 패널 유지·배지 갱신) · 바깥 클릭·Esc 닫힘 · `2027 설·겨울 ▾` 클릭 → 허브 오버레이(top 94px, 링크 14개, `is-jb-scroll` 페이드).
+- 스크린샷(`downloads/ui-diet-2026-12-31/airpick/`): `before-1280.png` · `before-390.png` · `after-1280.png` · `after-390.png` · `after-filter-open-390.png` · `after-dark-390.png`(+ `after-dark-1280.png` · `after-winter-open-390.png` · `after-winter-open-1280.png`).
+
+**④ 커밋**: `3bd0ac2` feat(round41) — origin main 배포.
