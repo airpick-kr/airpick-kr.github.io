@@ -1793,7 +1793,7 @@ select.input { padding-right: 10px; cursor: pointer; }
 .abf__strong { display: block; font-size: 13px; font-weight: 800; color: var(--ink); white-space: nowrap; }
 .abf__sub { display: block; margin-top: 3px; font-size: 11.5px; line-height: 1.5; color: var(--muted); word-break: keep-all; }
 .abf__sub strong { color: var(--ink-2); }
-.abf__sub--note { color: #94a3b8; }
+.abf__sub--note { color: #64748b; }
 .abf__notes {
   margin: 16px 0 0; padding-left: 1.1em;
   font-size: 12.5px; line-height: 1.65; color: var(--muted);
@@ -5015,7 +5015,7 @@ td.cmp-cell.is-badge.cmp-tone--info { background: var(--accent-soft); }
     padding: 0 0 8px; margin: 0 0 14px;
     border-bottom: 2px solid #0f172a;
   }
-  .print-report__brand { margin: 0 0 2px; font-size: 9.5pt; font-weight: 800; letter-spacing: .04em; color: #0284c7; }
+  .print-report__brand { margin: 0 0 2px; font-size: 9.5pt; font-weight: 800; letter-spacing: .04em; color: #0369a1; }
   .print-report__title { margin: 0 0 3px; font-size: 15pt; font-weight: 800; line-height: 1.3; color: #0f172a; }
   .print-report__meta { margin: 0; font-size: 8.5pt; color: #475569; }
   .print-report__url { word-break: break-all; }
@@ -5757,7 +5757,7 @@ html[data-theme="dark"] .icf__rows li, html[data-theme="dark"] .pvi__rows li { b
 .prefs__font { font-family: var(--font); font-size: 14px; letter-spacing: -.02em; }
 .prefs__font[data-font="large"] { background: var(--accent-soft); color: var(--accent-ink); border-color: var(--sky); }
 .prefs__font[data-font="xlarge"] { background: var(--navy); color: #fff; border-color: var(--navy); }
-html[data-theme="dark"] .prefs__theme { background: #17324c; border-color: #3b6b93; color: #fde68a; }
+@media screen {html[data-theme="dark"] .prefs__theme { background: #17324c; border-color: #3b6b93; color: #fde68a; }}
 @media (min-width: 860px) {
   .site-header__inner > .nav { margin-left: auto; }
   .prefs { margin-left: 6px; }
@@ -5777,9 +5777,9 @@ html[data-font] .crow { grid-template-columns: minmax(0, 1fr) 5rem auto; gap: 5p
 html[data-font] .crow__select { min-width: 0; }
 html[data-font] .crow__unit { width: 22px; }
 
-html[data-theme="dark"] .qr-modal__qr { background: #ffffff; border-color: #cbd5e1; }
+@media screen {html[data-theme="dark"] .qr-modal__qr { background: #ffffff; border-color: #cbd5e1; }
 html[data-theme="dark"] .qr-modal__qr .qr-svg { background: #ffffff; }
-html[data-theme="dark"] .qr-modal__btn--primary:hover { background: #075985; }
+html[data-theme="dark"] .qr-modal__btn--primary:hover { background: #075985; }}
 
 .trip-aff--products .trip-aff__list li { display: grid; gap: 4px; }
 .trip-aff__prod-note { display: block; padding-left: 2px; font-size: 11.5px; line-height: 1.5; color: var(--muted); word-break: keep-all; }
@@ -5787,11 +5787,11 @@ html[data-theme="dark"] .qr-modal__btn--primary:hover { background: #075985; }
 .field__inline .tsc__currency { flex: none; width: 128px; }
 .oc-row__head { grid-template-columns: 124px minmax(0, 1fr) 32px; }
 
-html[data-theme="dark"] .site-header { background: rgba(9, 20, 33, .92); }
+@media screen {html[data-theme="dark"] .site-header { background: rgba(9, 20, 33, .92); }
 html[data-theme="dark"] .qr-overlay { background: rgba(2, 8, 15, .72); }
 html[data-theme="dark"] img, html[data-theme="dark"] canvas { color-scheme: light; }
 html[data-theme="dark"] ::placeholder { color: #8ea3b9; opacity: 1; }
-html[data-theme="dark"] input[type="date"] { color-scheme: dark; }
+html[data-theme="dark"] input[type="date"] { color-scheme: dark; }}
 
 @media print {
   html[data-theme="dark"] { color-scheme: light; }
@@ -5854,8 +5854,8 @@ html.has-airpick-recent .board { margin-top: 12px; }
   .recent-tools__inner { padding: 9px 10px 9px; }
   html.has-airpick-recent .board { margin-top: 10px; }
 }
-html[data-theme="dark"] .recent-tool:hover { border-color: #1d5673; background: #10283a; }
-html[data-theme="dark"] .recent-tools__clear:hover { background: #10283a; }
+@media screen {html[data-theme="dark"] .recent-tool:hover { border-color: #1d5673; background: #10283a; }
+html[data-theme="dark"] .recent-tools__clear:hover { background: #10283a; }}
 @media print { .recent-tools { display: none !important; } }
 
 /* 24차: 모바일(559px 이하)에서 히어로 마지막 문구 줄이 운항표 카드에 닿지 않도록 아래 여백 24px 유지 */
@@ -5900,7 +5900,7 @@ html[data-theme="dark"] .recent-tools__clear:hover { background: #10283a; }
 .aft__rows em, .wdw__rows em { flex: 1 1 100%; font-style: normal; font-size: 10.5px; color: var(--muted); overflow-wrap: anywhere; }
 .aft__foot, .wdw__foot { margin: 12px 0 0; font-size: 10.5px; line-height: 1.6; color: var(--muted); word-break: keep-all; overflow-wrap: anywhere; }
 @media (max-width: 400px) { .aft__numbers, .wdw__numbers { gap: 6px; } }
-html[data-theme="dark"] .aft__top, html[data-theme="dark"] .wdw__top { background: #15283b; }
+@media screen {html[data-theme="dark"] .aft__top, html[data-theme="dark"] .wdw__top { background: #15283b; }
 html[data-theme="dark"] .aft__top--ok, html[data-theme="dark"] .wdw__top--ok { border-color: #1f5c3d; background: #0f2a22; }
 html[data-theme="dark"] .aft__top--warn, html[data-theme="dark"] .wdw__top--warn { border-color: #6b5718; background: #2c2413; }
 html[data-theme="dark"] .aft__top--need, html[data-theme="dark"] .wdw__top--need { border-color: #7a2c2c; background: #2e181a; }
@@ -5909,7 +5909,7 @@ html[data-theme="dark"] .aft__badge--warn, html[data-theme="dark"] .wdw__badge--
 html[data-theme="dark"] .aft__badge--need, html[data-theme="dark"] .wdw__badge--need { background: #3a1a1c; color: #fca5a5; border-color: #7a2c2c; }
 html[data-theme="dark"] .aft__badge--info, html[data-theme="dark"] .wdw__badge--info { background: #12324a; color: #7dd3fc; border-color: #1d5673; }
 html[data-theme="dark"] .aft__numbers li, html[data-theme="dark"] .wdw__numbers li { background: #102233; }
-html[data-theme="dark"] .aft__rows li, html[data-theme="dark"] .wdw__rows li { background: #102233; }
+html[data-theme="dark"] .aft__rows li, html[data-theme="dark"] .wdw__rows li { background: #102233; }}
 
 /* ===== 66. 27차: 셀렉트 잘림 마감 · 점프 바 가로 스크롤 안내 · 접근성 · 홈 실시간 CLS 예약 (시즌 블록 밖) ===== */
 
@@ -5930,7 +5930,7 @@ html[data-theme="dark"] .aft__rows li, html[data-theme="dark"] .wdw__rows li { b
 .jumpbar__inner.is-jb-scroll.is-jb-end { -webkit-mask-image: none; mask-image: none; }
 
 .calc .input:focus-visible { outline: 3px solid #0369a1; outline-offset: 2px; }
-html[data-theme="dark"] .calc .input:focus-visible { outline: 3px solid #7dd3fc; }
+@media screen {html[data-theme="dark"] .calc .input:focus-visible { outline: 3px solid #7dd3fc; }}
 
 /* --- 27차: 홈 실시간 운항표 도착 전 빈자리 예약 — 목록이 0 → 수천 px 로 커지며 아래 '공항 날씨'를 밀어내던
    CLS 완화(라이브 실측 390 0.186→0.006 · 1280 0.043→0.000). 목록이 비어 있는 동안만 높이를 잡아 두고,
@@ -6009,7 +6009,7 @@ html[data-font] .dfc-row__field--subtype { grid-column: 1 / -1; }
 .lnb__rows em { flex: 1 1 100%; font-style: normal; font-size: 10.5px; color: var(--muted); overflow-wrap: anywhere; }
 .lnb__foot { margin: 12px 0 0; font-size: 10.5px; line-height: 1.6; color: var(--muted); word-break: keep-all; overflow-wrap: anywhere; }
 @media (max-width: 400px) { .lnb__numbers { gap: 6px; } }
-html[data-theme="dark"] .lnb__top { background: #15283b; }
+@media screen {html[data-theme="dark"] .lnb__top { background: #15283b; }
 html[data-theme="dark"] .lnb__top--ok { border-color: #1f5c3d; background: #0f2a22; }
 html[data-theme="dark"] .lnb__top--warn { border-color: #6b5718; background: #2c2413; }
 html[data-theme="dark"] .lnb__top--need { border-color: #7a2c2c; background: #2e181a; }
@@ -6027,7 +6027,7 @@ html[data-theme="dark"] .lnb__d.is-half { background: #3b2f14; border-color: #6b
 html[data-theme="dark"] .lnb__d.is-half b { color: #fcd34d; }
 html[data-theme="dark"] .lnb__lg::before { background: #102233; border-color: #1e3a52; }
 html[data-theme="dark"] .lnb__lg--off::before { background: #3a1a1c; border-color: #7a2c2c; }
-html[data-theme="dark"] .lnb__lg--half::before { background: #3b2f14; border-color: #6b5718; }
+html[data-theme="dark"] .lnb__lg--half::before { background: #3b2f14; border-color: #6b5718; }}
 
 /* ===== 68. 29차: travel 셀렉트 2곳·설 연휴 여행지 셀렉트 잘림 마감 · 신규 전용 1종(항공사별 좌석 간격·너비) (시즌 블록 밖) ===== */
 
@@ -6066,7 +6066,7 @@ html[data-theme="dark"] .lnb__lg--half::before { background: #3b2f14; border-col
 .sgt__src a { color: var(--accent-ink); text-decoration: underline; }
 .sgt__foot { margin: 12px 0 0; font-size: 10.5px; line-height: 1.6; color: var(--muted); word-break: keep-all; overflow-wrap: anywhere; }
 @media (max-width: 400px) { .sgt__numbers { gap: 6px; } }
-html[data-theme="dark"] .sgt__top { background: #15283b; }
+@media screen {html[data-theme="dark"] .sgt__top { background: #15283b; }
 html[data-theme="dark"] .sgt__top--ok { border-color: #1f5c3d; background: #0f2a22; }
 html[data-theme="dark"] .sgt__top--warn { border-color: #6b5718; background: #2c2413; }
 html[data-theme="dark"] .sgt__top--need { border-color: #7a2c2c; background: #2e181a; }
@@ -6077,7 +6077,7 @@ html[data-theme="dark"] .sgt__badge--need { background: #3a1a1c; color: #fca5a5;
 html[data-theme="dark"] .sgt__badge--info { background: #12324a; color: #7dd3fc; border-color: #1d5673; }
 html[data-theme="dark"] .sgt__numbers li { background: #102233; }
 html[data-theme="dark"] .sgt__rows li { background: #102233; }
-html[data-theme="dark"] .sgt__src a { color: #7dd3fc; }
+html[data-theme="dark"] .sgt__src a { color: #7dd3fc; }}
 
 /* ===== 69. 30차: 신규 전용 1종(반려동물 비행기 기내 동반 체크) — 결과 상자·비교표 (시즌 블록 밖) ===== */
 
@@ -6129,7 +6129,7 @@ html[data-theme="dark"] .sgt__src a { color: #7dd3fc; }
 .pfc__pill--info { background: var(--accent-soft); color: var(--accent-ink); border-color: #bae6fd; }
 .pfc__star { font-size: 11px; color: var(--muted); }
 
-html[data-theme="dark"] .pfc__top { background: #15283b; }
+@media screen {html[data-theme="dark"] .pfc__top { background: #15283b; }
 html[data-theme="dark"] .pfc__top--ok { border-color: #1f5c3d; background: #0f2a22; }
 html[data-theme="dark"] .pfc__top--warn { border-color: #6b5718; background: #2c2413; }
 html[data-theme="dark"] .pfc__top--need { border-color: #7a2c2c; background: #2e181a; }
@@ -6142,7 +6142,7 @@ html[data-theme="dark"] .pfc__numbers li { background: #102233; }
 html[data-theme="dark"] .pfc__rows li { background: #102233; }
 html[data-theme="dark"] .pfc__src a { color: #7dd3fc; }
 html[data-theme="dark"] .pfc__pill--need { background: #3a1a1c; color: #fca5a5; border-color: #7a2c2c; }
-html[data-theme="dark"] .pfc__pill--info { background: #12324a; color: #7dd3fc; border-color: #1d5673; }
+html[data-theme="dark"] .pfc__pill--info { background: #12324a; color: #7dd3fc; border-color: #1d5673; }}
 
 /* ===== 70. 31차: 신규 전용 1종(솅겐 90/180 체류일수 계산기) — 체류 기록 입력·결과 상자·체류 표 (시즌 블록 밖) ===== */
 
@@ -6196,7 +6196,7 @@ html[data-theme="dark"] .pfc__pill--info { background: #12324a; color: #7dd3fc; 
 .scd__stays-table td.scd__num, .scd__stays-table th.scd__num { white-space: nowrap; font-variant-numeric: tabular-nums; }
 .scd__stays-table td.scd__empty { text-align: center; color: var(--muted); }
 
-html[data-theme="dark"] .scd__rule { background: #102233; border-color: #1e3a52; color: #cbd5e1; }
+@media screen {html[data-theme="dark"] .scd__rule { background: #102233; border-color: #1e3a52; color: #cbd5e1; }
 html[data-theme="dark"] .scd__rule strong { color: #e2e8f0; }
 html[data-theme="dark"] .scd__top { background: #15283b; }
 html[data-theme="dark"] .scd__top--ok { border-color: #1f5c3d; background: #0f2a22; }
@@ -6209,7 +6209,7 @@ html[data-theme="dark"] .scd__badge--need { background: #3a1a1c; color: #fca5a5;
 html[data-theme="dark"] .scd__badge--info { background: #12324a; color: #7dd3fc; border-color: #1d5673; }
 html[data-theme="dark"] .scd__numbers li { background: #102233; }
 html[data-theme="dark"] .scd__rows li { background: #102233; }
-html[data-theme="dark"] .scd__src a { color: #7dd3fc; }
+html[data-theme="dark"] .scd__src a { color: #7dd3fc; }}
 
 /* ===== 71. 32차: 390px 고아 줄바꿈 마감(scd 체류 기록 라벨) · 신규 전용 1종(여권 영문 이름 변환·항공권 이름 불일치 체크) (시즌 블록 밖) ===== */
 
@@ -6274,7 +6274,7 @@ html[data-theme="dark"] .scd__src a { color: #7dd3fc; }
 .pnc__law { margin: 8px 0 0; padding-left: 20px; font-size: 12.5px; line-height: 1.65; color: var(--ink-2); word-break: keep-all; overflow-wrap: anywhere; }
 .pnc__law li { margin: 0 0 6px; }
 
-html[data-theme="dark"] .pnc__top { background: #15283b; }
+@media screen {html[data-theme="dark"] .pnc__top { background: #15283b; }
 html[data-theme="dark"] .pnc__top--ok { border-color: #1f5c3d; background: #0f2a22; }
 html[data-theme="dark"] .pnc__top--warn { border-color: #6b5718; background: #2c2413; }
 html[data-theme="dark"] .pnc__top--need { border-color: #7a2c2c; background: #2e181a; }
@@ -6292,7 +6292,7 @@ html[data-theme="dark"] .pnc__d--gap { color: #33536e; }
 html[data-theme="dark"] .pnc__numbers li { background: #102233; }
 html[data-theme="dark"] .pnc__rows li { background: #102233; }
 html[data-theme="dark"] .pnc__src a { color: #7dd3fc; }
-html[data-theme="dark"] .pnc__law { color: #cbd5e1; }
+html[data-theme="dark"] .pnc__law { color: #cbd5e1; }}
 
 /* ===== 72. 33차: 신규 전용 1종(여권 사진 규격 체크·픽셀 환산기) (시즌 블록 밖) ===== */
 
@@ -6352,7 +6352,7 @@ html[data-theme="dark"] .pnc__law { color: #cbd5e1; }
 .pph__steps li { margin: 0 0 6px; }
 @media (max-width: 400px) { .pph__numbers { gap: 6px; } }
 
-html[data-theme="dark"] .pph__rule { background: #102233; border-color: #1e3a52; color: #cbd5e1; }
+@media screen {html[data-theme="dark"] .pph__rule { background: #102233; border-color: #1e3a52; color: #cbd5e1; }
 html[data-theme="dark"] .pph__rule strong { color: #e2e8f0; }
 html[data-theme="dark"] .pph__top { background: #15283b; }
 html[data-theme="dark"] .pph__top--ok { border-color: #1f5c3d; background: #0f2a22; }
@@ -6369,7 +6369,7 @@ html[data-theme="dark"] .pph__src a { color: #7dd3fc; }
 html[data-theme="dark"] .pph__pill--ok { border-color: #1f5c3d; }
 html[data-theme="dark"] .pph__pill--warn { border-color: #6b5718; }
 html[data-theme="dark"] .pph__pill--need { background: #3a1a1c; color: #fca5a5; border-color: #7a2c2c; }
-html[data-theme="dark"] .pph__pill--info { background: #12324a; color: #7dd3fc; border-color: #1d5673; }
+html[data-theme="dark"] .pph__pill--info { background: #12324a; color: #7dd3fc; border-color: #1d5673; }}
 
 /* ===== 73. 34차: 신규 전용 1종(병역 미필 국외여행허가 체크·계산기) (시즌 블록 밖) ===== */
 
@@ -6429,7 +6429,7 @@ html[data-theme="dark"] .pph__pill--info { background: #12324a; color: #7dd3fc; 
 .ovp__steps li { margin: 0 0 6px; }
 @media (max-width: 400px) { .ovp__numbers { gap: 6px; } }
 
-html[data-theme="dark"] .ovp__rule { background: #102233; border-color: #1e3a52; color: #cbd5e1; }
+@media screen {html[data-theme="dark"] .ovp__rule { background: #102233; border-color: #1e3a52; color: #cbd5e1; }
 html[data-theme="dark"] .ovp__rule strong { color: #e2e8f0; }
 html[data-theme="dark"] .ovp__top { background: #15283b; }
 html[data-theme="dark"] .ovp__top--ok { border-color: #1f5c3d; background: #0f2a22; }
@@ -6446,7 +6446,7 @@ html[data-theme="dark"] .ovp__src a { color: #7dd3fc; }
 html[data-theme="dark"] .ovp__pill--ok { border-color: #1f5c3d; }
 html[data-theme="dark"] .ovp__pill--warn { border-color: #6b5718; }
 html[data-theme="dark"] .ovp__pill--need { background: #3a1a1c; color: #fca5a5; border-color: #7a2c2c; }
-html[data-theme="dark"] .ovp__pill--info { background: #12324a; color: #7dd3fc; border-color: #1d5673; }
+html[data-theme="dark"] .ovp__pill--info { background: #12324a; color: #7dd3fc; border-color: #1d5673; }}
 
 /* ===== 74. 35차: 신규 전용 1종(보조배터리 Wh 계산기·기내 반입 판정) (시즌 블록 밖) ===== */
 
@@ -6509,7 +6509,7 @@ html[data-theme="dark"] .ovp__pill--info { background: #12324a; color: #7dd3fc; 
 .pbc__table-note { margin: 6px 0 0; font-size: 11px; color: var(--muted); word-break: keep-all; overflow-wrap: anywhere; }
 @media (max-width: 400px) { .pbc__numbers { gap: 6px; } }
 
-html[data-theme="dark"] .pbc__rule { background: #102233; border-color: #1e3a52; color: #cbd5e1; }
+@media screen {html[data-theme="dark"] .pbc__rule { background: #102233; border-color: #1e3a52; color: #cbd5e1; }
 html[data-theme="dark"] .pbc__rule strong { color: #e2e8f0; }
 html[data-theme="dark"] .pbc__check { background: #102233; border-color: #1e3a52; color: #cbd5e1; }
 html[data-theme="dark"] .pbc__top { background: #15283b; }
@@ -6527,7 +6527,7 @@ html[data-theme="dark"] .pbc__src a { color: #7dd3fc; }
 html[data-theme="dark"] .pbc__pill--ok { border-color: #1f5c3d; }
 html[data-theme="dark"] .pbc__pill--warn { border-color: #6b5718; }
 html[data-theme="dark"] .pbc__pill--need { background: #3a1a1c; color: #fca5a5; border-color: #7a2c2c; }
-html[data-theme="dark"] .pbc__pill--info { background: #12324a; color: #7dd3fc; border-color: #1d5673; }
+html[data-theme="dark"] .pbc__pill--info { background: #12324a; color: #7dd3fc; border-color: #1d5673; }}
 
 /* ===== 75. 36차: 신규 전용 1종(해외여행 짐 싸기·준비물 체크리스트) (시즌 블록 밖) ===== */
 
@@ -6601,7 +6601,7 @@ html[data-theme="dark"] .pbc__pill--info { background: #12324a; color: #7dd3fc; 
 .pkl__table-note { margin: 6px 0 0; font-size: 11px; line-height: 1.6; color: var(--muted); word-break: keep-all; overflow-wrap: anywhere; }
 @media (max-width: 400px) { .pkl__numbers { gap: 6px; } }
 
-html[data-theme="dark"] .pkl__custom { background: #102233; border-color: #1e3a52; }
+@media screen {html[data-theme="dark"] .pkl__custom { background: #102233; border-color: #1e3a52; }
 html[data-theme="dark"] .pkl__custom-title { color: #e2e8f0; }
 html[data-theme="dark"] .pkl__group { background: #102233; border-color: #1e3a52; }
 html[data-theme="dark"] .pkl__item { border-top-color: #1e3a52; }
@@ -6622,7 +6622,7 @@ html[data-theme="dark"] .pkl__badge--info { background: #12324a; color: #7dd3fc;
 html[data-theme="dark"] .pkl__badge--need { background: #3a1a1c; color: #fca5a5; border-color: #7a2c2c; }
 html[data-theme="dark"] .pkl__numbers li { background: #102233; }
 html[data-theme="dark"] .pkl__rows li { background: #102233; }
-html[data-theme="dark"] .pkl__headline { color: #e2e8f0; }
+html[data-theme="dark"] .pkl__headline { color: #e2e8f0; }}
 
 /* ===== 76. 37차: 신규 전용 1종(전국 공항 주차요금 계산기) (시즌 블록 밖) ===== */
 
@@ -6674,7 +6674,7 @@ html[data-theme="dark"] .pkl__headline { color: #e2e8f0; }
 .aprk__foot { margin: 12px 0 0; font-size: 10.5px; line-height: 1.6; color: var(--muted); word-break: keep-all; overflow-wrap: anywhere; }
 @media (max-width: 400px) { .aprk__numbers { gap: 6px; } .aprk__quick .chip { padding: 6px 9px; font-size: 11.5px; } }
 
-html[data-theme="dark"] .aprk__quick .chip { background: #102233; border-color: #1e3a52; color: #cbd5e1; }
+@media screen {html[data-theme="dark"] .aprk__quick .chip { background: #102233; border-color: #1e3a52; color: #cbd5e1; }
 html[data-theme="dark"] .aprk__quick .chip[aria-pressed="true"] { background: #12324a; color: #7dd3fc; border-color: #1d5673; }
 html[data-theme="dark"] .aprk__quick-label { color: #cbd5e1; }
 html[data-theme="dark"] .aprk__top { background: #15283b; }
@@ -6692,7 +6692,7 @@ html[data-theme="dark"] .aprk__numbers strong, html[data-theme="dark"] .aprk__bl
 html[data-theme="dark"] .aprk__row-name { color: #e2e8f0; }
 html[data-theme="dark"] .aprk__sub { color: #cbd5e1; }
 html[data-theme="dark"] .aprk__tips, html[data-theme="dark"] .aprk__src { color: #cbd5e1; }
-html[data-theme="dark"] .aprk__tips a, html[data-theme="dark"] .aprk__src a { color: #7dd3fc; }
+html[data-theme="dark"] .aprk__tips a, html[data-theme="dark"] .aprk__src a { color: #7dd3fc; }}
 
 /* ===== 77. 38차: 신규 전용 1종(해외여행 예방접종·감염병 체크리스트) (시즌 블록 밖) ===== */
 
@@ -6778,7 +6778,7 @@ html[data-theme="dark"] .aprk__tips a, html[data-theme="dark"] .aprk__src a { co
 .tvac__table-note { margin: 6px 0 0; font-size: 11px; line-height: 1.6; color: var(--muted); word-break: keep-all; overflow-wrap: anywhere; }
 @media (max-width: 400px) { .tvac__numbers { gap: 6px; } .tvac__sd { width: 42px; font-size: 10.5px; } }
 
-html[data-theme="dark"] .tvac__top { background: #15283b; }
+@media screen {html[data-theme="dark"] .tvac__top { background: #15283b; }
 html[data-theme="dark"] .tvac__top--ok { border-color: #1f5c3d; background: #0f2a22; }
 html[data-theme="dark"] .tvac__top--info { border-color: #1d5673; background: #102a3d; }
 html[data-theme="dark"] .tvac__top--need { border-color: #7a2c2c; background: #2e181a; }
@@ -6804,7 +6804,7 @@ html[data-theme="dark"] .tvac__kind--recommend { background: #12324a; color: #7d
 html[data-theme="dark"] .tvac__kind--caution { background: #3a2c12; color: #fcd34d; border-color: #7a5a1c; }
 html[data-theme="dark"] .tvac__due { background: #1e293b; color: #cbd5e1; border-color: #334155; }
 html[data-theme="dark"] .tvac__tips, html[data-theme="dark"] .tvac__src { color: #cbd5e1; }
-html[data-theme="dark"] .tvac__tips a, html[data-theme="dark"] .tvac__src a { color: #7dd3fc; }
+html[data-theme="dark"] .tvac__tips a, html[data-theme="dark"] .tvac__src a { color: #7dd3fc; }}
 
 /* ===== 78. 39차: 신규 전용 1종(지방 공항버스·리무진·철도 요금·막차 비교) (시즌 블록 밖) ===== */
 
@@ -6893,7 +6893,7 @@ html[data-theme="dark"] .tvac__tips a, html[data-theme="dark"] .tvac__src a { co
 .rab__table-note { margin: 6px 0 0; font-size: 11px; line-height: 1.6; color: var(--muted); word-break: keep-all; overflow-wrap: anywhere; }
 @media (max-width: 400px) { .rab__numbers { gap: 6px; } .rab__row-name { flex-basis: 50%; } }
 
-html[data-theme="dark"] .rab__top { background: #15283b; }
+@media screen {html[data-theme="dark"] .rab__top { background: #15283b; }
 html[data-theme="dark"] .rab__top--ok { border-color: #1f5c3d; background: #0f2a22; }
 html[data-theme="dark"] .rab__top--info { border-color: #1d5673; background: #102a3d; }
 html[data-theme="dark"] .rab__top--need { border-color: #7a2c2c; background: #2e181a; }
@@ -6915,7 +6915,7 @@ html[data-theme="dark"] .rab__zone-row th span { color: #cbd5e1; }
 html[data-theme="dark"] .rab__kind { background: #1e293b; color: #cbd5e1; border-color: #334155; }
 html[data-theme="dark"] .rab__unk { background: #3a2c12; color: #fcd34d; border-color: #7a5a1c; }
 html[data-theme="dark"] .rab__tips, html[data-theme="dark"] .rab__src, html[data-theme="dark"] .rab__links { color: #cbd5e1; }
-html[data-theme="dark"] .rab__tips a, html[data-theme="dark"] .rab__src a, html[data-theme="dark"] .rab__links a { color: #7dd3fc; }
+html[data-theme="dark"] .rab__tips a, html[data-theme="dark"] .rab__src a, html[data-theme="dark"] .rab__links a { color: #7dd3fc; }}
 
 /* ===== 79. 40차: 신규 전용 1종(골프백·스키·자전거·서핑보드 특수수하물 요금·규격 비교) (시즌 블록 밖) ===== */
 
@@ -6989,7 +6989,7 @@ html[data-theme="dark"] .rab__tips a, html[data-theme="dark"] .rab__src a, html[
 .sb__table-note { margin: 6px 0 0; font-size: 11px; line-height: 1.6; color: var(--muted); word-break: keep-all; overflow-wrap: anywhere; }
 @media (max-width: 400px) { .sb__numbers { gap: 6px; } .sb__fact-k { min-width: 80px; } }
 
-html[data-theme="dark"] .sb__top { background: #15283b; }
+@media screen {html[data-theme="dark"] .sb__top { background: #15283b; }
 html[data-theme="dark"] .sb__top--ok { border-color: #1f5c3d; background: #0f2a22; }
 html[data-theme="dark"] .sb__top--info { border-color: #1d5673; background: #102a3d; }
 html[data-theme="dark"] .sb__top--need { border-color: #7a2c2c; background: #2e181a; }
@@ -7007,7 +7007,7 @@ html[data-theme="dark"] .sb__card-head h3 { color: #e2e8f0; }
 html[data-theme="dark"] .sb__tag-asia { background: #12324a; color: #7dd3fc; border-color: #1d5673; }
 html[data-theme="dark"] .sb__unk { background: #3a2c12; color: #fcd34d; border-color: #7a5a1c; }
 html[data-theme="dark"] .sb__tips, html[data-theme="dark"] .sb__src, html[data-theme="dark"] .sb__links { color: #cbd5e1; }
-html[data-theme="dark"] .sb__tips a, html[data-theme="dark"] .sb__src a, html[data-theme="dark"] .sb__links a { color: #7dd3fc; }
+html[data-theme="dark"] .sb__tips a, html[data-theme="dark"] .sb__src a, html[data-theme="dark"] .sb__links a { color: #7dd3fc; }}
 
 /* ===== 80. 41차: 홈 첫 화면 다이어트 — 시즌 허브 접기 · 모바일 필터 접기 · 가로 스크롤 페이드 (시즌 블록 밖) ===== */
 
@@ -7122,12 +7122,12 @@ html.js .winter-hub.is-open {
   .flist { gap: 6px; }
 }
 
-html[data-theme="dark"] .jumpbar__season { background: #12324a; border-color: #1d5673; color: #c2e2ff; }
+@media screen {html[data-theme="dark"] .jumpbar__season { background: #12324a; border-color: #1d5673; color: #c2e2ff; }
 html[data-theme="dark"] .jumpbar__season:hover { background: #1a4260; border-color: #2b6c90; }
 html[data-theme="dark"] .filter-toggle { background: #12324a; border-color: #1d5673; color: #c2e2ff; }
 html[data-theme="dark"] .filter-toggle:hover { background: #1a4260; border-color: #2b6c90; }
 html[data-theme="dark"] .filter-toggle[aria-expanded="true"] { background: #1d5673; border-color: #2b6c90; color: #fff; }
-html[data-theme="dark"] .filter-toggle__badge { background: #1d5673; color: #e6f6ff; }
+html[data-theme="dark"] .filter-toggle__badge { background: #1d5673; color: #e6f6ff; }}
 @media print { .jumpbar__season, .filter-toggle { display: none !important; } }
 
 /* ===== 81. 내실 3차: 다크모드 흐림 요소 대비 AA 보정 (시즌 블록 밖) ===== */
@@ -7138,4 +7138,16 @@ html[data-theme="dark"] .frow.is-past { opacity: .8; }
 html[data-theme="dark"] .tl__step.is-past { opacity: .8; }
 html[data-theme="dark"] .fpin { opacity: .9; }
 html[data-theme="dark"] .mtd__rows li.mtd__row--none { opacity: .8; }
+}
+
+/* ===== 82. 내실 4차: 인쇄 QA — 다크 규칙 화면 전용 격리 · 인쇄 컨트롤 숨김 · 인쇄 가독성 ===== */
+/* 23차 이후 블록(65~81)의 html[data-theme="dark"] 규칙 270개를 @media screen 으로 감싸 인쇄에는
+   라이트 팔레트만 쓰이게 했습니다(다크모드로 보다가 인쇄해도 흰 종이에 다크 상자·흰 글씨가 나오지 않음).
+   아래 @media print 보강은 인쇄물에서만: 운항표 조작 UI(공항 칩·탭·검색·필터·핀) 숨김, 전화 버튼 가독성. */
+@media print {
+  .airports, .board__bar, .board__filters, .tracker, .fcell--pin, .fshare, .board__hint, #refresh-btn { display: none !important; }
+  .ep__tel { background: #fff !important; color: #0f172a !important; border: 1px solid #cbd5e1 !important; }
+  .wx__sep { color: #64748b !important; }
+  .abf__sub--note { color: #64748b !important; }
+  .lnb__d i { color: #475569 !important; }
 }

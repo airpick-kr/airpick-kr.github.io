@@ -9,7 +9,7 @@
 <link rel="manifest" href="manifest.webmanifest" />
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
-<link rel="stylesheet" href="assets/style.css?v=20261231d" />
+<link rel="stylesheet" href="assets/style.css?v=20261231e" />
 <!-- 23차: 다크모드 · 글자 크기 — 첫 페인트 전에 저장값(없으면 시스템 다크)을 즉시 적용합니다(FOUC 0). -->
 <script>
 (function () {
@@ -36,8 +36,10 @@
   .offline-main .offline-actions a.primary { background: #0369a1; border-color: #0369a1; color: #fff; }
   .offline-list { margin: 0; padding-left: 18px; color: var(--ink-2, #334155); line-height: 1.7; }
   /* 23차: 다크모드에서도 오프라인 버튼·안내가 읽히도록 (인라인 스타일 덮어쓰기) */
+  @media screen {
   html[data-theme="dark"] .offline-main .offline-actions a, html[data-theme="dark"] .offline-main .offline-actions button { background: #102233; border-color: #2a4560; color: var(--ink); }
   html[data-theme="dark"] .offline-main .offline-actions .primary { background: #0369a1; border-color: #0369a1; color: #fff; }
+  }
 </style>
 </head>
 <body>
@@ -85,6 +87,6 @@
     <p>© 2027 이륙보드. 오프라인 안내 화면입니다.</p>
   </div>
 </footer>
-<script src="assets/prefs.js?v=20261231d" defer></script>
+<script src="assets/prefs.js?v=20261231e" defer></script>
 </body>
 </html>
