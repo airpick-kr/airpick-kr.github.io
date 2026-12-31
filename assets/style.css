@@ -7092,3 +7092,127 @@ html[data-theme="dark"] .sb__tag-asia { background: #12324a; color: #7dd3fc; bor
 html[data-theme="dark"] .sb__unk { background: #3a2c12; color: #fcd34d; border-color: #7a5a1c; }
 html[data-theme="dark"] .sb__tips, html[data-theme="dark"] .sb__src, html[data-theme="dark"] .sb__links { color: #cbd5e1; }
 html[data-theme="dark"] .sb__tips a, html[data-theme="dark"] .sb__src a, html[data-theme="dark"] .sb__links a { color: #7dd3fc; }
+
+/* ===== 80. 41차: 홈 첫 화면 다이어트 — 시즌 허브 접기 · 모바일 필터 접기 · 가로 스크롤 페이드 (시즌 블록 밖) ===== */
+
+/* --- 41차 ① 점프 바 안 '2027 설·겨울 ▾' 칩 + 오버레이로 펼쳐지는 시즌 허브 ---
+   · JS 가 있으면(html.js) 시즌 허브 12~14개 링크 한 줄은 기본 접힘 → 점프 바 안 칩으로 펼칩니다.
+   · JS 가 없으면 칩은 숨기고 시즌 허브는 예전처럼 그대로 보입니다(링크·DOM 유지). --- */
+.jumpbar__season { display: none; }
+html.js .jumpbar__season {
+  display: inline-flex; align-items: center; gap: 4px; flex: none;
+  min-height: 36px; margin: 0 4px 0 2px; padding: 0 11px;
+  border: 1px solid #bfdbfe; border-radius: 999px;
+  background: #eaf4ff; color: #0b3b5c;
+  font-size: 12px; font-weight: 800; letter-spacing: -.01em; white-space: nowrap; cursor: pointer;
+}
+html.js .jumpbar__season:hover { background: #dbeafe; border-color: #93c5fd; }
+.jumpbar__season-caret { display: inline-block; font-size: 10px; line-height: 1; transition: transform .15s ease; }
+.jumpbar__season[aria-expanded="true"] .jumpbar__season-caret { transform: rotate(180deg); }
+html.js .winter-hub:not(.is-open) { display: none; }
+html.js .winter-hub.is-open {
+  display: block; position: fixed; left: 0; right: 0; top: 94px; z-index: 45;
+  box-shadow: 0 14px 28px rgba(15, 23, 42, .16);
+}
+
+/* --- 41차 ② 가로로 넘치는 줄(공항 칩·상태 칩·인기 취항지·시즌 허브) 오른쪽 끝 페이드 마스크 ---
+   prefs.js 가 넘치는 동안에만 is-jb-scroll, 끝까지 넘기면 is-jb-end 를 붙입니다. --- */
+.airports.is-jb-scroll, .winter-hub__inner.is-jb-scroll, .chips.is-jb-scroll, .retention-strip__inner.is-jb-scroll {
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 22px), transparent 100%);
+  mask-image: linear-gradient(to right, #000 calc(100% - 22px), transparent 100%);
+}
+.airports.is-jb-scroll.is-jb-end, .winter-hub__inner.is-jb-scroll.is-jb-end,
+.chips.is-jb-scroll.is-jb-end, .retention-strip__inner.is-jb-scroll.is-jb-end {
+  -webkit-mask-image: none; mask-image: none;
+}
+
+/* --- 41차 ③ 데스크톱(≥860px): 출발/도착 → 터미널 → 검색 한 줄 + 필터 두 줄 정돈(펼침 유지) --- */
+@media (min-width: 860px) {
+  .hero__inner { padding-block: 2px 10px; }
+  .board { padding: 24px; }
+  .board__head { margin-bottom: 6px; }
+  .board__bar { display: grid; grid-template-columns: 190px auto minmax(0, 1fr); gap: 8px; align-items: center; margin: 0 0 8px; }
+  .board__bar .tabs { width: 190px; margin: 0; }
+  .board__bar .seg { margin: 0; justify-self: start; }
+  .board__bar .search { margin: 0; }
+  .airports { padding-bottom: 4px; }
+  .airport { padding: 3px 10px; gap: 0; }
+  .airport__code, .airport__name, .airport__note { line-height: 1.25; }
+  .board__filters { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin: 0 0 6px; }
+  /* 줄 나눔을 데이터 유·무와 무관하게 고정해 CLS 를 막습니다: 상태 칩 = 한 줄 전체, 공동운항/시간대 = 자기 폭, 인기 취항지 = 한 줄 전체 */
+  .board__filters .filters { flex: 1 1 100%; min-width: 0; flex-direction: row; align-items: center; }
+  .board__filters .filters .chips { flex: 0 1 auto; }
+  .board__filters .board-more { display: contents; }
+  .board__filters .quick,
+  .board__filters .quick--dest { margin: 0; padding: 4px 10px; flex: 0 0 auto; }
+  .board__filters .quick--dest { flex: 1 1 100%; }
+  .board__filters .quick--dest .quick__row { min-height: 36px; }
+  .board__filters .chips--quick .chip { padding: 5px 9px; font-size: 12px; }
+  .bsum { margin: 4px 0 0; padding: 5px 12px; }
+  .board__meta { margin: 4px 0 2px; }
+}
+
+/* --- 41차 ④ 모바일(≤640px): 필터 접기 + 첫 화면 컴팩트 ---
+   · html.js 가 있을 때만 '필터 ▾' 버튼이 보이고 #board-more 가 기본 접힘(첫 페인트부터 CSS 로 접힘 → CLS 0).
+   · 공항 선택 · 출발/도착 · 터미널 · 검색창 · 상태 칩은 그대로 바로 보입니다. --- */
+.filter-toggle { display: none; }
+@media (max-width: 640px) {
+  html.js .filter-toggle {
+    display: inline-flex; align-items: center; gap: 4px; flex: none;
+    min-height: 34px; padding: 0 10px;
+    border: 1.5px solid #bfdbfe; border-radius: 999px;
+    background: #eaf4ff; color: #0b3b5c;
+    font-size: 12px; font-weight: 800; white-space: nowrap; cursor: pointer;
+  }
+  html.js .filter-toggle:hover { background: #dbeafe; }
+  .filter-toggle[aria-expanded="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
+  .filter-toggle__badge {
+    display: inline-block; max-width: 74px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    padding: 1px 6px; border-radius: 999px; background: var(--navy); color: #fff;
+    font-size: 10.5px; font-weight: 700; line-height: 1.5;
+  }
+  .filter-toggle[aria-expanded="true"] .filter-toggle__badge { background: rgba(255, 255, 255, .22); color: #fff; }
+  .filter-toggle__badge[hidden] { display: none !important; }
+  .filter-toggle__caret { display: inline-block; font-size: 10px; line-height: 1; transition: transform .15s ease; }
+  .filter-toggle[aria-expanded="true"] .filter-toggle__caret { transform: rotate(180deg); }
+
+  html.js #board-more:not(.is-open) { display: none; }
+  #board-more.is-open { display: grid; gap: 6px; margin: 0 0 6px; }
+
+  .filters { flex-direction: row; align-items: center; gap: 6px; margin-bottom: 4px; }
+  #status-chips { flex: 1 1 0; min-width: 0; }
+
+  .hero__inner { padding-block: 2px 14px; }
+  .br-sm { display: none; }
+  .hero h1 { font-size: 1.16rem; margin-bottom: .08em; }
+  .board { margin-top: -10px; padding: 8px 12px 12px; }
+  .board__head { margin-bottom: 4px; }
+  .airports { gap: 6px; padding: 1px 2px 2px; }
+  .airport { display: flex; align-items: baseline; gap: 5px; min-width: 0; padding: 5px 10px; }
+  .airport__code { font-size: 10.5px; }
+  .airport__name { font-size: 12.5px; }
+  .airport__note { display: none; }
+  .board__bar .tabs { margin-bottom: 5px; padding: 3px; }
+  .board__bar .tab { padding: 6px 8px; font-size: 14px; }
+  .board__bar .seg { margin: 0 0 5px; padding: 3px; }
+  .board__bar .seg__btn { padding: 4px 10px; font-size: 12.5px; }
+  .board__bar .search { margin-bottom: 5px; }
+  .board__bar .search input { height: 40px; font-size: 14px; }
+  .bsum { margin: 0; padding: 3px 9px; }
+  .bsum__cell { flex-wrap: nowrap; white-space: nowrap; }
+  .bsum__rate { display: none; }
+  .board__meta { margin: 2px 0 0; flex-wrap: nowrap; flex-direction: row; align-items: center; gap: 4px 8px; min-height: 0; }
+  .board__meta .summary { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .board__meta-right { flex: none; }
+  #updated-at { display: none; }
+  .flist { gap: 6px; }
+}
+
+/* --- 41차 ⑤ 다크 모드 (라이트 규칙 뒤에 두어 팔레트 유지) --- */
+html[data-theme="dark"] .jumpbar__season { background: #12324a; border-color: #1d5673; color: #c2e2ff; }
+html[data-theme="dark"] .jumpbar__season:hover { background: #1a4260; border-color: #2b6c90; }
+html[data-theme="dark"] .filter-toggle { background: #12324a; border-color: #1d5673; color: #c2e2ff; }
+html[data-theme="dark"] .filter-toggle:hover { background: #1a4260; border-color: #2b6c90; }
+html[data-theme="dark"] .filter-toggle[aria-expanded="true"] { background: #1d5673; border-color: #2b6c90; color: #fff; }
+html[data-theme="dark"] .filter-toggle__badge { background: #1d5673; color: #e6f6ff; }
+@media print { .jumpbar__season, .filter-toggle { display: none !important; } }

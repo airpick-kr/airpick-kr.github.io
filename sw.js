@@ -8,7 +8,7 @@
      않습니다. 같은 출처라도 /api/ 경로와 sw.js·manifest 는 캐시하지 않습니다.
    · CACHE_VERSION 을 올리면 activate 단계에서 예전 캐시를 모두 지웁니다.
    ========================================================================= */
-var CACHE_VERSION = 'airpick-20261231a';
+var CACHE_VERSION = 'airpick-20261231b';
 var CACHE_NAME = 'airpick-static-' + CACHE_VERSION;
 var OFFLINE_URL = './offline.html';
 

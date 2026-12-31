@@ -34,7 +34,9 @@
 <link rel="preconnect" href="https://ads-partners.coupang.com" />
 <link rel="preconnect" href="https://airpick-proxy.ksakist4.workers.dev" crossorigin />
 <link rel="preconnect" href="https://mesonet.agron.iastate.edu" />
-<link rel="stylesheet" href="assets/style.css?v=20261230g" />
+<link rel="stylesheet" href="assets/style.css?v=20261231b" />
+<!-- 41차: 스크립트가 도는 환경에서만 시즌 허브 접기·모바일 필터 접기를 적용합니다(JS 없으면 기존 그대로 보임). -->
+<script>document.documentElement.classList.add('js');</script>
 <!-- 23차: 다크모드 · 글자 크기 — 첫 페인트 전에 저장값(없으면 시스템 다크)을 즉시 적용합니다(FOUC 0). -->
 <script>
 (function () {
@@ -289,6 +291,7 @@
 <nav class="jumpbar" aria-label="화면 빠른 이동">
   <div class="wrap jumpbar__inner">
     <span class="jumpbar__label">바로가기</span>
+    <button type="button" class="jumpbar__season" id="winter-toggle" aria-expanded="false" aria-controls="winter-hub" title="2027 설·겨울 여행 준비 링크 펼치기">2027 설·겨울 <span class="jumpbar__season-caret" aria-hidden="true">▾</span></button>
     <a href="#board">운항표</a>
     <a href="#wx">공항 날씨</a>
     <a href="#skymap">하늘길 지도</a>
@@ -405,56 +408,66 @@
         </button>
       </div>
 
-      <div id="terminal-tabs" class="seg" role="tablist" aria-label="인천공항 터미널 선택">
-        <button type="button" class="seg__btn" role="tab" aria-selected="true" data-terminal="all">전체 터미널</button>
-        <button type="button" class="seg__btn" role="tab" aria-selected="false" data-terminal="T1">제1여객터미널</button>
-        <button type="button" class="seg__btn" role="tab" aria-selected="false" data-terminal="T2">제2여객터미널</button>
+      <!-- 41차: 출발·도착 → 터미널 → 검색 한 동선으로 묶고(데스크톱은 한 줄), 세부 필터는 모바일에서 '필터 ▾' 안으로 접습니다. -->
+      <div class="board__bar">
+        <div class="tabs" role="tablist" aria-label="출발·도착 선택">
+          <button type="button" class="tab is-active" role="tab" aria-selected="true" data-direction="dep">출발</button>
+          <button type="button" class="tab" role="tab" aria-selected="false" tabindex="-1" data-direction="arr">도착</button>
+        </div>
+
+        <div id="terminal-tabs" class="seg" role="tablist" aria-label="인천공항 터미널 선택">
+          <button type="button" class="seg__btn" role="tab" aria-selected="true" data-terminal="all">전체 터미널</button>
+          <button type="button" class="seg__btn" role="tab" aria-selected="false" data-terminal="T1">제1여객터미널</button>
+          <button type="button" class="seg__btn" role="tab" aria-selected="false" data-terminal="T2">제2여객터미널</button>
+        </div>
+
+        <div class="search">
+          <label class="sr-only" for="search-input">편명·항공사·도시 검색</label>
+          <span class="search__ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg>
+          </span>
+          <input id="search-input" type="search" autocomplete="off" spellcheck="false" inputmode="search"
+                 placeholder="편명 · 항공사 · 도시 검색 (예: KE081, 제주, 대한항공)" aria-describedby="search-hint" />
+          <button id="search-clear" type="button" class="search__clear" aria-label="검색어 지우기">✕</button>
+          <p id="search-hint" class="sr-only">편명 앞자리 0은 생략해도 됩니다. 예를 들어 KE81로 검색해도 KE081이 표시됩니다.</p>
+        </div>
       </div>
 
-      <div class="tabs" role="tablist" aria-label="출발·도착 선택">
-        <button type="button" class="tab is-active" role="tab" aria-selected="true" data-direction="dep">출발</button>
-        <button type="button" class="tab" role="tab" aria-selected="false" tabindex="-1" data-direction="arr">도착</button>
-      </div>
-
-      <div class="search">
-        <label class="sr-only" for="search-input">편명·항공사·도시 검색</label>
-        <span class="search__ico" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg>
-        </span>
-        <input id="search-input" type="search" autocomplete="off" spellcheck="false" inputmode="search"
-               placeholder="편명 · 항공사 · 도시 검색 (예: KE081, 제주, 대한항공)" aria-describedby="search-hint" />
-        <button id="search-clear" type="button" class="search__clear" aria-label="검색어 지우기">✕</button>
-        <p id="search-hint" class="sr-only">편명 앞자리 0은 생략해도 됩니다. 예를 들어 KE81로 검색해도 KE081이 표시됩니다.</p>
-      </div>
-
-      <div class="quick" aria-label="보기 방식">
-        <div class="quick__row">
-          <span class="quick__label" id="window-label">시간대</span>
-          <div id="window-chips" class="chips chips--quick" role="radiogroup" aria-labelledby="window-label">
-            <button type="button" class="chip chip--filter" role="radio" aria-checked="true" data-window="pm3" title="지금 3시간 전부터 3시간 뒤까지">지금 ±3시간</button>
-            <button type="button" class="chip chip--filter" role="radio" aria-checked="false" data-window="all" title="오늘 하루 전체 편">전체</button>
+      <div class="board__filters">
+        <div class="filters">
+          <div id="status-chips" class="chips" role="radiogroup" aria-label="운항 상태 필터">
+            <button type="button" class="chip chip--filter" role="radio" aria-checked="true" data-status="all">전체<span class="chip__n">0</span></button>
           </div>
+          <button type="button" class="filter-toggle" id="filter-toggle" aria-expanded="false" aria-controls="board-more" title="시간대·공동운항·인기 취항지 필터 펼치기">
+            <span class="filter-toggle__name">필터</span><span class="filter-toggle__badge" id="filter-badge" hidden></span><span class="filter-toggle__caret" aria-hidden="true">▾</span>
+          </button>
         </div>
-        <div class="quick__row">
-          <span class="quick__label" id="share-label">공동운항</span>
-          <div id="share-chips" class="chips chips--quick" role="radiogroup" aria-labelledby="share-label">
-            <button type="button" class="chip chip--filter" role="radio" aria-checked="true" data-share="group" title="실제 운항편 하나로 묶고 공동운항편 수를 표시합니다">묶기</button>
-            <button type="button" class="chip chip--filter" role="radio" aria-checked="false" data-share="hide" title="공동운항 중복 편을 목록에서 감춥니다">숨기기</button>
-            <button type="button" class="chip chip--filter" role="radio" aria-checked="false" data-share="all" title="공동운항편을 각각 한 줄로 모두 표시합니다">모두 보기</button>
+
+        <div id="board-more" class="board-more">
+          <div class="quick" aria-label="보기 방식">
+            <div class="quick__row">
+              <span class="quick__label" id="window-label">시간대</span>
+              <div id="window-chips" class="chips chips--quick" role="radiogroup" aria-labelledby="window-label">
+                <button type="button" class="chip chip--filter" role="radio" aria-checked="true" data-window="pm3" title="지금 3시간 전부터 3시간 뒤까지">지금 ±3시간</button>
+                <button type="button" class="chip chip--filter" role="radio" aria-checked="false" data-window="all" title="오늘 하루 전체 편">전체</button>
+              </div>
+            </div>
+            <div class="quick__row">
+              <span class="quick__label" id="share-label">공동운항</span>
+              <div id="share-chips" class="chips chips--quick" role="radiogroup" aria-labelledby="share-label">
+                <button type="button" class="chip chip--filter" role="radio" aria-checked="true" data-share="group" title="실제 운항편 하나로 묶고 공동운항편 수를 표시합니다">묶기</button>
+                <button type="button" class="chip chip--filter" role="radio" aria-checked="false" data-share="hide" title="공동운항 중복 편을 목록에서 감춥니다">숨기기</button>
+                <button type="button" class="chip chip--filter" role="radio" aria-checked="false" data-share="all" title="공동운항편을 각각 한 줄로 모두 표시합니다">모두 보기</button>
+              </div>
+            </div>
           </div>
-        </div>
-      </div>
 
-      <div class="filters">
-        <div id="status-chips" class="chips" role="radiogroup" aria-label="운항 상태 필터">
-          <button type="button" class="chip chip--filter" role="radio" aria-checked="true" data-status="all">전체<span class="chip__n">0</span></button>
-        </div>
-      </div>
-
-      <div id="dest-quick" class="quick quick--dest is-empty" aria-hidden="true">
-        <div class="quick__row">
-          <span class="quick__label" id="dest-label">인기 취항지</span>
-          <div id="dest-chips" class="chips chips--quick" role="radiogroup" aria-labelledby="dest-label"></div>
+          <div id="dest-quick" class="quick quick--dest is-empty" aria-hidden="true">
+            <div class="quick__row">
+              <span class="quick__label" id="dest-label">인기 취항지</span>
+              <div id="dest-chips" class="chips chips--quick" role="radiogroup" aria-labelledby="dest-label"></div>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -1356,15 +1369,15 @@
 <script src="assets/timeline.js?v=20261230a" defer></script>
 <script src="assets/fx.js?v=20261230a" defer></script>
 <script src="assets/weather.js?v=20261230a" defer></script>
-<script src="assets/app.js?v=20261230a" defer></script>
+<script src="assets/app.js?v=20261231b" defer></script>
 <script src="assets/promo.js?v=20261230a" defer></script>
-<script src="assets/retention.js?v=20261230g" defer></script>
+<script src="assets/retention.js?v=20261231b" defer></script>
 <script src="assets/recent-tools.js?v=20261230a" defer></script>
 <script src="assets/compare-box.js?v=20261230a" defer></script>
-<script src="assets/home-search.js?v=20261230g" defer></script>
+<script src="assets/home-search.js?v=20261231b" defer></script>
 <script src="assets/print-report.js?v=20261230a" defer></script>
 <script src="assets/url-state.js?v=20261230a" defer></script>
 <script src="assets/pwa.js?v=20261230a" defer></script>
-<script src="assets/prefs.js?v=20261230a" defer></script>
+<script src="assets/prefs.js?v=20261231b" defer></script>
 </body>
 </html>

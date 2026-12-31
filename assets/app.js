@@ -1313,6 +1313,41 @@
     wrap.innerHTML = chips.join('');
   }
 
+  /* 41차: 모바일 '필터 ▾' 접기 버튼에 현재 선택 상태 요약 배지(기본값이 아닌 항목만) */
+  function filterBadgeParts() {
+    var parts = [];
+    var airport = currentAirport();
+    var terms = (airport && airport.terminals) || [];
+    if (state.terminal && state.terminal !== 'all') {
+      for (var i = 0; i < terms.length; i++) {
+        if (terms[i].id === state.terminal) { parts.push(terms[i].label); break; }
+      }
+    }
+    if (state.window === 'all') parts.push('하루 전체');
+    if (state.codeshare === 'hide') parts.push('공동운항 숨김');
+    else if (state.codeshare === 'all') parts.push('공동운항 모두');
+    if (state.dest) {
+      for (var d = 0; d < DESTINATIONS.length; d++) {
+        if (DESTINATIONS[d].id === state.dest) { parts.push(DESTINATIONS[d].label); break; }
+      }
+    }
+    return parts;
+  }
+
+  function renderFilterBadge() {
+    if (typeof document === 'undefined') return;
+    var badge = document.getElementById('filter-badge');
+    if (!badge) return;
+    var parts = filterBadgeParts();
+    if (!parts.length) {
+      badge.hidden = true;
+      badge.textContent = '';
+      return;
+    }
+    badge.hidden = false;
+    badge.textContent = parts.length > 1 ? (parts[0] + ' +' + (parts.length - 1)) : parts[0];
+  }
+
   function renderBoardSummary(counts) {
     if (typeof document === 'undefined') return;
     var summary = boardSummary(counts);
@@ -1574,6 +1609,7 @@
     renderWindowChips();
     renderShareChips();
     renderDestChips(destList, baseCounts.all);
+    renderFilterBadge();
     renderBoardSummary(counts);
 
     var fheadRoute = document.getElementById('fhead-route');
@@ -1659,6 +1695,9 @@
     }
 
     updateBanner(state.error);
+
+    /* 41차: 상태 칩이 다시 그려지면 가로 넘침 페이드 마스크를 다시 계산합니다. */
+    if (global.AirPickPrefs && global.AirPickPrefs.refreshJumpbars) global.AirPickPrefs.refreshJumpbars();
   }
 
   function syncUrl() {
