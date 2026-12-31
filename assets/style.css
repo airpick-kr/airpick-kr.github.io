@@ -7145,7 +7145,7 @@ html[data-theme="dark"] .mtd__rows li.mtd__row--none { opacity: .8; }
    라이트 팔레트만 쓰이게 했습니다(다크모드로 보다가 인쇄해도 흰 종이에 다크 상자·흰 글씨가 나오지 않음).
    아래 @media print 보강은 인쇄물에서만: 운항표 조작 UI(공항 칩·탭·검색·필터·핀) 숨김, 전화 버튼 가독성. */
 @media print {
-  .airports, .board__bar, .board__filters, .tracker, .fcell--pin, .fshare, .board__hint, #refresh-btn { display: none !important; }
+  .airports, .board__bar, .board__filters, .tracker, .fcell--pin, .fshare, .board__hint, #refresh-btn, .tl__form { display: none !important; }
   .ep__tel { background: #fff !important; color: #0f172a !important; border: 1px solid #cbd5e1 !important; }
   .wx__sep { color: #64748b !important; }
   .abf__sub--note { color: #64748b !important; }
