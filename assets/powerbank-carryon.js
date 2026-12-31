@@ -3,7 +3,7 @@
    -------------------------------------------------------------------------
    · 순수 계산 로직(AirPickPowerBankCarryon)과 화면 연결(PowerBankCarryonUI)을
      나눠 둡니다. 상수·판정은 tests/powerbank-carryon.test.js 에서 검증합니다.
-   · 공식 기준(2026-12-30 확인):
+   · 공식 기준(2026-12-31 확인):
        - 국토교통부·ICAO 국제기준 (2026-04-20 시행, 보도자료 2026-04-08):
            100Wh 이하 1인 최대 5개 → 1인 최대 2개로 축소(전체 합산)
            1개당 160Wh 이하 · 100Wh 이하 승인 불요 · 100Wh 초과~160Wh 항공사 승인
@@ -22,7 +22,13 @@
          제주항공(2026-12-23), 진에어(2026-12-24, 국내 전 항공사 일괄 적용 안내),
          트리니티항공(2026-12-23·옛 티웨이항공), 에어부산(2026-12-23),
          이스타항공(2026-12-23), 에어서울(2026-12-24), 에어로케이(2026-12-15),
-         파라타(2026-12-24). 에어프레미아는 2027년 기준 공지 미확인(2026-12-30).
+         파라타(2026-12-24), 에어프레미아(2026-12-28 긴급공지 「보조배터리 기내 반입
+         규정 변경 안내(2027년 1월 1일 부터)」 airpremia.com/a/ko/customer/notice/835).
+         국적 항공사 10곳 모두 2027-01-01 탑승분부터 100Wh 초과 반입 금지(2026-12-31 보도).
+         기준일은 출국일이 아니라 탑승일 — 12월 출국·1월 귀국편에도 새 기준 적용.
+         같은 30,000mAh라도 3.7V 리튬이온 111Wh(불가) vs 3.2V LFP 96Wh(가능).
+         주요 외항사 JAL·ANA(일본 시간 2027-01-01 탑승분부터)·싱가포르항공·에바항공도
+         100Wh 이하 기준 적용(2026-12-31 보도, JAL 2026-12-09·ANA 2026-12-16 공지).
        - 국토교통부 고시 「항공위험물운송기술기준」(제2026-783호, 2026-12-17 시행)은
          100Wh 초과~160Wh를 항공사 승인 조건으로 허용하고 있으나, 항공사가 더
          엄격한 기준을 채택할 수 있어 2027-01-01부터는 항공사 공지가 우선합니다.
@@ -35,7 +41,7 @@
 (function (g) {
   'use strict';
 
-  var UPDATED = '2026-12-30';
+  var UPDATED = '2026-12-31';
   var FREE_WH = 100;
   var OLD_MAX_WH = 160;
   var MAX_COUNT = 2;
@@ -89,13 +95,14 @@
       note: '2027-01-01 이전 출국해도 2027-01-01부터 탑승하는 귀국편에는 새 기준 적용'
     },
     {
-      id: 'yp', name: '에어프레미아', code: 'YP', notice: '미확인', rule2027: 'check',
-      basis: '에어프레미아 공지 「보조배터리 기내 반입 규정 안내 (2026년 4월 20일 부 일부 변경)」 — 160Wh 이하 1인 2개 · 2027년 기준 공지 미확인(2026-12-30 확인)',
-      note: '2027-01-01 이후 탑승 전 항공사 확인 필요'
+      id: 'yp', name: '에어프레미아', code: 'YP', notice: '2026-12-28', rule2027: 'block',
+      basis: '에어프레미아 긴급공지 「보조배터리 기내 반입 규정 변경 안내(2027년 1월 1일 부터)」(2026-12-28) — 개당 100Wh 이하 1인 최대 2개, 100Wh 초과 반입 불가 · 기내 선반 보관·충전·사용 금지',
+      url: 'https://www.airpremia.com/a/ko/customer/notice/835',
+      note: '공지 원문 airpremia.com/a/ko/customer/notice/835 (2026-12-31 확인)'
     }
   ];
 
-  var OTHER_2027 = '에어서울(2026-12-24) · 에어로케이(2026-12-15) · 파라타(2026-12-24)도 2027-01-01부터 100Wh 초과 운송을 금지한다고 공지했습니다.';
+  var OTHER_2027 = '에어서울(2026-12-24) · 에어로케이(2026-12-15) · 파라타(2026-12-24)도 2027-01-01부터 100Wh 초과 운송을 금지한다고 공지했습니다. 국적 항공사 10곳 모두 같은 기준이고, 일본항공(JAL)·전일본공수(ANA)·싱가포르항공·에바항공도 2027-01-01 탑승분부터 100Wh 이하를 적용합니다.';
 
   var CHECKS = [
     { id: 'insulation', label: '단자에 절연테이프를 붙이거나 보호캡·보호 파우치·개별 비닐봉투로 단락을 막았어요', short: '단락 방지 조치' },
@@ -126,7 +133,9 @@
     srcJeju: 'https://www.jejuair.net/ko/linkService/boardingProcessGuide/transportLimitation.do',
     srcJejuName: '제주항공 — 운송 제한 물품(보조배터리)',
     srcLaw: 'https://www.law.go.kr/LSW/admRulLsInfoP.do?admRulNm=%ED%95%AD%EA%B3%B5%EC%9C%84%ED%97%98%EB%AC%BC%EC%9A%B4%EC%86%A1%EA%B8%B0%EC%88%A0%EA%B8%B0%EC%A4%80',
-    srcLawName: '국가법령정보센터 — 항공위험물운송기술기준(국토교통부고시 제2026-783호, 2026-12-17 시행)'
+    srcLawName: '국가법령정보센터 — 항공위험물운송기술기준(국토교통부고시 제2026-783호, 2026-12-17 시행)',
+    srcPremia: 'https://www.airpremia.com/a/ko/customer/notice/835',
+    srcPremiaName: '에어프레미아 — 보조배터리 기내 반입 규정 변경 안내(2027년 1월 1일 부터, 2026-12-28)'
   };
 
   var DEFAULTS = {
@@ -276,7 +285,7 @@
     } else if (seg === 'approval' && after2027 && airline.rule2027 === 'check') {
       branch = 'check'; status = 'warn'; tone = 'warn';
       badge = '항공사 확인 필요 — 2027년 기준 공지 미확인';
-      headline = '계산 용량 ' + whText(whRaw) + 'Wh — 100Wh 초과. ' + airline.name + '은 2027-01-01 이후 기준을 공지하지 않았습니다(2026-12-30 확인). 진에어는 국내 전 항공사에 IATA DGR 68판이 일괄 적용된다고 안내했으므로 100Wh 초과는 반입 불가로 보아야 합니다.';
+      headline = '계산 용량 ' + whText(whRaw) + 'Wh — 100Wh 초과. ' + airline.name + '은 2027-01-01 이후 기준을 공지하지 않았습니다(' + UPDATED + ' 확인). 진에어는 국내 전 항공사에 IATA DGR 68판이 일괄 적용된다고 안내했으므로 100Wh 초과는 반입 불가로 보아야 합니다.';
       warn('100Wh 초과 — 2027-01-01부터 IATA DGR 68판(국내 전 항공사 일괄 적용 안내) · ' + airline.name + ' 공지 미확인 → 탑승 전 항공사 확인');
     } else if (seg === 'approval') {
       branch = 'approval'; status = 'warn'; tone = 'warn';
@@ -315,12 +324,12 @@
     if (seg === 'free') ref2027 = '100Wh 이하 — 지금과 동일하게 1인 2개까지 반입 가능';
     else if (seg === 'over') ref2027 = '160Wh 초과 — 반입 불가 (동일)';
     else if (airline.rule2027 === 'block') ref2027 = '100Wh 초과 — 2027-01-01부터 반입 불가 (휴대·위탁 모두)';
-    else ref2027 = '100Wh 초과 — 항공사 확인 필요 (에어프레미아 2027년 기준 공지 미확인)';
+    else ref2027 = '100Wh 초과 — 항공사 확인 필요 (2027년 기준 공지 미확인)';
 
     var rows = [
       { name: '계산 결과', strong: whText(whRaw) + 'Wh — ' + (seg === 'free' ? '100Wh 이하' : (seg === 'approval' ? '100Wh 초과 160Wh 이하' : '160Wh 초과')), em: (unit === 'mah' ? 'Wh = mAh × V ÷ 1,000 (' + comma(mah) + 'mAh × ' + volts + 'V = ' + whText(whRaw) + 'Wh). 제품에 Wh가 적혀 있으면 그 값을 우선합니다' : '제품 표기 ' + whText(whRaw) + 'Wh 직접 입력. 전압별 mAh가 함께 적혀 있으면 최대 전압 기준으로 계산합니다') },
       { name: '구간 판정', strong: segStrong, em: '국토교통부 2026-04-20 시행 — 100Wh 이하 승인 불요 · 100Wh 초과~160Wh 항공사 승인 · 160Wh 초과 반입 불가 (1개당 기준)' },
-      { name: '2027-01-01 기준', strong: ref2027, em: 'IATA DGR 68판(2027-01-01 시행) · 국적사 공지 — 대한항공·제주항공·진에어·트리니티·에어부산·이스타·에어서울·에어로케이·파라타 100Wh 초과 운송 금지. 국토부 고시(제2026-783호)는 160Wh 이하 승인을 두지만 항공사 공지가 우선' },
+      { name: '2027-01-01 기준', strong: ref2027, em: 'IATA DGR 68판(2027-01-01 시행) · 국적사 공지 — 대한항공·제주항공·진에어·트리니티·에어부산·이스타·에어서울·에어로케이·파라타·에어프레미아 100Wh 초과 운송 금지. 국토부 고시(제2026-783호)는 160Wh 이하 승인을 두지만 항공사 공지가 우선' },
       { name: '수량 판정', strong: (count > MAX_COUNT ? count + '개 — 1인 최대 2개 초과 (반입 불가)' : count + '개 — 최대 2개 이내'), em: '2026-04-20부터 1인당 최대 2개(전체 합산) · 100Wh 이하 5개는 2025-03-01~2026-04-19 기준' },
       { name: '항공사 기준', strong: airline.name + ' (' + airline.code + ') — ' + (airline.rule2027 === 'block' ? '2027-01-01부터 100Wh 초과 운송 금지' : '2027년 기준 공지 미확인 · 항공사 확인 필요'), em: airline.basis + (airline.note ? ' · ' + airline.note : '') },
       { name: '위탁 수하물', strong: '위탁 불가 — 기내 휴대만' + (cCar ? ' (확인됨)' : ' · 기내 직접 휴대 미확인'), em: '용량과 관계없이 위탁 수하물 반입 금지 — 체크인 전에 가방에서 꺼내세요' },
@@ -352,7 +361,7 @@
     pushCheck('기내 사용·충전', '전면 금지 (자체 충전 포함)', cNo ? '확인' : '미확인', cNo ? 'ok' : 'warn', cNo ? '확인' : '확인 필요');
     pushCheck('표기·리콜', 'Wh/mAh·V 표기 확인 · 리콜·손상 없음', cLab ? '확인' : '미확인', cLab ? 'ok' : 'warn', cLab ? '확인' : '확인 필요');
 
-    var desc = '국토교통부 보도자료(2026-04-08)·정책브리핑과 국적항공사 공지(2026-12-15~24), IATA DGR 68판(2027-01-01 시행)을 2026-12-30 기준으로 정리했습니다. 최종 반입 여부는 항공사 공식 안내와 공항 현장 확인이 우선합니다.';
+    var desc = '국토교통부 보도자료(2026-04-08)·정책브리핑과 국적항공사 공지(2026-12-15~28), IATA DGR 68판(2027-01-01 시행)을 ' + UPDATED + ' 기준으로 정리했습니다. 최종 반입 여부는 항공사 공식 안내와 공항 현장 확인이 우선합니다.';
     var foot = '기준일 ' + UPDATED + ' · 국토교통부 2026-04-20 시행 기준, IATA DGR 68판(2027-01-01 시행)과 국적항공사 공지 기준. 이 계산기는 참고용이며 실제 반입 여부는 항공사·공항 보안검색 판단이 우선합니다.';
 
     return {
@@ -362,7 +371,8 @@
       seg: seg, after2027: after2027, date: dateStr, airlineId: airline.id, airlineName: airline.name,
       foot: foot,
       src: FACTS.srcMolit, srcName: FACTS.srcMolitName, src2: FACTS.srcKorea, src2Name: FACTS.srcKoreaName,
-      src3: FACTS.srcJin, src3Name: FACTS.srcJinName, src4: FACTS.srcLaw, src4Name: FACTS.srcLawName
+      src3: FACTS.srcJin, src3Name: FACTS.srcJinName, src4: FACTS.srcLaw, src4Name: FACTS.srcLawName,
+      src5: FACTS.srcPremia, src5Name: FACTS.srcPremiaName
     };
   }
 
@@ -407,7 +417,7 @@
       html += '<li><span class="pbc__row-name">' + esc(row.name) + '</span><strong>' + esc(row.strong) + '</strong>' + (row.em ? '<em>' + esc(row.em) + '</em>' : '') + '</li>';
     }
     html += '</ul>';
-    html += '<p class="pbc__src">출처: <a href="' + esc(r.src) + '" target="_blank" rel="noopener">' + esc(r.srcName) + '</a> · <a href="' + esc(r.src2) + '" target="_blank" rel="noopener">' + esc(r.src2Name) + '</a> · <a href="' + esc(r.src3) + '" target="_blank" rel="noopener">' + esc(r.src3Name) + '</a> · <a href="' + esc(r.src4) + '" target="_blank" rel="noopener">' + esc(r.src4Name) + '</a></p>';
+    html += '<p class="pbc__src">출처: <a href="' + esc(r.src) + '" target="_blank" rel="noopener">' + esc(r.srcName) + '</a> · <a href="' + esc(r.src2) + '" target="_blank" rel="noopener">' + esc(r.src2Name) + '</a> · <a href="' + esc(r.src3) + '" target="_blank" rel="noopener">' + esc(r.src3Name) + '</a> · <a href="' + esc(r.src4) + '" target="_blank" rel="noopener">' + esc(r.src4Name) + '</a>' + (r.src5 ? ' · <a href="' + esc(r.src5) + '" target="_blank" rel="noopener">' + esc(r.src5Name) + '</a>' : '') + '</p>';
     html += '<p class="pbc__foot">' + esc(r.foot) + '</p></div>';
     return html;
   }
