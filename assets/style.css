@@ -7129,3 +7129,13 @@ html[data-theme="dark"] .filter-toggle:hover { background: #1a4260; border-color
 html[data-theme="dark"] .filter-toggle[aria-expanded="true"] { background: #1d5673; border-color: #2b6c90; color: #fff; }
 html[data-theme="dark"] .filter-toggle__badge { background: #1d5673; color: #e6f6ff; }
 @media print { .jumpbar__season, .filter-toggle { display: none !important; } }
+
+/* ===== 81. 내실 3차: 다크모드 흐림 요소 대비 AA 보정 (시즌 블록 밖) ===== */
+/* 지난 항공 행(is-past)·출국 타임라인 지난 단계·핀 버튼·'해당 없음' 행은 흐리게 보이되, 다크 배경에서 글자 대비가
+   WCAG AA(4.5:1) 이상이 되도록 흐림 강도를 올립니다. 라이트 모드 규칙은 그대로입니다. */
+@media screen {
+html[data-theme="dark"] .frow.is-past { opacity: .8; }
+html[data-theme="dark"] .tl__step.is-past { opacity: .8; }
+html[data-theme="dark"] .fpin { opacity: .9; }
+html[data-theme="dark"] .mtd__rows li.mtd__row--none { opacity: .8; }
+}
