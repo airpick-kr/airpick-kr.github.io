@@ -2451,3 +2451,20 @@ AdSense(`pub-2802554156227715`)·`ads.txt`·쿠팡 배너, FAQ·출처·안내 �
 - **커밋**: `d1e90a0` feat(round42) — origin main 배포.
 
 ---
+
+## 76. 45차 — 신규 전용 1종(해외여행 출발 전 1분 진단기) · 8항목 즉시 판정·기존 도구 기준 재사용·공유 링크(q=s) 복원 (2027-01-01)
+
+**① 신규 전용 페이지 — `preflight-check.html` + `assets/preflight-check.js` + `assets/og-preflight-check.png` (전용 48종·도구 72종)**
+- 입력(30초 컷, 기본값으로 즉시 예시 판정): ① 여행지 9곳(일본·베트남·태국·대만·중국·미국·캐나다·유럽(쉥겐)·호주·기타) — 여권 판정은 `AirPickPassportValidity` 의 여행지 pv id(japan·vietnam·thailand·taiwan·usa·france·australia·other, 중국은 other)를 그대로 사용 · 출발일(기본 2027-02-05 설 연휴 전날)·귀국일(2027-02-09, 4박 5일)·여권 만료일(2027-07-05) ② 국적 항공사 10곳(`AirPickPowerBankCarryon.AIRLINES`) · 환승 세그먼트(직항/인천 경유/해외 경유 — 경유 공항 12곳 `TransitLayover.AIRPORTS`·대기 11종·수하물 연결 through/recheck·터미널 이동) · 수하물 세그먼트(기내만/위탁 포함) ③ 보조배터리 6구간(없음·10,000·20,000·27,000·30,000mAh/100~160Wh·160Wh 초과)·개수(1/2/3개 이상) ④ 빠른 토글 4개(100mL 초과 액체·면세품 구매·출국 피크·공항버스 확인·eSIM·로밍·전압 확인)
+- 판정 8항목(항목별 이유 + 기존 도구 딥링크): ① 여권 유효기간(`AirPickPassportValidity.evaluate`) ② 보조배터리(`AirPickPowerBankCarryon.evaluate`, 3.7V 대표 mAh) ③ 환승 최소 시간(`TransitLayover.evaluate`, MCT+터미널 이동+재위탁 90분) ④ 위탁 수하물·보조배터리 ⑤ 기내 액체류(`AirPickLiquidCarryon` 상수 100mL·1L·500mL) ⑥ 면세품·면세 한도($800·주류 2L/$400·향수 100mL·담배 200개비·자진신고 30%) ⑦ 출국 피크·공항버스 ⑧ eSIM·로밍·전압(`local-guide.js` 기준 japan 100V A·B 등)
+- 종합 판정 배지(`출발 전 꼭 해결 N건!` 빨강 / `주의해서 출발 N건` 주황 / `바로 출발 가능` 초록) · 출발 D-day · 통과·주의·위험 건수 · 항목별 카드 3묶음(꼭 해결/주의/통과, 빈 묶음은 '해당 없음') · 한 줄 요약 복사 · 공유 · **공유 링크 복사(`AirPickUrlState.buildFor` → `?s=v1~…` 조건 쿼리 복원)** · 이미지 저장(`data-share-card="pfl"`) · 비교함 · 인쇄·PDF · QR · 초기화
+- 기본값 판정: 여권 만료 2027-07-05 → 일본 규정(체류 기간 동안 유효)은 충족(여유 146일)하지만 6개월 권장 기준일 2027-08-09보다 35일 먼저 만료 → **주의해서 출발 1건(통과 7·주의 1·위험 0, D-35)**. `#pfl-result` 는 JS 실행 결과와 글자까지 일치(CLS 0)
+- 디자인: 세그먼트 버튼 묶음은 알약(999px) 대신 **14px 사각 라운드**(`.pfl__segbtn`) · 색은 모두 테마 변수라 다크 전용 규칙 0 · `style.css` 블록 83(pfl) · FAQ 5문항 = `FAQPage` JSON-LD 1:1 · `WebApplication`(datePublished·dateModified 2027-01-01)+`BreadcrumbList` · OG 1200×630 `og-preflight-check.png` · 쿠팡 `subId=ap-preflight-check`(링크 4+배너 1=5) · AdSense 로더 유지 · 제휴(클룩·아고다·트립닷컴·productSlots) `enabled:false` 유지 · 빈 광고 슬롯 hidden
+- 검증: `python3 tests/verify_site.py` **통과 3,198 · 실패 0 · 건너뜀 0**, JS 단위 **1,122건**(기존 1,107 + preflight 15, retention 카탈로그 65종 갱신). `check_round45()` 신설(스타일 블록·옵션 50·세그먼트 8·토글 5·FAQ 5=FAQPage·모듈 4종 재사용 교차 일치·프리렌더=JS 결과·연동·수익화 경계·버전·OG)
+- Playwright(1280×800·390×844 라이트, 390×844 다크): 가로 넘침 0·`pageerror` 0·JS 오류 0·CLS 0·NaN/undefined 0. 시나리오 — 기본(주의 1건)/여권 2028-03-31(바로 출발 가능 8항목)/베트남·만료 2027-06-01(65일 부족 꼭 해결)/30,000mAh·2027-02-05(111Wh 꼭 해결)/160Wh 초과(185Wh 꼭 해결)/인천 2시간 재위탁(-30분 위험)/해외 나리타 2시간 30분 자동 연결(여유)/면세·액체 토글/날짜 비움(입력 확인). 공유 링크(`?s=v1~…`)를 새 창에서 열어 입력값 6개 복원·같은 판정(꼭 해결 2건) 확인
+- 스크린샷 3장: `downloads/preflight-check-2027-01-01/preflight-1280.png` · `preflight-390.png` · `preflight-dark-390.png`
+- 연동: `index.html`(도구 101·준비·안전 43 칩, `data-hs-key="preflight-check"` 항목, 운항표 아래 컴팩트 띠 배너 `a.fuel-jump[href="preflight-check.html"]`, 바닥글) · `travel.html`(마흔여덟 가지·hs-seo-item 48·본문 문맥 링크) · `guide.html` 심화 AH·목차 · `about.html` 데이터 행 · 기존 47 전용 페이지 `#seo-pages`·바닥글 · `home-search.js` TOOLS(prep) · `retention.js` CATALOG(65종) · `recent-tools.js` 주석 · `sitemap.xml` 53 URL(lastmod 전 건 2027-01-01) · `llms.txt` 72종/전용 48종 · `robots.txt` 48종 주석 · `rss.xml` 53 item(재생성) · `sw.js` CACHE_VERSION `airpick-20270101a`
+- 버전: `style.css`·`retention.js`·`home-search.js`·`preflight-check.js` `?v=20270101a` · sw `airpick-20270101a` · `powerbank-carryon.js ?v=20261231e`·`prefs.js ?v=20261231e` 유지
+- 검증 스크립트 갱신(로컬): `style.css` 크기 가드 490,300→497,000 bytes(블록 83 +5.2 KiB), 스냅샷 수치 47→48종·71→72종·도구 100→101·sitemap/rss 52→53·lastmod 2027-01-01
+
+---
