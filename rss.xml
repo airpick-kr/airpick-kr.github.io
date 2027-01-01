@@ -1,0 +1,376 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>이륙보드</title>
+    <link>https://airpick-kr.github.io/</link>
+    <description>김포·김해·인천공항 실시간 운항정보와 여행 준비 계산기 — 수하물·환전·면세·경유·여권까지 공항 가기 전에 확인하는 도구 모음.</description>
+    <language>ko</language>
+    <lastBuildDate>Fri, 01 Jan 2027 15:24:23 +0900</lastBuildDate>
+    <generator>이륙보드 make_rss.py</generator>
+    <atom:link href="https://airpick-kr.github.io/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>김포공항 실시간 운항정보 — 김해·인천공항 출발·도착 시간표·결항 확인 | 이륙보드</title>
+      <link>https://airpick-kr.github.io/</link>
+      <guid isPermaLink="true">https://airpick-kr.github.io/</guid>
+      <description>김포공항·김해공항·인천공항(T1·T2) 실시간 출발·도착 운항정보를 무료로 확인하세요. 김해→인천공항 비행기 시간표, 결항·지연 현황, 편명·항공사 검색, 터미널·체크인 카운터까지 한 화면에 정리했습니다.</description>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>미성년자 출국 서류·기내 액체류 100ml·여권·수하물 보상 가이드 | 이륙보드</title>
+      <link>https://airpick-kr.github.io/travel.html</link>
+      <guid isPermaLink="true">https://airpick-kr.github.io/travel.html</guid>
+      <description>미성년자 동반 출국 서류(부모동의서·영문 가족관계증명서·WEG·UM)와 기내 액체류 100ml·oz 환산, 여권 유효기간, 수하물 보상 한도, 2027년 연차 조합, 공항 교통비·주차·면세 도구를 한 화면에 정리했습니다.</description>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>공항 라운지 카드 손익 계산기 — 연회비 본전·Priority Pass 라운지 14곳 | 이륙보드</title>
+      <link>https://airpick-kr.github.io/lounge.html</link>
+      <guid isPermaLink="true">https://airpick-kr.github.io/lounge.html</guid>
+      <description>연간 해외 출국 횟수와 카드 연회비·라운지 정가를 넣으면 카드 연 N회 무료·Priority Pass·전월실적 조건·정가 결제 중 어느 쪽이 이득인지 계산합니다. 인천 T1·탑승동·T2, 김포, 김해 제휴 라운지 14곳의 위치·운영시간·PP 사용 가능 여부·연회비 본전 출국 횟수까지</description>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>면세 한도 $800 초과 관세·텍스리펀 계산기 | 이륙보드</title>
+      <link>https://airpick-kr.github.io/dutyfree.html</link>
+      <guid isPermaLink="true">https://airpick-kr.github.io/dutyfree.html</guid>
+      <description>한국 입국 면세 한도 800달러 초과 물품의 예상 관세와 자진신고 30% 경감액을 계산하고, 일본·프랑스·독일·태국·싱가포르·호주 등 9개국의 텍스리펀(VAT 환급) 실수령액을 계산합니다. 주류 2L·400달러, 담배 200개비, 향수 100ml 별도 면세도 판정합니다.</description>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>해외여행 일별 예산·환전·트래블카드 배분 계산기 | 이륙보드</title>
+      <link>https://airpick-kr.github.io/budget.html</link>
+      <guid isPermaLink="true">https://airpick-kr.github.io/budget.html</guid>
+      <description>여행지(일본·베트남·태국·대만·미국·유럽·홍콩·싱가포르·호주·필리핀)와 일수·인원·스타일을 고르면 1인 1일 예상 경비와 전체 예산, 식비·교통·쇼핑 비율, 현금 환전과 트래블카드 충전 권장액을 계산합니다. 실시간 환율을 반영합니다.</description>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>경유·환승 시간 계산기 — 인천공항 최소 45~70분·수하물 재위탁 90분·셀프 환승 3시간 | 이륙보드</title>
+      <link>https://airpick-kr.github.io/transit.html</link>
+      <guid isPermaLink="true">https://airpick-kr.github.io/transit.html</guid>
+      <description>인천공항 최소 환승 45~70분, 다른 터미널 이동 +30분, 수하물 재위탁 +90분, 셀프 환승 3시간을 기준으로 여유·적정·빠듯·위험을 판정합니다. 입국심사·세관 45분과 출국심사·보안 90분을 빼고 시내 나들이 가능 시간과 인천공항 무료 환승투어(최소 5시간)도 계산합니다.</description>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>국가별 입국서류·전자여행허가·예방접종 D-Day 체크리스트 | 이륙보드</title>
+      <link>https://airpick-kr.github.io/entry-docs.html</link>
+      <guid isPermaLink="true">https://airpick-kr.github.io/entry-docs.html</guid>
+      <description>일본 Visit Japan Web, 미국 ESTA(40.62달러), 유럽 ETIAS·EES, 영국 ETA, 태국 TDAC, 베트남 PAI, 대만 TWAC 등 15개국 입국서류와 여권 유효기간을 정리하고, 출발일을 넣으면 D-Day 체크리스트 날짜를 계산합니다. 짐 싸기 준비물까지.</description>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>심야 공항버스·공항철도 첫차·막차 찾기 | 이륙보드</title>
+      <link>https://airpick-kr.github.io/night-bus.html</link>
+      <guid isPermaLink="true">https://airpick-kr.github.io/night-bus.html</guid>
+      <description>인천공항 T1·T2·김포공항에 심야·새벽에 도착하거나 출국할 때 다음 심야버스 14개 노선(N6000·N6002·N6701·N6703·경기 10개)의 정류장·첫차·막차·요금과 공항철도 막차·첫차, 택시 심야 할증·인터내셔널택시 정액을 도착 시각에 맞춰 찾아 줍니다.</description>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>해외 직구 관세 계산기 — 목록통관 $150·미국 $200 | 이륙보드</title>
+      <link>https://airpick-kr.github.io/overseas-customs.html</link>
+      <guid isPermaLink="true">https://airpick-kr.github.io/overseas-customs.html</guid>
+      <description>해외 직구 물품 가격을 넣으면 목록통관 면세 한도(원칙 미화 150달러, 한미 FTA 특례 미국발 200달러)와 같은 판매자·같은 날 구매 합산과세, 영양제·건강기능식품 6병 기준, 품목별 관세율과 부가세 10%를 반영한 예상 세액을 계산합니다.</description>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>인천·김포공항 출국장 혼잡도 예측·도착 타임라인 — 주차·대기 한 번에 | 이륙보드</title>
+      <link>https://airpick-kr.github.io/congestion.html</link>
+      <guid isPermaLink="true">https://airpick-kr.github.io/congestion.html</guid>
+      <description>인천 T1·T2·김포공항의 출발 시각·요일·성수기, 수하물 위탁·SES·스마트패스 여부로 시간대별 보안검색 대기와 최소 공항 도착 권장 시각을 계산합니다. 성수기 주차요금은 공항 주차요금 계산기에서 함께 확인하세요.</description>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>면세점 주류·향수·담배 한도 계산기 — 술 2L·$400 | 이륙보드</title>
+      <link>https://airpick-kr.github.io/dutyfree-compare.html</link>
+      <guid isPermaLink="true">https://airpick-kr.github.io/dutyfree-compare.html</guid>
+      <description>공항 면세점 주류(합계 2L·400달러, 병 수 제한 없음)·향수 100ml·담배 200개비의 별도 면세 한도와 초과 시 예상 세액을 계산하고, 국내 시중가 대비 자진신고 30% 감면을 반영한 세후 실제 절약액을 보여 줍니다.</description>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>로밍 vs eSIM vs 포켓와이파이 비교기 — 9개국 | 이륙보드</title>
+      <link>https://airpick-kr.github.io/roaming.html</link>
+      <guid isPermaLink="true">https://airpick-kr.github.io/roaming.html</guid>
+      <description>여행지 9개국(일본·베트남·태국·대만·미국·유럽·홍콩·싱가포르·호주), 1~30일, 1~5명, 하루 데이터 사용량, 한국 번호 인증 필요 여부를 넣으면 통신사 로밍·해외 eSIM·포켓와이파이의 전체·1인 비용과 1순위 조합을 비교합니다.</description>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>항공사별 인천공항 터미널·셀프백드랍·도착 계산기 — 특수 수하물 카운터 포함 | 이륙보드</title>
+      <link>https://airpick-kr.github.io/checkin.html</link>
+      <guid isPermaLink="true">https://airpick-kr.github.io/checkin.html</guid>
+      <description>인천 T1·T2·김포 국제선 52개 항공사의 터미널·체크인 카운터·모바일 체크인·셀프백드랍 여부를 찾고, 출발 시각과 위탁수하물·스마트패스·면세품 인도·식사 시간을 넣으면 공항 도착·집 출발 시각을 계산합니다(대한항공 통합 T2 개편·특수 수하물 카운터 반영).</description>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>시차 적응·수면 스케줄 플래너 — 동향·서향 비행 | 이륙보드</title>
+      <link>https://airpick-kr.github.io/jetlag.html</link>
+      <guid isPermaLink="true">https://airpick-kr.github.io/jetlag.html</guid>
+      <description>출발지·도착 도시 21곳, 출발·도착 시각 또는 비행 시간, 평소 취침·기상 시각을 넣으면 시차와 동향(동쪽)·서향(서쪽) 비행을 판별하고 출발 2일 전부터 비행 중 기내 수면 구간, 도착 후 3일까지의 추천 취침·기상·카페인 마감·햇빛 노출 시간표를 만들어 줍니다.</description>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>여권 분실·수하물 지연 현장 대처 5개국어 문구 | 이륙보드</title>
+      <link>https://airpick-kr.github.io/emergency.html</link>
+      <guid isPermaLink="true">https://airpick-kr.github.io/emergency.html</guid>
+      <description>수하물 지연·파손, 여권 분실·도난, 현지 병원·약국, 카드 분실·도난, 항공편 결항·탑승거부 5가지 상황의 현장 대처 문장을 영어·일본어·중국어·베트남어·태국어 5개국어 원어와 한글 발음, 음성 재생, 크게 보기로 보여 주고 현장 증빙 체크리스트와 영사콜센터 전화를 안내합니다.</description>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>여행자보험 보장·항공권 취소수수료 체크기 | 이륙보드</title>
+      <link>https://airpick-kr.github.io/insurance.html</link>
+      <guid isPermaLink="true">https://airpick-kr.github.io/insurance.html</guid>
+      <description>여행 권역·일수·동반자를 고르면 꼭 챙겨야 할 여행자보험 특약과 출발 전 체크리스트를 추천하고, 24시간 무료취소·미국 DOT 24시간 규정·특가운임 환불불가·노쇼 위약금·유류할증료·공항세 환급 등 항공권 취소·변경 수수료 확인 포인트를 안내합니다.</description>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>인천·김포·김해 공항 편의시설 위치 가이드 — 샤워·수유실·버스 승차장 | 이륙보드</title>
+      <link>https://airpick-kr.github.io/terminal.html</link>
+      <guid isPermaLink="true">https://airpick-kr.github.io/terminal.html</guid>
+      <description>인천 T1·T2, 김포·김해 5개 터미널의 샤워·수면실, 수유실·유모차, 약국·병원, 유심·와이파이·물품보관 등 73개 시설의 위치·운영시간·요금을 검색합니다. 김해공항 리무진·경전철 요금은 지방 공항버스 비교에서.</description>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>기내 수하물·보조배터리 Wh 규격 체크기 + 골프백·스키 위탁 특수수하물 | 이륙보드</title>
+      <link>https://airpick-kr.github.io/carryon.html</link>
+      <guid isPermaLink="true">https://airpick-kr.github.io/carryon.html</guid>
+      <description>항공사 21곳(국내 12곳·외항사 9곳) 기내 캐리어 세 변 합·무게 한도와 보조배터리 Wh(100Wh·160Wh·1인 2개)를 바로 판정합니다. 국토부·ICAO 단락 방지·기내 보관과 짐 싸기 체크리스트, 골프백·스키 위탁 특수수하물까지.</description>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>해외 소매치기·분실·응급 병원·약국·예방접종 대처 가이드 | 이륙보드</title>
+      <link>https://airpick-kr.github.io/safety.html</link>
+      <guid isPermaLink="true">https://airpick-kr.github.io/safety.html</guid>
+      <description>여행지 16곳의 현지 긴급 전화(경찰·구급·소방)와 한국 대사관·영사관, 외교부 영사안전콜센터(+82-2-3210-0404, 24시간), 소매치기 빈발 지역·수법·예방 팁, 약국·응급실 이용 요령, 증상별 5개국어 문구, 여행자보험 청구 서류를 정리합니다. 출국 전 예방접종·황열까지.</description>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>해외 카드 DCC 원화결제 vs 현지통화 수수료 비교기 | 이륙보드</title>
+      <link>https://airpick-kr.github.io/dcc-compare.html</link>
+      <guid isPermaLink="true">https://airpick-kr.github.io/dcc-compare.html</guid>
+      <description>해외 카드 결제 때 DCC(원화결제) 수수료 3~8%와 현지통화 결제(국제브랜드 1~1.4%·해외이용 0.18~0.3%), 트래블카드를 결제 금액·통화 12종·환율로 비교합니다. DCC 원화 금액을 넣어 손실액을 계산하고 차단·현지 통화 선택 요령도 정리했습니다.</description>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>면세점 적립금·카드할인 실구매가 계산기 | 이륙보드</title>
+      <link>https://airpick-kr.github.io/dutyfree-calc.html</link>
+      <guid isPermaLink="true">https://airpick-kr.github.io/dutyfree-calc.html</guid>
+      <description>면세 정가 $에 등급할인·제휴 적립금(사용 한도 30%)·카드 청구할인을 차례로 적용한 면세점 최종 실구매가를 계산하고 국내 백화점·온라인 최저가와 비교합니다. 한도 초과 적립금, 실효 할인율, 손익분기 환율(원/$), 면세 한도 $800 경고까지 한 화면에 정리했습니다.</description>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>항공 지연·결항 보상금 계산기 (국내선·국제선·EU261) | 이륙보드</title>
+      <link>https://airpick-kr.github.io/delay-comp.html</link>
+      <guid isPermaLink="true">https://airpick-kr.github.io/delay-comp.html</guid>
+      <description>항공편 지연·결항 때 국내·국제선은 소비자분쟁해결기준(운임의 10~30%·USD 200~600), EU261은 €250·€400·€600으로 예상 보상금을 계산합니다. 지연 시간·사유·운임을 넣으면 보상금과 식음료·숙박 지원, 준비할 증빙, 대응 순서를 정리합니다.</description>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>항공사 초과 수하물 요금·캐리어 무게 분배 + 골프백·스키 특수수하물 | 이륙보드</title>
+      <link>https://airpick-kr.github.io/baggage-fee.html</link>
+      <guid isPermaLink="true">https://airpick-kr.github.io/baggage-fee.html</guid>
+      <description>항공사 8곳의 무료 위탁 허용량과 1kg 초과 요금으로 인원수·캐리어별 추가 요금과 최소 배분을 계산합니다. 가방 사이 몇 kg을 옮기면 되는지 알려 주고, 골프백·스키·자전거·서핑보드 특수수하물 요금도 함께.</description>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>항공 마일리지 가치 계산기 (스카이패스·아시아나 공제표) | 이륙보드</title>
+      <link>https://airpick-kr.github.io/mileage.html</link>
+      <guid isPermaLink="true">https://airpick-kr.github.io/mileage.html</guid>
+      <description>대한항공 스카이패스·아시아나 마일리지 공제표로 노선·좌석·시즌별 필요 마일을 계산하고 같은 일정 유상 항공권 가격과 비교해 1마일당 원화 가치를 보여 줍니다. 세금·유류할증료 자동 계산, 보유·소멸 예정 마일리지 활용 항공권, 아시아나 전환 1:1·0.82까지 한 번에.</description>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>해외 팁 계산기 — 미국 18%·영국 12.5% 서비스차지·12개국 식당 팁·세금 | 이륙보드</title>
+      <link>https://airpick-kr.github.io/tip-calc.html</link>
+      <guid isPermaLink="true">https://airpick-kr.github.io/tip-calc.html</guid>
+      <description>미국·일본·영국·싱가포르 등 12개국 식당·카페 영수증의 팁·판매세·서비스차지·봉사료를 계산합니다. 미국 $100 저녁 18%·일본 팁 없음·영국 12.5% 서비스차지, 세전 음식 금액 역산, N인 분담·현금 올림·원화 환산.</description>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>여행 경비 N인 정산기 — 다통화 13종·최소 송금 | 이륙보드</title>
+      <link>https://airpick-kr.github.io/trip-split.html</link>
+      <guid isPermaLink="true">https://airpick-kr.github.io/trip-split.html</guid>
+      <description>여행 경비를 엔·달러·유로 등 13개 통화 그대로 적어 넣으면 실시간 환율로 원화 환산해 총 경비·1인 부담금(2~10명)과 최소 송금 횟수 정산표를 계산합니다. 상계해도 0이 되는 묶음을 먼저 찾는 비트마스크 DP, 지출 40건까지, 결과 복사·공유까지.</description>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>공항 가는 방법 총비용 비교 — 인천 주차·발렛·택시·철도 + 지방 4개 공항 | 이륙보드</title>
+      <link>https://airpick-kr.github.io/airport-access.html</link>
+      <guid isPermaLink="true">https://airpick-kr.github.io/airport-access.html</guid>
+      <description>인천공항 T1·T2까지 자가용 장기·단기 주차, 발렛, 택시, 공항 리무진버스, 공항철도 일반·직통열차를 왕복 총비용으로 비교합니다. 서울역·강남·잠실·홍대·부천·수원 6개 지역, 1~30일 조건으로 최저 비용을 정렬합니다. 김해·제주·청주·대구는 지방 공항버스 비교에서.</description>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>2027 연차 조합 계산기 — 연차 3일 10일·5일 12일 황금연휴 | 이륙보드</title>
+      <link>https://airpick-kr.github.io/leave-2027.html</link>
+      <guid isPermaLink="true">https://airpick-kr.github.io/leave-2027.html</guid>
+      <description>2027년 공휴일 24일·대체공휴일 7일 기준. 연차 3일이면 추석 연휴 9/10~9/19 10일, 5일이면 12일까지 붙일 수 있습니다. 출국 추천일, 예약 골든타임 D-day, 연차 0~5일·주요 연휴 10개 비교표를 확인하세요.</description>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>여권 만료일 조회·유효기간 계산기 — 6개월 미만 입국 거부? 나라별 잔여기간 3초 확인 | 이륙보드</title>
+      <link>https://airpick-kr.github.io/passport-validity.html</link>
+      <guid isPermaLink="true">https://airpick-kr.github.io/passport-validity.html</guid>
+      <description>여권 만료일을 넣으면 3초 만에 만료 D-day와 여행지 14곳 규정 충족 여부를 판정합니다. 태국·대만·베트남 등 6개월 이상, 프랑스(솅겐)는 출국일 기준 3개월+발급 10년 이내, 일본·미국·영국·호주는 체류 기간 유효면 충족. 필요 최소 만료일과 부족 일수까지 확인하세요.</description>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>수하물 파손·분실·지연 보상 한도 계산기 (SDR·상법) | 이륙보드</title>
+      <link>https://airpick-kr.github.io/baggage-comp.html</link>
+      <guid isPermaLink="true">https://airpick-kr.github.io/baggage-comp.html</guid>
+      <description>몬트리올 협약 1,519 SDR·국내선 상법 1,131 계산단위 수하물 보상 한도를 오늘 SDR 환율로 원화 환산합니다. 입증한 손해액 대비 예상 배상액·한도 초과분, 파손 7일·지연 21일 통지 마감일 D-day와 한도·통지 기한 비교표까지.</description>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>미성년자 해외여행 서류 체크 — 부모동의서·가족관계증명서·WEG | 이륙보드</title>
+      <link>https://airpick-kr.github.io/minor-travel-docs.html</link>
+      <guid isPermaLink="true">https://airpick-kr.github.io/minor-travel-docs.html</guid>
+      <description>미성년 자녀의 나이·동반 형태·목적지를 고르면 부모 미동반 동의서, 영문 가족관계증명서, 비동행 부모 여권 사본, 필리핀 WEG, 비동반 소아 UM까지 필요한 서류와 공증·아포스티유를 한 화면에서 판정합니다. 캐나다·미국·남아프리카공화국·필리핀·영국 규정 비교표 포함.</description>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>기내 액체류 100ml·oz 환산 계산기 — 1L 지퍼백·면세 STEB | 이륙보드</title>
+      <link>https://airpick-kr.github.io/liquid-carryon.html</link>
+      <guid isPermaLink="true">https://airpick-kr.github.io/liquid-carryon.html</guid>
+      <description>용기 용량을 ml·fl oz로 넣으면 100ml 이하인지, 1L 투명 지퍼백에 몇 개까지 들어가는지 계산합니다. 국내선, 위탁 스프레이 500ml·2kg, 면세점 STEB 봉인봉투, 의약품·유아식 예외와 인천공항·미국 TSA·EU·영국 기준 비교표까지 한 화면에 정리했습니다.</description>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>공항 출국·입국·수하물·지연보상·면세·DCC 실전 가이드 | 이륙보드</title>
+      <link>https://airpick-kr.github.io/guide.html</link>
+      <guid isPermaLink="true">https://airpick-kr.github.io/guide.html</guid>
+      <description>인천공항 T1·T2, 스마트패스, 수하물 위탁 마감과 기내 반입 규정, 항공편 지연·결항 보상(EU261), 면세 한도·관세, DCC 원화결제, 마일리지 1마일 가치, 해외 팁·긴급연락까지 2026년 12월 기준으로 정리했습니다.</description>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>사이트 소개 | 이륙보드 국내공항 운항조회</title>
+      <link>https://airpick-kr.github.io/about.html</link>
+      <guid isPermaLink="true">https://airpick-kr.github.io/about.html</guid>
+      <description>이륙보드는 인천·김포·김해·제주·청주·대구·광주·무안공항의 출발·도착 시간과 편명을 한 화면에서 보여 주는 무료 운항정보 서비스입니다. 데이터 출처와 운영 원칙을 안내합니다.</description>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>개인정보처리방침 | 이륙보드 국내공항 운항조회</title>
+      <link>https://airpick-kr.github.io/privacy.html</link>
+      <guid isPermaLink="true">https://airpick-kr.github.io/privacy.html</guid>
+      <description>이륙보드가 운항정보 서비스를 제공하면서 처리하는 개인정보 항목, 이용 목적, 보유 기간, 쿠키와 로컬 저장소, Google AdSense 맞춤형 광고 고지와 거부 방법, 이용자의 권리를 정리한 개인정보처리방침입니다.</description>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>국제선 유아·소아 항공권 요금·무료 수하물·유모차 비교기 | 이륙보드</title>
+      <link>https://airpick-kr.github.io/infant-child-fare.html</link>
+      <guid isPermaLink="true">https://airpick-kr.github.io/infant-child-fare.html</guid>
+      <description>아이 만 나이와 항공사(대한항공·아시아나·제주항공·진에어·트리니티·에어부산·이스타)를 넣으면 유아(INF)·소아(CHD) 요금, 무료 위탁 수하물, 유모차 기내 반입(세 변 합 115cm), 요람·카시트 기준을 한 화면에 정리합니다. 2026-12 기준.</description>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>여권 발급·재발급 기간·수수료 계산기 — 2027 설 연휴 전에 받기 | 이륙보드</title>
+      <link>https://airpick-kr.github.io/passport-issuance.html</link>
+      <guid isPermaLink="true">https://airpick-kr.github.io/passport-issuance.html</guid>
+      <description>만 나이와 접수일을 넣으면 여권 발급 수수료(10년 58면 52,000원·26면 49,000원, 5년 44,000원~), 영업일 기준 8일 처리기간과 공휴일을 뺀 예상 수령일, 출발일까지 여유, 온라인 재발급 가능 여부를 계산합니다. 2026-03-01 개정·2027 설 연휴 반영.</description>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>항공권 총액 계산기 — 2027년 1월 유류할증료·공항이용료·출국납부금 | 이륙보드</title>
+      <link>https://airpick-kr.github.io/airfare-total.html</link>
+      <guid isPermaLink="true">https://airpick-kr.github.io/airfare-total.html</guid>
+      <description>2027년 1월 발권분 대한항공 국제선 유류할증료(17단계)와 국내선 20,900원, 인천·김포·지방 공항이용료, 출국납부금 7,000원을 넣어 항공권 총액을 계산합니다. 12월 발권과 차액 비교, 나이별 면제 기준, 공항별 요금표까지 한 화면에.</description>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>2027 설 연휴·신정 해외여행 날씨·옷차림 — 1~2월 기온·강수 18곳 | 이륙보드</title>
+      <link>https://airpick-kr.github.io/winter-weather.html</link>
+      <guid isPermaLink="true">https://airpick-kr.github.io/winter-weather.html</guid>
+      <description>2027년 1월 신정·2월 설 연휴(2/6~9)에 떠나는 해외여행지 18곳의 평년 날씨를 비교합니다. 도쿄·삿포로·다낭·발리·괌 등 도시별 1월·2월 평년 최고·최저기온, 강수량·강수일수, 서울 대비 기온차, 기온대별 옷차림과 우산·준비물, 짐 싸기 체크리스트까지 한 화면에.</description>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>2027 설 연휴 해외여행 현지 명절 체크 — 베트남 뗏·중국 춘절 겹침 | 이륙보드</title>
+      <link>https://airpick-kr.github.io/seollal-abroad.html</link>
+      <guid isPermaLink="true">https://airpick-kr.github.io/seollal-abroad.html</guid>
+      <description>2027년 설 연휴(2/6~9)에 베트남 뗏(2/4~10)·중국 춘절(2/5~13)·대만·홍콩·마카오·싱가포르 등 15곳 현지 음력설 공휴일과 겹치는지 여행지·날짜를 넣어 판정합니다. 현지에서 문 닫는 곳과 여는 곳, 준비 팁까지.</description>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>항공사별 이코노미 좌석 간격·너비 비교 — 대한항공·제주항공·ANA·JAL | 이륙보드</title>
+      <link>https://airpick-kr.github.io/seat-guide.html</link>
+      <guid isPermaLink="true">https://airpick-kr.github.io/seat-guide.html</guid>
+      <description>대한항공·트리니티·제주항공·에어프레미아·에어부산·ANA·JAL 7개 항공사 37개 기종 구성의 이코노미 좌석 간격·너비·기울기·모니터·전원·USB를 공식 안내 기준으로 비교합니다. 비행 시간을 넣으면 권장 간격과의 차이를 판정합니다.</description>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>반려동물 비행기 기내 동반 — 항공사별 무게·케이지·요금 체크 | 이륙보드</title>
+      <link>https://airpick-kr.github.io/pet-flight.html</link>
+      <guid isPermaLink="true">https://airpick-kr.github.io/pet-flight.html</guid>
+      <description>대한항공·제주항공·진에어·트리니티·에어부산·에어서울·이스타·에어프레미아 8개 항공사의 반려견·반려묘 기내 동반 무게(7~9kg)·케이지 규격·요금을 공식 안내 기준으로 비교하고, 목적지 9곳 검역을 확인합니다.</description>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>솅겐 90/180 체류일수 계산기 — 유럽 무비자 체류 가능일·초과 판정 | 이륙보드</title>
+      <link>https://airpick-kr.github.io/schengen-days.html</link>
+      <guid isPermaLink="true">https://airpick-kr.github.io/schengen-days.html</guid>
+      <description>솅겐 29개국 입국·출국 날짜를 넣으면 90일/180일 규칙으로 남은 체류일·최대 체류 가능일·초과 여부를 바로 계산합니다. 입국일·출국일 모두 1일로 세고, EES·ETIAS와 프랑스 양자협정 90일 추가도 안내합니다.</description>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>여권 영문 이름 변환기 — 로마자 표기·항공권 이름 불일치 체크 | 이륙보드</title>
+      <link>https://airpick-kr.github.io/passport-name.html</link>
+      <guid isPermaLink="true">https://airpick-kr.github.io/passport-name.html</guid>
+      <description>한글 성·이름을 여권 로마자 표기로 바꾸고, 예약한 항공권 영문 이름과 한 글자씩 대조합니다. 국어의 로마자 표기법 원칙과 2024 외교부 여권 통계 다수 표기, 항공사별 이름 정정 수수료를 함께 안내합니다.</description>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>여권 사진 규격 계산기 — 3.5×4.5cm·머리 길이 3.2~3.6cm 판정 | 이륙보드</title>
+      <link>https://airpick-kr.github.io/passport-photo.html</link>
+      <guid isPermaLink="true">https://airpick-kr.github.io/passport-photo.html</guid>
+      <description>여권 사진 크기(3.5×4.5cm)와 머리 길이(정수리~턱 3.2~3.6cm), 촬영 후 6개월, 온라인 제출 파일(413×531px·500KB·JPG/JPEG·300dpi)을 넣으면 규격에 맞는지 바로 판정합니다. 해상도별 픽셀 환산과 외교부 여권안내 공식 규격을 정리했습니다.</description>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>병역 미필 국외여행허가 계산기 — 25세·1회 1개월·출국 2일 전 | 이륙보드</title>
+      <link>https://airpick-kr.github.io/military-travel.html</link>
+      <guid isPermaLink="true">https://airpick-kr.github.io/military-travel.html</guid>
+      <description>출생연도·병역 상태·출국일로 국외여행허가 대상을 판정합니다. 25세 기준일, 1회 1개월 한도, 27세 상한, 입영일 5일 전, 출국 2일 전 신청 마감, 25세가 되는 해 1월 15일 기준.(2026-12-28 확인)</description>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>보조배터리 Wh 계산기·기내 반입 판정 (100Wh·1인 2개) | 이륙보드</title>
+      <link>https://airpick-kr.github.io/powerbank-carryon.html</link>
+      <guid isPermaLink="true">https://airpick-kr.github.io/powerbank-carryon.html</guid>
+      <description>보조배터리 mAh·V로 Wh를 계산해 100Wh 이하 1인 2개, 100Wh 초과 반입 불가(2027-01-01~), 160Wh 초과 불가를 판정합니다. 국적 항공사 10곳 공지 비교표와 단락방지·선반 보관 금지·기내 충전 금지 체크리스트.</description>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>해외여행 짐 싸기·준비물 체크리스트 — 스키·골프 특수수하물까지 | 이륙보드</title>
+      <link>https://airpick-kr.github.io/packing-list.html</link>
+      <guid isPermaLink="true">https://airpick-kr.github.io/packing-list.html</guid>
+      <description>지역·계절·박 수·동반자를 고르면 속옷·양말·티셔츠 수량과 기내·위탁 구분, 보조배터리·액체류 공식 기준까지 자동으로 채워 주는 해외여행 짐 싸기 체크리스트. 출국 전 예방접종·황열 증명서, 스키·골프 특수수하물까지.</description>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>지방 공항버스·리무진·철도 요금·막차 비교 — 김해·제주·청주·대구 | 이륙보드</title>
+      <link>https://airpick-kr.github.io/regional-airport-bus.html</link>
+      <guid isPermaLink="true">https://airpick-kr.github.io/regional-airport-bus.html</guid>
+      <description>김해·제주·청주·대구 4개 지방 공항의 리무진·급행·시내버스·경전철·시외버스·충북선 요금과 첫차·막차를 2026년 공식 안내로 비교합니다. 목적지 권역과 성인·청소년·어린이 인원, 편도·왕복을 고르면 노선별 총비용과 택시 1인 분담·손익분기 인원을 계산합니다.</description>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>해외여행 예방접종 체크리스트 — 황열·A형간염·Q-CODE D-day 역산 | 이륙보드</title>
+      <link>https://airpick-kr.github.io/travel-vaccine.html</link>
+      <guid isPermaLink="true">https://airpick-kr.github.io/travel-vaccine.html</guid>
+      <description>여행지 9개 권역과 여행 유형, 출국일을 넣으면 황열 증명서 필수 21개국·A형간염·장티푸스·말라리아 예방약·일본뇌염·광견병과 D-42~D-Day 접종 타임라인, 귀국 Q-CODE 중점검역관리지역을 자동으로 정리하는 체크리스트.</description>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>전국 공항 주차요금 계산기 — 인천·김포·김해·제주·청주·대구 6개 공항 | 이륙보드</title>
+      <link>https://airpick-kr.github.io/airport-parking.html</link>
+      <guid isPermaLink="true">https://airpick-kr.github.io/airport-parking.html</guid>
+      <description>인천 T1·T2·김포·김해·제주·청주·대구 6개 공항의 2026년 공식 주차요금표로 단기·장기·예약 주차요금을 입차·출차 일시 기준으로 계산합니다. 경차·저공해·다자녀·장애인 50% 감면 전/후와 공식 주차대행까지. 지방 공항 버스·철도 요금도 함께.</description>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>골프백·스키·자전거·서핑보드 특수수하물 요금·규격 비교 — 항공사 8곳 | 이륙보드</title>
+      <link>https://airpick-kr.github.io/special-baggage.html</link>
+      <guid isPermaLink="true">https://airpick-kr.github.io/special-baggage.html</guid>
+      <description>대한항공(아시아나 통합)·제주항공·진에어·트리니티항공·에어부산·이스타항공·에어서울·에어프레미아 8곳의 골프백·스키·자전거·서핑보드 특수수하물을 무료 위탁 포함 여부, 별도 수수료, 최대 292·277·203cm·32kg, 포장, 사전 신청, 카운터로 비교·예상 추가 요금 계산.</description>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 +0900</pubDate>
+    </item>
+  </channel>
+</rss>
