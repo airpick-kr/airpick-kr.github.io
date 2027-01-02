@@ -2525,3 +2525,24 @@ AdSense(`pub-2802554156227715`)·`ads.txt`·쿠팡 배너, FAQ·출처·안내 �
 - `python3 tests/verify_site.py`: **통과 3,214 · 실패 0 · 건너뜀 0**, JS 단위 **1,132건**(1,126 + 47차 6건). `check_round47()` 신설(CSS 칩·노트·대비 규칙, 5페이지 카드 문구·CTA·칩 4개·aria-current 1개, 홈 허브 16링크, 버전, sitemap 6/47, rss 53·pubDate 6).
 - Playwright QA **74/74**: 6페이지(4총사+powerbank+홈) × 390 라이트·1280 라이트·390 다크 — 가로 넘침 0, 콘솔·페이지 오류 0, 카드 링크 6개 전부 200/앵커 확인, 외부 호스트 AdSense·쿠팡·자체 워커·날씨·환율뿐(제휴 0), 칩 줄 1줄(설 연휴 390만 2줄), CLS 0. 칩 클릭 이동·CTA 앵커·`aria-current` 승계·진단기 링크도 확인.
 - 스크린샷(`downloads/round47-airpick-2027-01-02/`): `liquid-390.png` · `carryon-390.png` · `baggage-fee-390.png` · `seollal-390.png` · `liquid-1280.png` · `carryon-dark-390.png` (+ `powerbank-carryon-390.png` · `index-390.png`).
+
+## 79. 48차 — 보조배터리 100Wh 도해 SVG 3종: 용량별 한눈에 · 4컷 픽토그램 · 동적 게이지 (2027-01-02)
+
+**① `powerbank-carryon.html` — 인라인 SVG 도해 3종(외부 이미지 0 · 테마 변수만 · 1/3 탈광고 쇼츠 착지 페이지)**
+- **도해 ① 용량별 기내 반입 한눈에**(3초 요약 카드 바로 아래, `.wrap.pbcq-wrap` 안): `10,000mAh ≈37Wh` · `20,000mAh ≈74Wh` · `27,000mAh ≈99.9Wh`(100Wh 이하 → **반입 가능 · 1인 2개**) /
+  `30,000mAh ≈111Wh`(100~160Wh → **2027-01-01부터 불가**) / `50,000mAh ≈185Wh`(160Wh 초과 → **절대 불가 · 기내·위탁 불가**).
+  0~200Wh를 322px로 비례(1.61px/Wh)한 배터리 막대 5개 + 100Wh·160Wh 점선 기준선 + 3구간 띠(반입 가능 / 2027 불가 / 절대 불가) + 하단 `3.7V 기준 근사치 · 본체 표기 Wh 우선`.
+- **도해 ② 4컷 픽토그램**(탑승 전 체크리스트 5개 바로 아래·예시 칩 위): 체크리스트 1~4번 항목만 그림으로 — **단락 방지**(절연테이프·보호캡, 초록 ✓) / **기내 직접 소지**(위탁 수하물 금지, 빨간 ✗) / **선반 보관 금지**(몸·좌석 앞 주머니) / **기내 충전 금지**(사용도 금지). 2×2 타일, 규정에 없는 내용은 넣지 않음.
+- **도해 ③ 동적 게이지**(계산 결과 패널 상단, 고정 SVG): `0 ~ 100Wh ~ 160Wh ~ 200Wh+` 구간 막대(가능·100~160Wh·160Wh+ 3색) 위에서 포인터(`#pbc-gauge-ptr` transform)와 상태 문구(`#pbc-gauge-status`)가
+  mAh·V·Wh 입력·프리셋 클릭에 맞춰 즉시 이동. 초기 기본값(74Wh) 마커를 프리렌더해 JS가 늦어도 빈 상자·CLS 0. 결과 div는 `#pbc-result`(aria-live)로 분리해 게이지는 다시 그리지 않음.
+- **`assets/powerbank-carryon.js`**: `gaugeX(wh)`(0~200Wh → 7~315px, 음수·NaN 방어), `gaugeState(r)`(branch/status별 문구 — `74Wh · 100Wh 이하 — 반입 가능`, `111Wh · 100Wh 초과 — 항공사 승인 필요`(2026-12-31까지), `111Wh · 100Wh 초과 — 2027-01-01부터 불가`, `185Wh · 160Wh 초과 — 반입 불가`, `37Wh · 수량 3개 — 1인 2개 초과`, `준비 N가지 미확인`, 입력 오류 시 포인터 숨김), `renderGauge(r)`를 `update()`에서 호출.
+  계산식·항공사 10곳 규정·프리셋 6종·판정표는 변경 없음.
+- **접근성·품질**: SVG 3종 모두 `role="img"` + `aria-label`, `viewBox` 고정, 글자 최소 11.5px(390px 렌더 기준 11.4px 이상)·겹침 0·잘림 0, 포인터는 `var(--ink)`·구간은 `--green/--amber/--red(-soft)`·배경 `--card` 테마 변수만 사용(다크 전용 규칙 0).
+- `assets/style.css` 48차 블록: `.pbcv{width:100%;max-width:460px;margin:12px auto 0}` · `.pbcv svg{display:block;width:100%;height:auto}` · `.pbcv__ptr{transition:transform .25s ease}` · `.pbcv figcaption{…}` — **496,984 bytes**(< 497,000 가드).
+  1280px에서는 도해 폭 460px로 제한해 과대 확대를 막고, 390px에서는 329~359px 폭에 1:1 비율로 렌더.
+
+**② 버전·검증·배포**
+- 버전: `style/retention/home-search ?v=20270102c`(54 HTML) · `powerbank-carryon.js ?v=20270102c`(powerbank-carryon.html·preflight-check.html 2페이지) · `sw.js CACHE_VERSION airpick-20270102c`.
+- `python3 tests/verify_site.py`: **통과 3,221 · 실패 0 · 건너뜀 0**, JS 단위 **1,134건**(1,132 + 48차 게이지 2건). `check_round48()` 신설(CSS 48차 블록·크기 가드, 도해 ① 위치·5용량·기준선·비례 막대, 도해 ② 위치·타일 4개·라벨, 게이지 마크업·초기 74Wh 마커 119.1, SVG role/aria/font-size, JS gaugeX·gaugeState·renderGauge, 버전).
+- Playwright QA **45/45**: 390×844 라이트·다크 + 1280×720 라이트 — 가로 넘침 0, 콘솔·페이지 오류 0, CLS 0, 외부 요청 AdSense/쿠팡 외 0건, 프리셋 6종·mAh/전압 칩·Wh 직접 입력·초기화마다 마커 `translate(x,0)` 이동 확인, JS 꺼짐에서도 도해 3종·기본 게이지 표시.
+- 스크린샷(`downloads/visual-airpick-2027-01-02/`): `powerbank-top-390.png`(3초 요약+도해 ①) · `powerbank-rules-gauge-390.png`(4컷 픽토그램+동적 게이지, 390×980) · `powerbank-dark-390.png`(다크) · `powerbank-1280.png`(데스크톱).

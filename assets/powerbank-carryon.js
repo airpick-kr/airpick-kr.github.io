@@ -400,6 +400,35 @@
     return null;
   }
 
+  /* ------------------------------------------------- 도해 ③ 게이지 (0~200Wh+) */
+  /* 화면 계산기 결과의 동적 SVG 게이지 — 0 ~ 100Wh ~ 160Wh ~ 200Wh+ 막대 위에서
+     포인터(transform)와 상태 문구가 입력·프리셋에 맞춰 즉시 움직입니다. */
+  var GAUGE_MAX = 200;
+  var GAUGE_W = 322;
+  var GAUGE_PAD = 7;
+  function gaugeX(wh) {
+    var w = Number(wh);
+    if (!isFinite(w) || !(w > 0)) w = 0;
+    if (w > GAUGE_MAX) w = GAUGE_MAX;
+    var x = w / GAUGE_MAX * GAUGE_W;
+    if (x < GAUGE_PAD) x = GAUGE_PAD;
+    if (x > GAUGE_W - GAUGE_PAD) x = GAUGE_W - GAUGE_PAD;
+    return Math.round(x * 10) / 10;
+  }
+  function gaugeState(r) {
+    if (!r || !r.valid) return { x: 0, show: false, tone: 'need', text: '입력값을 확인하면 위치가 표시됩니다' };
+    var head = whText(r.whRaw) + 'Wh · ';
+    var text;
+    if (r.branch === 'over') text = head + '160Wh 초과 — 반입 불가';
+    else if (r.branch === 'count') text = head + '수량 ' + r.count + '개 — 1인 2개 초과';
+    else if (r.branch === 'cutover') text = head + '100Wh 초과 — 2027-01-01부터 불가';
+    else if (r.branch === 'check') text = head + '100Wh 초과 — 항공사 확인 필요';
+    else if (r.branch === 'approval') text = head + '100Wh 초과 — 항공사 승인 필요';
+    else if (r.status === 'warn') text = head + '100Wh 이하 — 준비 ' + r.unchecked.length + '가지 미확인';
+    else text = head + '100Wh 이하 — 반입 가능';
+    return { x: gaugeX(r.whRaw), show: true, tone: r.tone, text: text };
+  }
+
   /* ------------------------------------------------------------ 결과 HTML */
   function esc(s) {
     return String(s === null || s === undefined ? '' : s)
@@ -508,6 +537,18 @@
     }
     return raw;
   }
+  function renderGauge(r) {
+    var st = gaugeState(r);
+    var ptr = el('pbc-gauge-ptr');
+    if (ptr) {
+      ptr.setAttribute('transform', 'translate(' + st.x + ',0)');
+      ptr.setAttribute('visibility', st.show ? 'visible' : 'hidden');
+    }
+    var label = el('pbc-gauge-status');
+    if (label) label.textContent = st.text;
+    var svg = el('pbc-gauge-svg');
+    if (svg) svg.setAttribute('aria-label', '보조배터리 용량 위치 게이지 — ' + st.text);
+  }
   function update() {
     var raw = readForm();
     for (var i = 0; i < KEYS.length; i++) uiState[KEYS[i]] = raw[KEYS[i]];
@@ -524,6 +565,7 @@
     if (body) body.innerHTML = checkTableHTML(result);
     var sum = el('pbc-check-summary');
     if (sum) sum.textContent = checkSummary(result);
+    renderGauge(result);
   }
   function applyPreset(p) {
     if (!p) return;
@@ -630,6 +672,8 @@
     MIN_VOLT: MIN_VOLT,
     MAX_VOLT: MAX_VOLT,
     MAX_QTY: MAX_QTY,
+    GAUGE_MAX: GAUGE_MAX,
+    GAUGE_W: GAUGE_W,
     MAH_PRESETS: MAH_PRESETS,
     AIRLINES: AIRLINES,
     OTHER_2027: OTHER_2027,
@@ -646,6 +690,8 @@
     round2: round2,
     whText: whText,
     evaluate: evaluate,
+    gaugeX: gaugeX,
+    gaugeState: gaugeState,
     rowOf: rowOf,
     numOf: numOf,
     checkOf: checkOf,
@@ -658,7 +704,8 @@
   g.PowerBankCarryonUI = {
     init: init, render: update, state: uiState, checkState: checkState,
     currentResult: function () { return lastResult; },
-    applyPreset: applyPreset, resetAll: resetAll, copySummary: copySummary, shareSummary: shareSummary
+    applyPreset: applyPreset, resetAll: resetAll, copySummary: copySummary, shareSummary: shareSummary,
+    renderGauge: renderGauge
   };
 
   if (typeof document !== 'undefined' && document.getElementById) {
