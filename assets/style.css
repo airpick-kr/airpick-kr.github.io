@@ -7236,3 +7236,11 @@ html[data-theme="dark"] .mtd__rows li.mtd__row--none { opacity: .8; }
 .pbcq__btn:hover{background:#075985;text-decoration:none}
 .pbcq__link{font-size:12.5px;font-weight:800;color:var(--accent-ink)}
 @media (min-width:760px){.pbcq__grid{grid-template-columns:repeat(3,minmax(0,1fr))}.pbcq__card{grid-template-columns:minmax(0,1fr);row-gap:2px}.pbcq__band{grid-row:auto}}
+/* 47차: 기내 반입 4총사 상호 칩 + 설 연휴 3초 체크(테마 변수만). */
+.pbcq__sibs{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding:9px 0 0;border-top:1px dashed var(--line)}
+.pbcq__sibs li{margin:0}
+.pbcq__sib{display:inline-flex;align-items:center;min-height:34px;padding:5px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-size:12px;font-weight:800;color:var(--ink-2);word-break:keep-all}
+.pbcq__sib:hover{border-color:#7dd3fc;text-decoration:none}
+.pbcq__sib[aria-current="page"]{background:var(--accent-soft);border-color:#7dd3fc;color:var(--accent-ink)}
+.pbcq__note{margin:8px 0 0;font-size:11px;line-height:1.45;color:var(--muted);word-break:keep-all;overflow-wrap:anywhere}
+.pbcq__card--no em{color:var(--ink-2)}
