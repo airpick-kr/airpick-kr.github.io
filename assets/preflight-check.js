@@ -10,7 +10,11 @@
        - 액체류 기준  … AirPickLiquidCarryon (100mL·1L 지퍼백·스테브) 상수
        - 면세 한도    … dutyfree-compare.js·dutyfree-taxrefund.js 기준 ($800·주류 2L/$400·향수 100mL·담배 200개비)
        - 전압·플러그  … local-guide.js 기준 (japan·taiwan·vietnam·thailand·usa·france·australia)
-     전압 플러그가 자료에 없는 중국·캐나다·기타는 '현지 규격 확인'으로 표시합니다.
+         + 중국 220V·A·I(구형 건물 C 혼재)는 IEC World Plugs 기준으로 보강, 미국·캐나다는 같은 120V·A·B 기준입니다.
+         그 밖의 '기타'는 '현지 규격 확인'으로 표시합니다.
+   · 46차: 원클릭 여행 프리셋 6종(일본 3박·동남아 4박·유럽 7박·미주 7박·중국 3박·아이 동반) — 누르면 기존 evaluate()를
+     그대로 다시 실행하고, 조건이 프리셋과 같을 때만 aria-pressed="true" 로 표시합니다(직접 고치면 해제).
+     중국·캐나다 여권·전압 안내 문구를 실제 규정(외교부 해외안전여행·IEC)에 맞게 다듬었습니다.
    · 입력: 여행지·출발일·귀국일·여권 만료일 / 항공사·환승(경유지·대기·수하물·터미널) / 보조배터리·수량 /
      빠른 토글 4개(100mL 초과 액체, 면세품, 출국 피크·공항버스, eSIM·로밍·전압)
    · 출력: 종합 판정 배지(꼭 해결 N건 / 주의해서 출발 N건 / 바로 출발 가능) · 출발 D-day ·
@@ -43,11 +47,11 @@
       volt: '110V · A·B (납작 2핀)', adapter: '어댑터 필요',
       voltNote: '110V라 220V 전용 가전은 출력이 떨어집니다. 100~240V 겸용 충전기는 어댑터만 있으면 됩니다.' },
     { id: 'china', label: '중국', pv: 'other',
-      volt: '220V · A·I (지역에 따라 C 혼재)', adapter: '어댑터 필요',
-      voltNote: '납작 2핀(A)·비스듬한 3핀(I)이 주이고 둥근 2핀(C)도 섞여 있습니다.', pvNote: '중국은 이륙보드 여권 규정표에 전용 항목이 없어 귀국일 기준 6개월 이상(안전 기준)으로 판정합니다.' },
+      volt: '220V · A·I (납작 2핀·비스듬한 3핀, 구형 건물 C 혼재)', adapter: '어댑터 필요',
+      voltNote: '비스듬한 3핀(I)이 주이고 납작 2핀(A)도 함께 씁니다. 2021년 표준 개정(GB/T 1002-2021) 이후 둥근 2핀(C)은 새로 쓰지 않지만 오래된 건물·숙소에는 남아 있습니다. 220V라 한국 가전 출력은 그대로입니다.', pvNote: '중국은 체류 예정 기간 이상 유효한 여권이 필요하고 6개월 이상 소지를 강력 권장합니다(외교부 해외안전여행) — 이륙보드 여권 규정표에 중국 전용 항목이 없어 더 보수적인 귀국일 기준 6개월 안전 기준으로 판정합니다.' },
     { id: 'usaca', label: '미국·캐나다', pv: 'usa',
       volt: '120V · A·B (납작 2핀)', adapter: '어댑터 필요',
-      voltNote: '한국 플러그(C·F)는 그대로 꽂히지 않습니다. 110~120V라 220V 전용 가전은 변압기가 필요합니다.' },
+      voltNote: '미국·캐나다 모두 120V·60Hz·A·B(납작 2핀)입니다. 한국 플러그(C·F)는 그대로 꽂히지 않고, 220V 전용 가전은 변압기가 필요합니다.', pvNote: '캐나다는 이륙보드 여권 규정표에 전용 항목이 없어 미국과 같이 체류 기간 동안 유효(6개월 이상 권장) 기준으로 판정합니다.' },
     { id: 'schengen', label: '유럽(쉥겐)', pv: 'france',
       volt: '230V · C·E/F (둥근 2핀)', adapter: '대체로 그대로 사용 가능(이탈리아 L형 주의)',
       voltNote: '프랑스·독일 등은 한국 둥근 2핀(C·F)이 대체로 꽂히고, 이탈리아는 L 3핀 구멍이 섞여 있어 어댑터가 필요할 수 있습니다.',
@@ -112,6 +116,20 @@
     pb: '20000', pbcount: '1',
     liquid: false, dutyfree: false, peak: true, esim: true
   };
+
+  /* 원클릭 여행 프리셋 6종 — 2027 설 연휴 전날(2/5 금) 출발 기준 예시.
+     누르면 아래 조건이 그대로 입력칸·세그먼트·토글에 채워지고 기존 evaluate()를 다시 돌립니다(판정식 변경 없음).
+     결과 예시: 일본 3박=바로 출발 가능 · 동남아 4박=주의(eSIM 미확인) · 유럽 7박=주의(위탁 가방에 보조배터리)
+     · 미주 7박=꼭 해결(30,000mAh 111Wh → 2027-01-01부터 100Wh 초과 반입 불가) · 중국 3박=바로 출발 가능 · 아이 동반=주의(여권 6개월 권장 미만). */
+  var PRESETS = [
+    { id: 'japan3', label: '일본 3박', state: { dest: 'japan', depart: '2027-02-05', ret: '2027-02-08', expiry: '2028-02-08', airline: 'ke', transit: 'direct', airport: 'nrt', layover: '150', connect: 'through', terminal: false, baggage: 'carry', pb: '20000', pbcount: '1', liquid: false, dutyfree: false, peak: true, esim: true } },
+    { id: 'sea4', label: '동남아 4박', state: { dest: 'thailand', depart: '2027-02-05', ret: '2027-02-09', expiry: '2028-02-09', airline: '7c', transit: 'direct', airport: 'nrt', layover: '150', connect: 'through', terminal: false, baggage: 'carry', pb: '20000', pbcount: '1', liquid: false, dutyfree: false, peak: true, esim: false } },
+    { id: 'europe7', label: '유럽 7박', state: { dest: 'schengen', depart: '2027-02-05', ret: '2027-02-12', expiry: '2028-02-12', airline: 'ke', transit: 'intl', airport: 'cdg', layover: '150', connect: 'through', terminal: false, baggage: 'checked', pb: '27000', pbcount: '1', liquid: false, dutyfree: false, peak: true, esim: true } },
+    { id: 'usa7', label: '미주 7박', state: { dest: 'usaca', depart: '2027-02-05', ret: '2027-02-12', expiry: '2028-02-12', airline: 'ke', transit: 'direct', airport: 'nrt', layover: '150', connect: 'through', terminal: false, baggage: 'carry', pb: '30000', pbcount: '1', liquid: false, dutyfree: false, peak: true, esim: true } },
+    { id: 'china3', label: '중국 3박', state: { dest: 'china', depart: '2027-02-05', ret: '2027-02-08', expiry: '2028-02-08', airline: 'ke', transit: 'direct', airport: 'nrt', layover: '150', connect: 'through', terminal: false, baggage: 'carry', pb: '20000', pbcount: '1', liquid: false, dutyfree: false, peak: true, esim: true } },
+    { id: 'family4', label: '아이 동반', state: { dest: 'japan', depart: '2027-02-05', ret: '2027-02-09', expiry: '2027-07-05', airline: 'ke', transit: 'direct', airport: 'nrt', layover: '150', connect: 'through', terminal: false, baggage: 'carry', pb: '10000', pbcount: '2', liquid: false, dutyfree: false, peak: true, esim: true } }
+  ];
+  var PRESET_KEYS = ['dest', 'depart', 'ret', 'expiry', 'airline', 'transit', 'airport', 'layover', 'connect', 'terminal', 'baggage', 'pb', 'pbcount', 'liquid', 'dutyfree', 'peak', 'esim'];
 
   /* ------------------------------------------------------------ 날짜 도우미 */
   function pad2(n) { return (n < 10 ? '0' : '') + n; }
@@ -188,6 +206,25 @@
   }
   function toggleById(id) {
     for (var i = 0; i < TOGGLES.length; i++) if (TOGGLES[i].id === id) return TOGGLES[i];
+    return null;
+  }
+  function presetById(id) {
+    for (var i = 0; i < PRESETS.length; i++) if (PRESETS[i].id === id) return PRESETS[i];
+    return null;
+  }
+  /* 현재 입력이 프리셋과 모든 항목에서 같은지(문자열·불리언 정규화 후 비교) */
+  function presetMatches(preset, raw) {
+    if (!preset || !raw) return false;
+    var want = preset.state;
+    for (var i = 0; i < PRESET_KEYS.length; i++) {
+      var k = PRESET_KEYS[i];
+      var cur = typeof raw[k] === 'boolean' ? raw[k] : String(raw[k] === undefined || raw[k] === null ? '' : raw[k]);
+      if (cur !== want[k]) return false;
+    }
+    return true;
+  }
+  function matchPreset(raw) {
+    for (var i = 0; i < PRESETS.length; i++) if (presetMatches(PRESETS[i], raw)) return PRESETS[i];
     return null;
   }
   function toInt(v, fb) {
@@ -510,11 +547,12 @@
   function resultHTML(res) {
     if (!res) return '';
     if (!res.ok) {
-      return '<div class="pfl__top pfl__top--danger"><span class="pfl__badge pfl__badge--danger">입력 확인</span>' +
+      return '<div class="pfl__top pfl__top--danger"><p class="pfl__rhead"><a class="pfl__back" href="#pfl-form">조건 바꾸기 ↑</a></p><span class="pfl__badge pfl__badge--danger">입력 확인</span>' +
         '<p class="pfl__headline">' + esc(res.reason || '입력값을 확인하세요.') + '</p>' +
         '<p class="pfl__desc">여권 만료일·출발일·귀국일을 날짜 형식으로 넣으면 다시 판정합니다.</p></div>';
     }
     var html = '<div class="pfl__top pfl__top--' + res.verdict.key + '">' +
+      '<p class="pfl__rhead"><a class="pfl__back" href="#pfl-form">조건 바꾸기 ↑</a></p>' +
       '<span class="pfl__badge pfl__badge--' + res.verdict.key + '">' + esc(res.verdict.label) + '</span>' +
       '<p class="pfl__headline">' + esc(res.verdict.headline) + '</p>' +
       '<p class="pfl__desc">' + esc(res.verdict.desc) + '</p>' +
@@ -631,10 +669,43 @@
   function update() {
     var raw = readForm();
     syncVisibility(raw);
+    syncPresetUI(raw);
     var result = evaluate(raw);
     lastResult = result;
     var box = el('pfl-result');
     if (box) box.innerHTML = resultHTML(result);
+  }
+
+  /* 프리셋 버튼 — 지금 조건과 같은 프리셋만 aria-pressed="true" */
+  function syncPresetUI(raw) {
+    var box = el('pfl-presets');
+    if (!box || !box.querySelectorAll) return;
+    var hit = matchPreset(raw);
+    var btns = box.querySelectorAll('button[data-pfl-preset]');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].setAttribute('aria-pressed', (hit && btns[i].getAttribute('data-pfl-preset') === hit.id) ? 'true' : 'false');
+    }
+  }
+
+  /* 프리셋 클릭 — 입력칸·세그먼트·토글을 한 번에 채우고 기존 evaluate()를 그대로 다시 실행 */
+  function applyPreset(preset) {
+    if (!preset) return;
+    var st = preset.state;
+    for (var i = 0; i < KEYS.length; i++) {
+      var node = el(domId(KEYS[i]));
+      if (node && st[KEYS[i]] !== undefined) node.value = String(st[KEYS[i]]);
+    }
+    segState.transit = transitById(st.transit) ? st.transit : DEFAULTS.transit;
+    segState.baggage = st.baggage === 'checked' ? 'checked' : 'carry';
+    segState.pbcount = pbCountById(st.pbcount) ? String(st.pbcount) : DEFAULTS.pbcount;
+    for (var s = 0; s < SEGS.length; s++) setSegUI(SEGS[s].boxId, SEGS[s].attr, segState[SEGS[s].key]);
+    var tEl = el('pfl-terminal'); if (tEl) tEl.checked = !!st.terminal;
+    for (var t = 0; t < TOGGLE_KEYS.length; t++) {
+      var ck = el(domId(TOGGLE_KEYS[t]));
+      if (ck) ck.checked = !!st[TOGGLE_KEYS[t]];
+    }
+    setStatus('‘' + preset.label + '’ 프리셋 조건을 채웠습니다 — 아래 결과를 확인하세요.');
+    update();
   }
 
   function applyDefaults() {
@@ -722,6 +793,15 @@
       node.addEventListener('change', function () { setStatus(''); update(); });
     }
     for (var s = 0; s < SEGS.length; s++) bindSeg(SEGS[s]);
+    var pbox = el('pfl-presets');
+    if (pbox) {
+      pbox.addEventListener('click', function (ev) {
+        var t = ev.target;
+        while (t && t !== pbox && !(t.getAttribute && t.getAttribute('data-pfl-preset'))) t = t.parentNode;
+        if (!t || t === pbox || !t.getAttribute) return;
+        applyPreset(presetById(t.getAttribute('data-pfl-preset')));
+      });
+    }
     var form = el('pfl-form');
     if (form) form.addEventListener('submit', function (event) { event.preventDefault(); update(); });
     var copyBtn = el('pfl-copy'); if (copyBtn) copyBtn.addEventListener('click', copySummary);
@@ -743,6 +823,7 @@
     CONNECTS: CONNECTS,
     TOGGLES: TOGGLES,
     DEFAULTS: DEFAULTS,
+    PRESETS: PRESETS,
     STATUS_LABEL: STATUS_LABEL,
     destById: destById,
     pbById: pbById,
@@ -750,6 +831,9 @@
     transitById: transitById,
     connectById: connectById,
     toggleById: toggleById,
+    presetById: presetById,
+    presetMatches: presetMatches,
+    matchPreset: matchPreset,
     parseISO: parseISO,
     diffDays: diffDays,
     addDays: addDays,
@@ -773,6 +857,8 @@
     readForm: readForm,
     currentResult: function () { return lastResult; },
     applyDefaults: applyDefaults,
+    applyPreset: applyPreset,
+    syncPresetUI: syncPresetUI,
     copySummary: copySummary,
     shareSummary: shareSummary,
     shareUrl: shareUrl,

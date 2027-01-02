@@ -7199,3 +7199,40 @@ html[data-theme="dark"] .mtd__rows li.mtd__row--none { opacity: .8; }
 @media (min-width:560px){.pfl__grid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}}
 @media (max-width:400px){.pfl__numbers{gap:6px}.pfl__segbtn{padding:8px 8px;font-size:12.5px}.pfl__fs{padding:9px 9px 12px}}
 @media print{.pfl__form .calc__actions{display:none!important}}
+
+/* 46차: 해외여행 출발 전 1분 진단기 — 원클릭 여행 프리셋 6종(14px 사각 라운드 타일·aria-pressed 하이라이트) · 모바일 결과 점프 링크(인쇄 숨김). 색은 테마 변수만 사용. */
+.pfl__presets-block{min-width:0}
+.pfl__presets-head{display:flex;align-items:center;gap:6px 10px}
+.pfl__presets-title{margin:0;font-size:13.5px;font-weight:800;color:var(--ink);word-break:keep-all}
+.pfl__presets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}
+.pfl__preset{min-height:42px;padding:7px 6px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink-2);font-size:13px;font-weight:800;line-height:1.2;cursor:pointer;word-break:keep-all}
+.pfl__preset[aria-pressed="true"]{background:var(--accent-soft);border-color:#7dd3fc;color:var(--accent-ink)}
+.pfl__presets-hint{margin:7px 0 0}
+.pfl__rhead{margin:0}
+.pfl__jump,.pfl__back{display:none}
+#pfl-form,#pfl-result{scroll-margin-top:112px}
+@media (min-width:861px){#pfl-form,#pfl-result{scroll-margin-top:90px}}
+@media (max-width:860px){
+  .pfl__jump,.pfl__back{display:inline-flex;align-items:center;min-height:32px;padding:2px 10px;border-radius:10px;font-size:12px;font-weight:800;letter-spacing:-.01em;text-decoration:none;white-space:nowrap}
+  .pfl__jump{margin-left:auto;border:1px solid #7dd3fc;background:var(--accent-soft);color:var(--accent-ink)}
+  .pfl__back{border:1px solid var(--line);background:var(--card);color:var(--ink-2);margin-bottom:8px}
+}
+@media (max-width:400px){.pfl__preset{font-size:12.5px;padding:7px 4px}}
+@media print{.pfl__jump,.pfl__back{display:none!important}}
+/* 46차: 보조배터리 100Wh 착지 페이지 3초 요약(100Wh 이하 / 100~160Wh / 160Wh 초과 · 기내 휴대만) + preflight-check CTA. 색은 테마 변수만 사용. */
+.pbcq-wrap{margin-top:12px}
+.pbcq{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:11px 12px 12px;box-shadow:var(--shadow)}
+.pbcq__title{margin:0;font-size:13px;font-weight:800;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere}
+.pbcq__title em{font-style:normal;color:var(--accent-ink)}
+.pbcq__grid{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
+.pbcq__card{display:grid;grid-template-columns:88px minmax(0,1fr);column-gap:9px;row-gap:1px;align-items:center;border:1px solid var(--line-2);border-left:4px solid var(--line);border-radius:10px;padding:7px 9px;background:var(--card);min-width:0}
+.pbcq__card--ok{border-left-color:var(--green);background:var(--green-soft)}
+.pbcq__card--no{border-left-color:var(--red);background:var(--red-soft)}
+.pbcq__band{grid-row:1 / span 2;align-self:center;font-size:11.5px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;word-break:keep-all}
+.pbcq__card strong{font-size:13.5px;font-weight:800;color:var(--ink);line-height:1.3;word-break:keep-all;overflow-wrap:anywhere}
+.pbcq__card em{font-style:normal;font-size:10.5px;line-height:1.4;color:var(--muted);word-break:keep-all;overflow-wrap:anywhere}
+.pbcq__cta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:10px 0 0}
+.pbcq__btn{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:8px 14px;border-radius:12px;background:#0369a1;color:#fff;font-size:13px;font-weight:800;text-decoration:none;word-break:keep-all}
+.pbcq__btn:hover{background:#075985;text-decoration:none}
+.pbcq__link{font-size:12.5px;font-weight:800;color:var(--accent-ink)}
+@media (min-width:760px){.pbcq__grid{grid-template-columns:repeat(3,minmax(0,1fr))}.pbcq__card{grid-template-columns:minmax(0,1fr);row-gap:2px}.pbcq__band{grid-row:auto}}
